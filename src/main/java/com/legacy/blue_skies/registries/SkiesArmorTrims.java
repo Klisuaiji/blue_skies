@@ -30,21 +30,6 @@ public class SkiesArmorTrims {
       SkiesArmorTrims.Pattterns.patterns().forEach(pattern -> event.registerPatternSprite(pattern));
       SkiesArmorTrims.Materials.materials()
          .forEach(material -> event.registerMaterialSprite(SkiesArmorTrims.Materials.assetID((ResourceKey<TrimMaterial>)material), material.location(), true));
-      event.registerPaletteOverride(
-         SkiesArmorTrims.Materials.PYROPE, Map.of(SkiesArmorMaterial.PYROPE.material(), SkiesArmorTrims.Materials.darkerID(SkiesArmorTrims.Materials.PYROPE))
-      );
-      event.registerPaletteOverride(
-         SkiesArmorTrims.Materials.AQUITE, Map.of(SkiesArmorMaterial.AQUITE.material(), SkiesArmorTrims.Materials.darkerID(SkiesArmorTrims.Materials.AQUITE))
-      );
-      event.registerPaletteOverride(
-         SkiesArmorTrims.Materials.DIOPSIDE, Map.of(SkiesArmorMaterial.DIOPSIDE.material(), SkiesArmorTrims.Materials.darkerID(SkiesArmorTrims.Materials.DIOPSIDE))
-      );
-      event.registerPaletteOverride(
-         SkiesArmorTrims.Materials.CHAROITE, Map.of(SkiesArmorMaterial.CHAROITE.material(), SkiesArmorTrims.Materials.darkerID(SkiesArmorTrims.Materials.CHAROITE))
-      );
-      event.registerPaletteOverride(
-         SkiesArmorTrims.Materials.HORIZONITE, Map.of(SkiesArmorMaterial.HORIZONITE.material(), SkiesArmorTrims.Materials.darkerID(SkiesArmorTrims.Materials.HORIZONITE))
-      );
       event.registerMaterialBrightness(SkiesArmorTrims.Materials.MOONSTONE, 15);
       event.registerMaterialBrightness(SkiesArmorTrims.Materials.SUNSTONE, 15);
    }
@@ -63,13 +48,13 @@ public class SkiesArmorTrims {
       private static void materialBootstrap(BootstrapContext<TrimMaterial> context) {
          register(context, MOONSTONE, SkiesBlocks.moonstone_crystal, "#D9EEF7", 0.108412F);
          register(context, SUNSTONE, SkiesBlocks.sunstone_crystal, "#F6CBB7", 0.508412F);
-         register(context, HORIZONITE, SkiesItems.horizonite_ingot, "#FFA43A", 0.518412F);
+         register(context, HORIZONITE, SkiesItems.horizonite_ingot, "#FFA43A", 0.518412F, Map.of(SkiesArmorMaterial.HORIZONITE.holder(), darkerID(HORIZONITE)));
          register(context, FALSITE, SkiesItems.falsite_ingot, "#8980ED", 0.908412F);
          register(context, VENTIUM, SkiesItems.ventium_ingot, "#E8685C", 0.408412F);
-         register(context, PYROPE, SkiesItems.pyrope_gem, "#FF8CB2", 0.418412F);
-         register(context, AQUITE, SkiesItems.aquite, "#A3EDF7", 0.808412F);
-         register(context, DIOPSIDE, SkiesItems.diopside_gem, "#94F252", 0.708412F);
-         register(context, CHAROITE, SkiesItems.charoite, "#B289D9", 1.008412F);
+         register(context, PYROPE, SkiesItems.pyrope_gem, "#FF8CB2", 0.418412F, Map.of(SkiesArmorMaterial.PYROPE.holder(), darkerID(PYROPE)));
+         register(context, AQUITE, SkiesItems.aquite, "#A3EDF7", 0.808412F, Map.of(SkiesArmorMaterial.AQUITE.holder(), darkerID(AQUITE)));
+         register(context, DIOPSIDE, SkiesItems.diopside_gem, "#94F252", 0.708412F, Map.of(SkiesArmorMaterial.DIOPSIDE.holder(), darkerID(DIOPSIDE)));
+         register(context, CHAROITE, SkiesItems.charoite, "#B289D9", 1.008412F, Map.of(SkiesArmorMaterial.CHAROITE.holder(), darkerID(CHAROITE)));
       }
 
       static List<ResourceKey<TrimMaterial>> materials() {

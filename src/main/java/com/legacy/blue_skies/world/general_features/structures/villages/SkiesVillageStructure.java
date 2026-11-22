@@ -11,7 +11,7 @@ import com.legacy.structure_gel.api.structure.jigsaw.IPieceFactory;
 import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapability;
 import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapabilityType;
 import com.legacy.structure_gel.api.structure.jigsaw.IPieceFactory.Context;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -37,7 +37,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 public class SkiesVillageStructure {
    public static class Capability implements JigsawCapability {
       public static final SkiesVillageStructure.Capability INSTANCE = new SkiesVillageStructure.Capability();
-      public static final Codec<SkiesVillageStructure.Capability> CODEC = Codec.unit(INSTANCE);
+      public static final MapCodec<SkiesVillageStructure.Capability> CODEC = MapCodec.unit(() -> INSTANCE);
 
       public JigsawCapabilityType<?> getType() {
          return SkiesJigsawTypes.VILLAGE;

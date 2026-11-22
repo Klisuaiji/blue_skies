@@ -4,7 +4,7 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.world.util.structure_processors.RemoveSnowStructureProcessor;
 import com.legacy.blue_skies.world.util.structure_processors.VinesProcessor;
 import com.legacy.structure_gel.api.structure.processor.RemoveGelStructureProcessor;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
@@ -19,7 +19,7 @@ public class SkiesStructureProcessors {
    public static void init() {
    }
 
-   static <P extends StructureProcessor> StructureProcessorType<P> register(String key, Codec<P> codec) {
-      return (StructureProcessorType<P>)Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, BlueSkies.locate(key), (StructureProcessorType)() -> codec);
+   static <P extends StructureProcessor> StructureProcessorType<P> register(String key, MapCodec<P> codec) {
+      return (StructureProcessorType<P>)Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, BlueSkies.locate(key), (StructureProcessorType<P>)() -> codec);
    }
 }

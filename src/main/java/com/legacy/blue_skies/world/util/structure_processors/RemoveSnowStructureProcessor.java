@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.world.util.structure_processors;
 
 import com.legacy.blue_skies.registries.SkiesStructureProcessors;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public class RemoveSnowStructureProcessor extends StructureProcessor {
    public static final RemoveSnowStructureProcessor INSTANCE = new RemoveSnowStructureProcessor();
-   public static final Codec<RemoveSnowStructureProcessor> CODEC = Codec.unit(() -> INSTANCE);
+   public static final MapCodec<RemoveSnowStructureProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
    @Nullable
    public StructureBlockInfo process(

@@ -6,10 +6,10 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.data.providers.SkiesLootProv;
 import com.legacy.blue_skies.entities.villager.SkiesVillagerTrades;
 import com.legacy.structure_gel.api.registry.registrar.Registrar.Static;
-import com.legacy.structure_gel.api.util.GelCollectors;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.lang.reflect.Field;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -32,16 +32,6 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class SkiesVillagers {
 
-   // Reflection accessor for GiveGiftToHero.GIFTS (private in 1.21.1)
-   private static java.util.Map<VillagerProfession, ResourceLocation> getGiveGiftsMap() {
-      try {
-         java.lang.reflect.Field f = GiveGiftToHero.class.getDeclaredField("GIFTS");
-         f.setAccessible(true);
-         return (java.util.Map<VillagerProfession, ResourceLocation>) f.get(null);
-      } catch (Exception e) {
-         return new java.util.HashMap<>();
-      }
-   }
    public static final Lazy<VillagerProfession> STARGAZER = createProfession(
       "stargazer", SkiesPoiTypes.STAR_EMITTER, ImmutableSet.of(), ImmutableSet.of(), () -> SkiesSounds.ENTITY_VILLAGER_WORK_STARGAZER
    );
@@ -86,11 +76,6 @@ public class SkiesVillagers {
       registerTrades(NIGHTWATCHER, SkiesVillagerTrades.NIGHTWATCHER_OFFERS);
       registerTrades(SUMMONER, SkiesVillagerTrades.SUMMONER_OFFERS);
       registerTrades(ALCHEMIST, SkiesVillagerTrades.ALCHEMIST_OFFERS);
-      registerGifts(STARGAZER, SkiesLootProv.STARGAZER_GIFTS);
-      registerGifts(WRANGLER, SkiesLootProv.WRANGLER_GIFTS);
-      registerGifts(SHOVELER, SkiesLootProv.SHOVELER_GIFTS);
-      registerGifts(SUMMONER, SkiesLootProv.SUMMONER_GIFTS);
-      registerGifts(ALCHEMIST, SkiesLootProv.ALCHEMIST_GIFTS);
       initFoodItem(SkiesItems.solnut, 1);
       initFoodItem(SkiesItems.cryo_root, 1);
       initItemPickup(SkiesItems.winter_leaf_seeds);
@@ -116,37 +101,10 @@ public class SkiesVillagers {
       SHADED_WOODLANDS = registerType("shaded_woodlands");
       CRYSTAL_DUNES = registerType("crystal_dunes");
       SUNSET_MAPLE_FOREST = registerType("sunset_maple_forest");
-      putTypeToBiome(SkiesBiomes.CALMING_SKIES.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.BRIGHTLANDS.getKey(), BRIGHTLANDS);
-      putTypeToBiome(SkiesBiomes.SNOW_COVERED_PINES.getKey(), BRIGHTLANDS);
-      putTypeToBiome(SkiesBiomes.FROSTBITTEN_FOREST.getKey(), BRIGHTLANDS);
-      putTypeToBiome(SkiesBiomes.MIDDAY_SHORE.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.PEEKING_OCEAN.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.SLUSHLANDS.getKey(), SLUSHLANDS);
-      putTypeToBiome(SkiesBiomes.POLAR_HIGHLAND.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.BRISK_MEADOW.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.DEEP_PEEKING_OCEAN.getKey(), CALMING_SKIES);
-      putTypeToBiome(SkiesBiomes.UNORTHODOX_VALLEY.getKey(), UNORTHODOX_VALLEY);
-      putTypeToBiome(SkiesBiomes.SHADED_WOODLANDS.getKey(), SHADED_WOODLANDS);
-      putTypeToBiome(SkiesBiomes.CRYSTAL_DUNES.getKey(), CRYSTAL_DUNES);
-      putTypeToBiome(SkiesBiomes.SUNSET_MAPLE_FOREST.getKey(), SUNSET_MAPLE_FOREST);
-      putTypeToBiome(SkiesBiomes.MOONLIT_RESERVOIR.getKey(), SHADED_WOODLANDS);
-      putTypeToBiome(SkiesBiomes.RISING_CREEK.getKey(), UNORTHODOX_VALLEY);
-      putTypeToBiome(SkiesBiomes.CRYSTAL_ROUGHS.getKey(), CRYSTAL_DUNES);
-      putTypeToBiome(SkiesBiomes.SEARING_GRASSLAND.getKey(), SUNSET_MAPLE_FOREST);
-      putTypeToBiome(SkiesBiomes.CRESCENT_ORCHARD.getKey(), UNORTHODOX_VALLEY);
-   }
-
-   public static void putTypeToBiome(ResourceKey<Biome> biomeIn, VillagerType type) {
-      VillagerType.BY_BIOME.put(biomeIn, type);
    }
 
    public static void registerTrades(Lazy<VillagerProfession> prof, Int2ObjectMap<ItemListing[]> tradeMap) {
       VillagerTrades.TRADES.put((VillagerProfession)prof.get(), tradeMap);
-   }
-
-   public static void registerGifts(Lazy<VillagerProfession> prof, ResourceLocation giftTable) {
-      getGiveGiftsMap().put((VillagerProfession)prof.get(), giftTable);
    }
 
    public static VillagerType registerType(String key) {
@@ -165,12 +123,28 @@ public class SkiesVillagers {
       );
    }
 
+   // WANTED_ITEMS is private but remains a mutable set in the 1.21.1 target.
+   // Resolve it once and fail fast if vanilla changes the field, rather than silently
+   // losing modded villager pickup behavior.
+   private static final Set<Item> WANTED_ITEMS = resolveWantedItems();
+
+   @SuppressWarnings("unchecked")
+   private static Set<Item> resolveWantedItems() {
+      try {
+         Field field = Villager.class.getDeclaredField("WANTED_ITEMS");
+         field.setAccessible(true);
+         return (Set<Item>) field.get(null);
+      } catch (ReflectiveOperationException | ClassCastException exception) {
+         throw new ExceptionInInitializerError(exception);
+      }
+   }
+
    static void initItemPickup(Item item) {
-      Villager.WANTED_ITEMS = GelCollectors.merge(Villager.WANTED_ITEMS, item);
+      WANTED_ITEMS.add(item);
    }
 
    static void initFoodItem(Item item, int efficiency) {
-      Villager.FOOD_POINTS = GelCollectors.merge(Villager.FOOD_POINTS, item, efficiency);
+      Villager.FOOD_POINTS.put(item, efficiency);
       initItemPickup(item);
    }
 }
