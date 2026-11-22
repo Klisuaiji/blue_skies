@@ -1,11 +1,17 @@
 package com.legacy.blue_skies.blocks.util;
 
 import com.legacy.blue_skies.registries.SkiesBlocks;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
 public class MapColors {
+   private static final Map<Block, MapColor> OVERRIDES = new IdentityHashMap<>();
+
    public static void init() {
+      OVERRIDES.clear();
       MapColor turquoiseFoliage = MapColor.COLOR_LIGHT_BLUE;
       register(SkiesBlocks.tall_turquoise_grass, turquoiseFoliage);
       register(SkiesBlocks.short_turquoise_grass, turquoiseFoliage);
@@ -169,7 +175,13 @@ public class MapColors {
    }
 
    private static void register(Block block, MapColor color) {
-      block.properties.mapColor(state -> color);
-      block.getStateDefinition().getPossibleStates().forEach(state -> state.mapColor = color);
+      OVERRIDES.put(block, color);
+   }
+
+   /**
+    * Returns the legacy Blue Skies map color override without mutating vanilla's immutable block states.
+    */
+   public static MapColor getMapColor(BlockState state, MapColor defaultColor) {
+      return OVERRIDES.getOrDefault(state.getBlock(), defaultColor);
    }
 }
