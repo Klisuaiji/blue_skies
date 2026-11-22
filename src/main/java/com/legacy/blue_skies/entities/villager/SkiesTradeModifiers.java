@@ -202,7 +202,9 @@ public class SkiesTradeModifiers {
       if (!result.isEmpty() && result.getItem() == oldItem.asItem()) {
          newItem.setCount(result.getCount());
          newResult = newItem;
-         result.getEnchantments().entrySet().forEach(entry -> newResult.enchant(entry.getKey(), entry.getIntValue()));
+         for (var entry : result.getEnchantments().entrySet()) {
+            newResult.enchant(entry.getKey(), entry.getIntValue());
+         }
       }
 
       return new MerchantOffer(newBaseCostA, newCostB, newResult, offer.getUses(), offer.getMaxUses(), offer.getXp(), offer.getPriceMultiplier(), offer.getDemand());
