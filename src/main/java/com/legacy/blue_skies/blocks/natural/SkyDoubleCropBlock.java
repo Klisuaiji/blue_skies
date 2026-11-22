@@ -61,7 +61,7 @@ public class SkyDoubleCropBlock extends SkyCropBlock {
             }
 
             if (this.isMaxAge(state) && this.isLowerHalf(state) && level.isEmptyBlock(pos.above())) {
-               float f = getGrowthSpeed(this, level, pos);
+               float f = getGrowthSpeed(state, level, pos);
                if (CommonHooks.canCropGrow(level, pos.above(), state, random.nextInt((int)(25.0F / f) + 1) == 0)) {
                   level.setBlock(pos.above(), this.withState(0, DoubleBlockHalf.UPPER), 2);
                   CommonHooks.fireCropGrowPost(level, pos.above(), state);
