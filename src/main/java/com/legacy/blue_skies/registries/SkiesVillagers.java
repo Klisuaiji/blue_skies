@@ -123,24 +123,15 @@ public class SkiesVillagers {
       );
    }
 
-   // WANTED_ITEMS is private but remains a mutable set in the 1.21.1 target.
-   // Resolve it once and fail fast if vanilla changes the field, rather than silently
-   // losing modded villager pickup behavior.
-   private static final Set<Item> WANTED_ITEMS = resolveWantedItems();
+   // Modded foods and seeds are added to the vanilla pickup set by VillagerEntityMixin.
+   private static final Set<Item> PICKUP_ITEMS = Sets.newHashSet();
 
-   @SuppressWarnings("unchecked")
-   private static Set<Item> resolveWantedItems() {
-      try {
-         Field field = Villager.class.getDeclaredField("WANTED_ITEMS");
-         field.setAccessible(true);
-         return (Set<Item>) field.get(null);
-      } catch (ReflectiveOperationException | ClassCastException exception) {
-         throw new ExceptionInInitializerError(exception);
-      }
+   public static boolean isPickupItem(Item item) {
+      return PICKUP_ITEMS.contains(item);
    }
 
    static void initItemPickup(Item item) {
-      WANTED_ITEMS.add(item);
+      PICKUP_ITEMS.add(item);
    }
 
    static void initFoodItem(Item item, int efficiency) {
