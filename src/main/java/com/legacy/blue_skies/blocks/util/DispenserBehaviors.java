@@ -13,6 +13,7 @@ import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.DispensibleContainerItem;
 import net.minecraft.world.item.Item;
@@ -78,8 +79,9 @@ public class DispenserBehaviors {
                   return new ItemStack(fullBucket);
                }
 
-               if (blockSource.blockEntity().insertItem(new ItemStack(fullBucket)) < 0) {
-                  this.defaultDispenseItemBehavior.dispense(blockSource, new ItemStack(fullBucket));
+               ItemStack remainder = blockSource.blockEntity().insertItem(new ItemStack(fullBucket));
+               if (!remainder.isEmpty()) {
+                  this.defaultDispenseItemBehavior.dispense(blockSource, remainder);
                }
 
                return stack;
