@@ -106,7 +106,7 @@ import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
-@EventBusSubscriber(modid = "blue_skies", bus = Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
 public class SkiesEntityRendering {
    @SubscribeEvent
    public static void initLayers(RegisterLayerDefinitions event) {
