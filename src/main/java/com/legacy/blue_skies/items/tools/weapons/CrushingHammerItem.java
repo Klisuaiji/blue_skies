@@ -10,7 +10,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.StringUtil;
 import java.util.List;
 import javax.annotation.Nullable;
-import net.minecraft.import net.minecraft.core.Holder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;

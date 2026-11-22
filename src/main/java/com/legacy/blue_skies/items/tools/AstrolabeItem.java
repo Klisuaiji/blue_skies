@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class AstrolabeItem extends Item  {
+public class AstrolabeItem extends Item {
    public static final int MAX_DISTANCE = 300;
 
    public AstrolabeItem(Properties properties) {

@@ -14,7 +14,7 @@ import com.legacy.blue_skies.util.StringUtil;
 import java.util.List;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
-import net.minecraft.import net.minecraft.core.Holder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -44,7 +44,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
-public class SpearItem extends Item , IFalsiteItem {
+public class SpearItem extends Item implements IFalsiteItem {
    private final Supplier<Item> stick;
 
    public SpearItem(Properties builder, Supplier<Item> stick) {
