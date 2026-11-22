@@ -234,9 +234,10 @@ public class SkiesClientEvents {
             mc.player,
             player -> {
                if (player.hasUsedBlueLore()) {
+                  SkiesClientEvents.InventoryButtonFactorySound soundButtonFactory =
+                     simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new;
                   event.addListener(
-                     ((SkiesClientEvents.InventoryButtonFactorySound)(simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new))
-                        .createWithSound(3, screen, screen.getClass() != BlueJournalScreen.class, inventoryTabCount++, button -> {
+                     soundButtonFactory.createWithSound(3, screen, screen.getClass() != BlueJournalScreen.class, inventoryTabCount++, button -> {
                            if (mc.player.containerMenu.getCarried().isEmpty()) {
                               SkiesPlayer.ifPresent(mc.player, skyPlayer -> skyPlayer.setOpenedBlueLore(true));
                               PacketHandler.sendToServer(new OpenedLorePacket());
