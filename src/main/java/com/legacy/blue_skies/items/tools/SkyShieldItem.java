@@ -4,7 +4,7 @@ import com.legacy.blue_skies.items.util.IFalsiteItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.Item.Properties;
-import net.neoforged.neoforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.ItemAbilities;
 
 public class SkyShieldItem extends ShieldItem implements IFalsiteItem {
@@ -12,7 +12,7 @@ public class SkyShieldItem extends ShieldItem implements IFalsiteItem {
       super(builder);
    }
 
-   public boolean canPerformAction(ItemStack stack, ToolAction toolAction) {
+   public boolean canPerformAction(ItemStack stack, ItemAbility toolAction) {
       return ItemAbilities.DEFAULT_SHIELD_ACTIONS.contains(toolAction);
    }
 

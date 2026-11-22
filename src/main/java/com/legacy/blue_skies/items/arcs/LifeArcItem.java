@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item.Properties;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
 
 public class LifeArcItem extends ArcItem {
    public LifeArcItem(int arcId) {
@@ -28,8 +28,8 @@ public class LifeArcItem extends ArcItem {
    }
 
    @Override
-   public void onHit(ItemStack stack, Player player, LivingDamageEvent event) {
-      // 1.21.1: LivingDamageEvent was split; amount access lives on the .Pre subclass.
+   public void onHit(ItemStack stack, Player player, LivingDamageEvent.Pre event) {
+      // 1.21.1: LivingDamageEvent.Pre was split; amount access lives on the .Pre subclass.
       if (!(event instanceof LivingDamageEvent.Pre pre)) {
          return;
       }

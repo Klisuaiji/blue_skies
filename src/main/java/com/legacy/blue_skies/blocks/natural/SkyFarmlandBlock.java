@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.FarmlandWaterManager;
-import net.neoforged.neoforge.common.IPlantable;
+import net.neoforged.neoforge.common.SpecialPlantable;
 import com.legacy.blue_skies.compat.PlantType;
 
 public class SkyFarmlandBlock extends FarmBlock {
@@ -34,7 +34,7 @@ public class SkyFarmlandBlock extends FarmBlock {
          : super.getStateForPlacement(context);
    }
 
-   public boolean canSustainPlant(BlockState state, BlockGetter world, BlockPos pos, Direction facing, IPlantable plantable) {
+   public boolean canSustainPlant(BlockState state, BlockGetter world, BlockPos pos, Direction facing, SpecialPlantable plantable) {
       PlantType plantType = plantable.getPlantType(world, pos.relative(facing));
       return plantType == PlantType.CROP ? true : super.canSustainPlant(state, world, pos, facing, plantable);
    }
@@ -78,7 +78,7 @@ public class SkyFarmlandBlock extends FarmBlock {
 
    private boolean hasCrops(BlockGetter world, BlockPos pos) {
       BlockState state = world.getBlockState(pos.above());
-      return state.getBlock() instanceof IPlantable && this.canSustainPlant(state, world, pos, Direction.UP, (IPlantable)state.getBlock());
+      return state.getBlock() instanceof SpecialPlantable && this.canSustainPlant(state, world, pos, Direction.UP, (SpecialPlantable)state.getBlock());
    }
 
    public static void turnToDirt(BlockState state, Level world, BlockPos pos, SkyFarmlandBlock instance) {

@@ -10,6 +10,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.StringUtil;
 import java.util.List;
 import javax.annotation.Nullable;
+import net.minecraft.import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,9 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.enchantment.DamageEnchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.KnockbackEnchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -119,10 +119,8 @@ public class CrushingHammerItem extends Item implements IFalsiteItem {
       return true;
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return !(enchantment instanceof DamageEnchantment) && !(enchantment instanceof KnockbackEnchantment)
-         ? super.canApplyAtEnchantingTable(stack, enchantment)
-         : true;
+   public boolean canApplyAtEnchantingTable(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.is(Enchantments.SHARPNESS) || enchantment.is(Enchantments.SMITE) || enchantment.is(Enchantments.BANE_OF_ARTHROPODS) || enchantment.is(Enchantments.KNOCKBACK) || super.canApplyAtEnchantingTable(stack, enchantment);
    }
 
    public int getBarColor(ItemStack stack) {

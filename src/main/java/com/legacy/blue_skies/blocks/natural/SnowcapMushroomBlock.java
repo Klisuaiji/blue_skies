@@ -28,9 +28,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.Event.Result;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.level.SaplingGrowTreeEvent;
+import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
 public class SnowcapMushroomBlock extends DoublePlantBlock implements BonemealableBlock {
    private static final VoxelShape STEM_BOUNDS = Block.box(6.0, 0.0, 6.0, 10.0, 16.0, 10.0);
@@ -111,8 +110,8 @@ public class SnowcapMushroomBlock extends DoublePlantBlock implements Bonemealab
             .registryOrThrow(Registries.CONFIGURED_FEATURE)
             .getHolder(SkiesConfiguredFeatures.GIANT_SNOWCAP_MUSHROOM);
          if (mushroomFeature.isPresent()) {
-            SaplingGrowTreeEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)mushroomFeature.get());
-            if (event.getResult().equals(Result.DENY)) {
+            BlockGrowFeatureEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)mushroomFeature.get());
+            if (event.isCanceled()) {
                return;
             }
 

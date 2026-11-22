@@ -135,7 +135,7 @@ public class SkiesVillagers {
    }
 
    public static void registerGifts(Lazy<VillagerProfession> prof, ResourceLocation giftTable) {
-      GiveGiftToHero.GIFTS.put((VillagerProfession)prof.get(), giftTable);
+      GiveGiftToHero.getGifts().put((VillagerProfession)prof.get(), giftTable);
    }
 
    public static VillagerType registerType(String key) {

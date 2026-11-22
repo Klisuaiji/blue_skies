@@ -62,7 +62,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.bus.api.Event.Result;
 
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -72,8 +71,8 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent.LivingTickEvent;
-import net.neoforged.neoforge.event.entity.living.MobSpawnEvent.FinalizeSpawn;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent.Detonate;
 import net.neoforged.neoforge.event.level.ExplosionEvent.Start;
@@ -101,7 +100,7 @@ public class SkiesEvents {
    }
 
    @SubscribeEvent
-   public static void onEntityUpdate(LivingTickEvent event) {
+   public static void onEntityUpdate(EntityTickEvent.Pre event) {
       LivingEntity entity = event.getEntity();
       if (entity instanceof Player p) {
          SkiesPlayer.ifPresent(p, skyPlayer -> skyPlayer.serverTick());
@@ -163,7 +162,7 @@ public class SkiesEvents {
    }
 
    @SubscribeEvent
-   public static void onEntityCheckSpawn(FinalizeSpawn event) {
+   public static void onEntityCheckSpawn(FinalizeSpawnEvent event) {
       LivingEntity entity = event.getEntity();
       if (SkiesDimensions.inSkyDimension(entity)
          && (event.getSpawnType() == MobSpawnType.NATURAL || event.getSpawnType() == MobSpawnType.CHUNK_GENERATION)

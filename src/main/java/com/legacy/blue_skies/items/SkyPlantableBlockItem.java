@@ -6,10 +6,10 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.IPlantable;
+import net.neoforged.neoforge.common.SpecialPlantable;
 import com.legacy.blue_skies.compat.PlantType;
 
-public class SkyPlantableBlockItem extends ItemNameBlockItem implements IPlantable {
+public class SkyPlantableBlockItem extends ItemNameBlockItem implements SpecialPlantable {
    public SkyPlantableBlockItem(Block plantBlockIn, Properties properties) {
       super(plantBlockIn, properties);
    }

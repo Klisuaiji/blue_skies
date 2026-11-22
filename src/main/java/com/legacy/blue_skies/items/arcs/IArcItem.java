@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
 
 public interface IArcItem {
    void serverTick(ItemStack var1, ServerPlayer var2);
@@ -23,7 +23,7 @@ public interface IArcItem {
 
    void refresh(ItemStack var1, Player var2);
 
-   void onHit(ItemStack var1, Player var2, LivingDamageEvent var3);
+   void onHit(ItemStack var1, Player var2, LivingDamageEvent.Pre var3);
 
    int getMaxLevel();
 

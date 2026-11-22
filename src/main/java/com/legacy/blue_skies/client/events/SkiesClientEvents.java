@@ -87,7 +87,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.VersionChecker.Status;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre;
 import net.neoforged.neoforge.client.event.ScreenEvent.Opening;
 import net.neoforged.neoforge.client.event.ScreenEvent.Init.Post;
@@ -111,7 +111,7 @@ public class SkiesClientEvents {
    private static final DimensionSpecialEffects EVERBRIGHT_RENDER_INFO = new SkiesClientEvents.EverbrightRenderInfo();
    private static final DimensionSpecialEffects EVERDAWN_RENDER_INFO = new SkiesClientEvents.EverdawnRenderInfo();
 
-   public static void registerOverlays(RegisterGuiOverlaysEvent event) {
+   public static void registerOverlays(RegisterGuiLayersEvent event) {
       event.registerAbove(
          LegacyGuiOverlay.PLAYER_HEALTH.id(), BlueSkies.locate("nature_arc_health_bonus"), (gui, graphics, partialTicks, screenWidth, screenHeight) -> {
             if (!mc.options.hideGui && gui.shouldDrawSurvivalElements()) {
@@ -288,7 +288,7 @@ public class SkiesClientEvents {
       if (screen instanceof MerchantScreen tradeScreen
          && ((MerchantMenu)tradeScreen.getMenu()).getOffers().size() >= 2
          && ((MerchantMenu)tradeScreen.getMenu()).getOffers().get(1) != null
-         && ((MerchantOffer)((MerchantMenu)tradeScreen.getMenu()).getOffers().get(1)).result.getItem() == SkiesItems.blue_journal) {
+         && ((MerchantOffer)((MerchantMenu)tradeScreen.getMenu()).getOffers().get(1)).getResult().getItem() == SkiesItems.blue_journal) {
          SkiesPlayer.ifPresent(mc.player, skyPlayer -> {
             if (!skyPlayer.hasUsedBlueLore()) {
                SkiesClientUtil.renderExclamation(event.getGuiGraphics(), screen.width / 2 - 52, screen.height / 2 - 40);

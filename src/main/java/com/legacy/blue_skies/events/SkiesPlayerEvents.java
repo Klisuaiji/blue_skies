@@ -82,21 +82,20 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.bus.api.Event.Result;
-import net.neoforged.neoforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent.ChorusFruit;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl;
-import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.FillBucketEvent;
-import net.neoforged.neoforge.event.entity.player.SleepingTimeCheckEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.HarvestCheck;
@@ -308,7 +307,7 @@ public class SkiesPlayerEvents {
 
    @SubscribeEvent
    public static void onToolUse(BlockToolModificationEvent event) {
-      ToolAction toolAction = event.getToolAction();
+      ItemAbility toolAction = event.getItemAbility();
       if (toolAction == ItemAbilities.AXE_STRIP) {
          BlockState finalState = event.getFinalState();
          Block result = ToolCompat.AXE_STRIPPING.get(finalState.getBlock());
@@ -328,8 +327,8 @@ public class SkiesPlayerEvents {
          return ImmutableList.of(new ItemStack(Items.POPPY));
       } else {
          VillagerProfession villagerprofession = villager.getVillagerData().getProfession();
-         if (GiveGiftToHero.GIFTS.containsKey(villagerprofession)) {
-            LootTable loottable = villager.level().getServer().getLootData().getLootTable((ResourceLocation)GiveGiftToHero.GIFTS.get(villagerprofession));
+         if (GiveGiftToHero.getGifts().containsKey(villagerprofession)) {
+            LootTable loottable = villager.level().getServer().getLootData().getLootTable((ResourceLocation)GiveGiftToHero.getGifts().get(villagerprofession));
             Builder lootcontext$builder = new Builder((ServerLevel)villager.level())
                .withParameter(LootContextParams.ORIGIN, villager.position())
                .withParameter(LootContextParams.THIS_ENTITY, villager);
@@ -367,7 +366,7 @@ public class SkiesPlayerEvents {
    }
 
    @SubscribeEvent
-   public static void entityAttackedEvent(LivingAttackEvent event) {
+   public static void entityAttackedEvent(LivingIncomingDamageEvent event) {
       if (event.getSource().getDirectEntity() instanceof Player player) {
          Item playerItem = player.getMainHandItem().getItem();
          if (playerItem == SkiesItems.debug_sword && !BlueSkies.ML_SUPPORTER.getRank(player).isDeveloper() && !BlueSkies.IDE) {
@@ -379,9 +378,9 @@ public class SkiesPlayerEvents {
    }
 
    @SubscribeEvent
-   public static void onSleepTimeCheck(SleepingTimeCheckEvent event) {
+   public static void onSleepTimeCheck(CanContinueSleepingEvent event) {
       if (SkiesDimensions.inSkyDimension(event.getEntity())) {
-         event.setResult(Result.ALLOW);
+         event.setCanContinueSleeping(true);
       }
    }
 
@@ -476,9 +475,9 @@ public class SkiesPlayerEvents {
    }
 
    @SubscribeEvent
-   public static void onBucketFill(FillBucketEvent event) {
+   public static void onBucketFill(PlayerInteractEvent.RightClickItem event) {
       Player player = event.getEntity();
-      if (!player.isCreative() && !SkiesPlayerEvents.DungeonBalancingChecks.isProgressedForPos(player, Positions.blockPos(event.getTarget().getLocation()))) {
+      if (!player.isCreative() && !SkiesPlayerEvents.DungeonBalancingChecks.isProgressedForPos(player, Positions.blockPos(event.getEntity().blockPosition()))) {
          event.setCanceled(true);
       }
    }

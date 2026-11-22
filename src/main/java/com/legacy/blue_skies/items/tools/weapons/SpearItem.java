@@ -14,6 +14,7 @@ import com.legacy.blue_skies.util.StringUtil;
 import java.util.List;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
+import net.minecraft.import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -32,13 +33,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.Vanishable;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.enchantment.ArrowPiercingEnchantment;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.TridentLoyaltyEnchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -46,7 +44,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
-public class SpearItem extends Item implements Vanishable, IFalsiteItem {
+public class SpearItem extends Item , IFalsiteItem {
    private final Supplier<Item> stick;
 
    public SpearItem(Properties builder, Supplier<Item> stick) {
@@ -169,10 +167,8 @@ public class SpearItem extends Item implements Vanishable, IFalsiteItem {
       }
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return !(enchantment instanceof TridentLoyaltyEnchantment) && !(enchantment instanceof ArrowPiercingEnchantment)
-         ? super.canApplyAtEnchantingTable(stack, enchantment)
-         : true;
+   public boolean canApplyAtEnchantingTable(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.is(Enchantments.LOYALTY) || enchantment.is(Enchantments.PIERCING) || super.canApplyAtEnchantingTable(stack, enchantment);
    }
 
    public int getBarColor(ItemStack stack) {

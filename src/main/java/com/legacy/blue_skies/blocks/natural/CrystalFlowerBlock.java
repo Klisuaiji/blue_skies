@@ -19,9 +19,8 @@ import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.neoforged.bus.api.Event.Result;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.level.SaplingGrowTreeEvent;
+import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
 public class CrystalFlowerBlock extends FlowerBlock implements BonemealableBlock {
    public CrystalFlowerBlock(Holder<MobEffect> effect, float effectDuration, Properties properties) {
@@ -46,8 +45,8 @@ public class CrystalFlowerBlock extends FlowerBlock implements BonemealableBlock
             .registryOrThrow(Registries.CONFIGURED_FEATURE)
             .getHolder(SkiesConfiguredFeatures.GROWN_CRYSTALIZED_TREE);
          if (treeFeature.isPresent()) {
-            SaplingGrowTreeEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)treeFeature.get());
-            if (event.getResult().equals(Result.DENY)) {
+            BlockGrowFeatureEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)treeFeature.get());
+            if (event.isCanceled()) {
                return;
             }
 

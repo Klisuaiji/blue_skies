@@ -4,6 +4,7 @@ import com.legacy.blue_skies.compat.*;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.legacy.blue_skies.items.tools.SkyShieldItem;
+import net.minecraft.import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -12,9 +13,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item.Properties;
-import net.minecraft.world.item.enchantment.DamageEnchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.KnockbackEnchantment;
 
 public class SpikeShieldItem extends SkyShieldItem {
    public SpikeShieldItem(Properties builder) {
@@ -36,9 +36,7 @@ public class SpikeShieldItem extends SkyShieldItem {
       return multimap;
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-      return !(enchantment instanceof DamageEnchantment) && !(enchantment instanceof KnockbackEnchantment)
-         ? super.canApplyAtEnchantingTable(stack, enchantment)
-         : true;
+   public boolean canApplyAtEnchantingTable(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.is(Enchantments.SHARPNESS) || enchantment.is(Enchantments.SMITE) || enchantment.is(Enchantments.BANE_OF_ARTHROPODS) || enchantment.is(Enchantments.KNOCKBACK) || super.canApplyAtEnchantingTable(stack, enchantment);
    }
 }
