@@ -27,7 +27,7 @@ import net.neoforged.neoforge.common.util.MutableHashedLinkedMap;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-@EventBusSubscriber(modid = "blue_skies", bus = Bus.MOD)
+@EventBusSubscriber(modid = "blue_skies")
 public class SkiesCreativeTabs {
    public static final Lazy<List<Item>> SPAWN_EGGS = Lazy.of(
       () -> BuiltInRegistries.ITEM
