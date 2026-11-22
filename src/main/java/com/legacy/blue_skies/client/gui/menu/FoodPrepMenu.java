@@ -7,20 +7,20 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.registries.SkiesTriggers;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.BowlFoodItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SuspiciousStewItem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -87,7 +87,7 @@ public class FoodPrepMenu extends AbstractContainerMenu {
             ItemStack containerItem = null;
             if (stack.getItem() == Items.POTION) {
                containerItem = new ItemStack(Items.GLASS_BOTTLE);
-            } else if (stack.getItem() instanceof BowlFoodItem || stack.getItem() instanceof SuspiciousStewItem) {
+            } else if (isServedInBowl(stack)) {
                containerItem = new ItemStack(Items.BOWL);
             } else if (stack.hasCraftingRemainingItem()) {
                containerItem = stack.getCraftingRemainingItem();
@@ -193,6 +193,15 @@ public class FoodPrepMenu extends AbstractContainerMenu {
    private void updateOutputSlot() {
       this.outputSlot.set(FoodPrepUtils.createFood(this.inputInventory));
       this.broadcastChanges();
+   }
+
+   /**
+    * 1.21.1 移除了 BowlFoodItem，改为通过 FoodProperties.usingConvertsTo 标记
+    * 「食用后转化为某个容器」的物品。各类炖菜/汤都通过该字段返还空碗。
+    */
+   private static boolean isServedInBowl(ItemStack stack) {
+      FoodProperties food = stack.get(DataComponents.FOOD);
+      return food != null && food.usingConvertsTo().map(container -> container.is(Items.BOWL)).orElse(false);
    }
 
    @OnlyIn(Dist.CLIENT)
