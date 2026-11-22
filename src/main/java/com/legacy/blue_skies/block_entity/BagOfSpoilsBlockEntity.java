@@ -7,6 +7,7 @@ import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -29,14 +30,18 @@ public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
 
    public void loadAdditional(CompoundTag nbt, HolderLookup.Provider p) {
       super.loadAdditional(nbt, p);
-      this.loadFromNbt(nbt);
+      this.loadFromNbt(nbt, p);
    }
 
    public void saveAdditional(CompoundTag compound, HolderLookup.Provider p) {
-      this.saveToNbt(compound);
+      this.saveToNbt(compound, p);
    }
 
    public void loadFromNbt(CompoundTag compound) {
+      this.loadFromNbt(compound, this.registryAccess());
+   }
+
+   private void loadFromNbt(CompoundTag compound, HolderLookup.Provider p) {
       this.bagContents = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       if (!this.tryLoadLootTable(compound) && compound.contains("Items", 9)) {
          ContainerHelper.loadAllItems(compound, this.bagContents, p);
@@ -44,11 +49,19 @@ public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
    }
 
    public CompoundTag saveToNbt(CompoundTag compound) {
+      return this.saveToNbt(compound, this.registryAccess());
+   }
+
+   private CompoundTag saveToNbt(CompoundTag compound, HolderLookup.Provider p) {
       if (!this.trySaveLootTable(compound)) {
          ContainerHelper.saveAllItems(compound, this.bagContents, false, p);
       }
 
       return compound;
+   }
+
+   private HolderLookup.Provider registryAccess() {
+      return this.level != null ? this.level.registryAccess() : RegistryAccess.EMPTY;
    }
 
    public int getContainerSize() {

@@ -18,14 +18,14 @@ public class TrophyBlockEntity extends SkiesBlockEntity {
    public void loadAdditional(CompoundTag compound, HolderLookup.Provider p) {
       super.loadAdditional(compound, p);
       if (compound.contains("Label", 8)) {
-         this.label = Serializer.fromJson(compound.getString("Label"));
+         this.label = Serializer.fromJson(compound.getString("Label"), p);
       }
    }
 
    public void saveAdditional(CompoundTag compound, HolderLookup.Provider p) {
       super.saveAdditional(compound, p);
       if (this.label != null) {
-         compound.putString("Label", Serializer.toJson(this.label));
+         compound.putString("Label", Serializer.toJson(this.label, p));
       }
    }
 

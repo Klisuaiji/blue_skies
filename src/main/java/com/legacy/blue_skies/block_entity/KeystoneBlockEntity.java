@@ -75,7 +75,7 @@ public abstract class KeystoneBlockEntity extends SkiesBlockEntity {
          if (mob instanceof Mob) {
             ((Mob)mob)
                .finalizeSpawn(
-                  (ServerLevelAccessor)this.level, this.level.getCurrentDifficultyAt(position), MobSpawnType.TRIGGERED, (SpawnGroupData)null, (CompoundTag)null
+                  (ServerLevelAccessor)this.level, this.level.getCurrentDifficultyAt(position), MobSpawnType.TRIGGERED, (SpawnGroupData)null
                );
          }
 

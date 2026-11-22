@@ -39,7 +39,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -106,7 +105,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
    protected static final EntityDataAccessor<Integer> TIME_STUNNED = SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.INT);
    protected static final EntityDataAccessor<Integer> TICKS_UNTIL_NEXT_SCREECH = SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.INT);
    private static final Set<Holder<MobEffect>> IMMUNE_EFFECTS = ImmutableSet.of(
-      MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), MobEffects.SLOW_FALLING, MobEffects.LEVITATION
+      MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, SkiesEffects.DEADLY_VENOM, MobEffects.SLOW_FALLING, MobEffects.LEVITATION
    );
    public static final Set<Item> SHIELDS = ImmutableSet.of(SkiesItems.moonstone_shield, SkiesItems.spike_shield);
    private Map<UUID, Vec3> oldPosRef = new HashMap<>();
@@ -788,7 +787,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
          this.playSound(SkiesSounds.ENTITY_ARACHNARCH_SPIT, this.getSoundVolume(), 1.0F + (this.random.nextFloat() - this.random.nextFloat()) * 0.2F);
       } else {
          VenomBombEntity venomBomb = new VenomBombEntity(this.level(), this);
-         venomBomb.effect = new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), 100, this.getDifficultyID());
+         venomBomb.effect = new MobEffectInstance(SkiesEffects.DEADLY_VENOM, 100, this.getDifficultyID());
          venomBomb.setXRot(venomBomb.getXRot() + 20.0F);
          venomBomb.setPos(this.getX(), this.getY() - 1.0, this.getZ());
          Vec3 look = this.getViewVector(1.0F);
@@ -1124,7 +1123,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
                if (this.boss.tickCount % 10 == 0) {
                   Vec3 look = this.boss.getViewVector(1.0F);
                   VenomBombEntity venomBomb = new VenomBombEntity(world, this.boss);
-                  venomBomb.effect = new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), 50, this.boss.getDifficultyID());
+                  venomBomb.effect = new MobEffectInstance(SkiesEffects.DEADLY_VENOM, 50, this.boss.getDifficultyID());
                   venomBomb.setXRot(venomBomb.getXRot() + 20.0F);
                   venomBomb.setPos(this.boss.getX() - look.x() * 1.0, this.boss.getY() - 1.0, this.boss.getZ() - look.z() * 1.0);
                   venomBomb.shoot(look.x() * 0.1F, 0.0, look.z() * 0.1F, 0.15F, 10.0F);

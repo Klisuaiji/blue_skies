@@ -31,9 +31,9 @@ import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
@@ -153,7 +153,7 @@ public class HorizoniteForgeBlockEntity
          fuelStack.shrink(1);
       }
 
-      Optional<RecipeHolder<SmeltingRecipe>> recipeHolder = level.getRecipeManager().getRecipeFor(forge.recipeType, forge, level);
+      Optional<RecipeHolder<SmeltingRecipe>> recipeHolder = level.getRecipeManager().getRecipeFor(forge.recipeType, new SingleRecipeInput(forge.getRawStack()), level);
       SmeltingRecipe recipe = recipeHolder.<SmeltingRecipe>map(RecipeHolder::value).orElse(null);
       int maxStackSize = forge.getMaxStackSize();
       if (isCooking) {
@@ -228,9 +228,9 @@ public class HorizoniteForgeBlockEntity
       return this.cookTime;
    }
 
-   private boolean canBurn(Recipe<?> recipe, NonNullList<ItemStack> items, int maxStackSize) {
+   private boolean canBurn(SmeltingRecipe recipe, NonNullList<ItemStack> items, int maxStackSize) {
       if (!this.getRawStack().isEmpty() && recipe != null && this.energy > 0) {
-         ItemStack recipeOutput = recipe.assemble(this, this.level.registryAccess());
+         ItemStack recipeOutput = recipe.assemble(new SingleRecipeInput(this.getRawStack()), this.level.registryAccess());
          if (recipeOutput.isEmpty()) {
             return false;
          } else {
@@ -277,7 +277,7 @@ public class HorizoniteForgeBlockEntity
       return (int)(
          this.level
                .getRecipeManager()
-               .getRecipeFor(this.recipeType, this, this.level)
+               .getRecipeFor(this.recipeType, new SingleRecipeInput(this.getRawStack()), this.level)
                .map(h -> (SmeltingRecipe)h.value())
                .<Integer>map(AbstractCookingRecipe::getCookingTime)
                .orElse(200)
@@ -304,6 +304,14 @@ public class HorizoniteForgeBlockEntity
 
    public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction direction) {
       return direction != Direction.DOWN || index != 1 || !isFuel(stack);
+   }
+
+   protected NonNullList<ItemStack> getItems() {
+      return this.items;
+   }
+
+   protected void setItems(NonNullList<ItemStack> items) {
+      this.items = items;
    }
 
    public int getContainerSize() {

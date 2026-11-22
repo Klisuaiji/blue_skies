@@ -19,6 +19,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
@@ -52,8 +53,8 @@ public class SnowcapOvenBlockEntity extends AbstractFurnaceBlockEntity {
 
       ItemStack fuelStack = (ItemStack)oven.items.get(1);
       if (oven.isBurning() || !fuelStack.isEmpty() && !((ItemStack)oven.items.get(0)).isEmpty()) {
-         RecipeHolder<SmeltingRecipe> recipe = (RecipeHolder<SmeltingRecipe>)level.getRecipeManager()
-            .getRecipeFor(oven.ovenRecipeType, oven, level)
+         RecipeHolder<SmeltingRecipe> recipe = level.getRecipeManager()
+            .getRecipeFor(oven.ovenRecipeType, new SingleRecipeInput(oven.items.get(0)), level)
             .orElse(null);
          int maxStackSize = oven.getMaxStackSize();
          if (!oven.isBurning() && oven.canBurn(recipe, oven.items, maxStackSize)) {
@@ -101,7 +102,7 @@ public class SnowcapOvenBlockEntity extends AbstractFurnaceBlockEntity {
 
    private static int getTotalCookTime(Level level, RecipeType<SmeltingRecipe> recipeType, Container container) {
       return level.getRecipeManager()
-         .getRecipeFor(recipeType, container, level)
+         .getRecipeFor(recipeType, new SingleRecipeInput(container.getItem(0)), level)
          .map(h -> (SmeltingRecipe)h.value())
          .<Integer>map(AbstractCookingRecipe::getCookingTime)
          .orElse(200);
@@ -151,7 +152,7 @@ public class SnowcapOvenBlockEntity extends AbstractFurnaceBlockEntity {
       return this.getBurnTime() > 0;
    }
 
-   private void smelt(RecipeHolder<?> recipe) {
+   private void smelt(RecipeHolder<SmeltingRecipe> recipe) {
       if (recipe != null && this.canBurn(recipe, this.items, this.getMaxStackSize())) {
          ItemStack rawStack = (ItemStack)this.items.get(0);
          ItemStack recipeOutput = recipe.value().getResultItem(this.level.registryAccess());
@@ -208,9 +209,9 @@ public class SnowcapOvenBlockEntity extends AbstractFurnaceBlockEntity {
       this.dataAccess.set(3, value);
    }
 
-   private boolean canBurn(RecipeHolder<?> recipe, NonNullList<ItemStack> items, int maxStackSize) {
+   private boolean canBurn(RecipeHolder<SmeltingRecipe> recipe, NonNullList<ItemStack> items, int maxStackSize) {
       if (!((ItemStack)items.get(0)).isEmpty() && recipe != null) {
-         ItemStack itemstack = recipe.value().assemble(this, this.level.registryAccess());
+         ItemStack itemstack = recipe.value().assemble(new SingleRecipeInput(items.get(0)), this.level.registryAccess());
          if (itemstack.isEmpty()) {
             return false;
          } else {

@@ -37,8 +37,8 @@ public class AlchemyRecipeProv extends SkiesDataProvider<AlchemyRecipe> {
       colored(registry, "concrete_powder");
       transmute(registry, TransmuteRecipe.builder("dye").withTag(Items.DYES));
       colored(registry, "glazed_terracotta");
-      transmute(registry, TransmuteRecipe.builder("stained_glass").withTag(Items.STAINED_GLASS));
-      transmute(registry, TransmuteRecipe.builder("stained_glass_pane").withTag(Items.STAINED_GLASS_PANES));
+      transmute(registry, TransmuteRecipe.builder("stained_glass").withTag(Items.GLASS_BLOCKS_CHEAP));
+      transmute(registry, TransmuteRecipe.builder("stained_glass_pane").withTag(Items.GLASS_PANES));
       colored(registry, "terracotta");
       transmute(registry, TransmuteRecipe.builder("wool").withTag(ItemTags.WOOL));
       transmute(registry, TransmuteRecipe.builder("candle").withTag(ItemTags.CANDLES));
@@ -134,11 +134,11 @@ public class AlchemyRecipeProv extends SkiesDataProvider<AlchemyRecipe> {
          TransmuteRecipe.builder("grass")
             .items(net.minecraft.world.item.Items.SHORT_GRASS, SkiesBlocks.short_turquoise_grass, SkiesBlocks.short_lunar_grass, SkiesBlocks.short_comet_grass)
       );
-      transmute(registry, TransmuteRecipe.builder("sand").withTag(Items.SAND).items(SkiesBlocks.midnight_sand, SkiesBlocks.crystal_sand));
+      transmute(registry, TransmuteRecipe.builder("sand").withTag(Items.SANDS).items(SkiesBlocks.midnight_sand, SkiesBlocks.crystal_sand));
       transmute(
          registry,
          TransmuteRecipe.builder("glass")
-            .withTag(Items.GLASS_COLORLESS)
+            .withTag(Items.GLASS_BLOCKS_COLORLESS)
             .items(SkiesBlocks.midnight_glass, SkiesBlocks.crystal_glass)
             .resultBlacklist(net.minecraft.world.item.Items.TINTED_GLASS)
       );
