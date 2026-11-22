@@ -86,6 +86,7 @@ import com.legacy.blue_skies.blocks.portal.EverbrightPortalBlock;
 import com.legacy.blue_skies.blocks.portal.EverdawnPortalBlock;
 import com.legacy.blue_skies.blocks.portal.SkyPortalBlock;
 import com.legacy.blue_skies.blocks.util.SkiesTreeGrowers;
+import com.legacy.blue_skies.blocks.util.MapColors;
 import com.legacy.blue_skies.data.objects.tags.SkiesBlockTags;
 import com.legacy.blue_skies.entities.util.SkiesDungeonType;
 import com.legacy.blue_skies.events.SkiesMappingChanges;
@@ -1509,6 +1510,9 @@ public class SkiesBlocks {
       if (FMLEnvironment.dist == Dist.CLIENT) {
          SkiesEmissives.initBlocks();
       }
+
+      // Apply map-color overrides after every block instance has been registered.
+      MapColors.init();
 
       SkiesMappingChanges.addBlockAliases(event.getRegistry(Registries.BLOCK));
    }

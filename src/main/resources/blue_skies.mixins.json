@@ -13,7 +13,8 @@
     "StayNearPointTaskMixin",
     "IronBarsBlockMixin",
     "DiggerItemMixin",
-    "SecondaryPoiSensorMixin"
+    "SecondaryPoiSensorMixin",
+    "BlockStateBaseMixin"
   ],
   "client": [
     "LevelRendererMixin",
