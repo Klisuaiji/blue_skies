@@ -89,7 +89,7 @@ public class SkiesWeatherAmbientSounds {
             }
 
             this.ticksInWeather = Math.min(this.ticksInWeather, 40);
-            this.volume = Math.max(0.0F, Math.min(this.volume + (this.requestedVolume > this.volume ? 0.05F : -0.05F), 0.8F));
+            this.volume = Math.max(0.0F, Math.min(this.getVolume() + (this.requestedVolume > this.getVolume() ? 0.05F : -0.05F), 0.8F));
             this.pitch = Math.max(0.0F, Math.min(this.pitch + (this.requestedPitch > this.pitch ? 0.01F : -0.01F), 1.0F));
             this.requestedPitch = shouldPitchLower ? 0.7F : 1.0F;
             this.requestedVolume = shouldPlay ? 0.8F : 0.0F;

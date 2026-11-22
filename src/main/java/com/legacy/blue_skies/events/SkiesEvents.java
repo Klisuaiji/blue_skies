@@ -68,7 +68,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -101,7 +101,7 @@ public class SkiesEvents {
 
    @SubscribeEvent
    public static void onEntityUpdate(EntityTickEvent.Pre event) {
-      LivingEntity entity = event.getEntity();
+      if (!(event.getEntity() instanceof LivingEntity entity)) return;
       if (entity instanceof Player p) {
          SkiesPlayer.ifPresent(p, skyPlayer -> skyPlayer.serverTick());
       }

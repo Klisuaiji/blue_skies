@@ -42,6 +42,7 @@ import java.util.Timer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Button.OnPress;
 import net.minecraft.client.gui.screens.Screen;
@@ -113,22 +114,18 @@ public class SkiesClientEvents {
 
    public static void registerOverlays(RegisterGuiLayersEvent event) {
       event.registerAbove(
-         LegacyGuiOverlay.PLAYER_HEALTH.id(), BlueSkies.locate("nature_arc_health_bonus"), (gui, graphics, partialTicks, screenWidth, screenHeight) -> {
-            if (!mc.options.hideGui && gui.shouldDrawSurvivalElements()) {
-               gui.setupOverlayRenderState(true, false);
+         LegacyGuiOverlay.PLAYER_HEALTH.id(), BlueSkies.locate("nature_arc_health_bonus"), (graphics, partialTick) -> {
+            if (mc.player != null && !mc.options.hideGui && !mc.player.isCreative() && !mc.player.isSpectator()) {
                RenderSystem.enableBlend();
                float health = SkiesPlayer.getIfPresent(mc.player, SkiesPlayer::getNatureHealth, () -> 0.0F);
                int width = mc.getWindow().getGuiScaledWidth();
                int height = mc.getWindow().getGuiScaledHeight();
+               int leftHeight = 39; // default health row height in 1.21.1
 
                for (int i = 0; i < health / 2.0F; i++) {
                   int x = width / 2 - 91 + i * 8;
-                  int y = height - gui.leftHeight;
+                  int y = height - leftHeight;
                   graphics.blit(BLUE_SKIES_ICONS, x, y, health - i * 2 <= 1.0F ? 9 : 0, 0, 9, 9);
-               }
-
-               if (health > 0.0F) {
-                  gui.leftHeight += 10;
                }
 
                RenderSystem.disableBlend();
@@ -378,7 +375,7 @@ public class SkiesClientEvents {
                      if ((dungeonAmbientSoundHandler.dungeonType == null || dungeonAmbientSoundHandler.dungeonType == SkiesDungeonType.NONE)
                         && !(player.getY() + player.getEyeHeight() < world.getSeaLevel() + 1)) {
                         ObjectCollection<LoopSoundInstance> values = loopSounds.values();
-                        values.removeIf(sound -> sound.volume <= 0.0F);
+                        values.removeIf(sound -> sound.getVolume() <= 0.0F);
                         values.removeIf(AbstractTickableSoundInstance::isStopped);
                         Biome biome = (Biome)player.level().getBiomeManager().getNoiseBiomeAtPosition(player.getX(), player.getY(), player.getZ()).value();
                         values.forEach(LoopSoundInstance::fadeOut);
@@ -396,7 +393,7 @@ public class SkiesClientEvents {
                         ObjectCollection<LoopSoundInstance> values = loopSounds.values();
                         values.forEach(LoopSoundInstance::fadeOut);
                         values.removeIf(AbstractTickableSoundInstance::isStopped);
-                        values.removeIf(sound -> sound.volume <= 0.0F);
+                        values.removeIf(sound -> sound.getVolume() <= 0.0F);
                      }
                   }
                }

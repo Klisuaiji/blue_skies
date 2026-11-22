@@ -31,7 +31,7 @@ public class StunnedEntitySound extends MovingEntitySound {
             }
 
             this.ticksPlayed = Math.min(this.ticksPlayed, 10);
-            if (this.volume < this.movingVolume) {
+            if (this.getVolume() < this.movingVolume) {
                this.volume = Math.max(0.0F, Math.min(this.ticksPlayed / 10.0F, this.movingVolume));
             }
          } else {

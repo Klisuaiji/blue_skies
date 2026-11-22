@@ -61,6 +61,8 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -90,7 +92,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent.ChorusFruit;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -108,6 +110,17 @@ import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
 import net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent;
 
 public class SkiesPlayerEvents {
+
+   // Reflection accessor for GiveGiftToHero.GIFTS (private in 1.21.1)
+   private static java.util.Map<VillagerProfession, ResourceLocation> getGiveGiftsMap() {
+      try {
+         java.lang.reflect.Field f = GiveGiftToHero.class.getDeclaredField("GIFTS");
+         f.setAccessible(true);
+         return (java.util.Map<VillagerProfession, ResourceLocation>) f.get(null);
+      } catch (Exception e) {
+         return new java.util.HashMap<>();
+      }
+   }
    public static int spawnDimensionID = 0;
 
    @SubscribeEvent
@@ -241,17 +254,17 @@ public class SkiesPlayerEvents {
 
          if (villager.getVillagerData().getProfession() != SkiesVillagers.NIGHTWATCHER.get() && !EntityUtil.canEntitySeePos(villager, player.blockPosition())) {
             try {
-               CompoundTag compoundnbt = heldItem.getTagElement("BlockEntityTag");
+               CompoundTag compoundnbt = heldItem.get(DataComponents.BLOCK_ENTITY_DATA) != null ? heldItem.get(DataComponents.BLOCK_ENTITY_DATA).copyTag() : null;
                NonNullList<ItemStack> originalItems = NonNullList.withSize(5, ItemStack.EMPTY);
                List<ItemStack> trueItems = Lists.newArrayList();
                if (compoundnbt == null) {
                   compoundnbt = new CompoundTag();
-                  ContainerHelper.saveAllItems(compoundnbt, originalItems, false);
-                  heldItem.addTagElement("BlockEntityTag", compoundnbt);
+                  ContainerHelper.saveAllItems(compoundnbt, originalItems, false, villager.level().registryAccess());
+                  heldItem.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
                }
 
                if (compoundnbt.contains("Items", 9)) {
-                  ContainerHelper.loadAllItems(compoundnbt, originalItems);
+                  ContainerHelper.loadAllItems(compoundnbt, originalItems, villager.level().registryAccess());
 
                   for (ItemStack itemstack : originalItems) {
                      if (!itemstack.isEmpty()) {
@@ -277,8 +290,8 @@ public class SkiesPlayerEvents {
                      originalItems.set(trueItems.size(), gift);
                   }
 
-                  ContainerHelper.saveAllItems(compoundnbt, originalItems, false);
-                  heldItem.addTagElement("BlockEntityTag", compoundnbt);
+                  ContainerHelper.saveAllItems(compoundnbt, originalItems, false, villager.level().registryAccess());
+                  heldItem.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
                   if (!hasItem && trueItems.size() < 5 || hasItem) {
                      entity.playSound(SoundEvents.ITEM_PICKUP, 1.0F, 0.8F);
                      player.swing(hand, true);
@@ -327,8 +340,8 @@ public class SkiesPlayerEvents {
          return ImmutableList.of(new ItemStack(Items.POPPY));
       } else {
          VillagerProfession villagerprofession = villager.getVillagerData().getProfession();
-         if (GiveGiftToHero.getGifts().containsKey(villagerprofession)) {
-            LootTable loottable = villager.level().getServer().getLootData().getLootTable((ResourceLocation)GiveGiftToHero.getGifts().get(villagerprofession));
+         if (getGiveGiftsMap().containsKey(villagerprofession)) {
+            LootTable loottable = villager.level().getServer().getLootData().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, getGiveGiftsMap().get(villagerprofession)));
             Builder lootcontext$builder = new Builder((ServerLevel)villager.level())
                .withParameter(LootContextParams.ORIGIN, villager.position())
                .withParameter(LootContextParams.THIS_ENTITY, villager);

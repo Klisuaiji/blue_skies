@@ -29,7 +29,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 public class ArcItem extends ColoredNameItem implements IArcItem, ISpecialTabItem {
    private final int arcId;

@@ -31,6 +31,17 @@ import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class SkiesVillagers {
+
+   // Reflection accessor for GiveGiftToHero.GIFTS (private in 1.21.1)
+   private static java.util.Map<VillagerProfession, ResourceLocation> getGiveGiftsMap() {
+      try {
+         java.lang.reflect.Field f = GiveGiftToHero.class.getDeclaredField("GIFTS");
+         f.setAccessible(true);
+         return (java.util.Map<VillagerProfession, ResourceLocation>) f.get(null);
+      } catch (Exception e) {
+         return new java.util.HashMap<>();
+      }
+   }
    public static final Lazy<VillagerProfession> STARGAZER = createProfession(
       "stargazer", SkiesPoiTypes.STAR_EMITTER, ImmutableSet.of(), ImmutableSet.of(), () -> SkiesSounds.ENTITY_VILLAGER_WORK_STARGAZER
    );
@@ -135,7 +146,7 @@ public class SkiesVillagers {
    }
 
    public static void registerGifts(Lazy<VillagerProfession> prof, ResourceLocation giftTable) {
-      GiveGiftToHero.getGifts().put((VillagerProfession)prof.get(), giftTable);
+      getGiveGiftsMap().put((VillagerProfession)prof.get(), giftTable);
    }
 
    public static VillagerType registerType(String key) {
