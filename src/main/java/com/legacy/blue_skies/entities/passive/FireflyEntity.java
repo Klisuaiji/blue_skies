@@ -99,10 +99,6 @@ public class FireflyEntity extends SkiesAnimalEntity implements FlyingAnimal {
       return true;
    }
 
-   public float getEyeHeight(Pose pose) {
-      return this.getBbHeight() / 2.0F;
-   }
-
    public void tick() {
       super.tick();
    }

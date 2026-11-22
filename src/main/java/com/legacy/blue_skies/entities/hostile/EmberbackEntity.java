@@ -81,7 +81,7 @@ public class EmberbackEntity extends SkiesMonsterEntity {
 
    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
       super.defineSynchedData(builder);
-      this.getEntityData().define(FLYING, false);
+      builder.define(FLYING, false);
    }
 
    public void setFlying(boolean type) {

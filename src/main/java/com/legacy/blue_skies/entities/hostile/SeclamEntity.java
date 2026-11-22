@@ -180,7 +180,7 @@ public class SeclamEntity extends SkiesMonsterEntity {
       if (this.isOpen() != open) {
          if (open) {
             if (this.getAttribute(Attributes.ARMOR).hasModifier(SHELL_ARMOR_BONUS_MODIFIER.id())) {
-               this.getAttribute(Attributes.ARMOR).removeModifier(SHELL_ARMOR_BONUS_MODIFIER.getId());
+               this.getAttribute(Attributes.ARMOR).removeModifier(SHELL_ARMOR_BONUS_MODIFIER.id());
             }
          } else {
             this.playSound(SoundEvents.ARMOR_EQUIP_TURTLE.value(), 1.0F, this.getVoicePitch());

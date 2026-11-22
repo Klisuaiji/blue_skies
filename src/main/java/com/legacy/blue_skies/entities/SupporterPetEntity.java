@@ -39,6 +39,7 @@ import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
 import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -320,14 +321,19 @@ public class SupporterPetEntity extends TamableAnimal {
       return this.shouldGangster() ? 360 : super.getAmbientSoundInterval();
    }
 
-   protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
+   public boolean isFood(ItemStack stack) {
+      return false;
+   }
+
+   protected EntityDimensions getDefaultDimensions(Pose pose) {
+      EntityDimensions dimensions = super.getDefaultDimensions(pose);
       switch (this.getTypeID()) {
          case 0:
-            return sizeIn.height / 2.0F;
+            return dimensions.withEyeHeight(dimensions.height() / 2.0F);
          case 2:
-            return 0.7F;
+            return dimensions.withEyeHeight(0.7F);
          default:
-            return super.getStandingEyeHeight(poseIn, sizeIn);
+            return dimensions;
       }
    }
 

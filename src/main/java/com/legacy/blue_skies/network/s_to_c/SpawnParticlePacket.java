@@ -67,7 +67,7 @@ public class SpawnParticlePacket implements PacketHandler.ModPacket<SpawnParticl
       private static void handlePacket(SpawnParticlePacket packet) {
          Level world = Minecraft.getInstance().level;
          switch (packet.id) {
-            case 0:
+            case 0: {
                double spread = 0.3F;
                double speed = 0.02F;
 
@@ -80,8 +80,11 @@ public class SpawnParticlePacket implements PacketHandler.ModPacket<SpawnParticl
                   double dz = LogicUtil.plusOrMinus(speed, world.random);
                   world.addParticle(ParticleTypes.FLAME, x, y, z, dx, dy, dz);
                }
+
                break;
-            case 1:
+            }
+
+            case 1: {
                double speed = 0.02F;
 
                for (int i = 0; i < 1; i++) {
@@ -93,7 +96,9 @@ public class SpawnParticlePacket implements PacketHandler.ModPacket<SpawnParticl
                   double dz = LogicUtil.plusOrMinus(speed, world.random);
                   world.addParticle(SkiesParticles.DUSK_SMOKE, x, y, z, dx, dy, dz);
                }
+
                break;
+            }
             default:
                BlueSkies.LOGGER.warn("Trying to spawn particle with unknown id: " + packet.id);
          }

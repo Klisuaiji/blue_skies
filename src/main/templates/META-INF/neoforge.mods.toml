@@ -28,35 +28,12 @@ side="BOTH"
 [[dependencies.blue_skies]]
 modId="structure_gel"
 type="required"
-versionRange="[2.19.1,)"
+versionRange="${sg_version_range}"
 ordering="AFTER"
 side="BOTH"
 
-# Structure Gel API is EMBEDDED in this jar (official GPL-3.0 sources embedded
-# under embedded/structure_gel_api; the compiled baseline is the 1.20.4 source).
-[[mods]]
-modId="structure_gel"
-version="${sg_version}"
-displayName="Structure Gel API (embedded)"
-authors="Silver_David, KingPhygieBoo, Jonathing"
-description="Embedded API required by Blue Skies."
-
-[[dependencies.structure_gel]]
-modId="neoforge"
-type="required"
-versionRange="${neo_version_range}"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies.structure_gel]]
-modId="minecraft"
-type="required"
-versionRange="${minecraft_version_range}"
-ordering="NONE"
-side="BOTH"
-
+# Blue Skies ships as a single mod. Structure Gel is a separate mod that must be
+# installed alongside it (see Klisuaiji/structure_gel); its own mixin config and
+# access transformer are provided by that JAR.
 [[mixins]]
 config="blue_skies.mixins.json"
-
-[[mixins]]
-config="structure_gel.mixins.json"

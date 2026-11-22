@@ -30,6 +30,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -48,6 +50,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
@@ -227,10 +230,12 @@ public class SkiesPlayer {
 
    public void dropItems(Collection<ItemEntity> drops) {
       if (!this.player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
+         Holder<Enchantment> vanishingCurse = this.player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.VANISHING_CURSE);
+
          for (int i = 0; i < this.arcInventory.getContainerSize(); i++) {
             ItemStack stack = this.arcInventory.getItem(i);
             if (!stack.isEmpty()) {
-               if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.VANISHING_CURSE, stack) == 0) {
+               if (EnchantmentHelper.getItemEnchantmentLevel(vanishingCurse, stack) == 0) {
                   drops.add(this.player.drop(stack, true, false));
                }
 

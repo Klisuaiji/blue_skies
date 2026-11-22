@@ -51,6 +51,7 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -81,7 +82,7 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity implements ISkyBos
       ServerLevelAccessor worldIn, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData spawnDataIn
    ) {
       spawnDataIn = super.finalizeSpawn(worldIn, difficulty, reason, spawnDataIn);
-      this.populateDefaultEquipmentEnchantments(worldIn.getRandom(), difficulty);
+      this.populateDefaultEquipmentEnchantments(worldIn, worldIn.getRandom(), difficulty);
       if (reason == MobSpawnType.SPAWN_EGG) {
          float chance = this.level().random.nextFloat();
          if (chance < 0.3F) {
@@ -208,11 +209,10 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity implements ISkyBos
          this.level().broadcastEntityEvent(this, (byte)4);
          this.attackTimer = 10;
          float damage = (this.playerSpawned() ? 2.0F : 0.0F) + (this.isEnraged() ? 3.5F : 2.5F);
-         boolean flag = entityIn.hurt(
-            this.getCaster() != null ? SkiesDamageSources.get(entityIn.level()).summon(this, this.getCaster()) : this.damageSources().mobAttack(this), damage
-         );
-         if (flag) {
-            this.doEnchantDamageEffects(this, entityIn);
+         DamageSource damageSource = this.getCaster() != null ? SkiesDamageSources.get(entityIn.level()).summon(this, this.getCaster()) : this.damageSources().mobAttack(this);
+         boolean flag = entityIn.hurt(damageSource, damage);
+         if (flag && this.level() instanceof ServerLevel serverLevel) {
+            EnchantmentHelper.doPostAttackEffects(serverLevel, this, damageSource);
          }
 
          this.playSound(SkiesSounds.ENTITY_ARTIFICIAL_GOLEM_ATTACK, 1.0F, 1.0F);
@@ -252,7 +252,7 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity implements ISkyBos
    }
 
    public boolean hurt(DamageSource source, float amount) {
-      return source.isIndirect() && source.getEntity() instanceof ArtificialGolemEntity
+      return !source.isDirect() && source.getEntity() instanceof ArtificialGolemEntity
          ? false
          : !source.is(SkiesDamageTypes.STRANGE_LIGHTNING.getKey()) && super.hurt(source, amount);
    }
@@ -351,8 +351,8 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity implements ISkyBos
 
    public void performRangedAttack(LivingEntity target, float distanceFactor) {
       ItemStack stack = new ItemStack(Items.ARROW);
-      AbstractArrow abstractarrowentity = ProjectileUtil.getMobArrow(this, stack, distanceFactor);
-      abstractarrowentity = ((BowItem)new ItemStack(Items.BOW).getItem()).customArrow(abstractarrowentity, stack);
+      AbstractArrow abstractarrowentity = ProjectileUtil.getMobArrow(this, stack, distanceFactor, null);
+      abstractarrowentity = ((BowItem)new ItemStack(Items.BOW).getItem()).customArrow(abstractarrowentity, stack, new ItemStack(Items.BOW));
       double d0 = target.getX() - this.getX();
       double d1 = target.getBoundingBox().minY + target.getBbHeight() / 3.0F - abstractarrowentity.getY();
       double d2 = target.getZ() - this.getZ();
@@ -371,6 +371,9 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity implements ISkyBos
    }
 
    class MeleeGolemAttackGoal extends MeleeAttackGoal {
+      // 1.21.1 made MeleeAttackGoal's counters private, so the goal keeps its own copy.
+      private int ticksUntilNextPathRecalculation;
+      private int ticksUntilNextAttack;
       private int failedPathFindingPenalty = 0;
       private double targetX;
       private double targetY;

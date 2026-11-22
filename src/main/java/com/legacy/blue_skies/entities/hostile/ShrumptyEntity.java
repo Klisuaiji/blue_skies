@@ -140,10 +140,6 @@ public class ShrumptyEntity extends SkiesMonsterEntity {
       return super.doHurtTarget(entityIn);
    }
 
-   protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-      return super.getStandingEyeHeight(poseIn, sizeIn);
-   }
-
    public void setShrumptyNoticed(boolean noticedIn) {
       if (noticedIn) {
          this.shouldSpreadLegs = true;

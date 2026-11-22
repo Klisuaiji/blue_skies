@@ -23,25 +23,43 @@ repositories {
 
 // ---------------------------------------------------------------------------
 // Sources:
-//  * src/main/java               -> Blue Skies (decompiled, ARR) + Structure Gel
-//                                  API decompiled 1.20.4 baseline (GPL-3.0)
-//  * embedded/structure_gel_api -> OFFICIAL upstream SG API sources (26.1.x),
-//                                  embedded per request. Opt-in to compiling
-//                                  them with -PuseOfficialSg=true; they target
-//                                  MC 26.1 and need a downgrade pass first.
+//  * src/main/java -> Blue Skies only (decompiled 1.20.4 baseline, ARR).
+//
+// Structure Gel is NOT embedded any more. It ships as an independent JAR
+// (Klisuaiji/structure_gel, mod id `structure_gel`, version 2.20.0-port0.1.0)
+// and Blue Skies consumes it as a normal mod dependency. The JAR is expected
+// in libs/ and is produced by the CI workflow, which checks out and builds the
+// Structure Gel repository before building this one.
+//
+// Keep this source set free of any com.legacy.structure_gel package so the
+// two JARs never ship the same classes.
 // ---------------------------------------------------------------------------
 sourceSets {
     main {
         java {
             srcDir 'src/main/java'
-            if (project.hasProperty('useOfficialSg') && project.property('useOfficialSg') == 'true') {
-                srcDir 'embedded/structure_gel_api/src/main/java'
-            }
         }
         resources {
             srcDir 'src/main/resources'
         }
     }
+}
+
+// The independent Structure Gel JAR. Resolved from libs/ when present so the
+// build works both locally and in CI without publishing to an external Maven.
+def structureGelJar = fileTree(dir: "${projectDir}/libs", include: 'structure_gel-*.jar')
+
+dependencies {
+    // Structure Gel API: compile against it, and put it on the runtime classpath
+    // so the dev runs (client/server/data) load the real prerequisite mod.
+    compileOnly structureGelJar
+    runtimeOnly structureGelJar
+
+    // MixinExtras supplies the ModifyReturnValue / ModifyReceiver / ModifyExpressionValue
+    // injectors that the Blue Skies mixins rely on. It must be on the compile classpath
+    // and the annotation processor path so the refmap is generated correctly.
+    compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
+    annotationProcessor 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
 }
 
 neoForge {
@@ -72,14 +90,12 @@ neoForge {
         }
     }
 
-    // Both mods are shipped inside ONE jar (the SG API is embedded).
+    // Blue Skies ships as its own mod. Structure Gel is a separate mod loaded
+    // from its own JAR and is declared as a dependency in neoforge.mods.toml.
     mods {
         "${mod_id}" { sourceSet(sourceSets.main) }
-        'structure_gel' { sourceSet(sourceSets.main) }
     }
 }
-
-// No third-party mod dependencies are required for the base port.
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     var replaceProperties = [
@@ -91,7 +107,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_name                : mod_name,
             mod_license             : mod_license,
             mod_version             : mod_version,
-            sg_version              : sg_version,
+            sg_version_range        : sg_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -102,21 +118,14 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
-// MixinExtras supplies the ModifyReturnValue / ModifyReceiver / ModifyExpressionValue
-// injectors that the Blue Skies mixins rely on. It must be on the compile classpath
-// and the annotation processor path so the refmap is generated correctly.
-dependencies {
-    compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
-    annotationProcessor 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
-}
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     // Porting diagnostics are collected separately by tools/analyze_compile.py.
     options.compilerArgs += ['-Xmaxerrs', '50000']
 }
 
-// Ship everything in one jar: Blue Skies classes + embedded SG classes + resources.
+// Ship only Blue Skies classes and resources. Structure Gel classes must never
+// end up in this JAR; the prerequisite ships from its own artifact.
 jar {
     from('src/main/resources') { exclude 'META-INF/neoforge.mods.toml' }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

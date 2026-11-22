@@ -46,7 +46,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.Tags.Items;
 import net.neoforged.neoforge.event.EventHooks;
-import org.joml.Vector3f;
+import net.minecraft.world.phys.Vec3;
 
 public class CrystalCamelEntity extends SkiesMountEntity {
    private static final EntityDataAccessor<Boolean> CHESTED = SynchedEntityData.defineId(CrystalCamelEntity.class, EntityDataSerializers.BOOLEAN);
@@ -92,7 +92,7 @@ public class CrystalCamelEntity extends SkiesMountEntity {
             if (!itemstack.isEmpty()) {
                CompoundTag compoundnbt = new CompoundTag();
                compoundnbt.putByte("Slot", (byte)i);
-               itemstack.save(compoundnbt);
+               itemstack.save(this.registryAccess(), compoundnbt);
                listnbt.add(compoundnbt);
             }
          }
@@ -113,7 +113,8 @@ public class CrystalCamelEntity extends SkiesMountEntity {
             CompoundTag compoundnbt = listnbt.getCompound(i);
             int j = compoundnbt.getByte("Slot") & 255;
             if (j >= 2 && j < this.getMountInventory().getContainerSize()) {
-               this.getMountInventory().setItem(j, ItemStack.of(compoundnbt));
+               ItemStack stack = ItemStack.parseOptional(this.registryAccess(), compoundnbt);
+               this.getMountInventory().setItem(j, stack == null ? ItemStack.EMPTY : stack);
             }
          }
       }
@@ -156,10 +157,6 @@ public class CrystalCamelEntity extends SkiesMountEntity {
       CrystalCamelEntity entitycamel = (CrystalCamelEntity)SkiesEntityTypes.CRYSTAL_CAMEL.create(this.level());
       entitycamel.setTamed(this.isTamed());
       return entitycamel;
-   }
-
-   public float getEyeHeight(Pose pose) {
-      return this.isBaby() ? 1.0F : 2.3F;
    }
 
    @Override
@@ -206,7 +203,7 @@ public class CrystalCamelEntity extends SkiesMountEntity {
       }
    }
 
-   protected Vector3f getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
+   protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
       float f = 0.0F;
       if (this.getPassengers().size() > 1) {
          int i = this.getPassengers().indexOf(passenger);
@@ -221,7 +218,7 @@ public class CrystalCamelEntity extends SkiesMountEntity {
          }
       }
 
-      return new Vector3f(0.0F, size.height - 0.3F * scale, f);
+      return new Vec3(0.0F, size.height() - 0.3F * scale, f);
    }
 
    public void positionRider(Entity passenger, MoveFunction callback) {

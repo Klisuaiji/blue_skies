@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
@@ -75,8 +76,8 @@ public class FrostSpiritEntity extends AmbientCreature {
       return true;
    }
 
-   public float getEyeHeight(Pose pose) {
-      return this.getBbHeight() / 2.0F;
+   protected EntityDimensions getDefaultDimensions(Pose pose) {
+      return super.getDefaultDimensions(pose).withEyeHeight(this.getBbHeight() / 2.0F);
    }
 
    protected void customServerAiStep() {

@@ -8,6 +8,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.StringUtil;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -54,6 +55,7 @@ public class JellyDrifterEntity extends WaterAnimal implements IVentiumCatchable
    public float prevJellyPitch;
    public float jellyYaw;
    public float prevJellyYaw;
+   private CompoundTag dataTag;
 
    public JellyDrifterEntity(EntityType<? extends JellyDrifterEntity> type, Level world) {
       super(type, world);
@@ -120,6 +122,7 @@ public class JellyDrifterEntity extends WaterAnimal implements IVentiumCatchable
 
    public void load(CompoundTag compound) {
       super.load(compound);
+      this.dataTag = compound;
       this.setColor(compound.getByte("Color"));
       this.setFromVentiumBucket(compound.getBoolean("FromBucket"));
    }
@@ -209,7 +212,7 @@ public class JellyDrifterEntity extends WaterAnimal implements IVentiumCatchable
 
    protected void setBucketData(ItemStack bucket) {
       if (this.hasCustomName()) {
-         bucket.setHoverName(this.getCustomName());
+         bucket.set(DataComponents.CUSTOM_NAME, this.getCustomName());
       }
 
       CompoundTag compoundnbt = LegacyNbt.getOrCreate(bucket);

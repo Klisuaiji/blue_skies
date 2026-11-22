@@ -27,7 +27,7 @@ public class ShovelSnowGoal extends MoveToBlockGoal {
    public boolean canUse() {
       if (this.villager.getVillagerData().getProfession() == SkiesVillagers.SHOVELER.get() && !this.villager.level().isRaining()) {
          if (this.nextStartTick <= 0) {
-            if (!EventHooks.getMobGriefingEvent(this.villager.level(), this.villager)) {
+            if (!EventHooks.canEntityGrief(this.villager.level(), this.villager)) {
                return false;
             }
 

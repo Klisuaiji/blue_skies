@@ -11,9 +11,11 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import java.util.EnumSet;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +40,7 @@ import net.neoforged.neoforge.event.EventHooks;
 
 public class StardustRamEntity extends Sheep {
    private StardustRamEntity.EatSkyGrassGoal eatGrassGoal;
+   private int ramEatAnimationTick;
 
    public StardustRamEntity(EntityType<? extends StardustRamEntity> type, Level worldIn) {
       super(type, worldIn);
@@ -50,7 +54,7 @@ public class StardustRamEntity extends Sheep {
    }
 
    protected void customServerAiStep() {
-      this.eatAnimationTick = this.eatGrassGoal.getEatAnimationTick();
+      this.ramEatAnimationTick = this.eatGrassGoal.getEatAnimationTick();
       super.customServerAiStep();
    }
 
@@ -59,12 +63,34 @@ public class StardustRamEntity extends Sheep {
    }
 
    @OnlyIn(Dist.CLIENT)
+   @Override
    public float getHeadEatPositionScale(float partialTicks) {
-      return super.getHeadEatPositionScale(partialTicks);
+      int i = this.ramEatAnimationTick;
+      if (i <= 0) {
+         return 0.0F;
+      }
+
+      if (i >= 4 && i <= 36) {
+         return 1.0F;
+      }
+
+      return i < 4 ? (float)(i - partialTicks) / 4.0F : (float)(40 - i - partialTicks) * -1.0F / 4.0F;
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   @Override
+   public float getHeadEatAngleScale(float partialTicks) {
+      int i = this.ramEatAnimationTick;
+      if (i > 4 && i <= 36) {
+         float f = (float)(i - 4 - partialTicks) / 32.0F;
+         return 0.62831855F + Mth.sin(f * 28.7F) * 0.21991149F;
+      }
+
+      return i > 0 ? 0.62831855F : this.getXRot() * 0.017453292F;
    }
 
    public int getSheepTimer() {
-      return this.eatAnimationTick;
+      return this.ramEatAnimationTick;
    }
 
    public boolean isFood(ItemStack stack) {
@@ -94,7 +120,9 @@ public class StardustRamEntity extends Sheep {
    }
 
    public ResourceKey<LootTable> getDefaultLootTable() {
-      return this.isSheared() ? this.getType().getDefaultLootTable() : BlueSkies.locate("entities/stardust_ram/" + this.getColor().toString());
+      return this.isSheared()
+         ? this.getType().getDefaultLootTable()
+         : ResourceKey.create(Registries.LOOT_TABLE, BlueSkies.locate("entities/stardust_ram/" + this.getColor().toString()));
    }
 
    static class EatSkyGrassGoal extends Goal {
@@ -143,7 +171,7 @@ public class StardustRamEntity extends Sheep {
          if (this.eatAnimationTick == 4) {
             BlockPos blockpos = this.mob.blockPosition();
             if (IS_TALL_GRASS.test(this.level.getBlockState(blockpos))) {
-               if (EventHooks.getMobGriefingEvent(this.level, this.mob)) {
+               if (this.level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
                   this.level.destroyBlock(blockpos, false);
                }
 
@@ -151,7 +179,7 @@ public class StardustRamEntity extends Sheep {
             } else {
                BlockPos blockpos1 = blockpos.below();
                if (this.level.getBlockState(blockpos1).is(SkiesBlocks.turquoise_grass_block)) {
-                  if (EventHooks.getMobGriefingEvent(this.level, this.mob)) {
+                  if (this.level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
                      this.level.levelEvent(2001, blockpos1, Block.getId(SkiesBlocks.turquoise_grass_block.defaultBlockState()));
                      this.level.setBlock(blockpos1, SkiesBlocks.turquoise_dirt.defaultBlockState(), 2);
                   }

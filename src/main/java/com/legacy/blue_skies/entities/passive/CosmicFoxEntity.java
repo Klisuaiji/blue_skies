@@ -3,6 +3,7 @@ package com.legacy.blue_skies.entities.passive;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.registries.SkiesItems;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -29,6 +30,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -50,7 +52,7 @@ public class CosmicFoxEntity extends TamableAnimal {
       this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
       this.goalSelector.addGoal(1, new PanicGoal(this, 2.0));
       this.goalSelector.addGoal(3, new TemptGoal(this, 1.25, Ingredient.of(new ItemLike[]{SkiesItems.crescent_fruit}), false));
-      this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 2.0, 5.0F, 2.0F, false));
+      this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 2.0, 5.0F, 2.0F));
       this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.4));
       this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
       this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -85,7 +87,8 @@ public class CosmicFoxEntity extends TamableAnimal {
                itemstack.shrink(1);
             }
 
-            this.heal(item.getFoodProperties().getNutrition());
+            FoodProperties foodproperties = itemstack.get(DataComponents.FOOD);
+            this.heal(foodproperties != null ? foodproperties.nutrition() : 0);
             return InteractionResult.SUCCESS;
          } else {
             InteractionResult actionresulttype = super.mobInteract(player, hand);
@@ -141,11 +144,11 @@ public class CosmicFoxEntity extends TamableAnimal {
    }
 
    public boolean isFood(ItemStack stack) {
-      return this.isTame() && stack.getItem() == SkiesItems.crescent_fruit || super.isFood(stack);
+      return this.isTame() && stack.getItem() == SkiesItems.crescent_fruit;
    }
 
-   public void setTame(boolean tamed) {
-      super.setTame(tamed);
+   public void setTame(boolean tamed, boolean applyTamingSideEffects) {
+      super.setTame(tamed, applyTamingSideEffects);
       this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(tamed ? 20.0 : 6.0);
       this.setHealth(this.getMaxHealth());
    }

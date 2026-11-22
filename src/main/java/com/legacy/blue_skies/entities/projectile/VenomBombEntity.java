@@ -53,8 +53,8 @@ public class VenomBombEntity extends ThrowableProjectile {
       }
    }
 
-   protected float getGravity() {
-      return 0.05F;
+   protected double getDefaultGravity() {
+      return 0.05;
    }
 
    protected void onHit(HitResult result) {

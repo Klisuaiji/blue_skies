@@ -30,12 +30,12 @@ public class SyncPlayerPacket implements PacketHandler.ModPacket<SyncPlayerPacke
       }
 
       public void encoder(SyncPlayerPacket packet, RegistryFriendlyByteBuf buff) {
-         CompoundTag tag = SkiesPlayer.Serializer.INSTANCE.write(packet.attachment);
+         CompoundTag tag = SkiesPlayer.Serializer.INSTANCE.write(packet.attachment, buff.registryAccess());
          buff.writeNbt(tag);
       }
 
       public SyncPlayerPacket decoder(RegistryFriendlyByteBuf buff) {
-         SkiesPlayer attachment = SkiesPlayer.Serializer.INSTANCE.read(null, buff.readNbt());
+         SkiesPlayer attachment = SkiesPlayer.Serializer.INSTANCE.read(null, buff.readNbt(), buff.registryAccess());
          return new SyncPlayerPacket(attachment);
       }
 

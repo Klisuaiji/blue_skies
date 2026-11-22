@@ -35,8 +35,11 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -102,8 +105,8 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
    protected static final EntityDataAccessor<Integer> TIME_SINCE_LOCKED = SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.INT);
    protected static final EntityDataAccessor<Integer> TIME_STUNNED = SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.INT);
    protected static final EntityDataAccessor<Integer> TICKS_UNTIL_NEXT_SCREECH = SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.INT);
-   private static final Set<MobEffect> IMMUNE_EFFECTS = ImmutableSet.of(
-      MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, SkiesEffects.DEADLY_VENOM, MobEffects.SLOW_FALLING, MobEffects.LEVITATION
+   private static final Set<Holder<MobEffect>> IMMUNE_EFFECTS = ImmutableSet.of(
+      MobEffects.MOVEMENT_SLOWDOWN, MobEffects.POISON, BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), MobEffects.SLOW_FALLING, MobEffects.LEVITATION
    );
    public static final Set<Item> SHIELDS = ImmutableSet.of(SkiesItems.moonstone_shield, SkiesItems.spike_shield);
    private Map<UUID, Vec3> oldPosRef = new HashMap<>();
@@ -393,13 +396,13 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
                for (int t = 0; t < 4; t++) {
                   this.level()
                      .addParticle(
-                        ParticleTypes.AMBIENT_ENTITY_EFFECT,
+                        ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF318A04),
                         this.getX() + this.level().random.nextFloat() * this.getBbWidth() * 2.0F - this.getBbWidth(),
                         this.getY() + this.level().random.nextFloat() * this.getBbHeight(),
                         this.getZ() + this.level().random.nextFloat() * this.getBbWidth() * 2.0F - this.getBbWidth(),
-                        0.19215687F,
-                        0.5411765F,
-                        0.015686275F
+                        0.0F,
+                        0.0F,
+                        0.0F
                      );
                }
             }
@@ -413,7 +416,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
       if (this.level().isClientSide()) {
          for (int t = 0; t < 4; t++) {
             this.spawnParticles(new PoisonData(false));
-            this.spawnParticles(ParticleTypes.AMBIENT_ENTITY_EFFECT);
+            this.spawnParticles(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF318A04));
          }
       }
    }
@@ -464,7 +467,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
                this.setStunned(true);
                this.level().broadcastEntityEvent(player, (byte)29);
                this.level().broadcastEntityEvent(player, (byte)30);
-               player.disableShield(true);
+               player.disableShield();
                SHIELDS.forEach(item -> player.getCooldowns().addCooldown(item, 300));
                if (player.getUsedItemHand() != null) {
                   playerItem.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
@@ -475,7 +478,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
 
             if (playerItem.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
                player.displayClientMessage(Component.translatable("gui.blue_skies.tooltip.arachnarch_incorrect_shield"), true);
-               player.disableShield(true);
+               player.disableShield();
                this.level().broadcastEntityEvent(player, (byte)30);
                player.getCooldowns().addCooldown(playerItem.getItem(), 800);
                return super.doHurtTarget(entityIn);
@@ -525,7 +528,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
             passenger,
             this.getX() + vec3d.x * 3.0,
             this.getY()
-               + passenger.getMyRidingOffset(this)
+               + passenger.getPassengerRidingPosition(this).y
                + (this.isCeilingLocked() ? -Mth.cos(this.tickCount * 0.1F) : Mth.cos(this.tickCount * 0.1F)) * 0.05
                + (this.isCeilingLocked() ? -1.2F : 1.4),
             this.getZ() + vec3d.z * 3.0
@@ -785,7 +788,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
          this.playSound(SkiesSounds.ENTITY_ARACHNARCH_SPIT, this.getSoundVolume(), 1.0F + (this.random.nextFloat() - this.random.nextFloat()) * 0.2F);
       } else {
          VenomBombEntity venomBomb = new VenomBombEntity(this.level(), this);
-         venomBomb.effect = new MobEffectInstance(SkiesEffects.DEADLY_VENOM, 100, this.getDifficultyID());
+         venomBomb.effect = new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), 100, this.getDifficultyID());
          venomBomb.setXRot(venomBomb.getXRot() + 20.0F);
          venomBomb.setPos(this.getX(), this.getY() - 1.0, this.getZ());
          Vec3 look = this.getViewVector(1.0F);
@@ -1121,7 +1124,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
                if (this.boss.tickCount % 10 == 0) {
                   Vec3 look = this.boss.getViewVector(1.0F);
                   VenomBombEntity venomBomb = new VenomBombEntity(world, this.boss);
-                  venomBomb.effect = new MobEffectInstance(SkiesEffects.DEADLY_VENOM, 50, this.boss.getDifficultyID());
+                  venomBomb.effect = new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM), 50, this.boss.getDifficultyID());
                   venomBomb.setXRot(venomBomb.getXRot() + 20.0F);
                   venomBomb.setPos(this.boss.getX() - look.x() * 1.0, this.boss.getY() - 1.0, this.boss.getZ() - look.z() * 1.0);
                   venomBomb.shoot(look.x() * 0.1F, 0.0, look.z() * 0.1F, 0.15F, 10.0F);

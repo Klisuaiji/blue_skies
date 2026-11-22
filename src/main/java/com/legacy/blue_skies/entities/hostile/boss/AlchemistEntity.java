@@ -17,11 +17,13 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.structure_gel.api.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -62,6 +64,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -74,7 +77,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class AlchemistEntity extends SkiesIllagerBossEntity {
-   private static final Set<MobEffect> IMMUNE_EFFECTS = ImmutableSet.of(
+   private static final Set<Holder<MobEffect>> IMMUNE_EFFECTS = ImmutableSet.of(
       MobEffects.POISON, MobEffects.HARM, MobEffects.WITHER, MobEffects.LEVITATION, MobEffects.MOVEMENT_SLOWDOWN
    );
    protected List<BlockPos> fluidConversionList = new ArrayList<>();
@@ -82,6 +85,9 @@ public class AlchemistEntity extends SkiesIllagerBossEntity {
 
    public AlchemistEntity(EntityType<? extends AlchemistEntity> type, Level worldIn) {
       super(type, worldIn);
+   }
+
+   public void applyRaidBuffs(ServerLevel level, int raidId, boolean randomize) {
    }
 
    @Override
@@ -224,8 +230,7 @@ public class AlchemistEntity extends SkiesIllagerBossEntity {
    }
 
    protected Arrow createArrowEntity(float distanceFactor) {
-      Arrow arrow = new Arrow(this.level(), this, Items.ARROW.getDefaultInstance());
-      arrow.setEnchantmentEffectsFromEntity(this, distanceFactor);
+      Arrow arrow = new Arrow(this.level(), this, Items.ARROW.getDefaultInstance(), null);
       arrow.setBaseDamage(3.0);
       if (this.secondPhaseHealth()) {
          if (this.getDifficultyID() >= ISkyBoss.BossLevel.GOLD.getId() && this.random.nextInt(5) == 0) {
@@ -237,7 +242,6 @@ public class AlchemistEntity extends SkiesIllagerBossEntity {
          arrow.setBaseDamage(3.0);
       }
 
-      arrow.setKnockback(1);
       return arrow;
    }
 
@@ -714,10 +718,10 @@ public class AlchemistEntity extends SkiesIllagerBossEntity {
          AreaEffectCloud potionCloudPZ = new AreaEffectCloud(this.boss.level(), pos.getX() + 5, pos.getY(), pos.getZ() - 5);
          AreaEffectCloud potionCloudNX = new AreaEffectCloud(this.boss.level(), pos.getX() - 5, pos.getY(), pos.getZ() + 5);
          AreaEffectCloud potionCloudNZ = new AreaEffectCloud(this.boss.level(), pos.getX() - 5, pos.getY(), pos.getZ() - 5);
-         Potion potiontype = this.boss.secondPhaseHealth() ? Potions.HARMING : Potions.POISON;
+         Holder<MobEffect> cloudEffect = this.boss.secondPhaseHealth() ? MobEffects.HARM : MobEffects.POISON;
          List<AreaEffectCloud> clouds = ImmutableList.of(potionCloudPX, potionCloudPZ, potionCloudNX, potionCloudNZ);
          clouds.forEach(cloud -> {
-            cloud.setPotion(potiontype);
+            cloud.setPotionContents(new PotionContents(Optional.empty(), Optional.empty(), List.of(new MobEffectInstance(cloudEffect, 200, 0))));
             cloud.setDuration(200 + (this.boss.getDifficultyID() > ISkyBoss.BossLevel.SILVER.getId() ? this.boss.getDifficultyID() * 40 : 0));
             cloud.setOwner(this.boss);
             this.boss.level().addFreshEntity(cloud);

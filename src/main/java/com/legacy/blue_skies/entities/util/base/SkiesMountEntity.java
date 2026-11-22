@@ -20,18 +20,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.PlayerRideableJumping;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public abstract class SkiesMountEntity extends SkiesAnimalEntity implements ContainerListener {
+public abstract class SkiesMountEntity extends SkiesAnimalEntity implements ContainerListener, PlayerRideableJumping {
    private static final EntityDataAccessor<Boolean> TAMED = SynchedEntityData.defineId(SkiesMountEntity.class, EntityDataSerializers.BOOLEAN);
    private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(SkiesMountEntity.class, EntityDataSerializers.BOOLEAN);
    protected boolean mountJumping;
@@ -110,10 +112,13 @@ public abstract class SkiesMountEntity extends SkiesAnimalEntity implements Cont
                if (this.isControlledByLocalInstance()) {
                   float f = (float)this.getAttribute(Attributes.MOVEMENT_SPEED).getValue() * 0.225F;
                   this.setSpeed(f);
-                  if (player.jumping && this.onGround()) {
+                  // 1.21.1: LivingEntity#jumping is protected, so the rider's jump is received
+                  // through the PlayerRideableJumping callbacks instead of reading the flag.
+                  if (this.mountJumping && this.onGround()) {
                      Vec3 look = this.getViewVector(1.0F);
                      float jumpTravel = (this.getSpeed() <= 2.0F ? 0.1F : 0.4F) * forward;
                      this.setDeltaMovement(this.getDeltaMovement().add(look.x * jumpTravel, this.getJumpPower(), look.z * jumpTravel));
+                     this.mountJumping = false;
                   }
 
                   super.travel(new Vec3(strafe * 0.4F, 0.0, forward));
@@ -131,6 +136,26 @@ public abstract class SkiesMountEntity extends SkiesAnimalEntity implements Cont
 
    public LivingEntity getControllingPassenger() {
       return this.getFirstPassenger() instanceof LivingEntity living && this.isSaddled() ? living : null;
+   }
+
+   @Override
+   public void onPlayerJump(int jumpPower) {
+      this.mountJumping = true;
+   }
+
+   @Override
+   public boolean canJump() {
+      return this.isSaddled();
+   }
+
+   @Override
+   public void handleStartJump(int jumpPower) {
+      this.mountJumping = true;
+   }
+
+   @Override
+   public void handleStopJump() {
+      this.mountJumping = false;
    }
 
    protected float getJumpPower() {
@@ -162,7 +187,7 @@ public abstract class SkiesMountEntity extends SkiesAnimalEntity implements Cont
       compound.putBoolean("Saddle", this.isSaddled());
       compound.putBoolean("Tame", this.isTamed());
       if (!this.getMountInventory().getItem(0).isEmpty()) {
-         compound.put("SaddleItem", this.getMountInventory().getItem(0).save(new CompoundTag()));
+         compound.put("SaddleItem", this.getMountInventory().getItem(0).save(this.registryAccess(), new CompoundTag()));
       }
    }
 
@@ -171,7 +196,7 @@ public abstract class SkiesMountEntity extends SkiesAnimalEntity implements Cont
       this.setSaddled(compound.getBoolean("Saddle"));
       this.setTamed(compound.getBoolean("Tame"));
       if (this.isSaddled()) {
-         ItemStack itemstack = ItemStack.of(compound.getCompound("SaddleItem"));
+         ItemStack itemstack = ItemStack.parse(this.registryAccess(), compound.getCompound("SaddleItem")).orElse(ItemStack.EMPTY);
          if (itemstack.getItem() == this.getSaddleItem()) {
             this.getMountInventory().setItem(0, itemstack);
          }
@@ -258,7 +283,7 @@ public abstract class SkiesMountEntity extends SkiesAnimalEntity implements Cont
       if (this.getMountInventory() != null) {
          for (int i = 0; i < this.getMountInventory().getContainerSize(); i++) {
             ItemStack itemstack = this.getMountInventory().getItem(i);
-            if (!itemstack.isEmpty() && !EnchantmentHelper.hasVanishingCurse(itemstack)) {
+            if (!itemstack.isEmpty() && !EnchantmentHelper.has(itemstack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
                this.spawnAtLocation(itemstack);
             }
          }

@@ -9,6 +9,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -141,7 +142,7 @@ public class ShadeMonitorEntity extends SkiesAnimalEntity {
 
    @Override
    public boolean isFood(ItemStack stack) {
-      return stack.isEdible() && stack.getFoodProperties(this).isMeat() || stack.is(ItemTags.FISHES);
+      return stack.has(DataComponents.FOOD) && stack.is(ItemTags.MEAT) || stack.is(ItemTags.FISHES);
    }
 
    public ShadeMonitorEntity createChild(AgeableMob ageable) {

@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.entities.util.damage_source;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -19,7 +20,7 @@ public class SummonedDamageSource extends DamageSource {
    public Component getLocalizedDeathMessage(LivingEntity entityLivingBaseIn) {
       ItemStack itemstack = this.getEntity() instanceof LivingEntity ? ((LivingEntity)this.getEntity()).getMainHandItem() : ItemStack.EMPTY;
       String s = "death.attack." + this.getMsgId();
-      return !itemstack.isEmpty() && itemstack.hasCustomHoverName()
+      return !itemstack.isEmpty() && itemstack.has(DataComponents.CUSTOM_NAME)
          ? Component.translatable(
             s + ".item",
             new Object[]{

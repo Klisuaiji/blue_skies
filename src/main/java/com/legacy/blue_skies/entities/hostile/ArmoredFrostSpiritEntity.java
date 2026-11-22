@@ -1,6 +1,8 @@
 package com.legacy.blue_skies.entities.hostile;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.level.storage.loot.LootTable;
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.BlueSkies;
@@ -310,7 +312,7 @@ public class ArmoredFrostSpiritEntity extends SkiesMonsterEntity {
          boolean flag = true;
 
          for (EquipmentSlot entityequipmentslot : EquipmentSlot.values()) {
-            if (entityequipmentslot.getType() == Type.ARMOR) {
+            if (entityequipmentslot.isArmor()) {
                ItemStack itemstack = this.getItemBySlot(entityequipmentslot);
                if (!flag && random.nextFloat() < f) {
                   break;
@@ -347,13 +349,13 @@ public class ArmoredFrostSpiritEntity extends SkiesMonsterEntity {
       this.setIceType(compound.getInt("IceType"));
    }
 
-   public float getEyeHeight(Pose pose) {
+   protected EntityDimensions getDefaultDimensions(Pose pose) {
       float f = 1.74F;
       if (this.isBaby()) {
-         f = (float)(f - 0.81);
+         f = f - 0.81F;
       }
 
-      return f;
+      return super.getDefaultDimensions(pose).withEyeHeight(f);
    }
 
    protected void customServerAiStep() {
@@ -400,7 +402,7 @@ public class ArmoredFrostSpiritEntity extends SkiesMonsterEntity {
 
    public ResourceKey<LootTable> getDefaultLootTable() {
       return this.getIceType() == 1
-         ? BlueSkies.locate("entities/" + BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath() + "_packed")
+         ? ResourceKey.create(Registries.LOOT_TABLE, BlueSkies.locate("entities/" + BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath() + "_packed"))
          : this.getType().getDefaultLootTable();
    }
 }

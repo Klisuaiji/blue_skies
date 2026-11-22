@@ -63,7 +63,7 @@ public class WhistleshellCrabEntity extends SkiesMonsterEntity {
 
    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
       super.defineSynchedData(builder);
-      this.getEntityData().define(TYPE, (byte)0);
+      builder.define(TYPE, (byte)0);
    }
 
    protected void registerGoals() {

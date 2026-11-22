@@ -27,7 +27,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.game.DebugPackets;
@@ -148,9 +150,9 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
    );
    public static final Map<MemoryModuleType<GlobalPos>, BiPredicate<GatekeeperEntity, Holder<PoiType>>> VALID_POI = ImmutableMap.of(
       MemoryModuleType.HOME,
-      (BiPredicate<GatekeeperEntity, Holder>)(p_219625_, p_219626_) -> p_219626_.is(PoiTypes.HOME),
+      (BiPredicate<GatekeeperEntity, Holder<PoiType>>)(p_219625_, p_219626_) -> p_219626_.is(PoiTypes.HOME),
       MemoryModuleType.MEETING_POINT,
-      (BiPredicate<GatekeeperEntity, Holder>)(p_219616_, p_219617_) -> p_219617_.is(PoiTypes.MEETING)
+      (BiPredicate<GatekeeperEntity, Holder<PoiType>>)(p_219616_, p_219617_) -> p_219617_.is(PoiTypes.MEETING)
    );
    private static final float DEFAULT_MOVEMENT_SPEED = 0.5F;
    private static boolean canGetAttributes = true;
@@ -209,10 +211,6 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
          );
    }
 
-   protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-      return super.getStandingEyeHeight(poseIn, sizeIn);
-   }
-
    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
       return false;
    }
@@ -229,7 +227,7 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
       ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn
    ) {
       ItemStack bow = new ItemStack(Items.BOW);
-      bow.enchant(Enchantments.POWER_ARROWS, 2);
+      bow.enchant(this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.INFINITY), 2);
       this.setItemSlot(EquipmentSlot.MAINHAND, bow);
       return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
    }
@@ -289,8 +287,9 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
          float f = this.yBodyRot * (float) (Math.PI / 180.0) + Mth.cos(this.tickCount * 0.6662F) * 0.25F;
          float f1 = Mth.cos(f);
          float f2 = Mth.sin(f);
-         this.level().addParticle(ParticleTypes.ENTITY_EFFECT, this.getX() + f1 * 0.6, this.getY() + 1.8, this.getZ() + f2 * 0.6, d0, d1, d2);
-         this.level().addParticle(ParticleTypes.ENTITY_EFFECT, this.getX() - f1 * 0.6, this.getY() + 1.8, this.getZ() - f2 * 0.6, d0, d1, d2);
+         int particleColor = 0xFF000000 | (particleSpeed.getX() << 16) | (particleSpeed.getY() << 8) | particleSpeed.getZ();
+         this.level().addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, particleColor), this.getX() + f1 * 0.6, this.getY() + 1.8, this.getZ() + f2 * 0.6, 0.0, 0.0, 0.0);
+         this.level().addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, particleColor), this.getX() - f1 * 0.6, this.getY() + 1.8, this.getZ() - f2 * 0.6, 0.0, 0.0, 0.0);
       }
 
       if (this.homePos != null
@@ -480,8 +479,9 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
       return false;
    }
 
+   @SuppressWarnings("unchecked")
    public Brain<GatekeeperEntity> getBrain() {
-      return super.getBrain();
+      return (Brain<GatekeeperEntity>)(Brain<?>)super.getBrain();
    }
 
    protected Provider<GatekeeperEntity> brainProvider() {
@@ -562,9 +562,9 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
 
    public void performRangedAttack(LivingEntity target, float distanceFactor) {
       ItemStack itemstack = this.getProjectile(this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, item -> item instanceof BowItem)));
-      AbstractArrow abstractarrowentity = ProjectileUtil.getMobArrow(this, itemstack, distanceFactor);
+      AbstractArrow abstractarrowentity = ProjectileUtil.getMobArrow(this, itemstack, distanceFactor, null);
       if (this.getMainHandItem().getItem() instanceof BowItem) {
-         abstractarrowentity = ((BowItem)this.getMainHandItem().getItem()).customArrow(abstractarrowentity, itemstack);
+         abstractarrowentity = ((BowItem)this.getMainHandItem().getItem()).customArrow(abstractarrowentity, itemstack, this.getMainHandItem());
       }
 
       double d0 = target.getX() - this.getX();
@@ -572,7 +572,7 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
       double d2 = target.getZ() - this.getZ();
       double d3 = Mth.sqrt((float)(d0 * d0 + d2 * d2));
       abstractarrowentity.shoot(d0, d1 + d3 * 0.2F, d2, 1.6F, 14 - this.level().getDifficulty().getId() * 4);
-      this.playSound(SoundEvents.ARROW_SHOOT.value(), 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+      this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
       this.level().addFreshEntity(abstractarrowentity);
    }
 

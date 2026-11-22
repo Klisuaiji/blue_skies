@@ -19,6 +19,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Checkout Structure Gel prerequisite
+        uses: actions/checkout@v4
+        with:
+          repository: Klisuaiji/structure_gel
+          path: structure_gel
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -26,16 +32,58 @@ jobs:
           java-version: '21'
 
       - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+        run: chmod +x gradlew structure_gel/gradlew
+
+      # Structure Gel is a separate mod with its own build. Blue Skies compiles
+      # against its public API, so the prerequisite JAR has to exist before this
+      # project is compiled. The produced JAR is copied into libs/ where
+      # build.gradle picks it up as a file dependency.
+      - name: Build Structure Gel
+        working-directory: structure_gel
+        run: ./gradlew build --no-daemon
+
+      - name: Collect Structure Gel JAR
+        run: |
+          mkdir -p libs
+          cp structure_gel/build/libs/structure_gel-*.jar libs/
+          ls -l libs/
 
       - name: Build with Gradle
         run: ./gradlew build --no-daemon
+
+      # Guard against the two JARs regressing into one: Blue Skies must never
+      # ship Structure Gel classes, and it must declare only its own mod id.
+      - name: Verify JAR boundary
+        run: |
+          set -euo pipefail
+          JAR=$(ls build/libs/blue_skies-*.jar | head -1)
+          echo "Inspecting $JAR"
+          if unzip -l "$JAR" | grep -q 'com/legacy/structure_gel/'; then
+            echo "::error::Blue Skies JAR must not contain com/legacy/structure_gel classes"
+            exit 1
+          fi
+          if unzip -p "$JAR" META-INF/neoforge.mods.toml | grep -q '^modId="structure_gel"'; then
+            echo "::error::neoforge.mods.toml must not declare the structure_gel mod id"
+            exit 1
+          fi
+          if ! unzip -p "$JAR" META-INF/neoforge.mods.toml | grep -q '^modId="blue_skies"'; then
+            echo "::error::neoforge.mods.toml must declare the blue_skies mod id"
+            exit 1
+          fi
+          echo "JAR boundary verified"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: blue-skies-mod
           path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Upload Structure Gel Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: structure-gel-mod
+          path: libs/structure_gel-*.jar
           if-no-files-found: error
 
       - name: Publish Release

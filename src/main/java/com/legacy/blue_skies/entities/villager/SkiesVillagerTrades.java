@@ -12,8 +12,10 @@ import com.legacy.blue_skies.registries.SkiesItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -26,12 +28,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.minecraft.world.level.saveddata.maps.MapDecoration.Type;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.saveddata.maps.MapDecorationType;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 
 public class SkiesVillagerTrades {
    private static final List<Item> EVERBRIGHT_STICKS = Lists.newArrayList(
@@ -65,7 +70,7 @@ public class SkiesVillagerTrades {
          3,
          new ItemListing[]{
             new SkiesVillagerTrades.SingleTrade.Builder().item(Items.IRON_INGOT, 5).result(EMERALD, 1).givenXP(15).build(),
-            new SkiesVillagerTrades.EmeraldForMapTrade("frozen_bunker", 7, SkiesStructureTags.ON_BUNKER_MAPS, Type.TARGET_POINT, 12, 20)
+            new SkiesVillagerTrades.EmeraldForMapTrade("frozen_bunker", 7, SkiesStructureTags.ON_BUNKER_MAPS, MapDecorationTypes.TARGET_POINT, 12, 20)
          },
          4,
          new ItemListing[]{
@@ -287,10 +292,10 @@ public class SkiesVillagerTrades {
       )
    );
    public static final ItemListing BLINDING_DUNGEON_OFFER = new SkiesVillagerTrades.EmeraldForMapTrade(
-      "blinding_dungeon", 8, SkiesStructureTags.ON_BLINDING_MAPS, Type.RED_X, 15, 5
+      "blinding_dungeon", 8, SkiesStructureTags.ON_BLINDING_MAPS, MapDecorationTypes.RED_MARKER, 15, 5
    );
    public static final ItemListing POPULATION_DUNGEON_OFFER = new SkiesVillagerTrades.EmeraldForMapWithBackupTrade(
-      "nature_dungeon", "poison_dungeon", 12, SkiesStructureTags.ON_NATURE_MAPS, SkiesStructureTags.ON_POISON_MAPS, Type.RED_X, 15, 5
+      "nature_dungeon", "poison_dungeon", 12, SkiesStructureTags.ON_NATURE_MAPS, SkiesStructureTags.ON_POISON_MAPS, MapDecorationTypes.RED_MARKER, 15, 5
    );
 
    public static Int2ObjectMap<ItemListing[]> getAsIntMap(ImmutableMap<Integer, ItemListing[]> tradeList) {
@@ -360,8 +365,8 @@ public class SkiesVillagerTrades {
          return this.allowedDim != null && !entity.level().dimension().location().equals(this.allowedDim)
             ? null
             : new MerchantOffer(
-               new ItemStack(this.itemGiven1.getItem(), this.itemGiven1Count),
-               new ItemStack(this.itemGiven2.getItem(), this.itemGiven2Count),
+               new ItemCost(this.itemGiven1.getItem(), this.itemGiven1Count),
+               Optional.of(new ItemCost(this.itemGiven2.getItem(), this.itemGiven2Count)),
                new ItemStack(this.itemSold.getItem(), this.soldItemCount),
                this.maxUses,
                this.givenXP,
@@ -433,11 +438,11 @@ public class SkiesVillagerTrades {
       private final String displayName;
       private final int count;
       private final TagKey<Structure> structureTag;
-      private final Type mapDecorationType;
+      private final Holder<MapDecorationType> mapDecorationType;
       private final int maxUses;
       private final int xpValue;
 
-      public EmeraldForMapTrade(String displayName, int count, TagKey<Structure> structureTag, Type mapDecorationType, int maxUses, int xpValue) {
+      public EmeraldForMapTrade(String displayName, int count, TagKey<Structure> structureTag, Holder<MapDecorationType> mapDecorationType, int maxUses, int xpValue) {
          this.displayName = displayName;
          this.count = count;
          this.structureTag = structureTag;
@@ -457,8 +462,8 @@ public class SkiesVillagerTrades {
                ItemStack itemstack = MapItem.create(serverlevel, blockpos.getX(), blockpos.getZ(), (byte)2, true, true);
                MapItem.renderBiomePreviewMap(serverlevel, itemstack);
                MapItemSavedData.addTargetDecoration(itemstack, blockpos, "+", this.mapDecorationType);
-               itemstack.setHoverName(Component.translatable("filled_map." + BlueSkies.find(this.displayName)));
-               return new MerchantOffer(new ItemStack(Items.EMERALD, this.count), new ItemStack(Items.COMPASS), itemstack, this.maxUses, this.xpValue, 0.2F);
+               itemstack.set(DataComponents.CUSTOM_NAME, Component.translatable("filled_map." + BlueSkies.find(this.displayName)));
+               return new MerchantOffer(new ItemCost(Items.EMERALD, this.count), Optional.of(new ItemCost(Items.COMPASS, 1)), itemstack, this.maxUses, this.xpValue, 0.2F);
             } else {
                return null;
             }
@@ -472,7 +477,7 @@ public class SkiesVillagerTrades {
       private final int count;
       private final TagKey<Structure> structureTag;
       private final TagKey<Structure> backupTag;
-      private final Type mapDecorationType;
+      private final Holder<MapDecorationType> mapDecorationType;
       private final int maxUses;
       private final int xpValue;
 
@@ -482,7 +487,7 @@ public class SkiesVillagerTrades {
          int count,
          TagKey<Structure> structureTag,
          TagKey<Structure> backupTag,
-         Type mapDecorationType,
+         Holder<MapDecorationType> mapDecorationType,
          int maxUses,
          int xpValue
       ) {
@@ -514,8 +519,8 @@ public class SkiesVillagerTrades {
             ItemStack itemstack = MapItem.create(serverlevel, blockpos.getX(), blockpos.getZ(), (byte)2, true, true);
             MapItem.renderBiomePreviewMap(serverlevel, itemstack);
             MapItemSavedData.addTargetDecoration(itemstack, blockpos, "+", this.mapDecorationType);
-            itemstack.setHoverName(Component.translatable("filled_map." + BlueSkies.find(isBackup ? this.backupName : this.displayName)));
-            return new MerchantOffer(new ItemStack(Items.EMERALD, this.count), new ItemStack(Items.COMPASS), itemstack, this.maxUses, this.xpValue, 0.2F);
+            itemstack.set(DataComponents.CUSTOM_NAME, Component.translatable("filled_map." + BlueSkies.find(isBackup ? this.backupName : this.displayName)));
+            return new MerchantOffer(new ItemCost(Items.EMERALD, this.count), Optional.of(new ItemCost(Items.COMPASS, 1)), itemstack, this.maxUses, this.xpValue, 0.2F);
          } else {
             return null;
          }
@@ -559,7 +564,7 @@ public class SkiesVillagerTrades {
          return this.allowedDim != null && !entity.level().dimension().location().equals(this.allowedDim)
             ? null
             : new MerchantOffer(
-               new ItemStack(this.itemGiven1.getItem(), this.itemGiven1Count),
+               new ItemCost(this.itemGiven1.getItem(), this.itemGiven1Count),
                new ItemStack(this.itemSold.getItem(), this.soldItemCount),
                this.maxUses,
                this.givenXP,
@@ -632,7 +637,7 @@ public class SkiesVillagerTrades {
                   : Lists.newArrayList(new Item[]{Items.STICK})
             );
          return new MerchantOffer(
-            new ItemStack((ItemLike)stickList.get(rand.nextInt(stickList.size())), 32),
+            new ItemCost((ItemLike)stickList.get(rand.nextInt(stickList.size())), 32),
             new ItemStack(SkiesItems.falsite_ingot, this.count),
             this.maxUses,
             this.xpValue,
@@ -675,10 +680,10 @@ public class SkiesVillagerTrades {
          ToolUtils.setStickType(itemstack, stickList.get(rand.nextInt(stickList.size())));
          IFalsiteItem.applyFalsite(itemstack);
          if (this.enchantLevel > 0) {
-            EnchantmentHelper.enchantItem(rand, itemstack, this.enchantLevel, false);
+            EnchantmentHelper.enchantItem(rand, itemstack, this.enchantLevel, trader.registryAccess(), Optional.empty());
          }
 
-         return new MerchantOffer(new ItemStack(Items.EMERALD, this.count), new ItemStack(this.toolMaterial), itemstack, this.maxUses, this.xpValue, 0.2F);
+         return new MerchantOffer(new ItemCost(Items.EMERALD, this.count), Optional.of(new ItemCost(this.toolMaterial, 1)), itemstack, this.maxUses, this.xpValue, 0.2F);
       }
    }
 }

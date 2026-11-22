@@ -52,7 +52,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.fluids.FluidType;
-import org.joml.Vector3f;
 
 public class CrogreEntity extends SkiesMountEntity {
    private float prevJumpAnim;
@@ -94,8 +93,8 @@ public class CrogreEntity extends SkiesMountEntity {
       return distance > 10.0F ? super.causeFallDamage(distance - 10.0F, damageMultiplier, source) : false;
    }
 
-   protected Vector3f getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
-      return new Vector3f(0.0F, size.height - 0.2F * scale, 0.0F);
+   protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
+      return new Vec3(0.0F, size.height() - 0.2F * scale, 0.0F);
    }
 
    public void tick() {

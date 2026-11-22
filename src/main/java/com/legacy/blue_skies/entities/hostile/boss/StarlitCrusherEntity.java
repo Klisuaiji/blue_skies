@@ -546,11 +546,11 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
       if (entityIn instanceof Player playerentity) {
          ItemStack playerItem = playerentity.isUsingItem() ? playerentity.getUseItem() : ItemStack.EMPTY;
          if (!playerItem.isEmpty() && playerItem.canPerformAction(ItemAbilities.SHIELD_BLOCK) && !this.isStunned()) {
-            if (playerentity instanceof ServerPlayer) {
-               playerItem.hurt(this.random.nextInt(5) + 5, this.random, (ServerPlayer)playerentity);
+            if (playerentity instanceof ServerPlayer && playerentity.level() instanceof ServerLevel serverLevel) {
+               playerItem.hurtAndBreak(this.random.nextInt(5) + 5, serverLevel, playerentity, item -> {});
             }
 
-            playerentity.disableShield(true);
+            playerentity.disableShield();
             playerentity.getCooldowns().addCooldown(Items.SHIELD, 800);
             this.level().broadcastEntityEvent(playerentity, (byte)30);
          }
@@ -1693,7 +1693,7 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
             double d1 = Math.max(livingentity.getY(), this.boss.getY()) + 1.0;
             float f = (float)Mth.atan2(livingentity.getZ() - this.boss.getZ(), livingentity.getX() - this.boss.getX());
             switch (this.chargeTime) {
-               case 20:
+               case 20: {
                   double distance = 11.5;
                   int amount = 28;
 
@@ -1710,7 +1710,8 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
                         );
                   }
                   break;
-               case 40:
+               }
+               case 40: {
                   double distance = 9.5;
                   int amount = 24;
 
@@ -1727,7 +1728,8 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
                         );
                   }
                   break;
-               case 60:
+               }
+               case 60: {
                   double distance = 7.5;
                   int amount = 20;
 
@@ -1744,7 +1746,8 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
                         );
                   }
                   break;
-               case 80:
+               }
+               case 80: {
                   double distance = 5.5;
                   int amount = 16;
 
@@ -1769,3 +1772,5 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
       }
    }
 }
+
+               }

@@ -4,13 +4,18 @@ import com.legacy.blue_skies.client.particle.data.PoisonData;
 import com.legacy.blue_skies.registries.SkiesDamageSources;
 import com.legacy.blue_skies.registries.SkiesEffects;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -137,13 +142,13 @@ public class VenomSpitEntity extends Projectile {
             if (target instanceof LivingEntity living && attack) {
                int durration = 5 * Math.max(3, this.level().getDifficulty().getId() + 1);
                int amplifier = this.level().getDifficulty().getId() / 2;
-               living.addEffect(new MobEffectInstance(SkiesEffects.DEADLY_VENOM, durration, amplifier));
+               living.addEffect(new MobEffectInstance(deadlyVenom(), durration, amplifier));
             }
 
             if (target instanceof Player playerentity) {
                ItemStack playerItem = playerentity.isUsingItem() ? playerentity.getUseItem() : ItemStack.EMPTY;
                if (!playerItem.isEmpty() && playerItem.canPerformAction(ItemAbilities.SHIELD_BLOCK)) {
-                  playerentity.disableShield(true);
+                  playerentity.disableShield();
                   playerentity.getCooldowns().addCooldown(playerItem.getItem(), 60);
                   this.level().broadcastEntityEvent(playerentity, (byte)30);
                }
@@ -186,6 +191,22 @@ public class VenomSpitEntity extends Projectile {
 
    public boolean isDeadly() {
       return (Boolean)this.entityData.get(DEADLY);
+   }
+
+   /**
+    * 1.21.1: {@link MobEffectInstance} needs a {@link Holder} of the effect, so the mod effect is
+    * looked up in the mob effect registry instead of being passed in as a plain {@code MobEffect}.
+    */
+   private static Holder<MobEffect> deadlyVenom() {
+      ResourceLocation key = BuiltInRegistries.MOB_EFFECT.getKey(SkiesEffects.DEADLY_VENOM);
+      if (key != null) {
+         Optional<Holder.Reference<MobEffect>> holder = BuiltInRegistries.MOB_EFFECT.getHolder(key);
+         if (holder.isPresent()) {
+            return holder.get();
+         }
+      }
+
+      return Holder.direct(SkiesEffects.DEADLY_VENOM);
    }
 
    public void setDeadly(boolean deadly) {

@@ -112,13 +112,13 @@ public class PolargeistEntity extends SkiesMonsterEntity {
       }
    }
 
-   public EntityDimensions getDimensions(Pose poseIn) {
+   protected EntityDimensions getDefaultDimensions(Pose poseIn) {
       if (this.standTicks > 0.0F) {
          float f = this.standTicks / 6.0F;
          float f1 = 1.0F + f;
-         return super.getDimensions(poseIn).scale(1.0F, f1);
+         return super.getDefaultDimensions(poseIn).scale(1.0F, f1);
       } else {
-         return super.getDimensions(poseIn);
+         return super.getDefaultDimensions(poseIn);
       }
    }
 

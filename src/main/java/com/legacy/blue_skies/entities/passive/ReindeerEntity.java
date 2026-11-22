@@ -46,7 +46,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.EventHooks;
-import org.joml.Vector3f;
+import net.minecraft.world.phys.Vec3;
 
 public class ReindeerEntity extends SkiesMountEntity {
    private static final float NATURAL_FESTIVE_CHANCE = 0.4F;
@@ -119,8 +119,8 @@ public class ReindeerEntity extends SkiesMountEntity {
       return this.isBaby() ? this.getBbHeight() : 1.5F;
    }
 
-   protected Vector3f getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
-      return new Vector3f(0.0F, size.height - 0.2F * scale, 0.0F);
+   protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions size, float scale) {
+      return new Vec3(0.0F, size.height() - 0.2F * scale, 0.0F);
    }
 
    @Override

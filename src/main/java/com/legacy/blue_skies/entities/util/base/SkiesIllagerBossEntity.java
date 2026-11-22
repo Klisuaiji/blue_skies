@@ -18,8 +18,8 @@ import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -45,9 +45,6 @@ import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.SpellcasterIllager;
 import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.monster.SpellcasterIllager.IllagerSpell;
-import net.minecraft.world.entity.monster.SpellcasterIllager.SpellcasterCastingSpellGoal;
-import net.minecraft.world.entity.monster.SpellcasterIllager.SpellcasterUseSpellGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.item.DyeColor;
@@ -60,7 +57,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.common.IExtensibleEnum;
 import org.apache.commons.lang3.tuple.Pair;
 
 public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implements ISkyBoss {
@@ -95,8 +91,10 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
    }
 
    protected void registerGoals() {
-      this.goalSelector2 = (SkiesGoalSelector)(this.goalSelector = new SkiesGoalSelector(this.level().getProfilerSupplier()));
-      this.targetSelector2 = (SkiesGoalSelector)(this.targetSelector = new SkiesGoalSelector(this.level().getProfilerSupplier()));
+      // 1.21.1: Mob#goalSelector/targetSelector are final, so the real selectors are wrapped
+      // instead of being swapped for fresh ones.
+      this.goalSelector2 = new SkiesGoalSelector(this.goalSelector);
+      this.targetSelector2 = new SkiesGoalSelector(this.targetSelector);
       this.goalSelector2.locked = false;
       this.targetSelector2.locked = false;
       super.registerGoals();
@@ -179,9 +177,9 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
             double d0 = type.colorVec.getX() / 255.0;
             double d1 = type.colorVec.getY() / 255.0;
             double d2 = type.colorVec.getZ() / 255.0;
-            SimpleParticleType particle = ParticleTypes.ENTITY_EFFECT;
-            this.level().addParticle(particle, this.getX() + f1 * 0.6, this.getY() + 1.8, this.getZ() + f2 * 0.6, d0, d1, d2);
-            this.level().addParticle(particle, this.getX() - f1 * 0.6, this.getY() + 1.8, this.getZ() - f2 * 0.6, d0, d1, d2);
+            ColorParticleOption particle = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, (float)d0, (float)d1, (float)d2);
+            this.level().addParticle(particle, this.getX() + f1 * 0.6, this.getY() + 1.8, this.getZ() + f2 * 0.6, 0.0, 0.0, 0.0);
+            this.level().addParticle(particle, this.getX() - f1 * 0.6, this.getY() + 1.8, this.getZ() - f2 * 0.6, 0.0, 0.0, 0.0);
          }
       }
 
@@ -561,7 +559,7 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
       this.spellCastingTickCount = 0;
    }
 
-   public enum BossSpellColor implements IExtensibleEnum {
+   public enum BossSpellColor {
       NONE(0, Vec3i.ZERO, false),
       REGENERATION(1, SkiesIllagerBossEntity.REGEN_SPELL_COLOR, false),
       SUMMON_GOLEM(2, SkiesIllagerBossEntity.GOLEM_SPELL_COLOR, false),
@@ -604,7 +602,7 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
       private SkiesIllagerBossEntity boss = SkiesIllagerBossEntity.this;
 
       private CastingSpellGoal() {
-         super(SkiesIllagerBossEntity.this);
+         super();
       }
 
       public void start() {
@@ -646,7 +644,7 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
 
    public abstract class UseBossSpellGoal extends SpellcasterUseSpellGoal {
       protected UseBossSpellGoal() {
-         super(SkiesIllagerBossEntity.this);
+         super();
       }
 
       protected abstract SkiesIllagerBossEntity.BossSpellColor getSpellColor();

@@ -66,6 +66,9 @@ public class SummonerEntity extends SkiesIllagerBossEntity {
       super(type, worldIn);
    }
 
+   public void applyRaidBuffs(ServerLevel level, int raidId, boolean randomize) {
+   }
+
    @Override
    protected void registerGoals() {
       super.registerGoals();
@@ -429,8 +432,7 @@ public class SummonerEntity extends SkiesIllagerBossEntity {
                   (ServerLevelAccessor)this.boss.level(),
                   this.boss.level().getCurrentDifficultyAt(spawnPos),
                   MobSpawnType.MOB_SUMMONED,
-                  (SpawnGroupData)null,
-                  (CompoundTag)null
+                  (SpawnGroupData)null
                );
                if (this.boss.getDifficultyID() >= ISkyBoss.BossLevel.GOLD.getId()) {
                   golem.getAttribute(Attributes.ARMOR).setBaseValue(4.0);
@@ -528,8 +530,7 @@ public class SummonerEntity extends SkiesIllagerBossEntity {
                   (ServerLevelAccessor)this.boss.level(),
                   this.boss.level().getCurrentDifficultyAt(spawnPos),
                   MobSpawnType.MOB_SUMMONED,
-                  (SpawnGroupData)null,
-                  (CompoundTag)null
+                  (SpawnGroupData)null
                );
                golem.getAttribute(Attributes.MAX_HEALTH)
                   .setBaseValue(

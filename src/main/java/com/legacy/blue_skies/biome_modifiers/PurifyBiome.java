@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.biome_modifiers;
 
 import com.legacy.blue_skies.BlueSkiesConfig;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo.Builder
 
 public class PurifyBiome implements BiomeModifier {
    public static final PurifyBiome INSTANCE = new PurifyBiome();
-   public static final Codec<PurifyBiome> CODEC = Codec.unit(() -> INSTANCE);
+   public static final MapCodec<PurifyBiome> CODEC = MapCodec.unit(() -> INSTANCE);
 
    private PurifyBiome() {
    }
@@ -41,7 +41,7 @@ public class PurifyBiome implements BiomeModifier {
       }
    }
 
-   public Codec<? extends BiomeModifier> codec() {
+   public MapCodec<? extends BiomeModifier> codec() {
       return CODEC;
    }
 }

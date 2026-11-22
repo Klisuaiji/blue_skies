@@ -19,7 +19,8 @@ public abstract class SkiesAnimalEntity extends Animal {
    }
 
    public boolean isFood(ItemStack stack) {
-      return this.getMainBreedingItem() != null && stack.getItem() == this.getMainBreedingItem() || super.isFood(stack);
+      // 1.21.1: Animal#isFood is abstract again, so the old "breeding item" check is done here directly.
+      return this.getMainBreedingItem() != null && stack.getItem() == this.getMainBreedingItem();
    }
 
    @Nullable

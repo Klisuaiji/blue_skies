@@ -6,10 +6,13 @@ import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -22,7 +25,9 @@ import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -41,12 +46,13 @@ public class SpearEntity extends AbstractArrow {
    protected IntOpenHashSet spearPiercedEntities = null;
 
    public SpearEntity(EntityType<? extends SpearEntity> type, Level worldIn) {
-      super(type, worldIn, DEFAULT_SPEAR_STACK);
+      super(type, worldIn);
+      this.setPickupItemStack(DEFAULT_SPEAR_STACK);
       this.setState();
    }
 
    public SpearEntity(Level worldIn, LivingEntity thrower, ItemStack thrownStackIn) {
-      super(SkiesEntityTypes.SPEAR, thrower, worldIn, thrownStackIn);
+      super(SkiesEntityTypes.SPEAR, thrower, worldIn, thrownStackIn, null);
       this.thrownStack = thrownStackIn.copy();
       this.entityData.set(LOYALTY_LEVEL, this.getLoyalty(thrownStackIn));
       this.entityData.set(HAS_EFFECT, thrownStackIn.hasFoil());
@@ -55,7 +61,7 @@ public class SpearEntity extends AbstractArrow {
 
    @OnlyIn(Dist.CLIENT)
    public SpearEntity(Level worldIn, ItemStack stack, double x, double y, double z) {
-      super(SkiesEntityTypes.SPEAR, x, y, z, worldIn, stack);
+      super(SkiesEntityTypes.SPEAR, x, y, z, worldIn, stack, null);
    }
 
    public void setState() {
@@ -76,10 +82,6 @@ public class SpearEntity extends AbstractArrow {
    public void tick() {
       if (this.tickCount == 1) {
          this.setState();
-      }
-
-      if (this.piercingIgnoreEntityIds != this.spearPiercedEntities) {
-         this.piercingIgnoreEntityIds = this.spearPiercedEntities;
       }
 
       if (this.inGroundTime > 4) {
@@ -125,6 +127,21 @@ public class SpearEntity extends AbstractArrow {
       return this.thrownStack.copy();
    }
 
+   /**
+    * 1.21.1: {@code AbstractArrow} requires the default pickup item, the spear itself is used.
+    */
+   protected ItemStack getDefaultPickupItem() {
+      return DEFAULT_SPEAR_STACK.copy();
+   }
+
+   /**
+    * 1.21.1: the pierced entity ids of {@code AbstractArrow} are private, so the spear keeps track
+    * of the entities it already pierced itself.
+    */
+   protected boolean canHitEntity(Entity target) {
+      return super.canHitEntity(target) && (this.spearPiercedEntities == null || !this.spearPiercedEntities.contains(target.getId()));
+   }
+
    @OnlyIn(Dist.CLIENT)
    public boolean hasEffect() {
       return (Boolean)this.entityData.get(HAS_EFFECT);
@@ -139,8 +156,11 @@ public class SpearEntity extends AbstractArrow {
       float damage = ToolUtils.getProjectileDamage(
          8.0F, this.thrownStack.getItem() instanceof SpearItem ? ((SpearItem)this.thrownStack.getItem()).getStick() : Items.STICK
       );
-      if (entity instanceof LivingEntity livingentity) {
-         damage += EnchantmentHelper.getDamageBonus(this.thrownStack, livingentity.getMobType());
+      Entity entity1 = this.getOwner();
+      DamageSource damagesource = this.damageSources().trident(this, (Entity)(entity1 == null ? this : entity1));
+      // 1.21.1: the weapon enchantments (sharpness, ...) are applied through EnchantmentHelper.
+      if (this.level() instanceof ServerLevel serverlevel) {
+         damage = EnchantmentHelper.modifyDamage(serverlevel, this.thrownStack, entity, damagesource, damage);
       }
 
       if (this.getPierceLevel() > 0 && !entity.canBeCollidedWith()) {
@@ -160,13 +180,10 @@ public class SpearEntity extends AbstractArrow {
          this.setDeltaMovement(this.getDeltaMovement().multiply(-0.01, -0.1, -0.01));
       }
 
-      Entity entity1 = this.getOwner();
-      DamageSource damagesource = this.damageSources().trident(this, (Entity)(entity1 == null ? this : entity1));
       SoundEvent soundevent = SkiesSounds.ITEM_SPEAR_HIT;
       if (entity.hurt(damagesource, damage) && entity instanceof LivingEntity livingentity1) {
-         if (entity1 instanceof LivingEntity) {
-            EnchantmentHelper.doPostHurtEffects(livingentity1, entity1);
-            EnchantmentHelper.doPostDamageEffects((LivingEntity)entity1, livingentity1);
+         if (entity1 instanceof LivingEntity && this.level() instanceof ServerLevel serverlevel1) {
+            EnchantmentHelper.doPostAttackEffectsWithItemSource(serverlevel1, livingentity1, damagesource, this.thrownStack);
          }
 
          this.doPostHurtEffects(livingentity1);
@@ -174,9 +191,6 @@ public class SpearEntity extends AbstractArrow {
 
       float f1 = 1.0F;
       this.playSound(soundevent, f1, 1.0F);
-      if (this.piercingIgnoreEntityIds != this.spearPiercedEntities) {
-         this.piercingIgnoreEntityIds = this.spearPiercedEntities;
-      }
    }
 
    protected SoundEvent getDefaultHitGroundSoundEvent() {
@@ -202,7 +216,7 @@ public class SpearEntity extends AbstractArrow {
    public void load(CompoundTag compound) {
       super.load(compound);
       if (compound.contains("Spear", 10)) {
-         this.thrownStack = ItemStack.of(compound.getCompound("Spear"));
+         this.thrownStack = ItemStack.parse(this.registryAccess(), compound.getCompound("Spear")).orElse(ItemStack.EMPTY);
       }
 
       this.dealtDamage = compound.getBoolean("DealtDamage");
@@ -211,7 +225,7 @@ public class SpearEntity extends AbstractArrow {
 
    public void addAdditionalSaveData(CompoundTag compound) {
       super.addAdditionalSaveData(compound);
-      compound.put("Spear", this.thrownStack.save(new CompoundTag()));
+      compound.put("Spear", this.thrownStack.save(this.registryAccess(), new CompoundTag()));
       compound.putBoolean("DealtDamage", this.dealtDamage);
    }
 
@@ -232,8 +246,13 @@ public class SpearEntity extends AbstractArrow {
    }
 
    public byte getLoyalty(ItemStack stack) {
-      int loyaltyLevel = EnchantmentHelper.getLoyalty(stack);
+      // 1.21.1: the loyalty value is the level of the loyalty enchantment on the thrown stack.
+      int loyaltyLevel = EnchantmentHelper.getItemEnchantmentLevel(this.loyaltyEnchantment(), stack);
       return (byte)(stack.getItem() == SkiesItems.soulbound_spear ? Math.max(1, loyaltyLevel) : loyaltyLevel);
+   }
+
+   private Holder<Enchantment> loyaltyEnchantment() {
+      return this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOYALTY);
    }
 
    public enum Type {

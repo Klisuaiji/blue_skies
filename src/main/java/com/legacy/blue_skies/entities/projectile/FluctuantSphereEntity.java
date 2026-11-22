@@ -31,6 +31,12 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.EventHooks;
 
 public class FluctuantSphereEntity extends AbstractHurtingProjectile {
+   // 1.21.1: AbstractHurtingProjectile no longer carries per-axis acceleration fields, so the
+   // sphere keeps its own (constant) acceleration, which is added to the movement every tick.
+   protected double xPower;
+   protected double yPower;
+   protected double zPower;
+
    public FluctuantSphereEntity(EntityType<? extends FluctuantSphereEntity> type, Level world) {
       super(type, world);
    }
@@ -47,11 +53,17 @@ public class FluctuantSphereEntity extends AbstractHurtingProjectile {
 
    @OnlyIn(Dist.CLIENT)
    public FluctuantSphereEntity(Level worldIn, double x, double y, double z, double accelX, double accelY, double accelZ) {
-      super(SkiesEntityTypes.FLUCTUANT_SPHERE, x, y, z, accelX, accelY, accelZ, worldIn);
+      super(SkiesEntityTypes.FLUCTUANT_SPHERE, x, y, z, new Vec3(accelX, accelY, accelZ), worldIn);
+      this.xPower = accelX;
+      this.yPower = accelY;
+      this.zPower = accelZ;
    }
 
    public FluctuantSphereEntity(Level worldIn, LivingEntity shooter, double accelX, double accelY, double accelZ) {
-      super(SkiesEntityTypes.FLUCTUANT_SPHERE, shooter, accelX, accelY, accelZ, worldIn);
+      super(SkiesEntityTypes.FLUCTUANT_SPHERE, shooter, new Vec3(accelX, accelY, accelZ), worldIn);
+      this.xPower = accelX;
+      this.yPower = accelY;
+      this.zPower = accelZ;
    }
 
    protected void onHit(HitResult result) {

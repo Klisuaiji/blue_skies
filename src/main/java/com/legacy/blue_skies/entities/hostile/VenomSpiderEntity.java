@@ -10,6 +10,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.EntityUtil;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -113,7 +114,7 @@ public class VenomSpiderEntity extends SkiesMonsterEntity implements RangedAttac
       }
 
       if (spawnDataIn instanceof SpiderEffectsGroupData) {
-         MobEffect effect = ((SpiderEffectsGroupData)spawnDataIn).effect;
+         Holder<MobEffect> effect = ((SpiderEffectsGroupData)spawnDataIn).effect;
          if (effect != null) {
             this.addEffect(new MobEffectInstance(effect, Integer.MAX_VALUE));
          }
