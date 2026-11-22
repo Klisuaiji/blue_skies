@@ -63,6 +63,8 @@ dependencies {
 }
 
 neoForge {
+    // Apply the same AT during compilation and at runtime.
+    accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
     version = project.neo_version
 
     parchment {
