@@ -24,7 +24,7 @@ import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item;
 
-@EventBusSubscriber(modid = "blue_skies", bus = Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
 public class SkiesColoring {
    @SubscribeEvent
    public static void registerBlockColors(Block event) {
