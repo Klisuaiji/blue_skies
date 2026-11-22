@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.registries;
 
 import com.legacy.blue_skies.BlueSkies;
-import net.minecraft.import net.minecraft.core.Holder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
