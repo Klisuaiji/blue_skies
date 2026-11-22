@@ -34,7 +34,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -54,7 +53,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * <p>Payload codecs use {@link RegistryFriendlyByteBuf} because 1.21.1 item stacks must be
  * encoded through their registry-aware stream codecs (data components).</p>
  */
-@EventBusSubscriber(bus = Bus.MOD)
+@EventBusSubscriber(modid = "blue_skies")
 public class PacketHandler {
    @SubscribeEvent
    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
