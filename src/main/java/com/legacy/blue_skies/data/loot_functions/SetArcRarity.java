@@ -4,6 +4,7 @@ import com.legacy.blue_skies.items.arcs.IArcItem;
 import com.legacy.blue_skies.items.util.IRarityItem;
 import com.legacy.blue_skies.registries.SkiesLootFunctions;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunct
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 public class SetArcRarity extends LootItemConditionalFunction {
-   public static final Codec<SetArcRarity> CODEC = RecordCodecBuilder.create(
+   public static final MapCodec<SetArcRarity> CODEC = RecordCodecBuilder.mapCodec(
       instance -> commonFields(instance)
          .and(Codec.INT.fieldOf("rarity").orElse(IRarityItem.SkiesRarity.COMMON.getId()).forGetter(p_298133_ -> p_298133_.bagRarity.getId()))
          .apply(instance, SetArcRarity::new)
@@ -26,8 +27,9 @@ public class SetArcRarity extends LootItemConditionalFunction {
       this.bagRarity = IRarityItem.SkiesRarity.getFromId(bagRarity);
    }
 
-   public LootItemFunctionType getType() {
-      return (LootItemFunctionType)SkiesLootFunctions.SET_ARC_RARITY.get();
+   @SuppressWarnings("unchecked")
+   public LootItemFunctionType<? extends LootItemConditionalFunction> getType() {
+      return (LootItemFunctionType<? extends LootItemConditionalFunction>)(LootItemFunctionType<?>)SkiesLootFunctions.SET_ARC_RARITY.get();
    }
 
    public ItemStack run(ItemStack stack, LootContext context) {

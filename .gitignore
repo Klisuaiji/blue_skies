@@ -1,2 +1,4 @@
 ci_logs/
 *.zip
+.gradle/
+build/

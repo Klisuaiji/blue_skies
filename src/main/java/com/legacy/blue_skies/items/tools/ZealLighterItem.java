@@ -4,7 +4,6 @@ import com.legacy.blue_skies.blocks.misc.SkyFireBlock;
 import com.legacy.blue_skies.blocks.portal.SkyPortalBlock;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesDimensions;
-import com.legacy.structure_gel.api.dimension.portal.GelPortalLogic;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -75,7 +74,7 @@ public class ZealLighterItem extends FlintAndSteelItem {
       return fire.canSurvive(world, pos)
          || shouldLightNetherPortal(world, pos, facing)
          || fire.getBlock() instanceof SkyFireBlock
-            && GelPortalLogic.getPortalFrame(world, pos, ((SkyFireBlock)fire.getBlock()).portalBlock.get(), SkyPortalBlock.ALLOWED_INSIDE_BLOCKS) != null;
+            && SkyPortalBlock.hasPortalFrame(world, pos, ((SkyFireBlock)fire.getBlock()).portalBlock.get());
    }
 
    public static BlockState getFire(Level level, BlockPos pos) {
@@ -85,13 +84,13 @@ public class ZealLighterItem extends FlintAndSteelItem {
       if (fire.is(Blocks.FIRE)) {
          if (blockBelow.is(SkiesBlocks.blue_fire.baseBlocks)
             || dimension.equals(Level.OVERWORLD)
-               && GelPortalLogic.getPortalFrame(level, pos, SkiesBlocks.everbright_portal, SkyPortalBlock.ALLOWED_INSIDE_BLOCKS) != null) {
+               && SkyPortalBlock.hasPortalFrame(level, pos, SkiesBlocks.everbright_portal)) {
             return SkiesBlocks.blue_fire.defaultBlockState();
          }
 
          if (blockBelow.is(SkiesBlocks.black_fire.baseBlocks)
             || dimension.equals(Level.OVERWORLD)
-               && GelPortalLogic.getPortalFrame(level, pos, SkiesBlocks.everdawn_portal, SkyPortalBlock.ALLOWED_INSIDE_BLOCKS) != null) {
+               && SkyPortalBlock.hasPortalFrame(level, pos, SkiesBlocks.everdawn_portal)) {
             return SkiesBlocks.black_fire.defaultBlockState();
          }
 

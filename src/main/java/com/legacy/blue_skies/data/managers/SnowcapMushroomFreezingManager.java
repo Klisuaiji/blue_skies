@@ -1,6 +1,5 @@
 package com.legacy.blue_skies.data.managers;
 
-import com.google.common.collect.UnmodifiableIterator;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.legacy.blue_skies.data.objects.SnowcapMushroomFreezing;
@@ -8,6 +7,7 @@ import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -65,12 +65,12 @@ public class SnowcapMushroomFreezingManager extends SkiesDataManager<Block, List
    public BlockState getFrozenState(SnowcapMushroomFreezing freezingRecipe, BlockState state) {
       BlockState frozenState = freezingRecipe.frozenBlock.defaultBlockState();
       if (freezingRecipe.preserveStates) {
-         UnmodifiableIterator properties = state.getValues().entrySet().iterator();
+         Iterator<Entry<Property<?>, Comparable<?>>> properties = state.getValues().entrySet().iterator();
 
          while (properties.hasNext()) {
-            Entry<Property<?>, Comparable<?>> entry = (Entry<Property<?>, Comparable<?>>)properties.next();
+            Entry<Property<?>, Comparable<?>> entry = properties.next();
             if (frozenState.hasProperty(entry.getKey())) {
-               frozenState = (BlockState)frozenState.setValue(entry.getKey(), entry.getValue());
+               frozenState = (BlockState)frozenState.setValue((Property)entry.getKey(), entry.getValue());
             }
          }
       }

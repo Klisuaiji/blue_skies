@@ -47,7 +47,7 @@ public abstract class SkiesDataManager<K, V> extends SimpleJsonResourceReloadLis
    protected void apply(Map<ResourceLocation, JsonElement> jsonMap, ResourceManager resourceManager, ProfilerFiller profiler) {
       Map<K, V> newDataMap = Maps.newHashMap();
       new HashSet();
-      Set dataSet;
+      Set<Entry<ResourceLocation, JsonElement>> dataSet;
       if (this.hasOverrides) {
          Set<Entry<ResourceLocation, JsonElement>> newData = new HashSet<>();
          String folder = "blue_skies/" + this.name;

@@ -38,7 +38,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.SmokingRecipe;
-import net.minecraft.world.item.crafting.AbstractCookingRecipe.Factory;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -1239,7 +1238,7 @@ public class SkiesRecipeProv extends RecipeProvider {
          .save(this.con);
       ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, SkiesBlocks.bag_of_spoils)
          .define('F', SkiesItems.fox_pelt)
-         .define('S', net.neoforged.neoforge.common.Tags.Items.STRING)
+         .define('S', net.neoforged.neoforge.common.Tags.Items.STRINGS)
          .pattern(" S ")
          .pattern("F F")
          .pattern("FFF")
@@ -1443,7 +1442,7 @@ public class SkiesRecipeProv extends RecipeProvider {
    }
 
    private <T extends AbstractCookingRecipe> void cooking(
-      RecipeCategory category, ItemLike ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, Factory<T> factory
+      RecipeCategory category, ItemLike ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, AbstractCookingRecipe.Factory<T> factory
    ) {
       SimpleCookingRecipeBuilder.generic(Ingredient.of(new ItemLike[]{ingredient}), category, result, exp, time, type, factory)
          .unlockedBy(this.hasItem, has(ingredient))
@@ -1460,7 +1459,7 @@ public class SkiesRecipeProv extends RecipeProvider {
    }
 
    private <T extends AbstractCookingRecipe> void cooking(
-      RecipeCategory category, ItemLike ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, Factory<T> factory, String group
+      RecipeCategory category, ItemLike ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, AbstractCookingRecipe.Factory<T> factory, String group
    ) {
       SimpleCookingRecipeBuilder.generic(Ingredient.of(new ItemLike[]{ingredient}), category, result, exp, time, type, factory)
          .unlockedBy(this.hasItem, has(ingredient))
@@ -1500,7 +1499,7 @@ public class SkiesRecipeProv extends RecipeProvider {
    }
 
    private <T extends AbstractCookingRecipe> void cooking(
-      RecipeCategory category, TagKey<Item> ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, Factory<T> factory
+      RecipeCategory category, TagKey<Item> ingredient, ItemLike result, float exp, int time, RecipeSerializer<T> type, AbstractCookingRecipe.Factory<T> factory
    ) {
       SimpleCookingRecipeBuilder.generic(Ingredient.of(ingredient), category, result, exp, time, type, factory)
          .unlockedBy(this.hasItem, has(ingredient))

@@ -33,6 +33,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -54,7 +55,9 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -192,8 +195,8 @@ public class SkiesEvents {
 
    @SubscribeEvent
    public static void onLivingSetTarget(LivingChangeTargetEvent event) {
-      if (event.getNewTarget() instanceof SupporterPetEntity && event.getEntity() instanceof Mob mob) {
-         mob.setTarget(event.getOriginalTarget());
+      if (event.getNewAboutToBeSetTarget() instanceof SupporterPetEntity && event.getEntity() instanceof Mob mob) {
+         mob.setTarget(event.getOriginalAboutToBeSetTarget());
       }
    }
 
@@ -206,7 +209,6 @@ public class SkiesEvents {
             float maxDist = boss.getMaxReach();
             if (dist > maxDist) {
                event.setNewDamage(0.0F);
-               event.setCanceled(true);
             }
          }
       }
@@ -223,7 +225,7 @@ public class SkiesEvents {
          if (SkiesDimensions.inSkyDimension(source.getDirectEntity())) {
             if (source.getDirectEntity() instanceof Player) {
                event.setNewDamage(SkiesEntityHooks.nerfDamage(source, event.getNewDamage()));
-            } else if ((source.is(DamageTypeTags.IS_PROJECTILE) || source.isIndirect()) && !source.is(DamageTypeTags.IS_EXPLOSION)) {
+            } else if ((source.is(DamageTypeTags.IS_PROJECTILE) || isIndirect(source)) && !source.is(DamageTypeTags.IS_EXPLOSION)) {
                event.setNewDamage(source.getEntity() == null ? Math.min(5.0F, event.getNewDamage()) : SkiesEntityHooks.nerfIndirectDamage(source, event.getNewDamage()));
             }
          }
@@ -284,7 +286,7 @@ public class SkiesEvents {
       if (event.getEntity() != null
          && SkiesDimensions.inSkyDimension(event.getEntity())
          && EntityUtil.isInDungeon(event.getEntity().level(), event.getEntity().blockPosition())) {
-         event.setResult(Result.DENY);
+         event.setCanGrief(false);
       }
    }
 
@@ -299,10 +301,11 @@ public class SkiesEvents {
          event.setCanceled(true);
          LivingEntity target = arrowOld.getOwner() != null && arrowOld.getOwner() instanceof LivingEntity living ? living : alch.getTarget();
          if (target != null) {
-            Arrow arrow = new Arrow(alch.level(), alch, Items.ARROW.getDefaultInstance());
+            ItemStack arrowWeapon = new ItemStack(Items.BOW);
+            arrowWeapon.enchant(alch.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.KNOCKBACK), 1);
+            Arrow arrow = new Arrow(alch.level(), alch, Items.ARROW.getDefaultInstance(), arrowWeapon);
             arrow.addEffect(new MobEffectInstance(MobEffects.POISON, 300, 2));
             arrow.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200));
-            arrow.setKnockback(1);
             arrow.setCritArrow(true);
             double d0 = target.getX() - alch.getX();
             double d1 = target.getY(0.3333333333333333) - alch.getY();
@@ -332,5 +335,13 @@ public class SkiesEvents {
       if (event.hasTime()) {
          AbstractBiomeProvider.updateCacheSize(event.getServer());
       }
+   }
+
+   /**
+    * 1.20.4's {@code DamageSource#isIndirect()} was removed in 1.21.1; this reproduces its semantics
+    * (the causing entity is present and differs from the direct entity).
+    */
+   private static boolean isIndirect(DamageSource source) {
+      return source.getEntity() != null && source.getEntity() != source.getDirectEntity();
    }
 }

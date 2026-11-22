@@ -12,7 +12,6 @@ import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate.Builder;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger.SimpleInstance;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
@@ -28,8 +27,8 @@ public class UsedAlchemyTableTrigger extends SimpleCriterionTrigger<UsedAlchemyT
    public record Instance(Optional<ContextAwarePredicate> player, Optional<ItemPredicate> item) implements SimpleInstance {
       public static final Codec<UsedAlchemyTableTrigger.Instance> CODEC = RecordCodecBuilder.create(
          instance -> instance.group(
-               ExtraCodecs.strictOptionalField(EntityPredicate.ADVANCEMENT_CODEC, "player").forGetter(UsedAlchemyTableTrigger.Instance::player),
-               ExtraCodecs.strictOptionalField(ItemPredicate.CODEC, "item").forGetter(UsedAlchemyTableTrigger.Instance::item)
+               EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(UsedAlchemyTableTrigger.Instance::player),
+               ItemPredicate.CODEC.optionalFieldOf("item").forGetter(UsedAlchemyTableTrigger.Instance::item)
             )
             .apply(instance, UsedAlchemyTableTrigger.Instance::new)
       );
@@ -44,7 +43,7 @@ public class UsedAlchemyTableTrigger extends SimpleCriterionTrigger<UsedAlchemyT
       }
 
       public boolean test(ItemStack item) {
-         return this.item.isEmpty() || this.item.get().matches(item);
+         return this.item.isEmpty() || this.item.get().test(item);
       }
    }
 }

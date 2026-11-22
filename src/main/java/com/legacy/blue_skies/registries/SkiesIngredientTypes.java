@@ -11,6 +11,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 public class SkiesIngredientTypes {
    public static final RegistrarHandler<IngredientType<?>> HANDLER = RegistrarHandler.getOrCreate(Keys.INGREDIENT_TYPES, "blue_skies");
    public static final Static<IngredientType<ToolHandleIngredient>> TOOL_HANDLES = HANDLER.createStatic(
-      "tool_handles", () -> new IngredientType(ToolHandleIngredient.CODEC)
+      "tool_handles", () -> new IngredientType<>(ToolHandleIngredient.CODEC, ToolHandleIngredient.STREAM_CODEC)
    );
 }

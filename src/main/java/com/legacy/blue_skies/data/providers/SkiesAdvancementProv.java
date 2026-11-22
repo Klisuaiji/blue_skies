@@ -23,6 +23,7 @@ import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.AdvancementRequirements.Strategy;
 import net.minecraft.advancements.critereon.EntityPredicate.Builder;
 import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger.TriggerInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -105,6 +106,7 @@ public class SkiesAdvancementProv extends AdvancementProvider {
             )
             .save(saver, BlueSkies.find("craft_food_prep_table"));
          AdvancementHolder enterBlindingDungeon = this.enterAnyStructure(
+               lookup,
                this.builder(SkiesBlocks.bright_blinding_keystone, "enter_blinding_dungeon", AdvancementType.GOAL, true, true, false)
                   .parent(thinkingPortals)
                   .requirements(Strategy.OR),
@@ -194,7 +196,7 @@ public class SkiesAdvancementProv extends AdvancementProvider {
             .save(saver, BlueSkies.find("everbright/regen_brewberry"));
          AdvancementHolder enterNatureDungeon = this.builder(SkiesBlocks.nature_keystone, "enter_nature_dungeon", AdvancementType.GOAL, true, true, false)
             .parent(killSummoner)
-            .addCriterion("entered_dungeon", this.enterStructure(SkiesStructures.NATURE_DUNGEON.getStructure().getKey()))
+            .addCriterion("entered_dungeon", this.enterStructure(lookup, SkiesStructures.NATURE_DUNGEON.getStructure().getKey()))
             .save(saver, BlueSkies.find("everbright/enter_nature_dungeon"));
          AdvancementHolder killCrusher = this.builder(SkiesItems.nature_arc, "kill_starlit_crusher", AdvancementType.CHALLENGE, true, true, false)
             .parent(enterNatureDungeon)
@@ -252,7 +254,7 @@ public class SkiesAdvancementProv extends AdvancementProvider {
             .save(saver, BlueSkies.find("everdawn/use_alchemy_table"));
          AdvancementHolder enterPoisonDungeon = this.builder(SkiesBlocks.poison_keystone, "enter_poison_dungeon", AdvancementType.GOAL, true, true, false)
             .parent(killAlchemist)
-            .addCriterion("entered_dungeon", this.enterStructure(SkiesStructures.POISON_DUNGEON.getStructure().getKey()))
+            .addCriterion("entered_dungeon", this.enterStructure(lookup, SkiesStructures.POISON_DUNGEON.getStructure().getKey()))
             .save(saver, BlueSkies.find("everdawn/enter_poison_dungeon"));
          AdvancementHolder killArachnarch = this.builder(SkiesItems.poison_arc, "kill_arachnarch", AdvancementType.CHALLENGE, true, true, false)
             .parent(enterPoisonDungeon)
@@ -320,10 +322,10 @@ public class SkiesAdvancementProv extends AdvancementProvider {
       }
 
       private net.minecraft.advancements.Advancement.Builder enterAnyStructure(
-         net.minecraft.advancements.Advancement.Builder builder, List<ResourceKey<Structure>> structures
+         Provider lookup, net.minecraft.advancements.Advancement.Builder builder, List<ResourceKey<Structure>> structures
       ) {
          structures.forEach(
-            structure -> builder.addCriterion("entered_" + structure.location().getPath(), this.enterStructure((ResourceKey<Structure>)structure))
+            structure -> builder.addCriterion("entered_" + structure.location().getPath(), this.enterStructure(lookup, (ResourceKey<Structure>)structure))
          );
          return builder;
       }
@@ -332,9 +334,10 @@ public class SkiesAdvancementProv extends AdvancementProvider {
          return net.minecraft.advancements.critereon.ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(type);
       }
 
-      private Criterion<net.minecraft.advancements.critereon.PlayerTrigger.TriggerInstance> enterStructure(ResourceKey<Structure> type) {
+      private Criterion<net.minecraft.advancements.critereon.PlayerTrigger.TriggerInstance> enterStructure(Provider lookup, ResourceKey<Structure> type) {
+         Holder<Structure> structure = lookup.lookupOrThrow(Registries.STRUCTURE).getOrThrow(type);
          return net.minecraft.advancements.critereon.PlayerTrigger.TriggerInstance.located(
-            net.minecraft.advancements.critereon.LocationPredicate.Builder.inStructure(type)
+            net.minecraft.advancements.critereon.LocationPredicate.Builder.inStructure(structure)
          );
       }
 

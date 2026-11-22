@@ -4,7 +4,6 @@ import com.legacy.blue_skies.blocks.portal.SkyPortalBlock;
 import com.legacy.blue_skies.entities.util.interfaces.ISkyBossMob;
 import com.legacy.blue_skies.events.SkiesPlayerEvents;
 import com.legacy.structure_gel.api.block.GelPortalBlock;
-import com.legacy.structure_gel.api.dimension.portal.GelPortalLogic;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,7 +55,7 @@ public class SkyFireBlock extends FireBlock {
    }
 
    public void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean isMoving) {
-      if (oldState.getBlock() != state.getBlock() && !GelPortalLogic.fillPortal(world, pos, this.portalBlock.get(), SkyPortalBlock.ALLOWED_INSIDE_BLOCKS)) {
+      if (oldState.getBlock() != state.getBlock() && !SkyPortalBlock.lightPortal(world, pos, this.portalBlock.get())) {
          if (!state.canSurvive(world, pos)) {
             world.removeBlock(pos, false);
          } else {

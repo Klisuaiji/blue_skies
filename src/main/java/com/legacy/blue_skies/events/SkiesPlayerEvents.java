@@ -66,6 +66,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -106,6 +107,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEven
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific;
 import net.neoforged.neoforge.event.level.BlockEvent.BlockToolModificationEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
 import net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent;
 
@@ -341,7 +343,7 @@ public class SkiesPlayerEvents {
       } else {
          VillagerProfession villagerprofession = villager.getVillagerData().getProfession();
          if (getGiveGiftsMap().containsKey(villagerprofession)) {
-            LootTable loottable = villager.level().getServer().getLootData().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, getGiveGiftsMap().get(villagerprofession)));
+            LootTable loottable = villager.level().getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, getGiveGiftsMap().get(villagerprofession)));
             Builder lootcontext$builder = new Builder((ServerLevel)villager.level())
                .withParameter(LootContextParams.ORIGIN, villager.position())
                .withParameter(LootContextParams.THIS_ENTITY, villager);
@@ -355,11 +357,11 @@ public class SkiesPlayerEvents {
    }
 
    private static ItemStack getSmeltedResult(ItemStack stack, Level level) {
-      Container inventory = new SimpleContainer(new ItemStack[]{stack});
+      SingleRecipeInput input = new SingleRecipeInput(stack);
       ItemStack output = level.getRecipeManager()
-         .getRecipeFor(RecipeType.SMELTING, inventory, level)
+         .getRecipeFor(RecipeType.SMELTING, input, level)
          .map(h -> (SmeltingRecipe)h.value())
-         .map(furnaceRecipe -> furnaceRecipe.assemble(inventory, level.registryAccess()))
+         .map(furnaceRecipe -> furnaceRecipe.assemble(input, level.registryAccess()))
          .orElse(stack);
       output.setCount(stack.getCount());
       return output;
@@ -393,7 +395,7 @@ public class SkiesPlayerEvents {
    @SubscribeEvent
    public static void onSleepTimeCheck(CanContinueSleepingEvent event) {
       if (SkiesDimensions.inSkyDimension(event.getEntity())) {
-         event.setCanContinueSleeping(true);
+         event.setContinueSleeping(true);
       }
    }
 
@@ -431,16 +433,21 @@ public class SkiesPlayerEvents {
    }
 
    @SubscribeEvent
+   public static void blockDrops(BlockDropsEvent event) {
+      // NeoForge 1.21.1 removed BlockEvent.BreakEvent#setExpToDrop, the dropped experience is now
+      // adjusted through BlockDropsEvent instead.
+      if (event.getState().getBlock() instanceof SpawnerBlock && EntityUtil.isInDungeon(event.getLevel(), event.getPos())) {
+         event.setDroppedExperience(3);
+      }
+   }
+
+   @SubscribeEvent
    public static void destroyBlock(BreakEvent event) {
       if (event.getLevel() instanceof ServerLevel level) {
          Player var7 = event.getPlayer();
          BlockState state = event.getState();
          BlockPos pos = event.getPos();
          Item item = var7.getMainHandItem().getItem();
-         if (state.getBlock() instanceof SpawnerBlock && EntityUtil.isInDungeon(level, pos)) {
-            event.setExpToDrop(3);
-         }
-
          if (!var7.isCreative()) {
             if (!(state.getBlock() instanceof BaseFireBlock)
                && (inBossFight(var7) || !SkiesPlayerEvents.DungeonBalancingChecks.playerCanBreakDungeon(var7, level, pos))) {
@@ -490,7 +497,7 @@ public class SkiesPlayerEvents {
    @SubscribeEvent
    public static void onBucketFill(PlayerInteractEvent.RightClickItem event) {
       Player player = event.getEntity();
-      if (!player.isCreative() && !SkiesPlayerEvents.DungeonBalancingChecks.isProgressedForPos(player, Positions.blockPos(event.getEntity().blockPosition()))) {
+      if (!player.isCreative() && !SkiesPlayerEvents.DungeonBalancingChecks.isProgressedForPos(player, Positions.blockPos(event.getEntity().blockPosition().getX(), event.getEntity().blockPosition().getY(), event.getEntity().blockPosition().getZ()))) {
          event.setCanceled(true);
       }
    }

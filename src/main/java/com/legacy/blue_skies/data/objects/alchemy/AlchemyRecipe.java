@@ -49,7 +49,7 @@ public abstract class AlchemyRecipe implements IToJson<AlchemyRecipe> {
       return Stream.concat(
             names.stream().map(BuiltInRegistries.ITEM::get).filter(Objects::nonNull),
             tags.stream()
-               .<Optional>map(BuiltInRegistries.ITEM::getTag)
+               .<Optional<HolderSet.Named<Item>>>map(BuiltInRegistries.ITEM::getTag)
                .filter(Optional::isPresent)
                .map(Optional::get)
                .flatMap(HolderSet::stream)

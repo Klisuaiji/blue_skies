@@ -11,7 +11,7 @@ public class SkiesEffects {
    public static final Holder<MobEffect> DEADLY_VENOM = Holder.direct(new MobEffect(MobEffectCategory.HARMFUL, 9481987) {});
 
    public static void init(RegisterEvent event) {
-      register(event, "deadly_venom", DEADLY_VENOM);
+      register(event, "deadly_venom", DEADLY_VENOM.value());
    }
 
    private static void register(RegisterEvent event, String name, MobEffect type) {

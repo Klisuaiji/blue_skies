@@ -3,10 +3,13 @@ package com.legacy.blue_skies.items.util;
 import com.legacy.blue_skies.data.objects.tags.SkiesItemTags;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import java.util.function.Supplier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.util.Lazy;
 
 public enum SkiesItemTier implements Tier {
@@ -62,6 +65,22 @@ public enum SkiesItemTier implements Tier {
 
    public float getAttackDamageBonus() {
       return this.attackDamage;
+   }
+
+   /**
+    * 1.21.1 moved the "this tier is too weak for that block" check from the block side to the tier side.
+    * Blue Skies tiers map onto the vanilla harvesting levels, so the vanilla incorrect_for_*_tool tags
+    * are reused to keep the same tier gating the mod had on 1.20.4.
+    */
+   @Override
+   public TagKey<Block> getIncorrectBlocksForDrops() {
+      return switch (this.harvestLevel) {
+         case 0 -> BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+         case 1 -> BlockTags.INCORRECT_FOR_STONE_TOOL;
+         case 2 -> BlockTags.INCORRECT_FOR_IRON_TOOL;
+         case 3 -> BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+         default -> BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
+      };
    }
 
    public int getLevel() {

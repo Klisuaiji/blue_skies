@@ -9,12 +9,11 @@ import com.legacy.blue_skies.registries.SkiesParticles;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.LogicUtil;
 import com.legacy.structure_gel.api.block.GelPortalBlock;
-import com.legacy.structure_gel.api.dimension.portal.GelTeleporter;
+import com.legacy.structure_gel.api.dimension.portal.GelPortalForcer;
+import com.legacy.structure_gel.api.dimension.portal.GelPortalShape;
 import com.legacy.structure_gel.api.structure.StructureAccessHelper;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
-import java.util.function.Supplier;
 import net.minecraft.BlockUtil.FoundRectangle;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -29,12 +28,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.border.WorldBorder;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -93,7 +94,7 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
    }
 
    public void setPlacedBy(Level worldIn, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-      BlockState frameBlock = (BlockState)this.getTeleporter(null).getFrameBlock().get();
+      BlockState frameBlock = this.getFrameBlock();
 
       for (int y = -1; y <= 3; y++) {
          if (placer.getDirection() != Direction.NORTH && placer.getDirection() != Direction.SOUTH) {
@@ -136,55 +137,141 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
 
    abstract boolean isEverbright();
 
-   public static final class Teleporter extends GelTeleporter {
-      public Teleporter(
-         ServerLevel world,
-         Supplier<ResourceKey<Level>> dimension1,
-         Supplier<ResourceKey<Level>> dimension2,
-         Supplier<PoiType> portalPOI,
-         Supplier<GelPortalBlock> portalBlock,
-         Supplier<BlockState> frameBlock
-      ) {
-         super(world, dimension1, dimension2, portalPOI, portalBlock, frameBlock, SkyPortalBlock.Teleporter::makeNew);
+   /**
+    * The frame block of this portal. Used both for placing the frame by hand and by the
+    * portal forcer when it has to create a new portal in the destination dimension.
+    */
+   @Override
+   public abstract BlockState getFrameBlock();
+
+   /**
+    * The block that ignites this portal. Kept in sync with {@link #ALLOWED_INSIDE_BLOCKS}
+    * so that fire variants still count as valid portal material.
+    */
+   @Override
+   public abstract BlockState getIgnitionBlock();
+
+   /**
+    * The POI type that marks a placed portal block of this kind.
+    */
+   @Override
+   public abstract ResourceKey<PoiType> getPortalPoi();
+
+   /**
+    * The dimension this portal leads to.
+    */
+   @Override
+   public abstract ResourceKey<Level> getDestination();
+
+   /**
+    * The dimension this portal was originally built in.
+    */
+   @Override
+   public abstract ResourceKey<Level> getSource();
+
+   /**
+    * Blue Skies portals are built on the surface of the destination dimension, matching the
+    * behaviour the mod had with the old structure_gel teleporter.
+    */
+   @Override
+   public GelPortalForcer.PortalCreator getPortalCreator() {
+      return GelPortalForcer.PortalCreator.SURFACE_BIASED;
+   }
+
+   /**
+    * Fire (and the mod's coloured fire variants) may sit inside a portal frame, so it has to
+    * be treated as replaceable material while the portal shape is calculated.
+    */
+   @Override
+   public boolean canReplace(BlockState state, BlockGetter level, BlockPos pos) {
+      return state.isAir() || state.is(this) || ALLOWED_INSIDE_BLOCKS.contains(state.getBlock());
+   }
+
+   /**
+    * @return True if there is a valid portal frame (of any axis) at the given position.
+    */
+   public static boolean hasPortalFrame(Level level, BlockPos pos, GelPortalBlock portal) {
+      Optional<GelPortalShape> shape = portal.getPortalFinder().findPortalShape(level, pos, GelPortalShape::isValid, Axis.X);
+      return shape.isPresent();
+   }
+
+   /**
+    * @return True if a portal was successfully lit at the given position.
+    */
+   public static boolean lightPortal(Level level, BlockPos pos, GelPortalBlock portal) {
+      if (!portal.inPortalDimension(level.dimension())) {
+         return false;
       }
 
-      public Optional<FoundRectangle> findPortalAround(BlockPos startPos, boolean toNether) {
-         Optional<FoundRectangle> result = super.findPortalAround(startPos, toNether);
-         return result.isPresent() ? result : super.findPortalAround(shiftPosition(this, startPos), toNether);
+      Optional<GelPortalShape> shape = portal.getPortalFinder().findEmptyPortalShape(level, pos, Axis.X);
+      if (shape.isEmpty()) {
+         return false;
       }
 
-      public static Optional<FoundRectangle> makeNew(GelTeleporter teleporter, BlockPos startPos, Axis enterAxis) {
-         return GelTeleporter.createAndFindPortalSurface(teleporter, shiftPosition(teleporter, startPos), enterAxis);
+      shape.get().createPortalBlocks(level);
+      return true;
+   }
+
+   /**
+    * Forcer used by Blue Skies portals. It behaves exactly like the stock forcer, except that
+    * the search/create position is shifted away from dungeon structures so that portals never
+    * end up inside a dungeon.
+    */
+   public static class SkyPortalForcer extends GelPortalForcer {
+      public SkyPortalForcer(ServerLevel level, GelPortalBlock portal) {
+         super(level, portal);
       }
 
-      private static BlockPos shiftPosition(GelTeleporter teleporter, BlockPos startPos) {
-         BlockPos newPos = startPos;
-         ResourceKey<Level> destWorldKey = teleporter.getLevel().dimension();
-         ResourceLocation destWorldLocation = destWorldKey.location();
-         if (destWorldLocation.equals(SkiesDimensions.EVERBRIGHT_ID) || destWorldLocation.equals(SkiesDimensions.EVERDAWN_ID)) {
-            ServerLevel destWorld = teleporter.getLevel().getServer().getLevel(destWorldKey);
-            int moves = 0;
-
-            boolean shiftPortal;
-            do {
-               shiftPortal = false;
-               if (StructureAccessHelper.hasStructureChunkInRange(
-                  destWorld.getChunkSource().getGeneratorState(), SkiesStructureTags.DUNGEONS, destWorld.registryAccess(), new ChunkPos(newPos), 1
-               )) {
-                  shiftPortal = true;
-                  newPos = newPos.north(64);
-                  moves++;
-                  break;
-               }
-
-               if (moves > 10) {
-                  BlueSkies.LOGGER.info("Hit the portal position distance shifting limit.");
-                  break;
-               }
-            } while (shiftPortal);
+      @Override
+      public Optional<BlockPos> findClosestPortalPosition(BlockPos exitPos, int searchRadius, WorldBorder worldBorder) {
+         Optional<BlockPos> result = super.findClosestPortalPosition(exitPos, searchRadius, worldBorder);
+         if (result.isPresent()) {
+            return result;
          }
 
-         return newPos;
+         return super.findClosestPortalPosition(shiftPosition(this.level, exitPos), searchRadius, worldBorder);
       }
+
+      @Override
+      public Optional<FoundRectangle> createPortal(GelPortalForcer portalForcer, BlockPos pos, Axis axis) {
+         return super.createPortal(portalForcer, shiftPosition(this.level, pos), axis);
+      }
+   }
+
+   @Override
+   public GelPortalForcer getPortalForcer(ServerLevel from) {
+      return new SkyPortalForcer(from, this);
+   }
+
+   /**
+    * Moves the given position north until it is no longer within range of a dungeon structure.
+    */
+   private static BlockPos shiftPosition(ServerLevel destWorld, BlockPos startPos) {
+      BlockPos newPos = startPos;
+      ResourceKey<Level> destWorldKey = destWorld.dimension();
+      ResourceLocation destWorldLocation = destWorldKey.location();
+      if (destWorldLocation.equals(SkiesDimensions.EVERBRIGHT_ID) || destWorldLocation.equals(SkiesDimensions.EVERDAWN_ID)) {
+         int moves = 0;
+
+         boolean shiftPortal;
+         do {
+            shiftPortal = false;
+            if (StructureAccessHelper.hasStructureChunkInRange(
+               destWorld.getChunkSource().getGeneratorState(), SkiesStructureTags.DUNGEONS, destWorld.registryAccess(), new ChunkPos(newPos), 1
+            )) {
+               shiftPortal = true;
+               newPos = newPos.north(64);
+               moves++;
+               break;
+            }
+
+            if (moves > 10) {
+               BlueSkies.LOGGER.info("Hit the portal position distance shifting limit.");
+               break;
+            }
+         } while (shiftPortal);
+      }
+
+      return newPos;
    }
 }

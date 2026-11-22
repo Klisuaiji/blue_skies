@@ -7,31 +7,30 @@ import com.legacy.blue_skies.items.util.ToolUtils;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.legacy.blue_skies.registries.SkiesRecipes;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.crafting.IShapedRecipe;
 
-public class ToolRecipe implements CraftingRecipe, IShapedRecipe<CraftingContainer> {
+public class ToolRecipe implements CraftingRecipe {
    final ShapedRecipePattern pattern;
    final ItemStack result;
 
@@ -44,7 +43,7 @@ public class ToolRecipe implements CraftingRecipe, IShapedRecipe<CraftingContain
       return (RecipeSerializer<?>)SkiesRecipes.TOOL_RECIPE.get();
    }
 
-   public ItemStack getResultItem(RegistryAccess registry) {
+   public ItemStack getResultItem(HolderLookup.Provider registries) {
       return this.result;
    }
 
@@ -70,22 +69,22 @@ public class ToolRecipe implements CraftingRecipe, IShapedRecipe<CraftingContain
 
    public boolean isIncomplete() {
       NonNullList<Ingredient> ingredients = this.getIngredients();
-      return ingredients.isEmpty() || ingredients.stream().filter(ing -> !ing.isEmpty()).anyMatch(CommonHooks::hasNoElements);
+      return ingredients.isEmpty() || ingredients.stream().filter(ing -> !ing.isEmpty()).anyMatch(Ingredient::hasNoItems);
    }
 
-   public boolean matches(CraftingContainer inv, Level world) {
+   public boolean matches(CraftingInput inv, Level world) {
       return this.pattern.matches(inv) && this.getStick(inv).isPresent();
    }
 
-   public ItemStack assemble(CraftingContainer inv, RegistryAccess registryAccess) {
+   public ItemStack assemble(CraftingInput inv, HolderLookup.Provider registries) {
       Optional<Item> stick = this.getStick(inv);
-      return stick.isPresent() ? ToolUtils.setStickType(this.getResultItem(registryAccess).copy(), stick.get()) : ItemStack.EMPTY;
+      return stick.isPresent() ? ToolUtils.setStickType(this.getResultItem(registries).copy(), stick.get()) : ItemStack.EMPTY;
    }
 
-   private Optional<Item> getStick(CraftingContainer inv) {
+   private Optional<Item> getStick(CraftingInput inv) {
       Item stick = null;
 
-      for (ItemStack stack : inv.getItems()) {
+      for (ItemStack stack : inv.items()) {
          if (BlueSkiesData.TOOL_HANDLE_TYPES.hasHandle(stack.getItem())) {
             if (stick == null) {
                stick = stack.getItem();
@@ -181,7 +180,7 @@ public class ToolRecipe implements CraftingRecipe, IShapedRecipe<CraftingContain
       }
 
       public ShapedRecipePattern getPattern(Ingredient material) {
-         Map<Character, Ingredient> ingredients = Map.of('m', material, 's', ToolHandleIngredient.INSTANCE);
+         Map<Character, Ingredient> ingredients = Map.of('m', material, 's', ToolHandleIngredient.INSTANCE.toVanilla());
          List<String> pattern = List.of(this.rows);
          return ShapedRecipePattern.of(ingredients, pattern);
       }
@@ -192,26 +191,27 @@ public class ToolRecipe implements CraftingRecipe, IShapedRecipe<CraftingContain
    }
 
    public static class Serializer implements RecipeSerializer<ToolRecipe> {
-      public static final Codec<ToolRecipe> CODEC = RecordCodecBuilder.create(
+      public static final MapCodec<ToolRecipe> CODEC = RecordCodecBuilder.mapCodec(
          instance -> instance.group(
                ShapedRecipePattern.MAP_CODEC.fieldOf("pattern").forGetter(r -> r.pattern), ItemStack.CODEC.fieldOf("result").forGetter(r -> r.result)
             )
             .apply(instance, ToolRecipe::new)
       );
 
-      public Codec<ToolRecipe> codec() {
+      public static final StreamCodec<RegistryFriendlyByteBuf, ToolRecipe> STREAM_CODEC = StreamCodec.composite(
+         ShapedRecipePattern.STREAM_CODEC, r -> r.pattern,
+         ItemStack.STREAM_CODEC, r -> r.result,
+         ToolRecipe::new
+      );
+
+      @Override
+      public MapCodec<ToolRecipe> codec() {
          return CODEC;
       }
 
-      public ToolRecipe fromNetwork(FriendlyByteBuf buffer) {
-         ShapedRecipePattern pattern = ShapedRecipePattern.fromNetwork(buffer);
-         ItemStack result = buffer.readItem();
-         return new ToolRecipe(pattern, result);
-      }
-
-      public void toNetwork(FriendlyByteBuf buffer, ToolRecipe recipe) {
-         recipe.pattern.toNetwork(buffer);
-         buffer.writeItem(recipe.result);
+      @Override
+      public StreamCodec<RegistryFriendlyByteBuf, ToolRecipe> streamCodec() {
+         return STREAM_CODEC;
       }
    }
 }

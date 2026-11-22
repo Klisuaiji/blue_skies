@@ -69,7 +69,7 @@ public class SkiesStructures {
             .capability(FrozenBunkerStructure.Capability.INSTANCE)
             .build()
       )
-      .biomes(new ResourceKey[]{SkiesBiomes.SLUSHLANDS.getKey()})
+      .biomes(SkiesBiomes.SLUSHLANDS.getKey())
       .popStructure()
       .placement(() -> GridStructurePlacement.builder(25, 0.7F).build(BlueSkies.locate("frozen_bunker")))
       .build();
@@ -79,9 +79,7 @@ public class SkiesStructures {
       .addPiece(() -> EverbrightBlindingDungeonPieces.Piece::new)
       .pushStructure(EverbrightBlindingDungeonStructure::new)
       .biomes(
-         new ResourceKey[]{
-            SkiesBiomes.CALMING_SKIES.getKey(), SkiesBiomes.BRISK_MEADOW.getKey(), SkiesBiomes.BRIGHTLANDS.getKey(), SkiesBiomes.SNOW_COVERED_PINES.getKey()
-         }
+         SkiesBiomes.CALMING_SKIES.getKey(), SkiesBiomes.BRISK_MEADOW.getKey(), SkiesBiomes.BRIGHTLANDS.getKey(), SkiesBiomes.SNOW_COVERED_PINES.getKey()
       )
       .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
       .popStructure()
@@ -97,14 +95,12 @@ public class SkiesStructures {
       .addPiece(() -> EverdawnBlindingDungeonPieces.Piece::new)
       .pushStructure(EverdawnBlindingDungeonStructure::new)
       .biomes(
-         new ResourceKey[]{
-            SkiesBiomes.SHADED_WOODLANDS.getKey(),
-            SkiesBiomes.CRYSTAL_DUNES.getKey(),
-            SkiesBiomes.SUNSET_MAPLE_FOREST.getKey(),
-            SkiesBiomes.CRESCENT_ORCHARD.getKey(),
-            SkiesBiomes.CRYSTAL_ROUGHS.getKey(),
-            SkiesBiomes.SEARING_GRASSLAND.getKey()
-         }
+         SkiesBiomes.SHADED_WOODLANDS.getKey(),
+         SkiesBiomes.CRYSTAL_DUNES.getKey(),
+         SkiesBiomes.SUNSET_MAPLE_FOREST.getKey(),
+         SkiesBiomes.CRESCENT_ORCHARD.getKey(),
+         SkiesBiomes.CRYSTAL_ROUGHS.getKey(),
+         SkiesBiomes.SEARING_GRASSLAND.getKey()
       )
       .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
       .popStructure()
@@ -122,7 +118,7 @@ public class SkiesStructures {
       .addPiece("stone_fill", () -> NatureDungeonPieces.StoneFillPiece::new)
       .addPiece("air_bubble", () -> NatureDungeonPieces.AirBubblePiece::new)
       .pushStructure(NatureDungeonStructure::new)
-      .biomes(new ResourceKey[]{SkiesBiomes.SNOW_COVERED_PINES.getKey()})
+      .biomes(SkiesBiomes.SNOW_COVERED_PINES.getKey())
       .spawns(
          MobCategory.MONSTER,
          () -> new StructureSpawnOverride(
@@ -140,7 +136,7 @@ public class SkiesStructures {
       )
       .addPiece(() -> PoisonDungeonPieces.Piece::new)
       .pushStructure(PoisonDungeonStructure::new)
-      .biomes(new ResourceKey[]{SkiesBiomes.SUNSET_MAPLE_FOREST.getKey()})
+      .biomes(SkiesBiomes.SUNSET_MAPLE_FOREST.getKey())
       .spawns(
          MobCategory.MONSTER,
          () -> new StructureSpawnOverride(
@@ -165,10 +161,10 @@ public class SkiesStructures {
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
       .biomes(
          c -> FilterHolderSet.builder(Registries.BIOME)
-            .tags(true, new TagKey[]{BiomeTags.HAS_VILLAGE_PLAINS, BiomeTags.IS_SAVANNA})
+            .tags(true, BiomeTags.HAS_VILLAGE_PLAINS, BiomeTags.IS_SAVANNA)
             .build(c.lookup(Registries.BIOME))
       )
-      .dimensions(new ResourceKey[]{Level.OVERWORLD})
+      .dimensions(Level.OVERWORLD)
       .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
       .popStructure()
       .pushStructure(
@@ -181,10 +177,10 @@ public class SkiesStructures {
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
       .biomes(
          c -> FilterHolderSet.builder(Registries.BIOME)
-            .tags(true, new TagKey[]{BiomeTags.HAS_VILLAGE_SNOWY, BiomeTags.HAS_VILLAGE_TAIGA})
+            .tags(true, BiomeTags.HAS_VILLAGE_SNOWY, BiomeTags.HAS_VILLAGE_TAIGA)
             .build(c.lookup(Registries.BIOME))
       )
-      .dimensions(new ResourceKey[]{Level.OVERWORLD})
+      .dimensions(Level.OVERWORLD)
       .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
       .popStructure()
       .pushStructure(
@@ -195,8 +191,8 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(c -> FilterHolderSet.builder(Registries.BIOME).tags(true, new TagKey[]{BiomeTags.IS_MOUNTAIN}).build(c.lookup(Registries.BIOME)))
-      .dimensions(new ResourceKey[]{Level.OVERWORLD})
+      .biomes(c -> FilterHolderSet.builder(Registries.BIOME).tags(true, BiomeTags.IS_MOUNTAIN).build(c.lookup(Registries.BIOME)))
+      .dimensions(Level.OVERWORLD)
       .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
       .popStructure()
       .placement(() -> GridStructurePlacement.builder().spacing(33).offset(17).probability(0.75F).build(BlueSkies.locate("gatekeeper_house")))
@@ -213,7 +209,7 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.CALMING_SKIES.getKey()})
+      .biomes(SkiesBiomes.CALMING_SKIES.getKey())
       .popStructure()
       .pushStructure(
          SkiesVillageBiomes.BRIGHTLANDS.toString(),
@@ -225,7 +221,7 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.SNOW_COVERED_PINES.getKey()})
+      .biomes(SkiesBiomes.SNOW_COVERED_PINES.getKey())
       .popStructure()
       .pushStructure(
          SkiesVillageBiomes.SLUSHLANDS.toString(),
@@ -237,7 +233,7 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.SLUSHLANDS.getKey()})
+      .biomes(SkiesBiomes.SLUSHLANDS.getKey())
       .popStructure()
       .pushStructure(
          SkiesVillageBiomes.SHADED_WOODLANDS.toString(),
@@ -249,7 +245,7 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.SHADED_WOODLANDS.getKey()})
+      .biomes(SkiesBiomes.SHADED_WOODLANDS.getKey())
       .popStructure()
       .pushStructure(
          SkiesVillageBiomes.SUNSET_MAPLE_FOREST.toString(),
@@ -261,7 +257,7 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.SUNSET_MAPLE_FOREST.getKey()})
+      .biomes(SkiesBiomes.SUNSET_MAPLE_FOREST.getKey())
       .popStructure()
       .pushStructure(
          SkiesVillageBiomes.CRYSTAL_DUNES.toString(),
@@ -273,12 +269,12 @@ public class SkiesStructures {
             .build()
       )
       .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
-      .biomes(new ResourceKey[]{SkiesBiomes.CRYSTAL_DUNES.getKey()})
+      .biomes(SkiesBiomes.CRYSTAL_DUNES.getKey())
       .popStructure()
       .placement(
          c -> GridStructurePlacement.builder(28, 0.75F)
             .exclusionZone(new TaggedExclusionZone(c.lookup(Registries.STRUCTURE).getOrThrow(SkiesStructureTags.DUNGEONS), 7))
-            .build(BLUE_SKIES_VILLAGE)
+            .build(BlueSkies.locate("village"))
       )
       .build();
 

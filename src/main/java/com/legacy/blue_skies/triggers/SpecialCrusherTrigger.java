@@ -10,7 +10,6 @@ import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger.SimpleInstance;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ExtraCodecs;
 
 public class SpecialCrusherTrigger extends SimpleCriterionTrigger<SpecialCrusherTrigger.Instance> {
    public Codec<SpecialCrusherTrigger.Instance> codec() {
@@ -24,7 +23,7 @@ public class SpecialCrusherTrigger extends SimpleCriterionTrigger<SpecialCrusher
    public record Instance(Optional<ContextAwarePredicate> player) implements SimpleInstance {
       public static final Codec<SpecialCrusherTrigger.Instance> CODEC = RecordCodecBuilder.create(
          instance -> instance.group(
-               ExtraCodecs.strictOptionalField(EntityPredicate.ADVANCEMENT_CODEC, "player").forGetter(SpecialCrusherTrigger.Instance::player)
+               EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(SpecialCrusherTrigger.Instance::player)
             )
             .apply(instance, SpecialCrusherTrigger.Instance::new)
       );

@@ -10,7 +10,6 @@ import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger.SimpleInstance;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.ExtraCodecs;
 
 public class SpecialArachnarchTrigger extends SimpleCriterionTrigger<SpecialArachnarchTrigger.Instance> {
    public Codec<SpecialArachnarchTrigger.Instance> codec() {
@@ -24,7 +23,7 @@ public class SpecialArachnarchTrigger extends SimpleCriterionTrigger<SpecialArac
    public record Instance(Optional<ContextAwarePredicate> player) implements SimpleInstance {
       public static final Codec<SpecialArachnarchTrigger.Instance> CODEC = RecordCodecBuilder.create(
          instance -> instance.group(
-               ExtraCodecs.strictOptionalField(EntityPredicate.ADVANCEMENT_CODEC, "player").forGetter(SpecialArachnarchTrigger.Instance::player)
+               EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(SpecialArachnarchTrigger.Instance::player)
             )
             .apply(instance, SpecialArachnarchTrigger.Instance::new)
       );
