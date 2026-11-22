@@ -5,6 +5,7 @@ import com.legacy.blue_skies.registries.SkiesStats;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -72,11 +74,11 @@ public class BagOfSpoilsBlock extends BaseEntityBlock {
             ItemStack itemstack = new ItemStack(this);
             CompoundTag compoundnbt = bagTile.saveToNbt(new CompoundTag());
             if (!compoundnbt.isEmpty()) {
-               itemstack.addTagElement("BlockEntityTag", compoundnbt);
+               itemstack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
             }
 
             if (bagTile.hasCustomName()) {
-               itemstack.setHoverName(bagTile.getCustomName());
+               itemstack.set(DataComponents.CUSTOM_NAME, bagTile.getCustomName());
             }
 
             ItemEntity itementity = new ItemEntity(worldIn, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, itemstack);
@@ -123,7 +125,7 @@ public class BagOfSpoilsBlock extends BaseEntityBlock {
       BagOfSpoilsBlockEntity bagTile = (BagOfSpoilsBlockEntity)worldIn.getBlockEntity(pos);
       CompoundTag compoundnbt = bagTile.saveToNbt(new CompoundTag());
       if (!compoundnbt.isEmpty()) {
-         itemstack.addTagElement("BlockEntityTag", compoundnbt);
+         itemstack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
       }
 
       return itemstack;
