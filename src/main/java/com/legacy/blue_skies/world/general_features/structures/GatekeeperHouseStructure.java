@@ -12,7 +12,7 @@ import com.legacy.structure_gel.api.structure.jigsaw.IPieceFactory;
 import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapability;
 import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapabilityType;
 import com.legacy.structure_gel.api.structure.jigsaw.IPieceFactory.Context;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 public class GatekeeperHouseStructure {
    public static class Capability implements JigsawCapability {
       public static final GatekeeperHouseStructure.Capability INSTANCE = new GatekeeperHouseStructure.Capability();
-      public static final Codec<GatekeeperHouseStructure.Capability> CODEC = Codec.unit(INSTANCE);
+      public static final MapCodec<GatekeeperHouseStructure.Capability> CODEC = MapCodec.unit(() -> INSTANCE);
 
       public JigsawCapabilityType<?> getType() {
          return SkiesJigsawTypes.GATEKEEPER_HOUSE;

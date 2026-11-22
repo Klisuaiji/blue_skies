@@ -2,7 +2,7 @@ package com.legacy.blue_skies.world.util.structure_processors;
 
 import com.legacy.blue_skies.blocks.natural.SkyVineBlock;
 import com.legacy.blue_skies.registries.SkiesStructureProcessors;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 public class VinesProcessor extends StructureProcessor {
    public static final VinesProcessor INSTANCE = new VinesProcessor();
-   public static final Codec<VinesProcessor> CODEC = Codec.unit(() -> INSTANCE);
+   public static final MapCodec<VinesProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
    @Nullable
    public StructureBlockInfo process(

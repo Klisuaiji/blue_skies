@@ -1,0 +1,19 @@
+{
+  "values": {
+    "blue_skies:stargazer": {
+      "loot_table": "blue_skies:gameplay/hero_of_the_village/stargazer_gift"
+    },
+    "blue_skies:wrangler": {
+      "loot_table": "blue_skies:gameplay/hero_of_the_village/wrangler_gift"
+    },
+    "blue_skies:shoveler": {
+      "loot_table": "blue_skies:gameplay/hero_of_the_village/shoveler_gift"
+    },
+    "blue_skies:summoner": {
+      "loot_table": "blue_skies:gameplay/hero_of_the_village/summoner_gift"
+    },
+    "blue_skies:alchemist": {
+      "loot_table": "blue_skies:gameplay/hero_of_the_village/alchemist_gift"
+    }
+  }
+}

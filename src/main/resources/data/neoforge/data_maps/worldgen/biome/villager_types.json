@@ -1,0 +1,61 @@
+{
+  "values": {
+    "blue_skies:calming_skies": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:brightlands": {
+      "villager_type": "blue_skies:brightlands"
+    },
+    "blue_skies:snow_covered_pines": {
+      "villager_type": "blue_skies:brightlands"
+    },
+    "blue_skies:frostbitten_forest": {
+      "villager_type": "blue_skies:brightlands"
+    },
+    "blue_skies:midday_shore": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:peeking_ocean": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:slushlands": {
+      "villager_type": "blue_skies:slushlands"
+    },
+    "blue_skies:polar_highland": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:brisk_meadow": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:deep_peeking_ocean": {
+      "villager_type": "blue_skies:calming_skies"
+    },
+    "blue_skies:unorthodox_valley": {
+      "villager_type": "blue_skies:unorthodox_valley"
+    },
+    "blue_skies:shaded_woodlands": {
+      "villager_type": "blue_skies:shaded_woodlands"
+    },
+    "blue_skies:crystal_dunes": {
+      "villager_type": "blue_skies:crystal_dunes"
+    },
+    "blue_skies:sunset_maple_forest": {
+      "villager_type": "blue_skies:sunset_maple_forest"
+    },
+    "blue_skies:moonlit_reservoir": {
+      "villager_type": "blue_skies:shaded_woodlands"
+    },
+    "blue_skies:rising_creek": {
+      "villager_type": "blue_skies:unorthodox_valley"
+    },
+    "blue_skies:crystal_roughs": {
+      "villager_type": "blue_skies:crystal_dunes"
+    },
+    "blue_skies:searing_grassland": {
+      "villager_type": "blue_skies:sunset_maple_forest"
+    },
+    "blue_skies:crescent_orchard": {
+      "villager_type": "blue_skies:unorthodox_valley"
+    }
+  }
+}
