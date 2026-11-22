@@ -54,12 +54,12 @@ public class GatekeeperHouseStructure {
          this.setAir(level, pos);
          if (key.equals("gatekeeper")) {
             GatekeeperEntity entity = (GatekeeperEntity)this.createEntity(SkiesEntityTypes.GATEKEEPER, level, pos, this.rotation);
-            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
             entity.homePos = pos;
             level.addFreshEntity(entity);
          } else if (key.equals("shade_monitor")) {
             ShadeMonitorEntity entity = (ShadeMonitorEntity)this.createEntity(SkiesEntityTypes.SHADE_MONITOR, level, pos, this.rotation);
-            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
             level.addFreshEntity(entity);
          }
 
@@ -71,7 +71,7 @@ public class GatekeeperHouseStructure {
                   ((BlockState)Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.byName(data[1]))).rotate(level, pos, this.rotation),
                   2
                );
-               RandomizableContainer.setBlockEntityLootTable(level, rand, pos, SkiesLootProv.GATEKEEPER_LOOT[Integer.valueOf(data[2])]);
+               RandomizableContainer.setBlockEntityLootTable(level, rand, pos, StructureChestUtil.lootKey(SkiesLootProv.GATEKEEPER_LOOT[Integer.valueOf(data[2])]));
             }
          } else if (key.startsWith("chest")) {
             String[] data = key.split("-");

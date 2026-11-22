@@ -17,11 +17,11 @@ import java.util.function.Function;
 import net.minecraft.Util;
 
 public class BiomeFuncs {
-   private static final Map<Integer, Function<Double, Integer>> LARGE_SUB_BIOMES = (Map<Integer, Function<Double, Integer>>)Util.make(new HashMap(), map -> {
+   private static final Map<Integer, Function<Double, Integer>> LARGE_SUB_BIOMES = (Map<Integer, Function<Double, Integer>>)Util.make(new HashMap<Integer, Function<Double, Integer>>(), map -> {
       map.put(BiomeIds.DEEP_PEEKING_OCEAN, noiseVal -> !(noiseVal < -0.835) && !(noiseVal > 0.835) ? BiomeIds.DEEP_PEEKING_OCEAN : BiomeIds.BRUMBLE_FOREST);
       map.put(BiomeIds.CRYSTAL_DUNES, noiseVal -> noiseVal > 0.5 ? BiomeIds.CRYSTAL_DUNES_SPIKES : BiomeIds.CRYSTAL_DUNES);
    });
-   private static final Map<Integer, Function<Double, Integer>> SMALL_SUB_BIOMES = (Map<Integer, Function<Double, Integer>>)Util.make(new HashMap(), map -> {
+   private static final Map<Integer, Function<Double, Integer>> SMALL_SUB_BIOMES = (Map<Integer, Function<Double, Integer>>)Util.make(new HashMap<Integer, Function<Double, Integer>>(), map -> {
       map.put(BiomeIds.FROSTBITTEN_FOREST, noiseVal -> noiseVal > 0.5 ? BiomeIds.FROSTBITTEN_FOREST_CLEARING : BiomeIds.FROSTBITTEN_FOREST);
       map.put(BiomeIds.DEEP_PEEKING_OCEAN, noiseVal -> noiseVal > 0.55 ? BiomeIds.BRUMBLE_FOREST : BiomeIds.DEEP_PEEKING_OCEAN);
       map.put(BiomeIds.CRESCENT_ORCHARD, noiseVal -> noiseVal > 0.56 ? BiomeIds.CRESCENT_ORCHARD_LAKE : BiomeIds.CRESCENT_ORCHARD);

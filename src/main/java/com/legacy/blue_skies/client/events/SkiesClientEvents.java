@@ -1,5 +1,7 @@
 package com.legacy.blue_skies.client.events;
 
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.client.renderer.PanoramaRenderer;
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.BlueSkiesConfig;
@@ -233,7 +235,7 @@ public class SkiesClientEvents {
             player -> {
                if (player.hasUsedBlueLore()) {
                   event.addListener(
-                     (simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new)
+                     ((SkiesClientEvents.InventoryButtonFactorySound)(simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new))
                         .createWithSound(3, screen, screen.getClass() != BlueJournalScreen.class, inventoryTabCount++, button -> {
                            if (mc.player.containerMenu.getCarried().isEmpty()) {
                               SkiesPlayer.ifPresent(mc.player, skyPlayer -> skyPlayer.setOpenedBlueLore(true));
@@ -315,7 +317,7 @@ public class SkiesClientEvents {
                index,
                Component.translatable(
                      "gui.blue_skies.item.spear.thrown_damage",
-                     new Object[]{ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(ToolUtils.getProjectileDamage(8.0F, ((SpearItem)stack.getItem()).getStick()))}
+                     new Object[]{ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(ToolUtils.getProjectileDamage(8.0F, ((SpearItem)stack.getItem()).getStick()))}
                   )
                   .withStyle(ChatFormatting.DARK_GREEN)
             );
@@ -536,11 +538,12 @@ public class SkiesClientEvents {
 
       protected static void setNewPanorama() {
          SkiesClientEvents.Panoramas.PanoramaData panorama = PANORAMAS.get(rand.nextInt(panoramaCount));
-         TitleScreen.CUBE_MAP = new CubeMap(panorama.texture());
-         TitleScreen.PANORAMA_OVERLAY = panorama.overlay();
+         Screen.CUBE_MAP = new CubeMap(panorama.texture());
+         Screen.PANORAMA = new PanoramaRenderer(Screen.CUBE_MAP);
+         PanoramaRenderer.PANORAMA_OVERLAY = panorama.overlay();
 
          try {
-            Screen.BACKGROUND_LOCATION = panorama.menuBackground();
+            Screen.MENU_BACKGROUND = panorama.menuBackground();
          } catch (Exception e) {
             e.printStackTrace();
          }

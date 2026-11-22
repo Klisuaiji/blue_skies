@@ -1,4 +1,8 @@
 package com.legacy.blue_skies.items.util;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.data.BlueSkiesData;
@@ -11,6 +15,25 @@ import net.minecraft.world.item.Tier;
 
 public class ToolUtils {
    public static final String STICK_KEY = "Stick";
+
+   /**
+    * Builds the 1.21.1 item attribute component for a tool: total attack damage (base value plus tier bonus)
+    * and attack speed as main-hand modifiers.
+    */
+   public static ItemAttributeModifiers toolAttributes(Tier tier, double attackDamage, double attackSpeed) {
+      return ItemAttributeModifiers.builder()
+         .add(
+            Attributes.ATTACK_DAMAGE,
+            new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, attackDamage + (double)tier.getAttackDamageBonus(), AttributeModifier.Operation.ADD_VALUE),
+            EquipmentSlotGroup.MAINHAND
+         )
+         .add(
+            Attributes.ATTACK_SPEED,
+            new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, attackSpeed, AttributeModifier.Operation.ADD_VALUE),
+            EquipmentSlotGroup.MAINHAND
+         )
+         .build();
+   }
 
    public static float getAttackSpeed(float attackSpeed, ItemStack stack) {
       return attackSpeed * getStickType(stack).getAttackSpeedModifier();

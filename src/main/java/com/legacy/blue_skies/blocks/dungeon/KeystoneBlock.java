@@ -83,7 +83,7 @@ public abstract class KeystoneBlock extends BaseEntityBlock {
       if (worldIn.getBlockEntity(pos) instanceof KeystoneBlockEntity tile) {
          ItemStack heldItem = player.getItemInHand(handIn);
          if (player.isCreative() && heldItem.getItem() instanceof SpawnEggItem) {
-            EntityType<?> entityType = ((SpawnEggItem)heldItem.getItem()).getType(LegacyNbt.get(heldItem));
+            EntityType<?> entityType = ((SpawnEggItem)heldItem.getItem()).getType(heldItem);
             tile.setContainedMob(entityType);
             return InteractionResult.SUCCESS;
          } else if ((tile.isCorrectKey(heldItem) || tile.isCorrectArc(heldItem.getItem())) && SkiesPlayerEvents.inBossFight(player)) {

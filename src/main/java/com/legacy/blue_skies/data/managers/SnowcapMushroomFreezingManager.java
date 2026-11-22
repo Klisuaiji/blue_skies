@@ -70,7 +70,7 @@ public class SnowcapMushroomFreezingManager extends SkiesDataManager<Block, List
          while (properties.hasNext()) {
             Entry<Property<?>, Comparable<?>> entry = properties.next();
             if (frozenState.hasProperty(entry.getKey())) {
-               frozenState = (BlockState)frozenState.setValue((Property)entry.getKey(), entry.getValue());
+               frozenState = setProperty(frozenState, entry.getKey(), entry.getValue());
             }
          }
       }
@@ -88,5 +88,10 @@ public class SnowcapMushroomFreezingManager extends SkiesDataManager<Block, List
       }
 
       return state.equals(frozenState) ? null : frozenState;
+   }
+
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static BlockState setProperty(BlockState state, Property key, Comparable value) {
+      return (BlockState)state.setValue(key, value);
    }
 }

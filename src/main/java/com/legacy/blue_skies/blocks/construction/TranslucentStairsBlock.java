@@ -12,6 +12,10 @@ public class TranslucentStairsBlock extends StairBlock implements ITranslucentBl
    private final Supplier<Set<Block>> cullingBlocks;
 
    public TranslucentStairsBlock(Supplier<BlockState> state, Properties properties, Supplier<Set<Block>> cullingBlocks) {
+      this(state.get(), properties, cullingBlocks);
+   }
+
+   public TranslucentStairsBlock(BlockState state, Properties properties, Supplier<Set<Block>> cullingBlocks) {
       super(state, properties);
       this.cullingBlocks = cullingBlocks;
    }

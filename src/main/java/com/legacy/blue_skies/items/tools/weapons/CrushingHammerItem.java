@@ -119,8 +119,9 @@ public class CrushingHammerItem extends Item implements IFalsiteItem {
       return true;
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Holder<Enchantment> enchantment) {
-      return enchantment.is(Enchantments.SHARPNESS) || enchantment.is(Enchantments.SMITE) || enchantment.is(Enchantments.BANE_OF_ARTHROPODS) || enchantment.is(Enchantments.KNOCKBACK) || super.canApplyAtEnchantingTable(stack, enchantment);
+   @Override
+   public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.is(Enchantments.SHARPNESS) || enchantment.is(Enchantments.SMITE) || enchantment.is(Enchantments.BANE_OF_ARTHROPODS) || enchantment.is(Enchantments.KNOCKBACK) || super.supportsEnchantment(stack, enchantment);
    }
 
    public int getBarColor(ItemStack stack) {

@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.everdawn.gen.structures.poison_dungeon;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.google.common.collect.ImmutableList;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -41,6 +42,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -338,23 +340,23 @@ public class PoisonDungeonPieces {
                               );
                            }
 
-                           for (Rotation rot : Rotation.values()) {
-                              if (conns.containsAll(ImmutableList.of(rot.rotate(Direction.NORTH), rot.rotate(Direction.WEST)))) {
-                                 this.set(x, z, new PoisonDungeonPieces.Intersection.LShape(rot, false));
+                           for (Rotation lRot : Rotation.values()) {
+                              if (conns.containsAll(ImmutableList.of(lRot.rotate(Direction.NORTH), lRot.rotate(Direction.WEST)))) {
+                                 this.set(x, z, new PoisonDungeonPieces.Intersection.LShape(lRot, false));
                               }
                            }
                            break;
                         case 3:
-                           Rotation rot = Rotation.NONE;
+                           Rotation rotT = Rotation.NONE;
                            if (!conns.contains(Direction.WEST)) {
-                              rot = Rotation.CLOCKWISE_90;
+                              rotT = Rotation.CLOCKWISE_90;
                            } else if (!conns.contains(Direction.NORTH)) {
-                              rot = Rotation.CLOCKWISE_180;
+                              rotT = Rotation.CLOCKWISE_180;
                            } else if (!conns.contains(Direction.EAST)) {
-                              rot = Rotation.COUNTERCLOCKWISE_90;
+                              rotT = Rotation.COUNTERCLOCKWISE_90;
                            }
 
-                           this.set(x, z, new PoisonDungeonPieces.Intersection.TShape(rot, false));
+                           this.set(x, z, new PoisonDungeonPieces.Intersection.TShape(rotT, false));
                      }
                   } else if (this.get(x, z) instanceof PoisonDungeonPieces.Hallway) {
                      this.set(
@@ -647,7 +649,7 @@ public class PoisonDungeonPieces {
       public StructurePlaceSettings getPlaceSettings(StructureTemplateManager templateManager) {
          Vec3i sizePos = ((StructureTemplate)templateManager.get(this.makeTemplateLocation()).get()).getSize();
          BlockPos centerPos = new BlockPos(sizePos.getX() / 2, 0, sizePos.getZ() / 2);
-         StructurePlaceSettings settings = new StructurePlaceSettings().setKeepLiquids(false).setRotation(this.rotation).setRotationPivot(centerPos);
+         StructurePlaceSettings settings = new StructurePlaceSettings().setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setRotation(this.rotation).setRotationPivot(centerPos);
          settings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
          settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
          settings.addProcessor(new VinesProcessor());
@@ -708,7 +710,7 @@ public class PoisonDungeonPieces {
          if (key.contains("chest")) {
             BlockPos downPos = pos.below();
             if (sbb.isInside(downPos)) {
-               RandomizableContainer.setBlockEntityLootTable(level, rand, downPos, this.hasKey ? SkiesLootProv.POISON_CHEST_KEY : SkiesLootProv.POISON_CHEST);
+               RandomizableContainer.setBlockEntityLootTable(level, rand, downPos, StructureChestUtil.lootKey(this.hasKey ? SkiesLootProv.POISON_CHEST_KEY : SkiesLootProv.POISON_CHEST));
             }
 
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);

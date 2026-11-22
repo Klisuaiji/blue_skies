@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.everdawn.gen.structures.blinding_dungeon;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.google.common.collect.Lists;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -47,6 +48,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -134,7 +136,7 @@ public class EverdawnBlindingDungeonPieces {
          Vec3i sizePos = ((StructureTemplate)structureManager.get(name).get()).getSize();
          BlockPos centerPos = new BlockPos(sizePos.getX() / 2, 0, sizePos.getZ() / 2);
          StructurePlaceSettings placementSettings = new StructurePlaceSettings()
-            .setKeepLiquids(false)
+            .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING)
             .setRotation(rotation)
             .setMirror(Mirror.NONE)
             .setRotationPivot(centerPos);
@@ -203,11 +205,11 @@ public class EverdawnBlindingDungeonPieces {
             Cat entity = (Cat)EntityType.CAT.create(level.getLevel());
             entity.setPos(pos.getX() + 0.5, pos.getY() - 1, pos.getZ() + 0.5);
             entity.setPersistenceRequired();
-            entity.setTame(true);
+            entity.setTame(true, true);
             entity.setCollarColor(DyeColor.values()[rand.nextInt(DyeColor.values().length)]);
             entity.setOwnerUUID(UUID.fromString("f2914dae-441a-4254-aa5c-2ec4d917b7a6"));
             entity.setInSittingPose(true);
-            entity.setVariant((CatVariant)((Reference)BuiltInRegistries.CAT_VARIANT.getRandom(rand).get()).value());
+            entity.setVariant(BuiltInRegistries.CAT_VARIANT.getRandom(rand).get());
             level.addFreshEntity(entity);
          } else if ("armor_stand".equals(key)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
@@ -220,7 +222,7 @@ public class EverdawnBlindingDungeonPieces {
             String[] data = key.split("-");
             if (data.length > 1) {
                ResourceLocation loot = SkiesLootProv.BLINDING_LOOT.getOrDefault(data[1], SkiesLootProv.BLINDING_LIBRARY_KEY);
-               RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), loot);
+               RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), StructureChestUtil.lootKey(loot));
             }
          }
       }

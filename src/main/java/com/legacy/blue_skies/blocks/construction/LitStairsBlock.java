@@ -9,16 +9,23 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class LitStairsBlock extends StairBlock {
    public static final MapCodec<LitStairsBlock> CODEC = RecordCodecBuilder.mapCodec(
-      instance -> instance.group(BlockState.CODEC.fieldOf("base_state").forGetter(rec$ -> rec$.getModelState()), propertiesCodec())
+      instance -> instance.group(BlockState.CODEC.fieldOf("base_state").forGetter(LitStairsBlock::getBaseState), propertiesCodec())
          .apply(instance, LitStairsBlock::new)
    );
 
+   private final BlockState baseState;
+
    public LitStairsBlock(Supplier<BlockState> state, Properties properties) {
-      super(state, properties);
+      this(state.get(), properties);
    }
 
-   private LitStairsBlock(BlockState state, Properties properties) {
-      this(() -> state, properties);
+   public LitStairsBlock(BlockState state, Properties properties) {
+      super(state, properties);
+      this.baseState = state;
+   }
+
+   public BlockState getBaseState() {
+      return this.baseState;
    }
 
    public MapCodec<? extends LitStairsBlock> codec() {

@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.general_features.structures.villages;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.data.providers.SkiesLootProv;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
@@ -95,7 +96,7 @@ public class SkiesVillageStructure {
          } else if (key.startsWith("chest")) {
             this.setAir(level, pos);
             String[] data = key.split("-");
-            ResourceLocation lootTable = BuiltInLootTables.VILLAGE_PLAINS_HOUSE;
+            ResourceLocation lootTable = BuiltInLootTables.VILLAGE_PLAINS_HOUSE.location();
             if (data.length > 2) {
                SkiesVillageProfessions profession = SkiesVillageProfessions.from(data[2]);
                if (profession != null) {
@@ -112,7 +113,7 @@ public class SkiesVillageStructure {
                }
             }
 
-            RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), lootTable);
+            RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), StructureChestUtil.lootKey(lootTable));
          }
       }
 
@@ -126,7 +127,7 @@ public class SkiesVillageStructure {
          }
 
          if (entity instanceof Mob) {
-            ((Mob)entity).finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
+            ((Mob)entity).finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
          }
 
          level.addFreshEntity(entity);

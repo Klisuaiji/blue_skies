@@ -5,6 +5,7 @@ import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.registries.SkiesJigsawTypes;
 import com.legacy.blue_skies.registries.SkiesStructures;
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.legacy.structure_gel.api.structure.jigsaw.ExtendedJigsawStructurePiece;
 import com.legacy.structure_gel.api.structure.jigsaw.IPieceFactory;
 import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapability;
@@ -63,7 +64,7 @@ public class FrozenBunkerStructure {
                bounds,
                rand,
                pos,
-               isRare ? SkiesLootProv.BUNKER_RARE : SkiesLootProv.BUNKER,
+               StructureChestUtil.lootKey(isRare ? SkiesLootProv.BUNKER_RARE : SkiesLootProv.BUNKER),
                ((BlockState)(isRare ? SkiesBlocks.starlit_chest : SkiesBlocks.bluebright_chest)
                      .defaultBlockState()
                      .setValue(ChestBlock.FACING, Direction.byName(facing)))

@@ -1,4 +1,9 @@
 package com.legacy.blue_skies.items;
+import javax.annotation.Nullable;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -20,5 +25,15 @@ public class SkyPlantableBlockItem extends ItemNameBlockItem implements SpecialP
 
    public PlantType getPlantType(BlockGetter world, BlockPos pos) {
       return PlantType.CROP;
+   }
+
+   @Override
+   public boolean canPlacePlantAtPosition(ItemStack stack, LevelReader level, BlockPos pos, @Nullable Direction direction) {
+      return this.getBlock().defaultBlockState().canSurvive(level, pos);
+   }
+
+   @Override
+   public void spawnPlantAtPosition(ItemStack stack, LevelAccessor level, BlockPos pos, @Nullable Direction direction) {
+      level.setBlock(pos, this.getBlock().defaultBlockState(), 3);
    }
 }

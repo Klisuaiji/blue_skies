@@ -30,7 +30,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class InfusedArcSwordItem extends SkySwordItem {
    protected AttributeModifier INFUSED_DAMAGE = LegacyAttrs.modifier(
-      LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Infused damage modifier", this.getDamage() * 0.7F, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE
+      LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Infused damage modifier", this.attackDamage * 0.7F, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE
    );
    private byte maxInfusedHits = 30;
 
@@ -93,7 +93,7 @@ public class InfusedArcSwordItem extends SkySwordItem {
          if (getInfusedCooldown(stack) > 0) {
             multimap.put(Attributes.ATTACK_DAMAGE.value(), this.INFUSED_DAMAGE);
          } else {
-            multimap.put(Attributes.ATTACK_DAMAGE.value(), LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", this.getDamage(), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            multimap.put(Attributes.ATTACK_DAMAGE.value(), LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", this.attackDamage, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
          }
 
          multimap.put(

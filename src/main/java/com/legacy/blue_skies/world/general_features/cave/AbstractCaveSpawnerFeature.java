@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.general_features.cave;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.google.common.collect.Lists;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.structure_gel.api.structure.GelTemplate;
@@ -129,7 +130,7 @@ public abstract class AbstractCaveSpawnerFeature extends AbstractCaveFeature<Non
          if (function.equals("spawner")) {
             this.placeSpawner(pos, world, rand, bounds);
          } else if (function.equals("chest")) {
-            RandomizableContainer.setBlockEntityLootTable(world, rand, pos.below(), this.getLoot());
+            RandomizableContainer.setBlockEntityLootTable(world, rand, pos.below(), StructureChestUtil.lootKey(this.getLoot()));
          }
       }
 

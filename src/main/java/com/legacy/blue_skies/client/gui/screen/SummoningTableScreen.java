@@ -70,7 +70,7 @@ public class SummoningTableScreen extends AbstractContainerScreen<SummoningTable
    }
 
    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      partialTicks = this.minecraft.getFrameTime();
+      partialTicks = this.minecraft.getTimer().getGameTimeDeltaPartialTick(false);
       this.renderBackground(graphics, mouseX, mouseY, partialTicks);
       super.render(graphics, mouseX, mouseY, partialTicks);
       this.renderTooltip(graphics, mouseX, mouseY);

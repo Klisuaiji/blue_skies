@@ -1,4 +1,5 @@
 package com.legacy.blue_skies.blocks.util;
+import net.minecraft.server.level.ServerPlayer;
 
 import com.legacy.blue_skies.items.buckets.VentiumBucketItem;
 import com.legacy.blue_skies.registries.SkiesItems;
@@ -77,7 +78,7 @@ public class DispenserBehaviors {
                   return new ItemStack(fullBucket);
                }
 
-               if (blockSource.blockEntity().addItem(new ItemStack(fullBucket)) < 0) {
+               if (blockSource.blockEntity().insertItem(new ItemStack(fullBucket)) < 0) {
                   this.defaultDispenseItemBehavior.dispense(blockSource, new ItemStack(fullBucket));
                }
 
@@ -98,10 +99,8 @@ public class DispenserBehaviors {
 
                   for (Entity entity : world.getEntities((Entity)null, new AABB(oos), e -> !e.isSpectator() && e instanceof IShearable)) {
                      IShearable target = (IShearable)entity;
-                     if (target.isShearable(stack, world, oos)) {
-                        List<ItemStack> drops = target.onSheared(
-                           null, stack, entity.level(), oos, EnchantmentHelper.getTagEnchantmentLevel(Enchantments.FORTUNE, stack)
-                        );
+                     if (target.isShearable((Player)null, stack, world, oos)) {
+                        List<ItemStack> drops = target.onSheared(null, stack, entity.level(), oos);
                         Random rand = new Random();
                         drops.forEach(
                            d -> {
@@ -116,7 +115,8 @@ public class DispenserBehaviors {
                               }
                            }
                         );
-                        if (stack.hurt(1, world.random, null)) {
+                        stack.hurtAndBreak(1, (ServerLevel)world, (ServerPlayer)null, i -> {});
+                        if (stack.isEmpty()) {
                            stack.setCount(0);
                         }
 

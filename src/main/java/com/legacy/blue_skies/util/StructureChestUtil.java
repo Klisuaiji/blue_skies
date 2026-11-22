@@ -70,6 +70,10 @@ public class StructureChestUtil {
       );
    }
 
+   public static ResourceKey<LootTable> lootKey(ResourceLocation loot) {
+      return ResourceKey.create(Registries.LOOT_TABLE, loot);
+   }
+
    public static ChestType getChestType(String name) {
       return CHEST_TYPE_BY_ID.getOrDefault(name, ChestType.SINGLE);
    }

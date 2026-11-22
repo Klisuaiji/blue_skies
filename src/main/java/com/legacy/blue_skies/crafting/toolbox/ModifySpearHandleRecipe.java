@@ -1,4 +1,7 @@
 package com.legacy.blue_skies.crafting.toolbox;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
 
 import com.legacy.blue_skies.compat.*;
 import com.google.common.collect.BiMap;
@@ -11,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 public class ModifySpearHandleRecipe extends ToolboxRecipe {
-   private static BiMap<Item, Item> spearStickRegistry = (BiMap<Item, Item>)Util.make(HashBiMap.create(), map -> {
+   private static BiMap<Item, Item> spearStickRegistry = Util.make(HashBiMap.<Item, Item>create(), map -> {
       map.put(SkiesItems.bluebright_spear, SkiesItems.bluebright_stick);
       map.put(SkiesItems.starlit_spear, SkiesItems.starlit_stick);
       map.put(SkiesItems.frostbright_spear, SkiesItems.frostbright_stick);
@@ -29,7 +32,10 @@ public class ModifySpearHandleRecipe extends ToolboxRecipe {
    @Override
    public ItemStack getResult(ItemStack inputItem, ItemStack modifierItem) {
       ItemStack output = new ItemStack((ItemLike)spearStickRegistry.inverse().get(modifierItem.getItem()));
-      output.setTag(LegacyNbt.get(inputItem));
+      CompoundTag outputTag = LegacyNbt.get(inputItem);
+      if (outputTag != null && !outputTag.isEmpty()) {
+         output.set(DataComponents.CUSTOM_DATA, CustomData.of(outputTag));
+      }
       if (output.getDamageValue() >= output.getMaxDamage() - 1) {
          output.setDamageValue(output.getMaxDamage() - 1);
       }

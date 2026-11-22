@@ -1,8 +1,10 @@
 package com.legacy.blue_skies.blocks.natural;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.common.SpecialPlantable;
+import net.minecraft.core.Direction;
 
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
@@ -17,8 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.FarmlandWaterManager;
-import net.neoforged.neoforge.common.SpecialPlantable;
-import com.legacy.blue_skies.compat.PlantType;
 
 public class SkyFarmlandBlock extends FarmBlock {
    private final Supplier<Block> dirt;
@@ -32,11 +32,6 @@ public class SkyFarmlandBlock extends FarmBlock {
       return !this.defaultBlockState().canSurvive(context.getLevel(), context.getClickedPos())
          ? this.dirt.get().defaultBlockState()
          : super.getStateForPlacement(context);
-   }
-
-   public boolean canSustainPlant(BlockState state, BlockGetter world, BlockPos pos, Direction facing, SpecialPlantable plantable) {
-      PlantType plantType = plantable.getPlantType(world, pos.relative(facing));
-      return plantType == PlantType.CROP ? true : super.canSustainPlant(state, world, pos, facing, plantable);
    }
 
    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
@@ -76,9 +71,14 @@ public class SkyFarmlandBlock extends FarmBlock {
       return FarmlandWaterManager.hasBlockWaterTicket(world, pos);
    }
 
+   @Override
+   public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
+      return plant.getBlock() instanceof SpecialPlantable ? TriState.TRUE : super.canSustainPlant(state, level, soilPosition, facing, plant);
+   }
+
    private boolean hasCrops(BlockGetter world, BlockPos pos) {
       BlockState state = world.getBlockState(pos.above());
-      return state.getBlock() instanceof SpecialPlantable && this.canSustainPlant(state, world, pos, Direction.UP, (SpecialPlantable)state.getBlock());
+      return state.getBlock() instanceof SpecialPlantable && this.canSustainPlant(this.defaultBlockState(), world, pos, Direction.UP, state).isTrue();
    }
 
    public static void turnToDirt(BlockState state, Level world, BlockPos pos, SkyFarmlandBlock instance) {

@@ -1,4 +1,6 @@
 package com.legacy.blue_skies.items;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.BlueSkies;
@@ -78,7 +80,7 @@ public class LootBagItem extends Item implements IRarityItem, ISpecialTabItem {
          return List.of();
       }
 
-      LootTable lootTable = level.getServer().getLootData().getLootTable(lootTableLocation);
+      LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, lootTableLocation));
       LootParams ctx = new Builder((ServerLevel)level).withLuck(player.getLuck()).create(LootContextParamSets.EMPTY);
       return lootTable.getRandomItems(ctx);
    }

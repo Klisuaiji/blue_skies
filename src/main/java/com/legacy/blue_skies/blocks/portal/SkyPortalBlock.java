@@ -1,4 +1,5 @@
 package com.legacy.blue_skies.blocks.portal;
+import java.util.Random;
 
 import com.google.common.collect.ImmutableList;
 import com.legacy.blue_skies.BlueSkies;

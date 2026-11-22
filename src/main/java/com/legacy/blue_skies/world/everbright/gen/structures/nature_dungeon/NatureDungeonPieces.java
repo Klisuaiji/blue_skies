@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.everbright.gen.structures.nature_dungeon;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.google.common.collect.ImmutableList;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -56,6 +57,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -580,26 +582,26 @@ public class NatureDungeonPieces {
                               room.rotation = this.rand.nextBoolean() ? Rotation.CLOCKWISE_90 : Rotation.COUNTERCLOCKWISE_90;
                            }
 
-                           for (Rotation rot : Rotation.values()) {
-                              if (conns.containsAll(ImmutableList.of(rot.rotate(Direction.NORTH), rot.rotate(Direction.WEST)))) {
+                           for (Rotation caseRot : Rotation.values()) {
+                              if (conns.containsAll(ImmutableList.of(caseRot.rotate(Direction.NORTH), caseRot.rotate(Direction.WEST)))) {
                                  room.setPieces(
                                     isEntry
                                        ? this.entryOptions.get(NatureDungeonPieces.Room.ConnectionType.L)
                                        : this.roomOptions.get(NatureDungeonPieces.Room.ConnectionType.L)
                                  );
-                                 room.rotation = rot;
+                                 room.rotation = caseRot;
                                  break;
                               }
                            }
                            break;
                         case 3:
-                           Rotation rot = Rotation.NONE;
+                           Rotation rotT = Rotation.NONE;
                            if (!conns.contains(Direction.WEST)) {
-                              rot = Rotation.CLOCKWISE_90;
+                              rotT = Rotation.CLOCKWISE_90;
                            } else if (!conns.contains(Direction.NORTH)) {
-                              rot = Rotation.CLOCKWISE_180;
+                              rotT = Rotation.CLOCKWISE_180;
                            } else if (!conns.contains(Direction.EAST)) {
-                              rot = Rotation.COUNTERCLOCKWISE_90;
+                              rotT = Rotation.COUNTERCLOCKWISE_90;
                            }
 
                            room.setPieces(
@@ -607,7 +609,7 @@ public class NatureDungeonPieces {
                                  ? this.entryOptions.get(NatureDungeonPieces.Room.ConnectionType.T)
                                  : this.roomOptions.get(NatureDungeonPieces.Room.ConnectionType.T)
                            );
-                           room.rotation = rot;
+                           room.rotation = rotT;
                            break;
                         default:
                            room.setPieces(
@@ -1185,7 +1187,7 @@ public class NatureDungeonPieces {
       public StructurePlaceSettings getPlaceSettings(StructureTemplateManager structureManager) {
          Vec3i sizePos = ((StructureTemplate)structureManager.get(this.makeTemplateLocation()).get()).getSize();
          BlockPos centerPos = new BlockPos(sizePos.getX() / 2, 0, sizePos.getZ() / 2);
-         StructurePlaceSettings settings = new StructurePlaceSettings().setKeepLiquids(false).setRotation(this.rotation);
+         StructurePlaceSettings settings = new StructurePlaceSettings().setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setRotation(this.rotation);
          if (this.genDepth == 0) {
             settings.setRotationPivot(centerPos);
          }
@@ -1295,10 +1297,10 @@ public class NatureDungeonPieces {
          if (key.startsWith("chest")) {
             if (this.hasChests) {
                if (key.endsWith("extra")) {
-                  RandomizableContainer.setBlockEntityLootTable(worldIn, rand, pos.below(), SkiesLootProv.NATURE_CHEST);
+                  RandomizableContainer.setBlockEntityLootTable(worldIn, rand, pos.below(), StructureChestUtil.lootKey(SkiesLootProv.NATURE_CHEST));
                } else {
                   RandomizableContainer.setBlockEntityLootTable(
-                     worldIn, rand, pos.below(), this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST
+                     worldIn, rand, pos.below(), StructureChestUtil.lootKey(this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST)
                   );
                }
             } else {

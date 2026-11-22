@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.world.everbright.gen.structures.blinding_dungeon;
 
+import com.legacy.blue_skies.util.StructureChestUtil;
 import com.google.common.collect.Lists;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -225,7 +226,7 @@ public class EverbrightBlindingDungeonPieces {
             String[] data = key.split("-");
             if (data.length > 1) {
                ResourceLocation loot = SkiesLootProv.BLINDING_LOOT.getOrDefault(data[1], SkiesLootProv.BLINDING_LIBRARY_KEY);
-               RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), loot);
+               RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), StructureChestUtil.lootKey(loot));
             }
          }
       }

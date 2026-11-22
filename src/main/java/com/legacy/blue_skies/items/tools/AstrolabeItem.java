@@ -151,7 +151,7 @@ public class AstrolabeItem extends Item {
    @Nullable
    public static BlockPos getTeleportPos(ItemStack stack) {
       CompoundTag compoundnbt = LegacyNbt.get(stack);
-      return compoundnbt == null ? null : NbtUtils.readBlockPos(compoundnbt.getCompound("TeleportPosition"));
+      return compoundnbt == null ? null : (BlockPos)NbtUtils.readBlockPos(compoundnbt, "TeleportPosition").orElse(null);
    }
 
    public static void setTeleportPos(ItemStack stack, BlockPos pos) {

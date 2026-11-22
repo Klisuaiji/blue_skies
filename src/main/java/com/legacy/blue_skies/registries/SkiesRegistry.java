@@ -63,7 +63,7 @@ public class SkiesRegistry {
          event.register(Registries.CHUNK_GENERATOR, BlueSkies.locate("everbright"), () -> EverbrightChunkGenerator.EVERBRIGHT_CODEC);
          event.register(Registries.CHUNK_GENERATOR, BlueSkies.locate("everdawn"), () -> EverdawnChunkGenerator.EVERDAWN_CODEC);
       } else if (event.getRegistryKey().equals(Registries.MATERIAL_CONDITION)) {
-         event.register(Registries.MATERIAL_CONDITION, BlueSkies.locate("skies_chunk_generator"), () -> SkiesSurfaceRules.RandomConditionSource.CODEC.codec());
+         // No custom surface condition sources in 1.21.1 (SurfaceRules.Condition is package-private).
       } else if (event.getRegistryKey().equals(Registries.MATERIAL_RULE)) {
          event.register(Registries.MATERIAL_RULE, BlueSkies.locate("crystal_roughness"), () -> SkiesSurfaceRules.CrystalRoughness.CODEC.codec());
          event.register(Registries.MATERIAL_RULE, BlueSkies.locate("reservoir_muddiness"), () -> SkiesSurfaceRules.ReservoirMuddiness.CODEC.codec());

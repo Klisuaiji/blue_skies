@@ -12,7 +12,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-import net.neoforged.neoforge.common.Tags.Blocks;
+import net.minecraft.world.level.block.Blocks;
 
 public class SkyDripstoneFeature extends AbstractCaveFeature<SkyDripstoneFeature.Config> {
    public SkyDripstoneFeature(Codec<SkyDripstoneFeature.Config> codec) {

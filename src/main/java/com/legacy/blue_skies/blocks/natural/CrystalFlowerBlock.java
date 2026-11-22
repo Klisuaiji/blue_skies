@@ -45,7 +45,7 @@ public class CrystalFlowerBlock extends FlowerBlock implements BonemealableBlock
             .registryOrThrow(Registries.CONFIGURED_FEATURE)
             .getHolder(SkiesConfiguredFeatures.GROWN_CRYSTALIZED_TREE);
          if (treeFeature.isPresent()) {
-            BlockGrowFeatureEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)treeFeature.get());
+            BlockGrowFeatureEvent event = EventHooks.fireBlockGrowFeature(level, rand, pos, treeFeature.get());
             if (event.isCanceled()) {
                return;
             }

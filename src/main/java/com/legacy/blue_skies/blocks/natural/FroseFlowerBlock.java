@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.common.Tags.Blocks;
+import net.minecraft.world.level.block.Blocks;
 
 public class FroseFlowerBlock extends FlowerBlock {
    public FroseFlowerBlock(Holder<MobEffect> effect, float effectDuration, Properties properties) {

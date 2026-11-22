@@ -1,5 +1,7 @@
 package com.legacy.blue_skies.blocks.construction;
 
+import net.minecraft.world.ItemInteractionResult;
+
 import com.google.common.base.Supplier;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.mojang.serialization.MapCodec;
@@ -50,17 +52,16 @@ public class SkyBrewberryBushPotBlock extends SkyFlowerPotBlock implements Bonem
       }
    }
 
-   public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-      if (player.getItemInHand(hand).getItem() == Items.BONE_MEAL) {
-         return InteractionResult.PASS;
+   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+      if (stack.is(Items.BONE_MEAL)) {
+         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
       } else if ((Boolean)state.getValue(MATURE)) {
          level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(SkiesItems.brewberry)));
          level.playSound((Player)null, pos, SoundEvents.GRASS_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
          level.setBlockAndUpdate(pos, (BlockState)state.setValue(MATURE, false));
-         return InteractionResult.SUCCESS;
+         return ItemInteractionResult.SUCCESS;
       } else {
-         super.use(state, level, pos, player, hand, hit);
-         return InteractionResult.PASS;
+         return super.useItemOn(stack, state, level, pos, player, hand, hit);
       }
    }
 

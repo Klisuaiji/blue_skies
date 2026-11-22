@@ -110,7 +110,7 @@ public class SnowcapMushroomBlock extends DoublePlantBlock implements Bonemealab
             .registryOrThrow(Registries.CONFIGURED_FEATURE)
             .getHolder(SkiesConfiguredFeatures.GIANT_SNOWCAP_MUSHROOM);
          if (mushroomFeature.isPresent()) {
-            BlockGrowFeatureEvent event = EventHooks.blockGrowFeature(level, rand, pos, (Holder)mushroomFeature.get());
+            BlockGrowFeatureEvent event = EventHooks.fireBlockGrowFeature(level, rand, pos, mushroomFeature.get());
             if (event.isCanceled()) {
                return;
             }

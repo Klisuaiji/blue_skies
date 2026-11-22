@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.EventHooks;
 
 public class VentiumBucketItem extends BucketItem {
    public VentiumBucketItem(Supplier<? extends Fluid> supplier, Properties builder) {
-      super(supplier, builder);
+      super(supplier.get(), builder);
    }
 
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -40,11 +40,6 @@ public class VentiumBucketItem extends BucketItem {
          player,
          this.content == Fluids.EMPTY ? net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY : net.minecraft.world.level.ClipContext.Fluid.NONE
       );
-      InteractionResultHolder<ItemStack> ret = EventHooks.onBucketUse(player, level, handStack, hitResult);
-      if (ret != null) {
-         return ret;
-      }
-
       if (hitResult.getType() == Type.MISS) {
          return InteractionResultHolder.pass(handStack);
       }

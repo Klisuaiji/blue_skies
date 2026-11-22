@@ -29,10 +29,12 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class SkyShovelItem extends ShovelItem implements IFalsiteItem, ICustomHandleItem {
    private final float attackSpeed;
+   private final float attackDamage;
 
    public SkyShovelItem(Tier tier, float attackDamageIn, float attackSpeedIn, Properties builder) {
-      super(tier, attackDamageIn, attackSpeedIn, builder);
+      super(tier, builder.attributes(ToolUtils.toolAttributes(tier, (double)attackDamageIn, (double)attackSpeedIn)));
       this.attackSpeed = attackSpeedIn;
+      this.attackDamage = attackDamageIn;
    }
 
    @OnlyIn(Dist.CLIENT)
@@ -57,7 +59,7 @@ public class SkyShovelItem extends ShovelItem implements IFalsiteItem, ICustomHa
    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot equipmentSlot, ItemStack stack) {
       Multimap<Attribute, AttributeModifier> multimap = HashMultimap.create();
       if (equipmentSlot == EquipmentSlot.MAINHAND) {
-         multimap.put(Attributes.ATTACK_DAMAGE.value(), LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", this.getAttackDamage(), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+         multimap.put(Attributes.ATTACK_DAMAGE.value(), LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", this.attackDamage, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
          multimap.put(
             Attributes.ATTACK_SPEED.value(),
             LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_SPEED_UUID, "Weapon modifier", ToolUtils.getAttackSpeed(this.attackSpeed, stack), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)

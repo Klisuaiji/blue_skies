@@ -31,7 +31,7 @@ public class SkyHoeItem extends HoeItem implements IFalsiteItem, ICustomHandleIt
    private final float attackSpeed;
 
    public SkyHoeItem(Tier tier, float attackSpeedIn, Properties builder) {
-      super(tier, 0, attackSpeedIn, builder);
+      super(tier, builder.attributes(ToolUtils.toolAttributes(tier, 0.0, (double)attackSpeedIn)));
       this.attackSpeed = attackSpeedIn;
    }
 

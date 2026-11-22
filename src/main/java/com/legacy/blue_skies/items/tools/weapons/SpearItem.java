@@ -1,4 +1,5 @@
 package com.legacy.blue_skies.items.tools.weapons;
+import net.minecraft.core.registries.Registries;
 
 import com.legacy.blue_skies.compat.*;
 import com.google.common.collect.HashMultimap;
@@ -85,7 +86,7 @@ public class SpearItem extends Item implements IFalsiteItem {
             if (!world.isClientSide) {
                stack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
                SpearEntity spearEntity = new SpearEntity(world, player, stack);
-               int piercingLevel = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.PIERCING, stack);
+               int piercingLevel = EnchantmentHelper.getItemEnchantmentLevel(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PIERCING), stack);
                if (piercingLevel > 0) {
                   spearEntity.setPierceLevel((byte)piercingLevel);
                }
@@ -145,9 +146,9 @@ public class SpearItem extends Item implements IFalsiteItem {
       Multimap<Attribute, AttributeModifier> attributeMap = HashMultimap.create();
       if (equipmentSlot == EquipmentSlot.MAINHAND) {
          Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-         builder.put(Attributes.ATTACK_DAMAGE, LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Tool modifier", 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+         builder.put(Attributes.ATTACK_DAMAGE.value(), LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_DAMAGE_UUID, "Tool modifier", 3.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
          builder.put(
-            Attributes.ATTACK_SPEED,
+            Attributes.ATTACK_SPEED.value(),
             LegacyAttrs.modifier(LegacyAttrs.BASE_ATTACK_SPEED_UUID, "Tool modifier", ToolUtils.getAttackSpeed(-2.9F, this.getStick()), net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)
          );
          attributeMap = builder.build();
@@ -167,8 +168,9 @@ public class SpearItem extends Item implements IFalsiteItem {
       }
    }
 
-   public boolean canApplyAtEnchantingTable(ItemStack stack, Holder<Enchantment> enchantment) {
-      return enchantment.is(Enchantments.LOYALTY) || enchantment.is(Enchantments.PIERCING) || super.canApplyAtEnchantingTable(stack, enchantment);
+   @Override
+   public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+      return enchantment.is(Enchantments.LOYALTY) || enchantment.is(Enchantments.PIERCING) || super.supportsEnchantment(stack, enchantment);
    }
 
    public int getBarColor(ItemStack stack) {

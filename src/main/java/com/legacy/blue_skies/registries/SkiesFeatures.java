@@ -224,7 +224,7 @@ public class SkiesFeatures {
          Blocks.ICE
       );
       public static final Set<Block> CARVABLE_SEA_BLOCKS = Streams.concat(
-            new Stream[]{CARVABLE_BLOCKS.stream(), ImmutableSet.of(Blocks.WATER, Blocks.LAVA, Blocks.OBSIDIAN, Blocks.AIR, Blocks.CAVE_AIR).stream()}
+            CARVABLE_BLOCKS.stream(), ImmutableSet.of(Blocks.WATER, Blocks.LAVA, Blocks.OBSIDIAN, Blocks.AIR, Blocks.CAVE_AIR).stream()
          )
          .collect(ImmutableSet.toImmutableSet());
       public static final WorldCarver<CarverConfiguration> SKY_NOISE_CARVER = new SkyNoiseCarver(CarverConfiguration.CODEC.codec(), 90);
@@ -382,8 +382,8 @@ public class SkiesFeatures {
          );
       }
 
-      public static <FC extends FeatureConfiguration, F extends Feature<FC>> RandomPatchConfiguration simplePatch(
-         String name, BlockState state, int tries, Function<Pair<F, FC>, Holder<PlacedFeature>> cons
+      public static RandomPatchConfiguration simplePatch(
+         String name, BlockState state, int tries, Function<Pair<Feature<SimpleBlockConfiguration>, SimpleBlockConfiguration>, Holder<PlacedFeature>> cons
       ) {
          return randomPatchConfig(name, tries, cons.apply(Pair.of(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(state)))));
       }
@@ -392,8 +392,8 @@ public class SkiesFeatures {
          return weightedPatch(name, builder, tries, p -> PlacementUtils.onlyWhenEmpty((Feature)p.getLeft(), (FeatureConfiguration)p.getRight()));
       }
 
-      public static <FC extends FeatureConfiguration, F extends Feature<FC>> RandomPatchConfiguration weightedPatch(
-         String name, Builder<BlockState> builder, int tries, Function<Pair<F, FC>, Holder<PlacedFeature>> cons
+      public static RandomPatchConfiguration weightedPatch(
+         String name, Builder<BlockState> builder, int tries, Function<Pair<Feature<SimpleBlockConfiguration>, SimpleBlockConfiguration>, Holder<PlacedFeature>> cons
       ) {
          return randomPatchConfig(name, tries, cons.apply(Pair.of(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(builder)))));
       }

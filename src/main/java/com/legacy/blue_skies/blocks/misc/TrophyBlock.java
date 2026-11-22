@@ -1,5 +1,7 @@
 package com.legacy.blue_skies.blocks.misc;
 
+import net.minecraft.core.component.DataComponents;
+
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.block_entity.TrophyBlockEntity;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
@@ -105,7 +107,7 @@ public class TrophyBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
    public void setPlacedBy(Level world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
       BlockEntity tile = world.getBlockEntity(pos);
       if (tile instanceof TrophyBlockEntity) {
-         ((TrophyBlockEntity)tile).setLabel(stack.hasCustomHoverName() ? stack.getHoverName() : this.boss.get().getDescription());
+         ((TrophyBlockEntity)tile).setLabel(stack.has(DataComponents.CUSTOM_NAME) ? stack.getHoverName() : this.boss.get().getDescription());
       }
    }
 

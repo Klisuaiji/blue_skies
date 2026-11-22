@@ -96,8 +96,7 @@ public class SummoningTomeItem extends Item {
                         new BlockPos(spawnPos.getX(), worldIn.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, spawnPos.getX(), spawnPos.getZ()), spawnPos.getZ())
                      ),
                      MobSpawnType.MOB_SUMMONED,
-                     (SpawnGroupData)null,
-                     (CompoundTag)null
+                     (SpawnGroupData)null
                   );
                   golem.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0);
                   golem.setHealth(golem.getMaxHealth());

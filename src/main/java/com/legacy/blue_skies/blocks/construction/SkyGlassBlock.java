@@ -1,5 +1,7 @@
 package com.legacy.blue_skies.blocks.construction;
 
+import net.minecraft.util.Mth;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelReader;
@@ -27,8 +29,8 @@ public class SkyGlassBlock extends TransparentBlock {
       return true;
    }
 
-   public float[] getBeaconColorMultiplier(BlockState state, LevelReader world, BlockPos pos, BlockPos beaconPos) {
-      return this.rgb;
+   public Integer getBeaconColorMultiplier(BlockState state, LevelReader world, BlockPos pos, BlockPos beaconPos) {
+      return Integer.valueOf(Mth.color(this.rgb[0], this.rgb[1], this.rgb[2]));
    }
 
    @OnlyIn(Dist.CLIENT)
