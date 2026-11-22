@@ -709,9 +709,9 @@ public class SkiesBlocks {
       snowbloom = register("snowbloom", new FlowerBlock(MobEffects.MOVEMENT_SLOWDOWN, 6.0F, flowerProp));
       blush_blossom = register("blush_blossom", new FlowerBlock(MobEffects.REGENERATION, 6.0F, flowerProp));
       polar_posy = register("polar_posy", new FlowerBlock(MobEffects.LUCK, 6.0F, flowerProp));
-      chillweed = register("chillweed", new LargeFlowerBlock(MobEffects.SLOW_FALLING, 6.0F, replacableFlowerProp));
-      brittlebush = register("brittlebush", new LargeFlowerBlock(MobEffects.WEAKNESS, 6.0F, replacableFlowerProp));
-      briskbloom = register("briskbloom", new LargeFlowerBlock(MobEffects.HUNGER, 6.0F, Properties.ofFullCopy(Blocks.POPPY).offsetType(OffsetType.XZ)));
+      chillweed = register("chillweed", new LargeFlowerBlock(MobEffects.SLOW_FALLING, 6, replacableFlowerProp));
+      brittlebush = register("brittlebush", new LargeFlowerBlock(MobEffects.WEAKNESS, 6, replacableFlowerProp));
+      briskbloom = register("briskbloom", new LargeFlowerBlock(MobEffects.HUNGER, 6, Properties.ofFullCopy(Blocks.POPPY).offsetType(OffsetType.XZ)));
       frose = register("frose", new FroseFlowerBlock(MobEffects.BLINDNESS, 6.0F, flowerProp));
       midday_bayhop = register("midday_bayhop", new MiddayBayhopBlock(MobEffects.CONDUIT_POWER, 6, flowerProp));
       sea_moss = register("sea_moss", new SeaMossPlantBlock(Properties.ofFullCopy(Blocks.SEAGRASS)));
@@ -833,7 +833,7 @@ public class SkiesBlocks {
       blaze_bud = register("blaze_bud", new FlowerBlock(MobEffects.FIRE_RESISTANCE, 6.0F, flowerProp));
       flare_floret = register("flare_floret", new FlowerBlock(MobEffects.HUNGER, 6.0F, flowerProp));
       nightcress = register("nightcress", new FlowerBlock(MobEffects.BAD_OMEN, 6.0F, flowerProp));
-      muckweed = register("muckweed", new LargeFlowerBlock(MobEffects.DIG_SLOWDOWN, 6.0F, replacableFlowerProp));
+      muckweed = register("muckweed", new LargeFlowerBlock(MobEffects.DIG_SLOWDOWN, 6, replacableFlowerProp));
       lucentroot = register("lucentroot", new FlowerBlock(MobEffects.UNLUCK, 6.0F, flowerProp));
       lunar_sapling = register("lunar_sapling", new SaplingBlock(SkiesTreeGrowers.LUNAR, Properties.ofFullCopy(Blocks.OAK_SAPLING)));
       dusk_sapling = register("dusk_sapling", new SaplingBlock(SkiesTreeGrowers.DUSK, Properties.ofFullCopy(Blocks.OAK_SAPLING)));

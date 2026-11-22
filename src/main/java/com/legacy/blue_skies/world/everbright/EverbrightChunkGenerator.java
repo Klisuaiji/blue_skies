@@ -3,7 +3,7 @@ package com.legacy.blue_skies.world.everbright;
 import com.legacy.blue_skies.registries.SkiesDimensions;
 import com.legacy.blue_skies.world.SkiesChunkGenerator;
 import com.legacy.blue_skies.world.everbright.biome.provider.EverbrightBiomeSource;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -13,7 +13,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 
 public class EverbrightChunkGenerator extends SkiesChunkGenerator {
-   public static final Codec<EverbrightChunkGenerator> EVERBRIGHT_CODEC = RecordCodecBuilder.create(
+   public static final MapCodec<EverbrightChunkGenerator> EVERBRIGHT_CODEC = RecordCodecBuilder.mapCodec(
       instance -> instance.group(RegistryOps.retrieveGetter(Registries.BIOME), RegistryOps.retrieveGetter(Registries.NOISE_SETTINGS))
          .apply(instance, EverbrightChunkGenerator::new)
    );
@@ -28,7 +28,7 @@ public class EverbrightChunkGenerator extends SkiesChunkGenerator {
    }
 
    @Override
-   protected Codec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ChunkGenerator> codec() {
       return EVERBRIGHT_CODEC;
    }
 }

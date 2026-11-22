@@ -5,6 +5,7 @@ import com.legacy.blue_skies.world.biome_provider.biomes.BiomeBasedChunkGen;
 import com.legacy.blue_skies.world.biome_provider.biomes.BiomeData;
 import com.legacy.blue_skies.world.biome_provider.biomes.BiomeIds;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +44,7 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
-   public static final Codec<SkiesChunkGenerator> SKIES_CODEC = RecordCodecBuilder.create(
+   public static final MapCodec<SkiesChunkGenerator> SKIES_CODEC = RecordCodecBuilder.mapCodec(
       instance -> instance.group(
             BiomeSource.CODEC.fieldOf("biome_source").forGetter(chunkGen -> chunkGen.biomeSource),
             NoiseGeneratorSettings.CODEC.fieldOf("settings").forGetter(chunkGen -> chunkGen.generatorSettings())
@@ -82,7 +83,7 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
       return super.createState(structureRegistry, rand, serverSeed);
    }
 
-   protected Codec<? extends ChunkGenerator> codec() {
+   protected MapCodec<? extends ChunkGenerator> codec() {
       return SKIES_CODEC;
    }
 

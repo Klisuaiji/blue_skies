@@ -16,16 +16,16 @@ import java.util.UUID;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
-import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Cat;
-import net.minecraft.world.entity.animal.CatVariant;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.Witch;
@@ -48,6 +48,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -134,7 +135,7 @@ public class EverbrightBlindingDungeonPieces {
          Vec3i sizePos = ((StructureTemplate)structureManager.get(name).get()).getSize();
          BlockPos centerPos = new BlockPos(sizePos.getX() / 2, 0, sizePos.getZ() / 2);
          StructurePlaceSettings placementSettings = new StructurePlaceSettings()
-            .setKeepLiquids(false)
+            .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING)
             .setRotation(rotation)
             .setMirror(Mirror.NONE)
             .setRotationPivot(centerPos);
@@ -203,11 +204,15 @@ public class EverbrightBlindingDungeonPieces {
             Cat entity = (Cat)EntityType.CAT.create(level.getLevel());
             entity.setPos(pos.getX() + 0.5, pos.getY() - 1, pos.getZ() + 0.5);
             entity.setPersistenceRequired();
-            entity.setTame(true);
-            entity.setCollarColor(DyeColor.values()[rand.nextInt(DyeColor.values().length)]);
+            entity.setTame(true, false);
             entity.setOwnerUUID(UUID.fromString("f2914dae-441a-4254-aa5c-2ec4d917b7a6"));
+            // Cat#setCollarColor is private in 1.21.1, so the collar color goes through the entity's NBT.
+            DyeColor collarColor = DyeColor.values()[rand.nextInt(DyeColor.values().length)];
+            CompoundTag collarTag = entity.saveWithoutId(new CompoundTag());
+            collarTag.putByte("CollarColor", (byte)collarColor.getId());
+            entity.load(collarTag);
             entity.setInSittingPose(true);
-            entity.setVariant((CatVariant)((Reference)BuiltInRegistries.CAT_VARIANT.getRandom(rand).get()).value());
+            entity.setVariant(BuiltInRegistries.CAT_VARIANT.getRandom(rand).get());
             level.addFreshEntity(entity);
          } else if ("armor_stand".equals(key)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);

@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.world.everdawn.gen.structures.poison_dungeon;
 
 import com.legacy.blue_skies.registries.SkiesStructures;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 
 public class PoisonDungeonStructure extends Structure {
-   public static final Codec<PoisonDungeonStructure> CODEC = Structure.simpleCodec(PoisonDungeonStructure::new);
+   public static final MapCodec<PoisonDungeonStructure> CODEC = Structure.simpleCodec(PoisonDungeonStructure::new);
 
    public PoisonDungeonStructure(StructureSettings settings) {
       super(settings);

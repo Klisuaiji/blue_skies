@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.world.everbright.gen.structures.nature_dungeon;
 
 import com.legacy.blue_skies.registries.SkiesStructures;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 
 public class NatureDungeonStructure extends Structure {
-   public static final Codec<NatureDungeonStructure> CODEC = Structure.simpleCodec(NatureDungeonStructure::new);
+   public static final MapCodec<NatureDungeonStructure> CODEC = Structure.simpleCodec(NatureDungeonStructure::new);
 
    public NatureDungeonStructure(StructureSettings settings) {
       super(settings);

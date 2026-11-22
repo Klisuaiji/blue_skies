@@ -2,7 +2,7 @@ package com.legacy.blue_skies.world.everdawn.gen.structures.blinding_dungeon;
 
 import com.legacy.blue_skies.registries.SkiesStructures;
 import com.legacy.blue_skies.world.general_features.structures.BlindingDungeonStructure;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.Structure.StructureSettings;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 
 public class EverdawnBlindingDungeonStructure extends BlindingDungeonStructure {
-   public static final Codec<EverdawnBlindingDungeonStructure> CODEC = Structure.simpleCodec(EverdawnBlindingDungeonStructure::new);
+   public static final MapCodec<EverdawnBlindingDungeonStructure> CODEC = Structure.simpleCodec(EverdawnBlindingDungeonStructure::new);
 
    public EverdawnBlindingDungeonStructure(StructureSettings settings) {
       super(settings);

@@ -42,7 +42,7 @@ public class PoisonArcItem extends ArcItem {
    @Override
    public void serverTick(ItemStack stack, ServerPlayer player) {
       AttributeInstance attribute = player.getAttribute(Attributes.ATTACK_DAMAGE);
-      boolean isPoisoned = player.getEffect(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(SkiesEffects.DEADLY_VENOM)) != null || player.getEffect(MobEffects.POISON) != null;
+      boolean isPoisoned = player.getEffect(SkiesEffects.DEADLY_VENOM) != null || player.getEffect(MobEffects.POISON) != null;
       int level = this.getFunctionalLevel(stack, player);
       if (isPoisoned) {
          if (!attribute.hasModifier(DAMAGE_BOOSTS[level].id())) {
