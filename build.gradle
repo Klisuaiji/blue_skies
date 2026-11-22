@@ -102,6 +102,14 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
+// MixinExtras supplies the ModifyReturnValue / ModifyReceiver / ModifyExpressionValue
+// injectors that the Blue Skies mixins rely on. It must be on the compile classpath
+// and the annotation processor path so the refmap is generated correctly.
+dependencies {
+    compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
+    annotationProcessor 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     // Porting diagnostics are collected separately by tools/analyze_compile.py.
