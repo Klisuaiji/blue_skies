@@ -49,6 +49,9 @@ dependencies {
     // and the annotation processor path so the refmap is generated correctly.
     compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
     annotationProcessor 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
+
+    // Generate the runtime remapping table for Mojang-mapped Mixin targets.
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 }
 
 neoForge {
@@ -107,12 +110,21 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 
 sourceSets.main.resources.srcDir generateModMetadata
+
+// Mixin's annotation processor writes the refmap here; include it in the mod JAR.
+def generatedMixinResources = layout.buildDirectory.dir('generated/mixin')
+sourceSets.main.resources.srcDir generatedMixinResources
+
 neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     // Porting diagnostics are collected separately by tools/analyze_compile.py.
-    options.compilerArgs += ['-Xmaxerrs', '50000']
+    options.compilerArgs += [
+            '-Xmaxerrs', '50000',
+            "-AoutRefMapFile=${generatedMixinResources.get().file('blue_skies.refmap.json').asFile}",
+            '-AdefaultObfuscationEnv=searge'
+    ]
 }
 
 // Ship only Blue Skies classes and resources. Structure Gel classes must never
