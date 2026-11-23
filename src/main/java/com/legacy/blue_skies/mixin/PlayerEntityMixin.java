@@ -14,14 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Keeps the player mounted while a Blue Skies mount forbids dismounting, and applies the
  * Blue Skies tool mining-speed modifier.
  *
- * <p>1.21.1 changed the mining-speed entry point: {@code Player#getDigSpeed(BlockState, BlockPos)}
- * no longer exists. The equivalent logic now lives in {@code Player#getDestroySpeed(BlockState)},
- * which internally consults the inventory destroy speed and then applies mining efficiency and
- * dig-speed effects. The hook therefore only receives the block state, and the position is
- * resolved from the owning player.
- *
- * <p>The method is referenced by its simple name so the Mixin refmap can translate it to the
- * obfuscated production name, matching the convention already proven by the Structure Gel port.
+ * <p>NeoForge 1.21.1 moved the position-aware mining-speed calculation into
+ * {@code Player#getDigSpeed(BlockState, BlockPos)}. The deprecated
+ * {@code getDestroySpeed(BlockState)} method is now only a delegating wrapper and no longer
+ * contains the local speed variable modified by the original injection. Target the live
+ * calculation and pass its actual block position through to the Blue Skies hook.
  */
 @Mixin(Player.class)
 public class PlayerEntityMixin {
@@ -32,10 +29,12 @@ public class PlayerEntityMixin {
       }
    }
 
-   @ModifyVariable(at = @At(value = "STORE", ordinal = 0), method = "getDestroySpeed")
-   private float changeBreakSpeed(float f, BlockState state) {
+   @ModifyVariable(
+      at = @At(value = "STORE", ordinal = 0),
+      method = "getDigSpeed(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)F"
+   )
+   private float changeBreakSpeed(float speed, BlockState state, BlockPos pos) {
       Player player = (Player)(Object)this;
-      BlockPos pos = player.blockPosition();
-      return PlayerHooks.modifyBreakSpeed(f, state, pos, player);
+      return PlayerHooks.modifyBreakSpeed(speed, state, pos, player);
    }
 }
