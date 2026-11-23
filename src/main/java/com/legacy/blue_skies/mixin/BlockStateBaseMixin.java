@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * attempted to mutate private state fields after construction; this mixin keeps
  * the same per-block color table while leaving vanilla state instances intact.
  */
-@Mixin(BlockBehaviour.BlockStateBase.class)
+@Mixin(BlockBehaviour.BlockStateBase.class, remap = false)
 public abstract class BlockStateBaseMixin {
    @ModifyReturnValue(
       remap = false,method = "getMapColor", at = @At("RETURN"))

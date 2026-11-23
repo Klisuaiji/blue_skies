@@ -17,10 +17,11 @@ import org.spongepowered.asm.mixin.injection.At;
  * <p>1.21.1 keeps {@code PackRepository#rebuildSelected(Collection)} and the public
  * {@code getPack(String)} accessor, so the injection point is unchanged.
  */
-@Mixin(PackRepository.class)
+@Mixin(PackRepository.class, remap = false)
 public abstract class PackRepositoryMixin {
    @ModifyReturnValue(
-      remap = false,method = "rebuildSelected", at = @At("RETURN"))
+      remap = false,
+      method = "rebuildSelected", at = @At("RETURN"))
    private List<Pack> gns$rebuildSelected(List<Pack> original) {
       List<Pack> selected = new ArrayList<>(original);
       Pack legacy = SkiesResourcePackHandler.LEGACY_PACK;
