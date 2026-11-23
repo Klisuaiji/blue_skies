@@ -51,17 +51,19 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build --no-daemon
 
-      # Guard against the two JARs regressing into one: Blue Skies must never
-      # ship Structure Gel classes, and it must declare only its own mod id.
+      # Keep the two mods in separate JARs. Structure Gel is a dependency,
+      # not a second mod declaration inside the Blue Skies JAR.
       - name: Verify JAR boundary
         run: |
           set -euo pipefail
           JAR=$(ls build/libs/blue_skies-*.jar | head -1)
           echo "Inspecting $JAR"
+
           if unzip -l "$JAR" | grep -q 'com/legacy/structure_gel/'; then
             echo "::error::Blue Skies JAR must not contain com/legacy/structure_gel classes"
             exit 1
           fi
+
           META=$(unzip -p "$JAR" META-INF/neoforge.mods.toml)
           MOD_IDS=$(printf '%s\n' "$META" |
             awk '
@@ -76,35 +78,19 @@ jobs:
             exit 1
           fi
 
-          if ! printf '%s\n' "$META" | grep -q '^modId="structure_gel"
-          echo "JAR boundary verified"
+          DEPENDENCY_IDS=$(printf '%s\n' "$META" |
+            awk '
+              /^\[\[dependencies\.blue_skies\]\]/ { in_dep=1; next }
+              /^\[\[/ { in_dep=0 }
+              in_dep && /^modId=/ { print }
+            ')
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: blue-skies-mod
-          path: build/libs/*.jar
-          if-no-files-found: error
-
-      - name: Upload Structure Gel Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: structure-gel-mod
-          path: libs/structure_gel-*.jar
-          if-no-files-found: error
-
-      - name: Publish Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          name: Blue Skies ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
-          files: build/libs/*.jar
-; then
+          if ! printf '%s\n' "$DEPENDENCY_IDS" | grep -qx 'modId="structure_gel"'; then
             echo "::error::Missing required Structure Gel dependency"
+            printf 'Found Blue Skies dependencies:\n%s\n' "$DEPENDENCY_IDS"
             exit 1
           fi
+
           echo "JAR boundary verified"
 
       - name: Upload Artifact
