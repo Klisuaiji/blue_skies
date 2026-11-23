@@ -126,7 +126,10 @@ public class ArcInventory implements Container {
       ListTag tagList = new ListTag();
       for (int i = 0; i < 4; i++) {
          CompoundTag nbt = new CompoundTag();
-         ((ItemStack)this.items.get(i)).save(provider, nbt);
+         ItemStack stack = this.items.get(i);
+         if (!stack.isEmpty()) {
+            stack.save(provider, nbt);
+         }
          tagList.add(nbt);
       }
 
