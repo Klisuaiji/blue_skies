@@ -44,6 +44,6 @@ public class LivingEntityMixin {
    private SoundEvent blue_skies$breakSoundModifier(ItemStack stack) {
       return stack.getItem() instanceof IFalsiteItem && IFalsiteItem.getFalsiteUses(stack) > 0
          ? SkiesSounds.ITEM_FALSITE_BREAK
-         : stack.getBreakSound();
+         : stack.getBreakingSound();
    }
 }
