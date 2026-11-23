@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(RecipeManager.class)
 public class RecipeManagerMixin {
    @ModifyReceiver(
+      remap = false,
       at = @At(value = "INVOKE", target = "Ljava/util/stream/Stream;findFirst()Ljava/util/Optional;"),
       method = "getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/crafting/RecipeHolder;)Ljava/util/Optional;"
    )

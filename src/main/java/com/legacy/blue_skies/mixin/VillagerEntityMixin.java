@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * {@code updateTrades()}; the latter became {@code protected}, which does not change the
  * descriptor used for remapping.
  */
-@Mixin(Villager.class)
+@Mixin(Villager.class, remap = false)
 public class VillagerEntityMixin {
    @Shadow @Final private static Set<Item> WANTED_ITEMS;
 

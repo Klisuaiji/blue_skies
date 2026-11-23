@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>1.21.1 keeps the static {@code Block#shouldRenderFace(BlockState, BlockGetter, BlockPos,
  * Direction, BlockPos)} helper, so the injection point is unchanged.
  */
-@Mixin(Block.class)
+@Mixin(Block.class, remap = false)
 public class BlockMixin {
    @Inject(at = @At("HEAD"), method = "shouldRenderFace", cancellable = true)
    private static void shouldRenderFace(

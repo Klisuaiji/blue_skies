@@ -19,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(PackRepository.class)
 public abstract class PackRepositoryMixin {
-   @ModifyReturnValue(method = "rebuildSelected", at = @At("RETURN"))
+   @ModifyReturnValue(
+      remap = false,method = "rebuildSelected", at = @At("RETURN"))
    private List<Pack> gns$rebuildSelected(List<Pack> original) {
       List<Pack> selected = new ArrayList<>(original);
       Pack legacy = SkiesResourcePackHandler.LEGACY_PACK;

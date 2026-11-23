@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>The variable is captured right before it is stored so the thread-local always reflects the
  * layer that is about to be rendered, and it is cleared as soon as the compilation round finishes.
  */
-@Mixin(targets = "net.minecraft.client.renderer.chunk.SectionCompiler")
+@Mixin(targets = "net.minecraft.client.renderer.chunk.SectionCompiler", remap = false)
 public class RebuildTaskMixin {
    @ModifyVariable(at = @At("STORE"), method = "compile")
    private RenderType storeRenderType(RenderType original) {

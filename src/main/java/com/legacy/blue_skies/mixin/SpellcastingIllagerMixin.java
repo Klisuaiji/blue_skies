@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * inside {@code tick()}, so the injection point is unchanged. The method became {@code protected}
  * in 1.21.1, which does not affect the descriptor used for remapping.
  */
-@Mixin(SpellcasterIllager.class)
+@Mixin(SpellcasterIllager.class, remap = false)
 public class SpellcastingIllagerMixin {
    @Inject(
       at = @At(

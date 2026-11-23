@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.Mixin;
  * now implemented by {@code SetWalkTargetFromBlockMemoryHooks}. The class is retained so the
  * mixin configuration stays valid and the target stays anchored for future behaviour work.
  */
-@Mixin(SetWalkTargetFromBlockMemory.class)
+@Mixin(SetWalkTargetFromBlockMemory.class, remap = false)
 public class StayNearPointTaskMixin {
 }

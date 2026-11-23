@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>1.21.1 keeps {@code getArmorValue()}, {@code dismountVehicle(Entity)} and
  * {@code breakItem(ItemStack)} with the same descriptors, so the injection points are unchanged.
  */
-@Mixin(LivingEntity.class)
+@Mixin(LivingEntity.class, remap = false)
 public class LivingEntityMixin {
    @Inject(at = @At("RETURN"), method = "getArmorValue", cancellable = true)
    private void getArmorValue(CallbackInfoReturnable<Integer> callback) {

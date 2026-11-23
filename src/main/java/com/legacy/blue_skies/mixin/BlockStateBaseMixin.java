@@ -19,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
-   @ModifyReturnValue(method = "getMapColor", at = @At("RETURN"))
+   @ModifyReturnValue(
+      remap = false,method = "getMapColor", at = @At("RETURN"))
    private MapColor blue_skies$applyMapColorOverride(MapColor original, BlockGetter level, BlockPos pos) {
       return MapColors.getMapColor((BlockState)(Object)this, original);
    }
