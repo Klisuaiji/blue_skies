@@ -17,27 +17,6 @@
               "source": "block_entity"
             },
             {
-              "function": "minecraft:copy_nbt",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "Lock",
-                  "target": "BlockEntityTag.Lock"
-                },
-                {
-                  "op": "replace",
-                  "source": "LootTable",
-                  "target": "BlockEntityTag.LootTable"
-                },
-                {
-                  "op": "replace",
-                  "source": "LootTableSeed",
-                  "target": "BlockEntityTag.LootTableSeed"
-                }
-              ],
-              "source": "block_entity"
-            },
-            {
               "type": "blue_skies:bag_of_spoils",
               "entries": [
                 {
@@ -45,7 +24,8 @@
                   "name": "minecraft:contents"
                 }
               ],
-              "function": "minecraft:set_contents"
+              "function": "minecraft:set_contents",
+              "component": "minecraft:container"
             }
           ],
           "name": "blue_skies:bag_of_spoils"

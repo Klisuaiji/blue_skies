@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:poison_stonebrick"
   },
-  "result": "blue_skies:poison_stone_pillar"
+  "result": {
+    "id": "blue_skies:poison_stone_pillar"
+  }
 }

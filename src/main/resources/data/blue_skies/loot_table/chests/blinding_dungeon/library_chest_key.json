@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "blue_skies:chests/blinding_dungeon/library_chest"
+          "value": "blue_skies:chests/blinding_dungeon/library_chest"
         }
       ],
       "rolls": 1.0

@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:raw_horizonite"
   },
-  "result": "blue_skies:horizonite_ingot"
+  "result": {
+    "id": "blue_skies:horizonite_ingot"
+  }
 }

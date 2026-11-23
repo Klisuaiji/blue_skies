@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:carabeef"
   },
-  "result": "blue_skies:cooked_carabeef"
+  "result": {
+    "id": "blue_skies:cooked_carabeef"
+  }
 }

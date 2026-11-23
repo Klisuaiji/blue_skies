@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:lunar_stonebrick"
   },
-  "result": "blue_skies:cracked_lunar_stonebrick"
+  "result": {
+    "id": "blue_skies:cracked_lunar_stonebrick"
+  }
 }

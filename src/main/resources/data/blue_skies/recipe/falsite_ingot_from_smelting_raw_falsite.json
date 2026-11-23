@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:raw_falsite"
   },
-  "result": "blue_skies:falsite_ingot"
+  "result": {
+    "id": "blue_skies:falsite_ingot"
+  }
 }

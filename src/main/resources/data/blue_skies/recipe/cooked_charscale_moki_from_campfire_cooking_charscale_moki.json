@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:charscale_moki"
   },
-  "result": "blue_skies:cooked_charscale_moki"
+  "result": {
+    "id": "blue_skies:cooked_charscale_moki"
+  }
 }

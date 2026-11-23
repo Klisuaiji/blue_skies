@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:glowing_blinding_stone"
   },
-  "result": "blue_skies:glowing_blinding_wall"
+  "result": {
+    "id": "blue_skies:glowing_blinding_wall"
+  }
 }

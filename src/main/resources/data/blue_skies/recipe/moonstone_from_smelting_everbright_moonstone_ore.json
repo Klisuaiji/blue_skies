@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:everbright_moonstone_ore"
   },
-  "result": "blue_skies:moonstone"
+  "result": {
+    "id": "blue_skies:moonstone"
+  }
 }

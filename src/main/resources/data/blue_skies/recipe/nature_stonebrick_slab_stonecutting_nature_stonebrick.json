@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:nature_stonebrick"
   },
-  "result": "blue_skies:nature_stonebrick_slab"
+  "result": {
+    "id": "blue_skies:nature_stonebrick_slab"
+  }
 }

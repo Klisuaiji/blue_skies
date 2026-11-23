@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:midnight_sandstone"
   },
-  "result": "blue_skies:midnight_sandstone_pillar"
+  "result": {
+    "id": "blue_skies:midnight_sandstone_pillar"
+  }
 }

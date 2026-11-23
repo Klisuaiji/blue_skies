@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:brumble_block"
   },
-  "result": "blue_skies:polished_brumble"
+  "result": {
+    "id": "blue_skies:polished_brumble"
+  }
 }

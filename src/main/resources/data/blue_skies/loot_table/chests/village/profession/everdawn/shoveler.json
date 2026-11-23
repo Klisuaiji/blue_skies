@@ -23,7 +23,7 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{Stick:\"blue_skies:maple_stick\"}"
             }
           ],

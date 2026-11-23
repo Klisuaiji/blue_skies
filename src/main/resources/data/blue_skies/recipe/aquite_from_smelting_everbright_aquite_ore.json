@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:everbright_aquite_ore"
   },
-  "result": "blue_skies:aquite"
+  "result": {
+    "id": "blue_skies:aquite"
+  }
 }

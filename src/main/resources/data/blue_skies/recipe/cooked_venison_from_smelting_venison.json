@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:venison"
   },
-  "result": "blue_skies:cooked_venison"
+  "result": {
+    "id": "blue_skies:cooked_venison"
+  }
 }

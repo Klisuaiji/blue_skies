@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:everdawn_diopside_ore"
   },
-  "result": "blue_skies:diopside_gem"
+  "result": {
+    "id": "blue_skies:diopside_gem"
+  }
 }

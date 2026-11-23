@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:municipal_monkfish"
   },
-  "result": "blue_skies:cooked_municipal_monkfish"
+  "result": {
+    "id": "blue_skies:cooked_municipal_monkfish"
+  }
 }

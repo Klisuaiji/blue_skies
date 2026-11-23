@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:smooth_midnight_sandstone"
   },
-  "result": "blue_skies:smooth_midnight_sandstone_stairs"
+  "result": {
+    "id": "blue_skies:smooth_midnight_sandstone_stairs"
+  }
 }

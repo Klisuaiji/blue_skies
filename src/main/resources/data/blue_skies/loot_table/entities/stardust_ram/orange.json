@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "blue_skies:entities/stardust_ram"
+          "value": "blue_skies:entities/stardust_ram"
         }
       ],
       "rolls": 1.0

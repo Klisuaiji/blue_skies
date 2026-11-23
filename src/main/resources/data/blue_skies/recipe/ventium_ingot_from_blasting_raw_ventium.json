@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:raw_ventium"
   },
-  "result": "blue_skies:ventium_ingot"
+  "result": {
+    "id": "blue_skies:ventium_ingot"
+  }
 }

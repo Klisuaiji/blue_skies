@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:monitor_tail"
   },
-  "result": "blue_skies:cooked_monitor_tail"
+  "result": {
+    "id": "blue_skies:cooked_monitor_tail"
+  }
 }

@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:horizofin_tunid"
   },
-  "result": "blue_skies:cooked_horizofin_tunid"
+  "result": {
+    "id": "blue_skies:cooked_horizofin_tunid"
+  }
 }

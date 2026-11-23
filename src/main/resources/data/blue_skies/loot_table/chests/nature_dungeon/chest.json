@@ -194,7 +194,7 @@
               "function": "minecraft:set_count"
             },
             {
-              "function": "minecraft:set_nbt",
+              "function": "minecraft:set_custom_data",
               "tag": "{Stick:\"blue_skies:starlit_stick\"}"
             },
             {

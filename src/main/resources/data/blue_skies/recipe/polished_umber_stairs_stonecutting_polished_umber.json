@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:polished_umber"
   },
-  "result": "blue_skies:polished_umber_stairs"
+  "result": {
+    "id": "blue_skies:polished_umber_stairs"
+  }
 }

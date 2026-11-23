@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:polished_cinderstone"
   },
-  "result": "blue_skies:polished_cinderstone_stairs"
+  "result": {
+    "id": "blue_skies:polished_cinderstone_stairs"
+  }
 }

@@ -13,17 +13,6 @@
               "properties": [
                 "tier"
               ]
-            },
-            {
-              "function": "minecraft:copy_nbt",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "Label",
-                  "target": "display.Name"
-                }
-              ],
-              "source": "block_entity"
             }
           ],
           "name": "blue_skies:starlit_crusher_trophy"

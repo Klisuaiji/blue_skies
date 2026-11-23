@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:lunar_cobblestone"
   },
-  "result": "blue_skies:lunar_stone"
+  "result": {
+    "id": "blue_skies:lunar_stone"
+  }
 }

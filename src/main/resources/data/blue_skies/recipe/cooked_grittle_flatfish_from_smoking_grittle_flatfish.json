@@ -6,5 +6,7 @@
   "ingredient": {
     "item": "blue_skies:grittle_flatfish"
   },
-  "result": "blue_skies:cooked_grittle_flatfish"
+  "result": {
+    "id": "blue_skies:cooked_grittle_flatfish"
+  }
 }

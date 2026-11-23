@@ -4,5 +4,7 @@
   "ingredient": {
     "item": "blue_skies:taratite"
   },
-  "result": "blue_skies:polished_taratite"
+  "result": {
+    "id": "blue_skies:polished_taratite"
+  }
 }

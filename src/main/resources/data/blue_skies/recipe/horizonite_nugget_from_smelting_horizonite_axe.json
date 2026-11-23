@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:horizonite_axe"
   },
-  "result": "blue_skies:horizonite_nugget"
+  "result": {
+    "id": "blue_skies:horizonite_nugget"
+  }
 }

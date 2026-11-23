@@ -7,5 +7,7 @@
   "ingredient": {
     "item": "blue_skies:everdawn_pyrope_ore"
   },
-  "result": "blue_skies:pyrope_gem"
+  "result": {
+    "id": "blue_skies:pyrope_gem"
+  }
 }
