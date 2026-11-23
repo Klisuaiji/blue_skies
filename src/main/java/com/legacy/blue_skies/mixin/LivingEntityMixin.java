@@ -4,7 +4,6 @@ import com.legacy.blue_skies.asm_hooks.LivingEntityHooks;
 import com.legacy.blue_skies.items.util.IFalsiteItem;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -36,10 +35,15 @@ public class LivingEntityMixin {
    }
 
    @Redirect(
-      at = @At(value = "FIELD", target = "Lnet/minecraft/sounds/SoundEvents;ITEM_BREAK:Lnet/minecraft/sounds/SoundEvent;", opcode = 178),
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/item/ItemStack;getBreakSound()Lnet/minecraft/sounds/SoundEvent;"
+      ),
       method = "breakItem"
    )
    private SoundEvent blue_skies$breakSoundModifier(ItemStack stack) {
-      return stack.getItem() instanceof IFalsiteItem && IFalsiteItem.getFalsiteUses(stack) > 0 ? SkiesSounds.ITEM_FALSITE_BREAK : SoundEvents.ITEM_BREAK;
+      return stack.getItem() instanceof IFalsiteItem && IFalsiteItem.getFalsiteUses(stack) > 0
+         ? SkiesSounds.ITEM_FALSITE_BREAK
+         : stack.getBreakSound();
    }
 }
