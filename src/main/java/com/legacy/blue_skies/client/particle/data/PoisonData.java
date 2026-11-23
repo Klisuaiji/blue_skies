@@ -9,8 +9,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class PoisonData implements ParticleOptions {
    // 1.21.1 particle payloads serialize through a MapCodec on ParticleType and a StreamCodec on the network,
@@ -31,7 +29,6 @@ public class PoisonData implements ParticleOptions {
       return SkiesParticles.POISON;
    }
 
-   @OnlyIn(Dist.CLIENT)
    public boolean isSmall() {
       return this.small;
    }

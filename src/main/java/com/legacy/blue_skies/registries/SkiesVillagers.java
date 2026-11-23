@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.registries;
 
 import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.data.providers.SkiesLootProv;
@@ -135,7 +136,15 @@ public class SkiesVillagers {
    }
 
    static void initFoodItem(Item item, int efficiency) {
-      Villager.FOOD_POINTS.put(item, efficiency);
+      // 1.21.1 builds FOOD_POINTS with ImmutableMap.builder(), so register modded
+      // foods against a mutable copy the first time one is added.
+      try {
+         Villager.FOOD_POINTS.put(item, efficiency);
+      } catch (UnsupportedOperationException e) {
+         Villager.FOOD_POINTS = Maps.newHashMap(Villager.FOOD_POINTS);
+         Villager.FOOD_POINTS.put(item, efficiency);
+      }
+
       initItemPickup(item);
    }
 }
