@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>1.21.1 keeps {@code DiggerItem#hurtEnemy(ItemStack, LivingEntity, LivingEntity)}, so the
  * injection point is unchanged.
  */
-@Mixin(DiggerItem.class, remap = false)
+@Mixin(value = DiggerItem.class, remap = false)
 public class DiggerItemMixin {
    @Inject(
       at = @At("HEAD"),

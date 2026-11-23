@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * expressed with the wildcard-free {@code RecipeInput} bound and the target method is referenced
  * by its simple name so the refmap resolves the right overload.
  */
-@Mixin(RecipeManager.class, remap = false)
+@Mixin(value = RecipeManager.class, remap = false)
 public class RecipeManagerMixin {
    @ModifyReceiver(
       remap = false,

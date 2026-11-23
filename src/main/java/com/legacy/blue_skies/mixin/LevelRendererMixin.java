@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>1.21.1 keeps the static {@code LevelRenderer#getLightColor(BlockAndTintGetter, BlockState,
  * BlockPos)} overload, so the injection point is unchanged.
  */
-@Mixin(LevelRenderer.class, remap = false)
+@Mixin(value = LevelRenderer.class, remap = false)
 public class LevelRendererMixin {
    @Inject(
       at = @At("RETURN"),

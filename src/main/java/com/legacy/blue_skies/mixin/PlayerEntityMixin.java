@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * contains the local speed variable modified by the original injection. Target the live
  * calculation and pass its actual block position through to the Blue Skies hook.
  */
-@Mixin(Player.class, remap = false)
+@Mixin(value = Player.class, remap = false)
 public class PlayerEntityMixin {
    @Inject(at = @At("HEAD"), method = "wantsToStopRiding", cancellable = true)
    private void wantsToStopRiding(CallbackInfoReturnable<Boolean> callback) {

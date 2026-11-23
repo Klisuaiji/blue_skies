@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <p>1.21.1 keeps the static {@code PlayerRenderer#getArmPose(AbstractClientPlayer,
  * InteractionHand)} helper, so the injection point is unchanged.
  */
-@Mixin(PlayerRenderer.class, remap = false)
+@Mixin(value = PlayerRenderer.class, remap = false)
 public class PlayerRendererMixin {
    @Inject(
       at = @At("HEAD"),

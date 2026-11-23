@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * <p>1.21.1 keeps {@code PackRepository#rebuildSelected(Collection)} and the public
  * {@code getPack(String)} accessor, so the injection point is unchanged.
  */
-@Mixin(PackRepository.class, remap = false)
+@Mixin(value = PackRepository.class, remap = false)
 public abstract class PackRepositoryMixin {
    @ModifyReturnValue(
       remap = false,

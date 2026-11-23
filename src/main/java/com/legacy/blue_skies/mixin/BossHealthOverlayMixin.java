@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * <p>1.21.1 keeps {@code BossHealthOverlay#render(GuiGraphics)} and the
  * {@code events} field, so the injection point is unchanged.
  */
-@Mixin(BossHealthOverlay.class, remap = false)
+@Mixin(value = BossHealthOverlay.class, remap = false)
 public class BossHealthOverlayMixin {
    @Final
    @Shadow

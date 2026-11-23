@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * 1.20.4, so the injection point is unchanged. The hook itself lives in {@link BiomeHooks} so the
  * dimension check stays in one place.
  */
-@Mixin(Biome.class, remap = false)
+@Mixin(value = Biome.class, remap = false)
 public class BiomeMixin {
    @Inject(at = @At("HEAD"), method = "shouldSnow(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z", cancellable = true)
    private void preventSnow(LevelReader worldIn, BlockPos pos, CallbackInfoReturnable<Boolean> callback) {

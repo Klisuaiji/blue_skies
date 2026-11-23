@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * Blue Skies entry is contributed exactly once, right after the list is created, which matches the
  * intended 1.20.4 behaviour without relying on a specific bytecode shape.
  */
-@Mixin(SecondaryPoiSensor.class, remap = false)
+@Mixin(value = SecondaryPoiSensor.class, remap = false)
 public class SecondaryPoiSensorMixin {
    @ModifyVariable(at = @At("STORE"), method = "doTick")
    private List<GlobalPos> blue_skies$addSkyFarmland(List<GlobalPos> list, ServerLevel level, Villager villager) {

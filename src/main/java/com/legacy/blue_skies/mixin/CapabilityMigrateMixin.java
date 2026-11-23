@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * point is unchanged.
  */
 public class CapabilityMigrateMixin {
-   @Mixin(Entity.class, remap = false)
+   @Mixin(value = Entity.class, remap = false)
    public static class EntityMixin {
       private static final Map<String, String> TO_MIGRATE = (Map<String, String>)Util.make(() -> {
          Map<ResourceLocation, ResourceLocation> map = new HashMap<>();

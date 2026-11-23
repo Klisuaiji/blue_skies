@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * returning {@code 0} fully removes the darkness scaling while {@code 0.5} halves it, matching
  * the 1.20.4 intent of capping the sky-dimension brightness.
  */
-@Mixin(LightTexture.class, remap = false)
+@Mixin(value = LightTexture.class, remap = false)
 public class LightTextureMixin {
    @Inject(at = @At("RETURN"), method = "getDarknessGamma", cancellable = true)
    private void blue_skies$limitSkyBrightness(float partialTick, CallbackInfoReturnable<Float> callback) {

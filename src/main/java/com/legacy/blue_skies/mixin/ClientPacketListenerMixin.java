@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * entity is still resolved into the second local slot before the passengers are applied, so the
  * original capture point still matches.
  */
-@Mixin(ClientPacketListener.class, remap = false)
+@Mixin(value = ClientPacketListener.class, remap = false)
 public class ClientPacketListenerMixin {
    private static Entity blue_skies$lastRidden;
 
