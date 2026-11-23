@@ -34,17 +34,6 @@ repositories {
 // Keep this source set free of any com.legacy.structure_gel package so the
 // two JARs never ship the same classes.
 // ---------------------------------------------------------------------------
-sourceSets {
-    main {
-        java {
-            srcDir 'src/main/java'
-        }
-        resources {
-            srcDir 'src/main/resources'
-        }
-    }
-}
-
 // The independent Structure Gel JAR. Resolved from libs/ when present so the
 // build works both locally and in CI without publishing to an external Maven.
 def structureGelJar = fileTree(dir: "${projectDir}/libs", include: 'structure_gel-*.jar')
