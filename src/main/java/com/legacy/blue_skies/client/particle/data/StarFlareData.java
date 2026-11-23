@@ -9,8 +9,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class StarFlareData implements ParticleOptions {
    // 1.21.1 particle payloads serialize through a MapCodec on ParticleType and a StreamCodec on the network,
@@ -46,17 +44,14 @@ public class StarFlareData implements ParticleOptions {
       return SkiesParticles.STAR_FLARE;
    }
 
-   @OnlyIn(Dist.CLIENT)
    public float getRed() {
       return this.red;
    }
 
-   @OnlyIn(Dist.CLIENT)
    public float getGreen() {
       return this.green;
    }
 
-   @OnlyIn(Dist.CLIENT)
    public float getBlue() {
       return this.blue;
    }
