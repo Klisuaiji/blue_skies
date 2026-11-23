@@ -37,7 +37,7 @@ public class LivingEntityMixin {
    @Redirect(
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/world/item/ItemStack;getBreakSound()Lnet/minecraft/sounds/SoundEvent;"
+         target = "Lnet/minecraft/world/item/ItemStack;getBreakingSound()Lnet/minecraft/sounds/SoundEvent;"
       ),
       method = "breakItem"
    )
