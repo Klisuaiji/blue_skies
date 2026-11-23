@@ -14,9 +14,9 @@ import net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional;
 
 public class SkiesBlockModels {
-   private static final ModelResourceLocation HALLOWEEN_GLIMMER_REED = new ModelResourceLocation(BlueSkies.locate("glimmer_reed_halloween"), "");
-   private static final ModelResourceLocation XMAS_STARLIT_LEAVES = new ModelResourceLocation(BlueSkies.locate("starlit_leaves_xmas"), "");
-   private static final ModelResourceLocation XMAS_STARLIT_LEAVES_SNOWY = new ModelResourceLocation(BlueSkies.locate("starlit_leaves_snowy_xmas"), "");
+   private static final ModelResourceLocation HALLOWEEN_GLIMMER_REED = new ModelResourceLocation(BlueSkies.locate("glimmer_reed_halloween"), "standalone");
+   private static final ModelResourceLocation XMAS_STARLIT_LEAVES = new ModelResourceLocation(BlueSkies.locate("starlit_leaves_xmas"), "standalone");
+   private static final ModelResourceLocation XMAS_STARLIT_LEAVES_SNOWY = new ModelResourceLocation(BlueSkies.locate("starlit_leaves_snowy_xmas"), "standalone");
 
    public static void modelRegistry(RegisterAdditional event) {
       for (ModelResourceLocation location : new ModelResourceLocation[]{HALLOWEEN_GLIMMER_REED, XMAS_STARLIT_LEAVES, XMAS_STARLIT_LEAVES_SNOWY}) {
