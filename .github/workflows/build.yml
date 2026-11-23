@@ -62,12 +62,47 @@ jobs:
             echo "::error::Blue Skies JAR must not contain com/legacy/structure_gel classes"
             exit 1
           fi
-          if unzip -p "$JAR" META-INF/neoforge.mods.toml | grep -q '^modId="structure_gel"'; then
-            echo "::error::neoforge.mods.toml must not declare the structure_gel mod id"
+          META=$(unzip -p "$JAR" META-INF/neoforge.mods.toml)
+          MOD_IDS=$(printf '%s\n' "$META" |
+            awk '
+              /^\[\[mods\]\]/ { in_mods=1; next }
+              /^\[\[/ { in_mods=0 }
+              in_mods && /^modId=/ { print }
+            ')
+
+          if [ "$MOD_IDS" != 'modId="blue_skies"' ]; then
+            echo "::error::Expected exactly one mod declaration: blue_skies"
+            printf 'Found mod declarations:\n%s\n' "$MOD_IDS"
             exit 1
           fi
-          if ! unzip -p "$JAR" META-INF/neoforge.mods.toml | grep -q '^modId="blue_skies"'; then
-            echo "::error::neoforge.mods.toml must declare the blue_skies mod id"
+
+          if ! printf '%s\n' "$META" | grep -q '^modId="structure_gel"
+          echo "JAR boundary verified"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blue-skies-mod
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Upload Structure Gel Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: structure-gel-mod
+          path: libs/structure_gel-*.jar
+          if-no-files-found: error
+
+      - name: Publish Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Blue Skies ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: build/libs/*.jar
+; then
+            echo "::error::Missing required Structure Gel dependency"
             exit 1
           fi
           echo "JAR boundary verified"
