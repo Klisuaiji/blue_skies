@@ -2,6 +2,7 @@
   "required": true,
   "package": "com.legacy.blue_skies.mixin",
   "compatibilityLevel": "JAVA_21",
+  "refmap": "blue_skies.refmap.json",
   "mixins": [
     "CapabilityMigrateMixin$EntityMixin",
     "PlayerEntityMixin",
