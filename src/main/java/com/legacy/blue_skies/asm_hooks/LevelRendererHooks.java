@@ -9,9 +9,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class LevelRendererHooks {
-   public static final ThreadLocal<RenderType> RENDER_TYPE = new ThreadLocal<>();
-   private static final Direction[] SEARCH_ORDER = new Direction[]{
+public class LevelRendererHooks {   private static final Direction[] SEARCH_ORDER = new Direction[]{
       Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN
    };
 
