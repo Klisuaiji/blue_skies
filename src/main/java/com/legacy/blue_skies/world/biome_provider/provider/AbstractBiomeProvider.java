@@ -15,6 +15,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -48,6 +49,7 @@ public abstract class AbstractBiomeProvider {
    public PerlinSimplexNoise noiseA = null;
    public PerlinSimplexNoise noiseB = null;
    public PerlinSimplexNoise noiseC = null;
+   private final AtomicInteger heightDiagnosticSamples = new AtomicInteger();
 
    public AbstractBiomeProvider(ResourceKey<Level> level, int minY, int height) {
       if (!TRACKED_LEVELS.contains(level)) {
@@ -174,7 +176,24 @@ public abstract class AbstractBiomeProvider {
    }
 
    public int getHeight(int x, int z) {
-      return this.getWorldRegion(new ChunkPos(new BlockPos(x, 0, z))).getHeight(x, z, this);
+      BakedWorldRegion region = this.getWorldRegion(new ChunkPos(new BlockPos(x, 0, z)));
+      int storedHeight = region.getStoredHeight(x, z);
+      int blendedHeight = region.getHeight(x, z, this);
+      if (this.heightDiagnosticSamples.getAndIncrement() < 12) {
+         int biomeId = region.getBiome(x, z);
+         BlueSkies.LOGGER.info(
+            "[BlueSkies terrain diagnostic] provider={} seed={} pos=({}, {}) biomeId={} biome={} storedHeight={} blendedHeight={}",
+            this.getClass().getSimpleName(),
+            this.seed,
+            x,
+            z,
+            biomeId,
+            BiomeIds.getName(biomeId),
+            storedHeight,
+            blendedHeight
+         );
+      }
+      return blendedHeight;
    }
 
    public void setSeed(long seed) {
