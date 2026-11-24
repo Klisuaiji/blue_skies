@@ -95,7 +95,7 @@ public class BakedWorldRegion {
          int h = compressedHeights[i];
          int heightIndex = i * 2;
          heights[heightIndex] = (short)(h >> 16);
-         heights[heightIndex + 1] = (short)(h & 32767);
+         heights[heightIndex + 1] = (short)(h & 65535);
       }
 
       this.heights = heights;
@@ -121,6 +121,10 @@ public class BakedWorldRegion {
 
    public int getBiome(int x, int z) {
       return this.getWithinScale(this.biomes, this.biomeSize, x, z);
+   }
+
+   public int getStoredHeight(int x, int z) {
+      return this.getWithinScale(this.heights, this.heightSize, x, z);
    }
 
    public int getHeight(int x, int z, AbstractBiomeProvider biomeProv) {
