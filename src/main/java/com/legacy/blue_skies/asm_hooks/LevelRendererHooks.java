@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.asm_hooks;
 
 import com.legacy.blue_skies.registries.SkiesEmissives;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,7 +20,10 @@ public class LevelRendererHooks {
    }
 
    public static int getLight(BlockAndTintGetter level, BlockState state, BlockPos pos) {
-      RenderType renderType = RENDER_TYPE.get();
+      // Resolve the block's chunk render layer directly. Do not depend on a
+      // SectionCompiler local-variable Mixin: its bytecode layout changes across
+      // Minecraft versions and is also modified by renderer optimization mods.
+      RenderType renderType = ItemBlockRenderTypes.getChunkRenderType(state);
       if (renderType != null && renderType != RenderType.cutout()) {
          int skyLight = level.getBrightness(LightLayer.SKY, pos);
          int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
