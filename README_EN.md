@@ -1,68 +1,81 @@
-> **Important legal notice**: This repository is an educational decompilation + porting study artifact and is **in no way** an official repository or fork of Blue Skies™. All original code and resources are the intellectual property of Modding Legacy and the original authors. This repository is published **All Rights Reserved** for private study and research only. See [LICENSE](LICENSE).
+> **Important legal notice:** This is an unofficial porting and technical adaptation project for Blue Skies targeting Minecraft 1.21.1 / NeoForge. It is not an official Modding Legacy project and does not imply endorsement by the original developers. All upstream Blue Skies code, assets, and related intellectual property remain the property of Modding Legacy and their respective rights holders. This repository does not claim ownership of upstream materials. See [LICENSE](LICENSE).
 
-# Blue Skies — 1.21.1 NeoForge Port
+# Blue Skies — Minecraft 1.21.1 NeoForge
 
 [中文说明](README.md)
 
-> This is not an official repository. Official Blue Skies is developed by Modding Legacy and published on [GitLab](https://gitlab.com/modding-legacy/blue-skies). This repository decompiles the 1.20.4 build (`blue_skies-1.20.4-1.3.32.jar`) and performs a genuine migration to Minecraft 1.21.1 / NeoForge for technical research and personal study.
+Blue Skies is an exploration-focused Minecraft content mod that introduces two contrasting dimensions: **Everbright** and **Everdawn**. Each dimension features its own biomes, resources, creatures, structures, and exploration content.
 
-Blue Skies is a content mod that adds the **Everbright** and **Everdawn** dimensions, with a full set of blocks, items, entities, structures, world generation and progression.
+This project adapts the upstream Blue Skies project for Minecraft 1.21.1 / NeoForge. Its goals are to improve the experience on the newer game version, address porting issues, and establish a foundation for further refinement.
 
-## Port Status
+> This is an unofficial project. The original Blue Skies mod is developed by [Modding Legacy](https://gitlab.com/modding-legacy/blue-skies). This repository is independently maintained and is not affiliated with the original team.
 
-| Item | Value |
-| --- | --- |
-| Upstream version | 1.20.4 / 1.3.32 (decompiled from release jar) |
-| Target | Minecraft 1.21.1 / NeoForge 21.1.234+ |
-| Java | 21 |
-| Approach | Genuine module-by-module API rewrite (no placeholder shims) |
-| Build status | Migration in progress — see commit history and issues |
+## Features
 
-## Requirements
+- **Two dimensions**
+  - **Everbright** — A world defined by an atmosphere of perpetual daylight.
+  - **Everdawn** — A contrasting world under an atmosphere of eternal dusk.
+- **Dimension-specific content**
+  - Unique biomes, blocks, items, and resources.
+  - Dimension-specific creatures, locations, and structures.
+  - Dungeons, bosses, and progression-oriented exploration.
+- **World generation**
+  - Dimension terrain and biome generation.
+  - Structure placement and related generation settings.
+  - Ongoing validation of terrain, structure generation, and behavior across environments.
+- **Gameplay systems**
+  - Dimension exploration and progression.
+  - Dedicated equipment, materials, and crafting content.
+  - Version adaptation and fixes for existing mechanics.
 
-| Dependency | Version |
+These features describe the upstream Blue Skies design. The completeness of each feature in this port may vary; refer to the current development state and in-game testing.
+
+## Compatibility
+
+| Component | Target |
 | --- | --- |
 | Minecraft | 1.21.1 |
+| Mod Loader | NeoForge |
 | NeoForge | 21.1.234+ |
 | Java | 21 |
 
-## Building
+The initial priority is reliable operation on the target Minecraft and loader versions. Compatibility with third-party dimension, biome, and world-generation mods is subject to individual testing and is not guaranteed unless explicitly verified.
 
-This project uses Gradle (NeoForge ModDev plugin). The repository is configured with the official NeoForge CDN mirror for faster dependency resolution.
+## Included Components
 
-```bash
-# Build with the wrapper (downloads Gradle 8.11.1 and dependencies automatically)
-./gradlew build
+This repository includes the relevant **Structure Gel** API source code required by Blue Skies for structure and world-generation functionality.
 
-# Windows
-gradlew.bat build
+- [Structure Gel — GitHub](https://github.com/Klisuaiji/structure_gel)
 
-# Output: build/libs/blue_skies-1.3.32-port0.1.0.jar
-```
+Structure Gel is included as source code in this project; users do not need to install it as a separate dependency. Rights to the included code and the original project remain with their respective owners.
 
-> The jar embeds Structure Gel API (see the [structure_gel repository](https://github.com/Klisuaiji/structure_gel)), matching the dual `[[mods]]` declarations in `neoforge.mods.toml`.
+## Development Status
 
-## Structure
+This project is still undergoing porting and refinement. Current and future priorities include:
 
-```
-src/main/java/com/legacy/blue_skies/       # Blue Skies sources (entry, blocks, items, entities, worldgen, ...)
-src/main/java/com/legacy/structure_gel/    # Embedded Structure Gel API sources
-src/main/resources/
-├── assets/blue_skies/                     # Textures, models, sounds, lang
-├── data/blue_skies/                       # Recipes, loot, tags, worldgen JSON
-├── blue_skies.mixins.json                 # Mixin config
-└── META-INF/neoforge.mods.toml            # Mod metadata (generated from template)
-src/main/templates/META-INF/neoforge.mods.toml
-```
+- Completing Minecraft 1.21.1 / NeoForge API adaptation.
+- Auditing dimension registration, terrain generation, and biome generation.
+- Validating structure, dungeon, and related generation workflows.
+- Checking the behavior of entities, items, blocks, and progression systems.
+- Improving gameplay and expanding content where appropriate.
+- Gradually testing compatibility with commonly used world-generation and biome mods.
 
-## Known Limitations
+Implementation status may change during development. Refer to the current source code, commit history, and Issues for the latest information.
 
-- Sources are decompiled; local variable names and lambda/inner-class names retain compiler artifacts.
-- Generic signatures, annotation parameters, record/enum structures may differ from the original source.
-- The port is a work in progress and may contain compile errors or unverified runtime behavior.
+## Credits
 
-## Copyright
+- **Modding Legacy** — Original Blue Skies mod and development team.
+- **Structure Gel** — Structure and world-generation infrastructure used by the upstream project.
+- **Kulisaiji** — Porting, adaptation, and maintenance of this repository.
 
-All original code and resources are copyrighted to Modding Legacy and the original authors. Porting work (c) 2026 Kulisaiji.
-This repository grants **no open-source license of any kind (All Rights Reserved)** and is for private study and research only. See [LICENSE](LICENSE).
-If you are a copyright holder and wish this repository removed, please open an issue.
+Upstream project:
+
+- [Blue Skies — Modding Legacy](https://gitlab.com/modding-legacy/blue-skies)
+
+## Copyright & Licensing
+
+All original Blue Skies code, textures, models, sounds, and other upstream assets remain the property of Modding Legacy and their respective rights holders. Porting and adaptation do not change ownership of upstream materials.
+
+This repository does not grant permission to redistribute, modify, or commercially exploit third-party upstream code or assets. Any use, redistribution, or derivative development involving upstream materials must comply with the applicable permissions and license terms.
+
+The license and usage restrictions applicable to this repository are defined in [LICENSE](LICENSE). Do not assume that this repository or its contents are authorized for commercial use or unrestricted redistribution without explicit permission.
