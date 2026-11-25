@@ -124,6 +124,9 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
    public CompletableFuture<ChunkAccess> fillFromNoise(
       Executor exc, Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunkAccess
    ) {
+      BlueSkies.LOGGER.info("[BlueSkies fill audit] fillFromNoise ENTER generator={} chunk={} minY={} maxY={} sections={}",
+         this.getClass().getName(), chunkAccess.getPos(), chunkAccess.getHeightAccessorForGeneration().getMinBuildHeight(),
+         chunkAccess.getHeightAccessorForGeneration().getMaxBuildHeight(), chunkAccess.getSections().length);
       NoiseSettings noiseSettings = ((NoiseGeneratorSettings)this.generatorSettings().value()).noiseSettings();
       LevelHeightAccessor level = chunkAccess.getHeightAccessorForGeneration();
       int minY = level.getMinBuildHeight();
@@ -154,6 +157,13 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
    }
 
    private ChunkAccess doFill(Blender blender, StructureManager structureManager, ChunkAccess chunkAccess) {
+      BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill ENTER generator={} chunk={}", this.getClass().getName(), chunkAccess.getPos());
+      long scanned = 0L;
+      long air = 0L;
+      long water = 0L;
+      long defaultBlocks = 0L;
+      long writes = 0L;
+      long skippedByBreak = 0L;
       int secHeight = 16;
       int secWidth = 16;
       Beardifier beardifier = Beardifier.forStructuresInChunk(structureManager, chunkAccess.getPos());
@@ -178,16 +188,26 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
                   BiomeData biomeData = BiomeIds.getData(this.getNoisyBiomeId(worldX, worldY, worldZ));
                   BiomeBasedChunkGen biomeBasedGen = biomeData.biomeBasedChunkGen();
                   if (worldY > maxGenHeight && (worldY < biomeBasedGen.minY() - 16 || worldY > biomeBasedGen.maxY() + 16)) {
+                     skippedByBreak++;
                      break;
                   }
 
+                  scanned++;
                   BlockState state = this.getStateAt(worldX, worldY, worldZ, terrainHeight, biomeData);
                   double beard = beardifier.compute(new SinglePointContext(worldX, worldY, worldZ));
                   if (beard > 0.1) {
                      state = this.defaultBlock();
                   }
 
-                  if (state != AIR) {
+                  if (state == AIR) {
+                     air++;
+                  } else {
+                     if (state == WATER) {
+                        water++;
+                     } else if (state == this.defaultBlock()) {
+                        defaultBlocks++;
+                     }
+                     writes++;
                      section.setBlockState(x, y, z, state, false);
                      oceanHM.update(x, worldY, z, state);
                      surfaceHM.update(x, worldY, z, state);
@@ -200,6 +220,17 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
          }
       }
 
+      BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill EXIT generator={} chunk={} scanned={} air={} water={} defaultBlocks={} writes={} skippedByBreak={} sectionCount={}",
+         this.getClass().getName(), chunkPos, scanned, air, water, defaultBlocks, writes, skippedByBreak, chunkAccess.getSections().length);
+      int probeX = chunkPos.getMinBlockX() + 8;
+      int probeZ = chunkPos.getMinBlockZ() + 8;
+      int probeTerrainHeight = this.getTerrainHeight(probeX, probeZ);
+      BlueSkies.LOGGER.info("[BlueSkies fill audit] probe generator={} chunk={} pos=({}, {}) terrainHeight={} y40={} y63={} y80={} y90={}",
+         this.getClass().getName(), chunkPos, probeX, probeZ, probeTerrainHeight,
+         chunkAccess.getBlockState(new BlockPos(probeX, 40, probeZ)),
+         chunkAccess.getBlockState(new BlockPos(probeX, 63, probeZ)),
+         chunkAccess.getBlockState(new BlockPos(probeX, 80, probeZ)),
+         chunkAccess.getBlockState(new BlockPos(probeX, 90, probeZ)));
       return chunkAccess;
    }
 
