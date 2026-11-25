@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.world;
 
 import com.google.common.collect.Sets;
+import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.world.biome_provider.biomes.BiomeBasedChunkGen;
 import com.legacy.blue_skies.world.biome_provider.biomes.BiomeData;
 import com.legacy.blue_skies.world.biome_provider.biomes.BiomeIds;
@@ -10,6 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.function.Predicate;
@@ -59,6 +61,7 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
    private static final boolean DEBUG = false;
    private static long totalTime = 0L;
    private static long iterations = 0L;
+   private static final Set<String> TERRAIN_DIAGNOSTICS = ConcurrentHashMap.newKeySet();
 
    public SkiesChunkGenerator(BiomeSource biomeSource, Holder<NoiseGeneratorSettings> settings) {
       super(biomeSource, settings);
@@ -234,11 +237,46 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
          state = bbChunkGen.genFunc().apply(state, this, terrainHeight, worldX, worldY, worldZ);
       }
 
+      if (isDiagnosticPosition(worldX, worldZ) && (worldY == 60 || worldY == 63 || worldY == 64 || worldY == 70 || worldY == 75 || worldY == 90)) {
+         String key = "state:" + this.biomeSource.getClass().getSimpleName() + ":" + worldX + ":" + worldZ + ":" + worldY;
+         if (TERRAIN_DIAGNOSTICS.add(key)) {
+            int noisyBiomeId = this.getNoisyBiomeId(worldX, worldY, worldZ);
+            BlueSkies.LOGGER.info(
+               "[BlueSkies column diagnostic] provider={} pos=({}, {}) y={} terrainHeight={} sourceBiome={} noisyBiome={} block={}",
+               this.biomeSource.getClass().getSimpleName(),
+               worldX,
+               worldZ,
+               worldY,
+               terrainHeight,
+               BiomeIds.getName(this.getBiomeId(worldX, worldY, worldZ)),
+               BiomeIds.getName(noisyBiomeId),
+               state
+            );
+         }
+      }
       return state;
    }
 
+   private static boolean isDiagnosticPosition(int worldX, int worldZ) {
+      return (worldX == 5 && worldZ == 25) || (worldX == 45 && worldZ == -2014);
+   }
+
    private int getTerrainHeight(int worldX, int worldZ) {
-      return this.biomeSource instanceof SkiesBiomeSource ? ((SkiesBiomeSource)this.biomeSource).getHeight(worldX, worldZ) : 70;
+      int height = this.biomeSource instanceof SkiesBiomeSource ? ((SkiesBiomeSource)this.biomeSource).getHeight(worldX, worldZ) : 70;
+      if (isDiagnosticPosition(worldX, worldZ)) {
+         String key = "height:" + this.biomeSource.getClass().getSimpleName() + ":" + worldX + ":" + worldZ;
+         if (TERRAIN_DIAGNOSTICS.add(key)) {
+            BlueSkies.LOGGER.info(
+               "[BlueSkies column diagnostic] provider={} pos=({}, {}) sourceBiome={} terrainHeight={}",
+               this.biomeSource.getClass().getSimpleName(),
+               worldX,
+               worldZ,
+               BiomeIds.getName(this.getBiomeId(worldX, 0, worldZ)),
+               height
+            );
+         }
+      }
+      return height;
    }
 
    private int getBiomeId(int worldX, int worldY, int worldZ) {
