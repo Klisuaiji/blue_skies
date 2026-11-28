@@ -1,22 +1,28 @@
 package com.legacy.blue_skies.util;
 
+import com.legacy.blue_skies.BlueSkies;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 public class StructureChestUtil {
@@ -30,6 +36,15 @@ public class StructureChestUtil {
                 }
               });
 
+  /**
+   * Places a chest and attaches its loot table.
+   *
+   * <p>Chunks that are still being generated are {@link
+   * net.minecraft.world.level.chunk.ProtoChunk}s, which do not create block entities from block
+   * states. Calling {@link RandomizableContainer#setBlockEntityLootTable} there would silently do
+   * nothing and leave an empty chest behind, so the container block entity is created and attached
+   * manually in that case.
+   */
   public static void createChest(
       BlockPos pos,
       ServerLevelAccessor level,
@@ -39,17 +54,72 @@ public class StructureChestUtil {
       Direction facing,
       ChestType chestType,
       ResourceLocation loot) {
-    if (block instanceof ChestBlock) {
-      level.setBlock(
-          pos,
-          ((BlockState)
-                  ((BlockState) block.defaultBlockState().setValue(ChestBlock.FACING, facing))
-                      .setValue(ChestBlock.TYPE, chestType))
-              .rotate(level, pos, rotation),
-          2);
-      RandomizableContainer.setBlockEntityLootTable(
-          level, rand, pos, ResourceKey.create(Registries.LOOT_TABLE, loot));
+    if (!(block instanceof ChestBlock)) {
+      return;
     }
+
+    BlockState state =
+        block
+            .defaultBlockState()
+            .setValue(ChestBlock.FACING, facing)
+            .setValue(ChestBlock.TYPE, chestType)
+            .rotate(level, pos, rotation);
+
+    placeBlockWithFreshBlockEntity(level, pos, state);
+    setLootTable(level, rand, pos, lootKey(loot));
+  }
+
+  /**
+   * Sets the loot table of the container at {@code pos}.
+   *
+   * <p>While a chunk is generating it is a {@link net.minecraft.world.level.chunk.ProtoChunk},
+   * which never instantiates block entities from block states. The container block entity is
+   * therefore created and attached to the chunk here, otherwise the chest would stay empty.
+   */
+  public static void setLootTable(
+      ServerLevelAccessor level, RandomSource rand, BlockPos pos, ResourceKey<LootTable> table) {
+    BlockEntity blockEntity = level.getBlockEntity(pos);
+    if (!(blockEntity instanceof RandomizableContainer)) {
+      BlockState state = level.getBlockState(pos);
+      if (state.getBlock() instanceof EntityBlock entityBlock
+          && level instanceof WorldGenRegion region) {
+        blockEntity = entityBlock.newBlockEntity(pos, state);
+        if (blockEntity != null) {
+          ChunkAccess chunk = chunkAt(region, pos);
+          chunk.setBlockEntity(blockEntity);
+        }
+      }
+    }
+
+    if (blockEntity instanceof RandomizableContainer container) {
+      container.setLootTable(table, rand.nextLong());
+    } else {
+      BlueSkies.LOGGER.warn("Could not attach loot table {} to block at {}", table.location(), pos);
+    }
+  }
+
+  /**
+   * Places a block, dropping any block entity that a structure template left pending at that
+   * position.
+   *
+   * <p>Templates can store a block entity that is replaced by a data marker later on; if that entry
+   * is kept, the chunk reports a state/entity mismatch once it is promoted to a full chunk.
+   */
+  private static void placeBlockWithFreshBlockEntity(
+      ServerLevelAccessor level, BlockPos pos, BlockState state) {
+    if (level instanceof WorldGenRegion region) {
+      ChunkAccess chunk = chunkAt(region, pos);
+      chunk.removeBlockEntity(pos);
+      chunk.setBlockState(pos, state, false);
+      return;
+    }
+
+    level.setBlock(pos, state, 3);
+  }
+
+  private static ChunkAccess chunkAt(WorldGenRegion region, BlockPos pos) {
+    return region.getChunk(
+        SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
   }
 
   public static void createChest(

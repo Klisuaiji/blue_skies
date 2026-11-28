@@ -14,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LevelWriter;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -151,7 +150,7 @@ public abstract class AbstractCaveSpawnerFeature
       if (function.equals("spawner")) {
         this.placeSpawner(pos, world, rand, bounds);
       } else if (function.equals("chest")) {
-        RandomizableContainer.setBlockEntityLootTable(
+        StructureChestUtil.setLootTable(
             world, rand, pos.below(), StructureChestUtil.lootKey(this.getLoot()));
       }
     }

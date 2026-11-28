@@ -21,7 +21,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -125,7 +124,7 @@ public class SkiesVillageStructure {
           }
         }
 
-        RandomizableContainer.setBlockEntityLootTable(
+        StructureChestUtil.setLootTable(
             level, rand, pos.below(), StructureChestUtil.lootKey(lootTable));
       }
     }

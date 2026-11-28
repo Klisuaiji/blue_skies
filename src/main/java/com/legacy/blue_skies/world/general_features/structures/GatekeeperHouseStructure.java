@@ -17,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -87,7 +86,7 @@ public class GatekeeperHouseStructure {
                           .setValue(BarrelBlock.FACING, Direction.byName(data[1])))
                   .rotate(level, pos, this.rotation),
               2);
-          RandomizableContainer.setBlockEntityLootTable(
+          StructureChestUtil.setLootTable(
               level,
               rand,
               pos,
