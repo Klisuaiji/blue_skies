@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.world.everbright.gen.features;
 
 import com.legacy.blue_skies.registries.SkiesBlocks;
+import com.legacy.blue_skies.world.util.GenerationBiomes;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,6 +22,14 @@ public class SkyIceAndSnowFeature extends Feature<NoneFeatureConfiguration> {
    }
 
    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+      try {
+         return this.placeUnchecked(context);
+      } catch (IllegalStateException e) {
+         return false;
+      }
+   }
+
+   private boolean placeUnchecked(FeaturePlaceContext<NoneFeatureConfiguration> context) {
       WorldGenLevel level = context.level();
       BlockPos pos = context.origin();
       MutableBlockPos blockpos$mutable = new MutableBlockPos();
@@ -33,7 +42,7 @@ public class SkyIceAndSnowFeature extends Feature<NoneFeatureConfiguration> {
             int i1 = level.getHeight(Types.MOTION_BLOCKING, k, l);
             blockpos$mutable.set(k, i1, l);
             blockpos$mutable1.set(blockpos$mutable).move(Direction.DOWN, 1);
-            Biome biome = (Biome)level.getBiome(blockpos$mutable).value();
+            Biome biome = GenerationBiomes.at(level, blockpos$mutable);
             if (biome.shouldFreeze(level, blockpos$mutable1, false)) {
                level.setBlock(blockpos$mutable1, Blocks.ICE.defaultBlockState(), 2);
             }

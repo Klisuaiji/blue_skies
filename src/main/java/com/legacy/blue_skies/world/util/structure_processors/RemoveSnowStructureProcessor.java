@@ -1,11 +1,11 @@
 package com.legacy.blue_skies.world.util.structure_processors;
 
 import com.legacy.blue_skies.registries.SkiesStructureProcessors;
+import com.legacy.blue_skies.world.util.GenerationBiomes;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GrassBlock;
@@ -29,7 +29,7 @@ public class RemoveSnowStructureProcessor extends StructureProcessor {
       StructurePlaceSettings settings,
       StructureTemplate template
    ) {
-      if (((Biome)world.getBiome(pos).value()).getPrecipitationAt(pos) != Precipitation.SNOW) {
+      if (GenerationBiomes.at(world, pos).getPrecipitationAt(pos) != Precipitation.SNOW) {
          if (placed.state() == Blocks.GRASS_BLOCK.defaultBlockState().setValue(GrassBlock.SNOWY, true) || placed.state().getBlock() == Blocks.DIRT) {
             return new StructureBlockInfo(placed.pos(), Blocks.GRASS_BLOCK.defaultBlockState(), null);
          }

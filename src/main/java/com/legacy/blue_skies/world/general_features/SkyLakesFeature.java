@@ -1,13 +1,13 @@
 package com.legacy.blue_skies.world.general_features;
 
 import com.legacy.blue_skies.registries.SkiesBlocks;
+import com.legacy.blue_skies.world.util.GenerationBiomes;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -24,6 +24,16 @@ public class SkyLakesFeature extends Feature<BlockStateConfiguration> implements
    }
 
    public boolean place(FeaturePlaceContext<BlockStateConfiguration> context) {
+      try {
+         return this.placeUnchecked(context);
+      } catch (IllegalStateException e) {
+         // Feature footprint crossed the world generation region border; skip this instance instead of
+         // letting the exception kill the chunk task (which disconnects the player on an integrated server).
+         return false;
+      }
+   }
+
+   private boolean placeUnchecked(FeaturePlaceContext<BlockStateConfiguration> context) {
       WorldGenLevel world = context.level();
       BlockPos pos = context.origin();
       RandomSource rand = world.getRandom();
@@ -152,7 +162,7 @@ public class SkyLakesFeature extends Feature<BlockStateConfiguration> implements
          for (int k2 = 0; k2 < 16; k2++) {
             for (int l3 = 0; l3 < 16; l3++) {
                BlockPos blockpos1 = pos.offset(k2, 4, l3);
-               if (((Biome)world.getBiome(blockpos1).value()).shouldFreeze(world, blockpos1, false)) {
+               if (GenerationBiomes.at(world, blockpos1).shouldFreeze(world, blockpos1, false)) {
                   world.setBlock(blockpos1, Blocks.ICE.defaultBlockState(), 2);
                }
             }

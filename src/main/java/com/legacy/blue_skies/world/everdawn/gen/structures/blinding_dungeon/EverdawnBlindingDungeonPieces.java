@@ -1,6 +1,7 @@
 package com.legacy.blue_skies.world.everdawn.gen.structures.blinding_dungeon;
 
 import com.legacy.blue_skies.util.StructureChestUtil;
+import com.legacy.blue_skies.world.util.GenerationBiomes;
 import com.google.common.collect.Lists;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -185,7 +186,7 @@ public class EverdawnBlindingDungeonPieces {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             Villager entity = (Villager)EntityType.VILLAGER.create(level.getLevel());
             entity.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-            entity.setVillagerData(entity.getVillagerData().setType(VillagerType.byBiome(level.getBiome(pos))));
+            entity.setVillagerData(entity.getVillagerData().setType(VillagerType.byBiome(GenerationBiomes.holderAt(level, pos))));
             level.addFreshEntity(entity);
          } else if ("vindicator".equals(key)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
