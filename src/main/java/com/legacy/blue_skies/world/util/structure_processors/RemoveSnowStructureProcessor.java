@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.GrassBlock;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class RemoveSnowStructureProcessor extends StructureProcessor {
@@ -20,14 +19,14 @@ public class RemoveSnowStructureProcessor extends StructureProcessor {
   public static final MapCodec<RemoveSnowStructureProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
   @Nullable
-  public StructureBlockInfo process(
+  @Override
+  public StructureBlockInfo processBlock(
       LevelReader world,
       BlockPos pos,
       BlockPos pos2,
       StructureBlockInfo existing,
       StructureBlockInfo placed,
-      StructurePlaceSettings settings,
-      StructureTemplate template) {
+      StructurePlaceSettings settings) {
     if (GenerationBiomes.at(world, pos).getPrecipitationAt(pos) != Precipitation.SNOW) {
       if (placed.state() == Blocks.GRASS_BLOCK.defaultBlockState().setValue(GrassBlock.SNOWY, true)
           || placed.state().getBlock() == Blocks.DIRT) {

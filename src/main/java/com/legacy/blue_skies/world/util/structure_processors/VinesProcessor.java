@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class VinesProcessor extends StructureProcessor {
@@ -18,14 +17,14 @@ public class VinesProcessor extends StructureProcessor {
   public static final MapCodec<VinesProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
   @Nullable
-  public StructureBlockInfo process(
+  @Override
+  public StructureBlockInfo processBlock(
       LevelReader world,
       BlockPos pos,
       BlockPos pos2,
       StructureBlockInfo existing,
       StructureBlockInfo placed,
-      StructurePlaceSettings settings,
-      StructureTemplate template) {
+      StructurePlaceSettings settings) {
     return placed.state().hasProperty(SkyVineBlock.CAN_GROW)
         ? new StructureBlockInfo(
             placed.pos(), (BlockState) placed.state().setValue(SkyVineBlock.CAN_GROW, false), null)
