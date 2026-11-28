@@ -70,7 +70,7 @@ public class SpearItem extends Item implements IFalsiteItem {
       return UseAnim.SPEAR;
    }
 
-   public int getUseDuration(ItemStack stack) {
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
       return 72000;
    }
 
@@ -81,7 +81,7 @@ public class SpearItem extends Item implements IFalsiteItem {
 
    public void releaseUsing(ItemStack stack, Level world, LivingEntity entityLiving, int timeLeft) {
       if (entityLiving instanceof Player player) {
-         int i = this.getUseDuration(stack) - timeLeft;
+         int i = this.getUseDuration(stack, entityIn) - timeLeft;
          if (i >= 10) {
             if (!world.isClientSide) {
                stack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);

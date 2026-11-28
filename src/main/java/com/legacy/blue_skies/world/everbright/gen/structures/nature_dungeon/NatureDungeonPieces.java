@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -1296,13 +1297,11 @@ public class NatureDungeonPieces {
 
          if (key.startsWith("chest")) {
             if (this.hasChests) {
-               if (key.endsWith("extra")) {
-                  RandomizableContainer.setBlockEntityLootTable(worldIn, rand, pos.below(), StructureChestUtil.lootKey(SkiesLootProv.NATURE_CHEST));
-               } else {
-                  RandomizableContainer.setBlockEntityLootTable(
-                     worldIn, rand, pos.below(), StructureChestUtil.lootKey(this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST)
-                  );
-               }
+               ResourceLocation loot = key.endsWith("extra")
+                  ? SkiesLootProv.NATURE_CHEST
+                  : (this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST);
+               // The template only carries the data marker, so the chest block itself has to be placed.
+               StructureChestUtil.createChest(pos.below(), worldIn, rand, Rotation.NONE, Blocks.CHEST, Direction.NORTH, ChestType.SINGLE, loot);
             } else {
                worldIn.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 3);
             }

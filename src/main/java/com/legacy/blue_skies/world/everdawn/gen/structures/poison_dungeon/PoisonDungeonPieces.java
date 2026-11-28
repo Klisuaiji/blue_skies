@@ -35,6 +35,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -710,7 +711,9 @@ public class PoisonDungeonPieces {
          if (key.contains("chest")) {
             BlockPos downPos = pos.below();
             if (sbb.isInside(downPos)) {
-               RandomizableContainer.setBlockEntityLootTable(level, rand, downPos, StructureChestUtil.lootKey(this.hasKey ? SkiesLootProv.POISON_CHEST_KEY : SkiesLootProv.POISON_CHEST));
+               ResourceLocation loot = this.hasKey ? SkiesLootProv.POISON_CHEST_KEY : SkiesLootProv.POISON_CHEST;
+               // The template only carries the data marker, so the chest block itself has to be placed.
+               StructureChestUtil.createChest(downPos, level, rand, Rotation.NONE, Blocks.CHEST, Direction.NORTH, ChestType.SINGLE, loot);
             }
 
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);

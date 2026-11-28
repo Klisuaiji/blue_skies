@@ -13,10 +13,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -122,11 +120,13 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
    }
 
    public CompletableFuture<ChunkAccess> fillFromNoise(
-      Executor exc, Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunkAccess
+      Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunkAccess
    ) {
-      BlueSkies.LOGGER.info("[BlueSkies fill audit] fillFromNoise ENTER generator={} chunk={} minY={} maxY={} sections={}",
-         this.getClass().getName(), chunkAccess.getPos(), chunkAccess.getHeightAccessorForGeneration().getMinBuildHeight(),
-         chunkAccess.getHeightAccessorForGeneration().getMaxBuildHeight(), chunkAccess.getSections().length);
+      if (DEBUG) {
+         BlueSkies.LOGGER.info("[BlueSkies fill audit] fillFromNoise ENTER generator={} chunk={} minY={} maxY={} sections={}",
+            this.getClass().getName(), chunkAccess.getPos(), chunkAccess.getHeightAccessorForGeneration().getMinBuildHeight(),
+            chunkAccess.getHeightAccessorForGeneration().getMaxBuildHeight(), chunkAccess.getSections().length);
+      }
       NoiseSettings noiseSettings = ((NoiseGeneratorSettings)this.generatorSettings().value()).noiseSettings();
       LevelHeightAccessor level = chunkAccess.getHeightAccessorForGeneration();
       int minY = level.getMinBuildHeight();
@@ -146,18 +146,19 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
          set.add(section);
       }
 
-      return CompletableFuture.<ChunkAccess>supplyAsync(
-            Util.wrapThreadWithTaskName("wgen_fill_noise", () -> this.doFill(blender, structureManager, chunkAccess)), Util.backgroundExecutor()
-         )
-         .whenCompleteAsync((ca, t) -> {
-            for (LevelChunkSection secion : set) {
-               secion.release();
-            }
-         }, exc);
+      try {
+         return CompletableFuture.completedFuture(this.doFill(blender, structureManager, chunkAccess));
+      } finally {
+         for (LevelChunkSection secion : set) {
+            secion.release();
+         }
+      }
    }
 
    private ChunkAccess doFill(Blender blender, StructureManager structureManager, ChunkAccess chunkAccess) {
-      BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill ENTER generator={} chunk={}", this.getClass().getName(), chunkAccess.getPos());
+      if (DEBUG) {
+         BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill ENTER generator={} chunk={}", this.getClass().getName(), chunkAccess.getPos());
+      }
       long scanned = 0L;
       long air = 0L;
       long water = 0L;
@@ -220,12 +221,14 @@ public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
          }
       }
 
-      BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill EXIT generator={} chunk={} scanned={} air={} water={} defaultBlocks={} writes={} skippedByBreak={} sectionCount={}",
-         this.getClass().getName(), chunkPos, scanned, air, water, defaultBlocks, writes, skippedByBreak, chunkAccess.getSections().length);
+      if (DEBUG) {
+         BlueSkies.LOGGER.info("[BlueSkies fill audit] doFill EXIT generator={} chunk={} scanned={} air={} water={} defaultBlocks={} writes={} skippedByBreak={} sectionCount={}",
+            this.getClass().getName(), chunkPos, scanned, air, water, defaultBlocks, writes, skippedByBreak, chunkAccess.getSections().length);
+      }
       int probeX = chunkPos.getMinBlockX() + 8;
       int probeZ = chunkPos.getMinBlockZ() + 8;
       int probeTerrainHeight = this.getTerrainHeight(probeX, probeZ);
-      BlueSkies.LOGGER.info("[BlueSkies fill audit] probe generator={} chunk={} pos=({}, {}) terrainHeight={} y40={} y63={} y80={} y90={}",
+      if (DEBUG) BlueSkies.LOGGER.info("[BlueSkies fill audit] probe generator={} chunk={} pos=({}, {}) terrainHeight={} y40={} y63={} y80={} y90={}",
          this.getClass().getName(), chunkPos, probeX, probeZ, probeTerrainHeight,
          chunkAccess.getBlockState(new BlockPos(probeX, 40, probeZ)),
          chunkAccess.getBlockState(new BlockPos(probeX, 63, probeZ)),

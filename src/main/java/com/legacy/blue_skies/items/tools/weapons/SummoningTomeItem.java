@@ -39,7 +39,7 @@ public class SummoningTomeItem extends Item {
       super(properties);
    }
 
-   public int getUseDuration(ItemStack stack) {
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
       return 72000;
    }
 
@@ -77,7 +77,7 @@ public class SummoningTomeItem extends Item {
    }
 
    public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityIn, int timeLeft) {
-      int i = this.getUseDuration(stack) - timeLeft;
+      int i = this.getUseDuration(stack, entityIn) - timeLeft;
       boolean summonsGolems = canSummonGolems(stack);
       if (entityIn instanceof Player && i > (summonsGolems ? 20 : 10)) {
          Player player = (Player)entityIn;

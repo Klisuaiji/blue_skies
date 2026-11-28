@@ -49,7 +49,7 @@ public class CrushingHammerItem extends Item implements IFalsiteItem {
       return !player.isCreative();
    }
 
-   public int getUseDuration(ItemStack stack) {
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
       return 72000;
    }
 
@@ -78,7 +78,7 @@ public class CrushingHammerItem extends Item implements IFalsiteItem {
    }
 
    public void releaseUsing(ItemStack stack, Level world, LivingEntity entityIn, int timeLeft) {
-      int i = this.getUseDuration(stack) - timeLeft;
+      int i = this.getUseDuration(stack, entityIn) - timeLeft;
       if (entityIn instanceof Player && i >= 20 && entityIn.onGround()) {
          Player player = (Player)entityIn;
          player.getCooldowns().addCooldown(this, 80);

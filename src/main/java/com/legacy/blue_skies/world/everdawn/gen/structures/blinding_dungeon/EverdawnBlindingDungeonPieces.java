@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -41,6 +42,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -222,7 +224,8 @@ public class EverdawnBlindingDungeonPieces {
             String[] data = key.split("-");
             if (data.length > 1) {
                ResourceLocation loot = SkiesLootProv.BLINDING_LOOT.getOrDefault(data[1], SkiesLootProv.BLINDING_LIBRARY_KEY);
-               RandomizableContainer.setBlockEntityLootTable(level, rand, pos.below(), StructureChestUtil.lootKey(loot));
+               // The template only carries the data marker, so the chest block itself has to be placed.
+               StructureChestUtil.createChest(pos.below(), level, rand, Rotation.NONE, Blocks.CHEST, Direction.NORTH, ChestType.SINGLE, loot);
             }
          }
       }

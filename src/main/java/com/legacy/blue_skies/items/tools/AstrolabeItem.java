@@ -44,7 +44,7 @@ public class AstrolabeItem extends Item {
       super(properties);
    }
 
-   public int getUseDuration(ItemStack stack) {
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
       return 72000;
    }
 
@@ -82,7 +82,7 @@ public class AstrolabeItem extends Item {
    }
 
    public void releaseUsing(ItemStack stack, Level world, LivingEntity entityIn, int timeLeft) {
-      int i = this.getUseDuration(stack) - timeLeft;
+      int i = this.getUseDuration(stack, entityIn) - timeLeft;
       if (entityIn instanceof Player player && i > 20) {
          BlockPos teleportPos = getTeleportPos(stack);
          if (!world.isClientSide && teleportPos != null) {

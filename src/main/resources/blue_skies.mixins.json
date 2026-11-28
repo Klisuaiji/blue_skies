@@ -3,6 +3,7 @@
   "package": "com.legacy.blue_skies.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "TreeFeatureMixin",
     "CapabilityMigrateMixin$EntityMixin",
     "PlayerEntityMixin",
     "SpellcastingIllagerMixin",

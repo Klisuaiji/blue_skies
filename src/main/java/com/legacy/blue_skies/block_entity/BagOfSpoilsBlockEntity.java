@@ -86,6 +86,9 @@ public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
 
    public void startOpen(Player player) {
       if (!player.isSpectator()) {
+         // RandomizableContainerBlockEntity never unpacks its loot table on its own; without this
+         // the bag opens completely empty even though it carries a loot table.
+         this.unpackLootTable(player);
          if (this.numPlayersUsing < 0) {
             this.numPlayersUsing = 0;
          }

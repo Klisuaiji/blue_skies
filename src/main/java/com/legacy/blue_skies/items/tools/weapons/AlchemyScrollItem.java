@@ -38,7 +38,7 @@ public class AlchemyScrollItem extends Item {
       super(properties);
    }
 
-   public int getUseDuration(ItemStack stack) {
+   public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
       return 72000;
    }
 
@@ -58,7 +58,7 @@ public class AlchemyScrollItem extends Item {
    }
 
    public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityIn, int timeLeft) {
-      int i = this.getUseDuration(stack) - timeLeft;
+      int i = this.getUseDuration(stack, entityIn) - timeLeft;
       if (entityIn instanceof Player && i > 20) {
          Player player = (Player)entityIn;
          player.getCooldowns().addCooldown(this, 80);
