@@ -21,75 +21,82 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ToolboxMenu extends ItemCombinerMenu {
-   private ToolboxRecipe recipe;
+  private ToolboxRecipe recipe;
 
-   public ToolboxMenu(int id, Inventory playerInv) {
-      this(id, playerInv, ContainerLevelAccess.NULL);
-   }
+  public ToolboxMenu(int id, Inventory playerInv) {
+    this(id, playerInv, ContainerLevelAccess.NULL);
+  }
 
-   public ToolboxMenu(int id, Inventory playerInv, ContainerLevelAccess worldPos) {
-      super(SkiesContainers.TOOLBOX, id, playerInv, worldPos);
-   }
+  public ToolboxMenu(int id, Inventory playerInv, ContainerLevelAccess worldPos) {
+    super(SkiesContainers.TOOLBOX, id, playerInv, worldPos);
+  }
 
-   public boolean canTakeItemForPickAll(ItemStack stack, Slot slotIn) {
-      return slotIn.container != this.resultSlots && super.canTakeItemForPickAll(stack, slotIn);
-   }
+  public boolean canTakeItemForPickAll(ItemStack stack, Slot slotIn) {
+    return slotIn.container != this.resultSlots && super.canTakeItemForPickAll(stack, slotIn);
+  }
 
-   protected boolean mayPickup(Player player, boolean flag) {
-      return this.recipe != null && this.recipe.matches(this.inputSlots.getItem(0), this.inputSlots.getItem(1));
-   }
+  protected boolean mayPickup(Player player, boolean flag) {
+    return this.recipe != null
+        && this.recipe.matches(this.inputSlots.getItem(0), this.inputSlots.getItem(1));
+  }
 
-   protected void onTake(Player player, ItemStack outputStack) {
-      if (player instanceof ServerPlayer) {
-         SkiesTriggers.USED_TOOL_BOX.trigger((ServerPlayer)player, this.inputSlots.getItem(0), this.inputSlots.getItem(1), outputStack);
-      }
+  protected void onTake(Player player, ItemStack outputStack) {
+    if (player instanceof ServerPlayer) {
+      SkiesTriggers.USED_TOOL_BOX.trigger(
+          (ServerPlayer) player,
+          this.inputSlots.getItem(0),
+          this.inputSlots.getItem(1),
+          outputStack);
+    }
 
-      this.access
-         .execute(
-            (world, pos) -> world.playSound(
-               (Player)null,
-               pos,
-               this.inputSlots.getItem(1).getItem() == SkiesItems.falsite_ingot ? SkiesSounds.BLOCK_TOOL_BOX_USE_FALSITE : SkiesSounds.BLOCK_TOOL_BOX_USE,
-               SoundSource.BLOCKS,
-               1.0F,
-               1.0F
-            )
-         );
-      outputStack.onCraftedBy(player.level(), player, outputStack.getCount());
-      this.resultSlots.awardUsedRecipes(player, List.of(this.inputSlots.getItem(0), this.inputSlots.getItem(1)));
-      this.shrinkSlot(0);
-      this.shrinkSlot(1);
-   }
+    this.access.execute(
+        (world, pos) ->
+            world.playSound(
+                (Player) null,
+                pos,
+                this.inputSlots.getItem(1).getItem() == SkiesItems.falsite_ingot
+                    ? SkiesSounds.BLOCK_TOOL_BOX_USE_FALSITE
+                    : SkiesSounds.BLOCK_TOOL_BOX_USE,
+                SoundSource.BLOCKS,
+                1.0F,
+                1.0F));
+    outputStack.onCraftedBy(player.level(), player, outputStack.getCount());
+    this.resultSlots.awardUsedRecipes(
+        player, List.of(this.inputSlots.getItem(0), this.inputSlots.getItem(1)));
+    this.shrinkSlot(0);
+    this.shrinkSlot(1);
+  }
 
-   private void shrinkSlot(int slotId) {
-      ItemStack stack = this.inputSlots.getItem(slotId);
-      stack.shrink(1);
-      this.inputSlots.setItem(slotId, stack);
-   }
+  private void shrinkSlot(int slotId) {
+    ItemStack stack = this.inputSlots.getItem(slotId);
+    stack.shrink(1);
+    this.inputSlots.setItem(slotId, stack);
+  }
 
-   protected boolean isValidBlock(BlockState state) {
-      return state.getBlock() == SkiesBlocks.tool_box;
-   }
+  protected boolean isValidBlock(BlockState state) {
+    return state.getBlock() == SkiesBlocks.tool_box;
+  }
 
-   public void createResult() {
-      ItemStack inputItem = this.inputSlots.getItem(0);
-      ItemStack modifierItem = this.inputSlots.getItem(1);
-      Optional<ToolboxRecipe> recipe = ToolboxRecipeManager.INSTANCE.getMatching(inputItem, modifierItem);
-      if (recipe.isPresent()) {
-         this.recipe = recipe.get();
-         this.resultSlots.setItem(0, recipe.get().getResult(inputItem, modifierItem));
-      } else {
-         this.resultSlots.setItem(0, ItemStack.EMPTY);
-      }
+  public void createResult() {
+    ItemStack inputItem = this.inputSlots.getItem(0);
+    ItemStack modifierItem = this.inputSlots.getItem(1);
+    Optional<ToolboxRecipe> recipe =
+        ToolboxRecipeManager.INSTANCE.getMatching(inputItem, modifierItem);
+    if (recipe.isPresent()) {
+      this.recipe = recipe.get();
+      this.resultSlots.setItem(0, recipe.get().getResult(inputItem, modifierItem));
+    } else {
+      this.resultSlots.setItem(0, ItemStack.EMPTY);
+    }
 
-      this.broadcastChanges();
-   }
+    this.broadcastChanges();
+  }
 
-   protected ItemCombinerMenuSlotDefinition createInputSlotDefinitions() {
-      return ItemCombinerMenuSlotDefinition.create()
-         .withSlot(0, 27, 47, p_266883_ -> true)
-         .withSlot(1, 76, 47, p_267323_ -> true)
-         .withResultSlot(2, 134, 47)
-         .build();
-   }
+  protected ItemCombinerMenuSlotDefinition createInputSlotDefinitions() {
+    return ItemCombinerMenuSlotDefinition.create()
+        .withSlot(0, 27, 47, p_266883_ -> true)
+        .withSlot(1, 76, 47, p_267323_ -> true)
+        .withResultSlot(2, 134, 47)
+        .build();
+  }
 }

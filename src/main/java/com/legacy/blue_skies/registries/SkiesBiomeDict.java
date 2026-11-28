@@ -1,5 +1,4 @@
 package com.legacy.blue_skies.registries;
 
 @Deprecated
-public class SkiesBiomeDict {
-}
+public class SkiesBiomeDict {}

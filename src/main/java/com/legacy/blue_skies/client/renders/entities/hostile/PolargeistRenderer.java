@@ -13,20 +13,23 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class PolargeistRenderer<T extends PolargeistEntity> extends TranslucentMobRenderer<T, PolargeistModel<T>> {
-   private static final ResourceLocation TEXTURE = BlueSkies.locate("textures/entity/polargeist/polargeist.png");
-   private static final ResourceLocation GLOW = BlueSkies.locate("textures/entity/polargeist/polargeist_layer.png");
+public class PolargeistRenderer<T extends PolargeistEntity>
+    extends TranslucentMobRenderer<T, PolargeistModel<T>> {
+  private static final ResourceLocation TEXTURE =
+      BlueSkies.locate("textures/entity/polargeist/polargeist.png");
+  private static final ResourceLocation GLOW =
+      BlueSkies.locate("textures/entity/polargeist/polargeist_layer.png");
 
-   public PolargeistRenderer(Context context) {
-      super(context, new PolargeistModel<>(context.bakeLayer(SkiesRenderRefs.POLARGEIST)), 0.0F);
-      this.addLayer(new EmissiveRenderLayer(this, GLOW));
-   }
+  public PolargeistRenderer(Context context) {
+    super(context, new PolargeistModel<>(context.bakeLayer(SkiesRenderRefs.POLARGEIST)), 0.0F);
+    this.addLayer(new EmissiveRenderLayer(this, GLOW));
+  }
 
-   protected void scale(T entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-      matrixStackIn.scale(1.2F, 1.2F, 1.2F);
-   }
+  protected void scale(T entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
+    matrixStackIn.scale(1.2F, 1.2F, 1.2F);
+  }
 
-   public ResourceLocation getTextureLocation(T entity) {
-      return TEXTURE;
-   }
+  public ResourceLocation getTextureLocation(T entity) {
+    return TEXTURE;
+  }
 }

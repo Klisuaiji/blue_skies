@@ -17,20 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Renders the Blue Skies boss bar additions on top of the vanilla boss health overlay.
  *
- * <p>1.21.1 keeps {@code BossHealthOverlay#render(GuiGraphics)} and the
- * {@code events} field, so the injection point is unchanged.
+ * <p>1.21.1 keeps {@code BossHealthOverlay#render(GuiGraphics)} and the {@code events} field, so
+ * the injection point is unchanged.
  */
 @Mixin(value = BossHealthOverlay.class, remap = false)
 public class BossHealthOverlayMixin {
-   @Final
-   @Shadow
-   private Minecraft minecraft;
-   @Final
-   @Shadow
-   private Map<UUID, LerpingBossEvent> events;
+  @Final @Shadow private Minecraft minecraft;
+  @Final @Shadow private Map<UUID, LerpingBossEvent> events;
 
-   @Inject(at = @At("TAIL"), method = "render", cancellable = true)
-   private void displayBossbar(GuiGraphics graphics, CallbackInfo callback) {
-      BossHealthOverlayHooks.render(this.minecraft, this.events, graphics);
-   }
+  @Inject(at = @At("TAIL"), method = "render", cancellable = true)
+  private void displayBossbar(GuiGraphics graphics, CallbackInfo callback) {
+    BossHealthOverlayHooks.render(this.minecraft, this.events, graphics);
+  }
 }

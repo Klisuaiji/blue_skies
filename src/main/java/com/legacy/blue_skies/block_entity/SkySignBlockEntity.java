@@ -7,11 +7,11 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class SkySignBlockEntity extends SignBlockEntity {
-   public SkySignBlockEntity(BlockPos pos, BlockState state) {
-      super(pos, state);
-   }
+  public SkySignBlockEntity(BlockPos pos, BlockState state) {
+    super(pos, state);
+  }
 
-   public BlockEntityType<? extends SkySignBlockEntity> getType() {
-      return SkiesBlockEntityTypes.SKY_SIGN;
-   }
+  public BlockEntityType<? extends SkySignBlockEntity> getType() {
+    return SkiesBlockEntityTypes.SKY_SIGN;
+  }
 }

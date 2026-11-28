@@ -9,20 +9,21 @@ import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class SkiesSchedules {
-   public static final Lazy<Schedule> NIGHT_OWL = Lazy.of(
-      () -> buildSchedule("night_owl")
-         .changeActivityAt(0, Activity.REST)
-         .changeActivityAt(13000, Activity.IDLE)
-         .changeActivityAt(13000, Activity.WORK)
-         .changeActivityAt(20000, Activity.IDLE)
-         .build()
-   );
+  public static final Lazy<Schedule> NIGHT_OWL =
+      Lazy.of(
+          () ->
+              buildSchedule("night_owl")
+                  .changeActivityAt(0, Activity.REST)
+                  .changeActivityAt(13000, Activity.IDLE)
+                  .changeActivityAt(13000, Activity.WORK)
+                  .changeActivityAt(20000, Activity.IDLE)
+                  .build());
 
-   private static ScheduleBuilder buildSchedule(String string) {
-      return new ScheduleBuilder(new Schedule());
-   }
+  private static ScheduleBuilder buildSchedule(String string) {
+    return new ScheduleBuilder(new Schedule());
+  }
 
-   public static void init(RegisterEvent event) {
-      event.register(Registries.SCHEDULE, BlueSkies.locate("night_owl"), NIGHT_OWL);
-   }
+  public static void init(RegisterEvent event) {
+    event.register(Registries.SCHEDULE, BlueSkies.locate("night_owl"), NIGHT_OWL);
+  }
 }

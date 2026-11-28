@@ -21,160 +21,166 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class JournalEntryRenderers {
-   public static class EntityDisplay implements JournalEntryRenderers.IRenderable {
-      private static float rotation = 0.0F;
-      private static LivingEntity entity;
-      private final EntityType<?> entityType;
-      private final int scale;
-      private final int yOffset;
+  public static class EntityDisplay implements JournalEntryRenderers.IRenderable {
+    private static float rotation = 0.0F;
+    private static LivingEntity entity;
+    private final EntityType<?> entityType;
+    private final int scale;
+    private final int yOffset;
 
-      public EntityDisplay(EntityType<?> entityType, int scale, int yOffset) {
-         this.entityType = entityType;
-         this.scale = scale;
-         this.yOffset = yOffset;
+    public EntityDisplay(EntityType<?> entityType, int scale, int yOffset) {
+      this.entityType = entityType;
+      this.scale = scale;
+      this.yOffset = yOffset;
+    }
+
+    public EntityType<?> getEntity() {
+      return this.entityType;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void init(Minecraft mc) {
+      if (entity != null) {
+        entity.discard();
       }
 
-      public EntityType<?> getEntity() {
-         return this.entityType;
-      }
+      Level world = mc.level;
+      Entity newEntity = this.entityType.create(world);
+      entity =
+          newEntity instanceof LivingEntity
+              ? (LivingEntity) newEntity
+              : (LivingEntity) EntityType.PIG.create(world);
+      entity.setXRot(0.0F);
+      entity.setYRot(0.0F);
+      entity.yBodyRot = entity.yHeadRot = 0.0F;
+      rotation = (float) (-Util.getMillis()) * 0.03F - 45.0F;
+    }
 
-      @OnlyIn(Dist.CLIENT)
-      @Override
-      public void init(Minecraft mc) {
-         if (entity != null) {
-            entity.discard();
-         }
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void render(
+        GuiGraphics graphics, Minecraft mc, int width, int height, float partialTicks) {
+      PoseStack poseStack = graphics.pose();
+      poseStack.pushPose();
+      int xOff = width / 2 + 70;
+      int yOff = height / 2 + this.yOffset;
+      poseStack.translate(xOff, yOff, 200.0F);
+      float rotationTick = rotation + (float) Util.getMillis() * 0.03F;
+      poseStack.mulPose(Axis.YP.rotationDegrees(rotationTick));
+      poseStack.mulPose(Axis.XP.rotationDegrees((float) Math.sin(rotationTick / 20.0F) * 2.0F));
+      poseStack.translate(0.0F, 0.0F, -50.0F);
+      graphics.enableScissor(xOff - 62, yOff - 101, xOff + 61, yOff + 68);
+      InventoryScreen.renderEntityInInventoryFollowsAngle(
+          graphics, -xOff - 61, -yOff, xOff + 61, yOff + 68, this.scale, -1.0F, 0.0F, 0.0F, entity);
+      graphics.disableScissor();
+      poseStack.popPose();
+      RenderSystem.applyModelViewMatrix();
+    }
 
-         Level world = mc.level;
-         Entity newEntity = this.entityType.create(world);
-         entity = newEntity instanceof LivingEntity ? (LivingEntity)newEntity : (LivingEntity)EntityType.PIG.create(world);
-         entity.setXRot(0.0F);
-         entity.setYRot(0.0F);
-         entity.yBodyRot = entity.yHeadRot = 0.0F;
-         rotation = (float)(-Util.getMillis()) * 0.03F - 45.0F;
-      }
+    @Override
+    public String getType() {
+      return "entity";
+    }
 
-      @OnlyIn(Dist.CLIENT)
-      @Override
-      public void render(GuiGraphics graphics, Minecraft mc, int width, int height, float partialTicks) {
-         PoseStack poseStack = graphics.pose();
-         poseStack.pushPose();
-         int xOff = width / 2 + 70;
-         int yOff = height / 2 + this.yOffset;
-         poseStack.translate(xOff, yOff, 200.0F);
-         float rotationTick = rotation + (float)Util.getMillis() * 0.03F;
-         poseStack.mulPose(Axis.YP.rotationDegrees(rotationTick));
-         poseStack.mulPose(Axis.XP.rotationDegrees((float)Math.sin(rotationTick / 20.0F) * 2.0F));
-         poseStack.translate(0.0F, 0.0F, -50.0F);
-         graphics.enableScissor(xOff - 62, yOff - 101, xOff + 61, yOff + 68);
-         InventoryScreen.renderEntityInInventoryFollowsAngle(graphics, -xOff - 61, -yOff, xOff + 61, yOff + 68, this.scale, -1.0F, 0.0F, 0.0F, entity);
-         graphics.disableScissor();
-         poseStack.popPose();
-         RenderSystem.applyModelViewMatrix();
-      }
+    @Override
+    public JsonObject toJson() {
+      JsonObject json = new JsonObject();
+      json.addProperty("entity", BuiltInRegistries.ENTITY_TYPE.getKey(this.entityType).toString());
+      json.addProperty("scale", this.scale);
+      json.addProperty("y_offset", this.yOffset);
+      return json;
+    }
+  }
 
-      @Override
-      public String getType() {
-         return "entity";
-      }
+  public interface IRenderable extends IToJson<JournalEntryRenderers.IRenderable> {
+    @OnlyIn(Dist.CLIENT)
+    void render(GuiGraphics var1, Minecraft var2, int var3, int var4, float var5);
 
-      @Override
-      public JsonObject toJson() {
-         JsonObject json = new JsonObject();
-         json.addProperty("entity", BuiltInRegistries.ENTITY_TYPE.getKey(this.entityType).toString());
-         json.addProperty("scale", this.scale);
-         json.addProperty("y_offset", this.yOffset);
-         return json;
-      }
-   }
+    String getType();
 
-   public interface IRenderable extends IToJson<JournalEntryRenderers.IRenderable> {
-      @OnlyIn(Dist.CLIENT)
-      void render(GuiGraphics var1, Minecraft var2, int var3, int var4, float var5);
+    @OnlyIn(Dist.CLIENT)
+    default void init(Minecraft mc) {}
+  }
 
-      String getType();
+  public static class ImageDisplay implements JournalEntryRenderers.IRenderable {
+    private final ResourceLocation image;
 
-      @OnlyIn(Dist.CLIENT)
-      default void init(Minecraft mc) {
-      }
-   }
+    public ImageDisplay(ResourceLocation image) {
+      this.image = image;
+    }
 
-   public static class ImageDisplay implements JournalEntryRenderers.IRenderable {
-      private final ResourceLocation image;
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void render(
+        GuiGraphics graphics, Minecraft mc, int width, int height, float partialTicks) {
+      int bookHeight = 220;
+      graphics.blit(
+          this.image, width / 2, (height - bookHeight) / 2, 0.0F, 0.0F, 153, bookHeight, 256, 256);
+    }
 
-      public ImageDisplay(ResourceLocation image) {
-         this.image = image;
-      }
+    @Override
+    public String getType() {
+      return "image";
+    }
 
-      @OnlyIn(Dist.CLIENT)
-      @Override
-      public void render(GuiGraphics graphics, Minecraft mc, int width, int height, float partialTicks) {
-         int bookHeight = 220;
-         graphics.blit(this.image, width / 2, (height - bookHeight) / 2, 0.0F, 0.0F, 153, bookHeight, 256, 256);
-      }
+    @Override
+    public JsonObject toJson() {
+      JsonObject json = new JsonObject();
+      json.addProperty("image", this.image.toString());
+      return json;
+    }
+  }
 
-      @Override
-      public String getType() {
-         return "image";
-      }
+  public static class ItemIcon implements JournalEntryRenderers.IRenderable {
+    private final ItemStack item;
 
-      @Override
-      public JsonObject toJson() {
-         JsonObject json = new JsonObject();
-         json.addProperty("image", this.image.toString());
-         return json;
-      }
-   }
+    public ItemIcon(ItemLike item) {
+      this.item = new ItemStack(item);
+    }
 
-   public static class ItemIcon implements JournalEntryRenderers.IRenderable {
-      private final ItemStack item;
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void render(GuiGraphics graphics, Minecraft mc, int x, int y, float partialTicks) {
+      graphics.renderItem(this.item, x, y);
+    }
 
-      public ItemIcon(ItemLike item) {
-         this.item = new ItemStack(item);
-      }
+    @Override
+    public String getType() {
+      return "item";
+    }
 
-      @OnlyIn(Dist.CLIENT)
-      @Override
-      public void render(GuiGraphics graphics, Minecraft mc, int x, int y, float partialTicks) {
-         graphics.renderItem(this.item, x, y);
-      }
+    @Override
+    public JsonObject toJson() {
+      JsonObject json = new JsonObject();
+      json.addProperty("item", BuiltInRegistries.ITEM.getKey(this.item.getItem()).toString());
+      return json;
+    }
+  }
 
-      @Override
-      public String getType() {
-         return "item";
-      }
+  public static class TextureIcon implements JournalEntryRenderers.IRenderable {
+    private final ResourceLocation texture;
 
-      @Override
-      public JsonObject toJson() {
-         JsonObject json = new JsonObject();
-         json.addProperty("item", BuiltInRegistries.ITEM.getKey(this.item.getItem()).toString());
-         return json;
-      }
-   }
+    public TextureIcon(ResourceLocation texture) {
+      this.texture = texture;
+    }
 
-   public static class TextureIcon implements JournalEntryRenderers.IRenderable {
-      private final ResourceLocation texture;
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void render(GuiGraphics graphics, Minecraft mc, int x, int y, float partialTicks) {
+      graphics.blit(this.texture, x, y, 0.0F, 0.0F, 16, 16, 16, 16);
+    }
 
-      public TextureIcon(ResourceLocation texture) {
-         this.texture = texture;
-      }
+    @Override
+    public String getType() {
+      return "texture";
+    }
 
-      @OnlyIn(Dist.CLIENT)
-      @Override
-      public void render(GuiGraphics graphics, Minecraft mc, int x, int y, float partialTicks) {
-         graphics.blit(this.texture, x, y, 0.0F, 0.0F, 16, 16, 16, 16);
-      }
-
-      @Override
-      public String getType() {
-         return "texture";
-      }
-
-      @Override
-      public JsonObject toJson() {
-         JsonObject json = new JsonObject();
-         json.addProperty("texture", this.texture.toString());
-         return json;
-      }
-   }
+    @Override
+    public JsonObject toJson() {
+      JsonObject json = new JsonObject();
+      json.addProperty("texture", this.texture.toString());
+      return json;
+    }
+  }
 }

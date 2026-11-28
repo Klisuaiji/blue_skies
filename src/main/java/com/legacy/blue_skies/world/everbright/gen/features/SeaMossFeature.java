@@ -13,17 +13,24 @@ import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class SeaMossFeature extends PatchyBlockFeature<NoneFeatureConfiguration> {
-   public SeaMossFeature(Codec<NoneFeatureConfiguration> codec) {
-      super(codec);
-   }
+  public SeaMossFeature(Codec<NoneFeatureConfiguration> codec) {
+    super(codec);
+  }
 
-   public void placeBlock(WorldGenLevel world, ChunkGenerator generator, RandomSource rand, BlockPos pos, NoneFeatureConfiguration config) {
-      BlockPos placementPos = world.getHeightmapPos(Types.OCEAN_FLOOR, pos);
-      if (world.getBlockState(placementPos).is(Blocks.WATER)) {
-         BlockState placementState = SkiesBlocks.sea_moss.getStateForPlacement(SkiesBlocks.sea_moss.defaultBlockState(), world, placementPos);
-         if (placementState.canSurvive(world, placementPos)) {
-            world.setBlock(placementPos, placementState, 2);
-         }
+  public void placeBlock(
+      WorldGenLevel world,
+      ChunkGenerator generator,
+      RandomSource rand,
+      BlockPos pos,
+      NoneFeatureConfiguration config) {
+    BlockPos placementPos = world.getHeightmapPos(Types.OCEAN_FLOOR, pos);
+    if (world.getBlockState(placementPos).is(Blocks.WATER)) {
+      BlockState placementState =
+          SkiesBlocks.sea_moss.getStateForPlacement(
+              SkiesBlocks.sea_moss.defaultBlockState(), world, placementPos);
+      if (placementState.canSurvive(world, placementPos)) {
+        world.setBlock(placementPos, placementState, 2);
       }
-   }
+    }
+  }
 }

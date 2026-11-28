@@ -25,106 +25,121 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item;
 
 @EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
 public class SkiesColoring {
-   @SubscribeEvent
-   public static void registerBlockColors(Block event) {
-      Minecraft mc = Minecraft.getInstance();
-      event.register(
-         (state, world, pos, index) -> {
-            Biome biome;
-            if (mc.level != null
-               && pos != null
-               && (
-                  mc.level.dimension().equals(SkiesDimensions.everbrightKey())
-                     || (biome = (Biome)mc.level.getBiome(pos).value()) != null
-                        && RegistryHelper.isInTag(mc.level.registryAccess().registryOrThrow(Registries.BIOME), SkiesBiomeTags.EVERBRIGHT, biome)
-               )) {
-               return world != null ? BiomeColors.getAverageGrassColor(world, pos) : 16777215;
-            } else {
-               return 16777215;
-            }
-         },
-         new net.minecraft.world.level.block.Block[]{
-            SkiesBlocks.turquoise_grass_block,
-            SkiesBlocks.short_turquoise_grass,
-            SkiesBlocks.tall_turquoise_grass,
-            SkiesBlocks.brittlebush,
-            SkiesBlocks.potted_brittlebush,
-            SkiesBlocks.chillweed,
-            SkiesBlocks.potted_chillweed
-         }
-      );
-      event.register(
-         (state, world, pos, index) -> {
-            Biome biome;
-            if (mc.level != null
-               && pos != null
-               && (
-                  mc.level.dimension().equals(SkiesDimensions.everdawnKey())
-                     || (biome = (Biome)mc.level.getBiome(pos).value()) != null
-                        && RegistryHelper.isInTag(mc.level.registryAccess().registryOrThrow(Registries.BIOME), SkiesBiomeTags.EVERDAWN, biome)
-               )) {
-               return world != null ? BiomeColors.getAverageGrassColor(world, pos) : 14843647;
-            } else {
-               return 14843647;
-            }
-         },
-         new net.minecraft.world.level.block.Block[]{
-            SkiesBlocks.lunar_grass_block,
-            SkiesBlocks.short_lunar_grass,
-            SkiesBlocks.tall_lunar_grass,
-            SkiesBlocks.muckweed,
-            SkiesBlocks.potted_muckweed,
-            SkiesBlocks.lucentroot,
-            SkiesBlocks.potted_lucentroot
-         }
-      );
-      event.register((state, world, pos, index) -> 9269656, new net.minecraft.world.level.block.Block[]{SkiesBlocks.moonlit_water_lily});
-   }
+  @SubscribeEvent
+  public static void registerBlockColors(Block event) {
+    Minecraft mc = Minecraft.getInstance();
+    event.register(
+        (state, world, pos, index) -> {
+          Biome biome;
+          if (mc.level != null
+              && pos != null
+              && (mc.level.dimension().equals(SkiesDimensions.everbrightKey())
+                  || (biome = (Biome) mc.level.getBiome(pos).value()) != null
+                      && RegistryHelper.isInTag(
+                          mc.level.registryAccess().registryOrThrow(Registries.BIOME),
+                          SkiesBiomeTags.EVERBRIGHT,
+                          biome))) {
+            return world != null ? BiomeColors.getAverageGrassColor(world, pos) : 16777215;
+          } else {
+            return 16777215;
+          }
+        },
+        new net.minecraft.world.level.block.Block[] {
+          SkiesBlocks.turquoise_grass_block,
+          SkiesBlocks.short_turquoise_grass,
+          SkiesBlocks.tall_turquoise_grass,
+          SkiesBlocks.brittlebush,
+          SkiesBlocks.potted_brittlebush,
+          SkiesBlocks.chillweed,
+          SkiesBlocks.potted_chillweed
+        });
+    event.register(
+        (state, world, pos, index) -> {
+          Biome biome;
+          if (mc.level != null
+              && pos != null
+              && (mc.level.dimension().equals(SkiesDimensions.everdawnKey())
+                  || (biome = (Biome) mc.level.getBiome(pos).value()) != null
+                      && RegistryHelper.isInTag(
+                          mc.level.registryAccess().registryOrThrow(Registries.BIOME),
+                          SkiesBiomeTags.EVERDAWN,
+                          biome))) {
+            return world != null ? BiomeColors.getAverageGrassColor(world, pos) : 14843647;
+          } else {
+            return 14843647;
+          }
+        },
+        new net.minecraft.world.level.block.Block[] {
+          SkiesBlocks.lunar_grass_block,
+          SkiesBlocks.short_lunar_grass,
+          SkiesBlocks.tall_lunar_grass,
+          SkiesBlocks.muckweed,
+          SkiesBlocks.potted_muckweed,
+          SkiesBlocks.lucentroot,
+          SkiesBlocks.potted_lucentroot
+        });
+    event.register(
+        (state, world, pos, index) -> 9269656,
+        new net.minecraft.world.level.block.Block[] {SkiesBlocks.moonlit_water_lily});
+  }
 
-   @SubscribeEvent
-   public static void registerItemColors(Item event) {
-      event.register(
-         (itemStack, index) -> index == 0 ? ToolUtils.getHandleColor(itemStack) : -1, SkiesItems.coloredTools.toArray(new net.minecraft.world.item.Item[0])
-      );
-      event.register(
-         (itemStack, index) -> index == 0 ? 16777215 : -1,
-         new ItemLike[]{
-            SkiesBlocks.turquoise_grass_block,
-            SkiesBlocks.short_turquoise_grass,
-            SkiesBlocks.tall_turquoise_grass,
-            SkiesBlocks.brittlebush,
-            SkiesBlocks.chillweed
-         }
-      );
-      event.register(
-         (itemStack, index) -> index == 0 ? 14843647 : -1,
-         new ItemLike[]{
-            SkiesBlocks.lunar_grass_block, SkiesBlocks.short_lunar_grass, SkiesBlocks.tall_lunar_grass, SkiesBlocks.muckweed, SkiesBlocks.lucentroot
-         }
-      );
-      event.register((itemStack, index) -> index == 0 ? 9269656 : -1, new ItemLike[]{SkiesItems.moonlit_water_lily});
-      event.register((itemStack, index) -> {
-         PreparedFood preparedFood = FoodPrepUtils.deserialize(LegacyNbt.get(itemStack));
-         List<ItemStack> ingredients = preparedFood.getIngredients();
-         if (index == 1) {
-            return ingredients.size() > 0 ? FoodPrepUtils.FoodColor.get(ingredients.get(0).getItem()).color : FoodPrepUtils.FoodColor.BEEF.color;
-         }
+  @SubscribeEvent
+  public static void registerItemColors(Item event) {
+    event.register(
+        (itemStack, index) -> index == 0 ? ToolUtils.getHandleColor(itemStack) : -1,
+        SkiesItems.coloredTools.toArray(new net.minecraft.world.item.Item[0]));
+    event.register(
+        (itemStack, index) -> index == 0 ? 16777215 : -1,
+        new ItemLike[] {
+          SkiesBlocks.turquoise_grass_block,
+          SkiesBlocks.short_turquoise_grass,
+          SkiesBlocks.tall_turquoise_grass,
+          SkiesBlocks.brittlebush,
+          SkiesBlocks.chillweed
+        });
+    event.register(
+        (itemStack, index) -> index == 0 ? 14843647 : -1,
+        new ItemLike[] {
+          SkiesBlocks.lunar_grass_block,
+          SkiesBlocks.short_lunar_grass,
+          SkiesBlocks.tall_lunar_grass,
+          SkiesBlocks.muckweed,
+          SkiesBlocks.lucentroot
+        });
+    event.register(
+        (itemStack, index) -> index == 0 ? 9269656 : -1,
+        new ItemLike[] {SkiesItems.moonlit_water_lily});
+    event.register(
+        (itemStack, index) -> {
+          PreparedFood preparedFood = FoodPrepUtils.deserialize(LegacyNbt.get(itemStack));
+          List<ItemStack> ingredients = preparedFood.getIngredients();
+          if (index == 1) {
+            return ingredients.size() > 0
+                ? FoodPrepUtils.FoodColor.get(ingredients.get(0).getItem()).color
+                : FoodPrepUtils.FoodColor.BEEF.color;
+          }
 
-         if (index == 2) {
-            return ingredients.size() > 1 ? FoodPrepUtils.FoodColor.get(ingredients.get(1).getItem()).color : FoodPrepUtils.FoodColor.LETTUCE.color;
-         }
+          if (index == 2) {
+            return ingredients.size() > 1
+                ? FoodPrepUtils.FoodColor.get(ingredients.get(1).getItem()).color
+                : FoodPrepUtils.FoodColor.LETTUCE.color;
+          }
 
-         if (index == 3) {
+          if (index == 3) {
             List<MobEffectInstance> effects = preparedFood.getEffects();
             if (effects.size() > 0) {
-               // 1.21.1 stores mob effects behind a Holder, so unwrap the effect before reading its color.
-               return effects.get(0).getEffect().value().getColor();
+              // 1.21.1 stores mob effects behind a Holder, so unwrap the effect before reading its
+              // color.
+              return effects.get(0).getEffect().value().getColor();
             } else {
-               return ingredients.size() > 2 ? FoodPrepUtils.FoodColor.get(ingredients.get(2).getItem()).color : FoodPrepUtils.FoodColor.CHEESE.color;
+              return ingredients.size() > 2
+                  ? FoodPrepUtils.FoodColor.get(ingredients.get(2).getItem()).color
+                  : FoodPrepUtils.FoodColor.CHEESE.color;
             }
-         } else {
+          } else {
             return -1;
-         }
-      }, new ItemLike[]{SkiesItems.prepared_food});
-   }
+          }
+        },
+        new ItemLike[] {SkiesItems.prepared_food});
+  }
 }

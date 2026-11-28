@@ -18,17 +18,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = LevelRenderer.class, remap = false)
 public class LevelRendererMixin {
-   @Inject(
+  @Inject(
       at = @At("RETURN"),
-      method = "getLightColor(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)I",
-      cancellable = true
-   )
-   private static void getLightColor(BlockAndTintGetter lightReaderIn, BlockState blockStateIn, BlockPos blockPosIn, CallbackInfoReturnable<Integer> callback) {
-      if (LevelRendererHooks.isEmissive(blockStateIn)) {
-         int light = LevelRendererHooks.getLight(lightReaderIn, blockStateIn, blockPosIn);
-         if (light > (Integer)callback.getReturnValue()) {
-            callback.setReturnValue(light);
-         }
+      method =
+          "getLightColor(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)I",
+      cancellable = true)
+  private static void getLightColor(
+      BlockAndTintGetter lightReaderIn,
+      BlockState blockStateIn,
+      BlockPos blockPosIn,
+      CallbackInfoReturnable<Integer> callback) {
+    if (LevelRendererHooks.isEmissive(blockStateIn)) {
+      int light = LevelRendererHooks.getLight(lightReaderIn, blockStateIn, blockPosIn);
+      if (light > (Integer) callback.getReturnValue()) {
+        callback.setReturnValue(light);
       }
-   }
+    }
+  }
 }

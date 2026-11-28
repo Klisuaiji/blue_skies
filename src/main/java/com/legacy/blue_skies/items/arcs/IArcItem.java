@@ -12,30 +12,31 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 public interface IArcItem {
-   void serverTick(ItemStack var1, ServerPlayer var2);
+  void serverTick(ItemStack var1, ServerPlayer var2);
 
-   @OnlyIn(Dist.CLIENT)
-   void clientTick(ItemStack var1, LocalPlayer var2);
+  @OnlyIn(Dist.CLIENT)
+  void clientTick(ItemStack var1, LocalPlayer var2);
 
-   void onEquip(ItemStack var1, Player var2);
+  void onEquip(ItemStack var1, Player var2);
 
-   void onUnequip(ItemStack var1, Player var2);
+  void onUnequip(ItemStack var1, Player var2);
 
-   void refresh(ItemStack var1, Player var2);
+  void refresh(ItemStack var1, Player var2);
 
-   void onHit(ItemStack var1, Player var2, LivingDamageEvent.Pre var3);
+  void onHit(ItemStack var1, Player var2, LivingDamageEvent.Pre var3);
 
-   int getMaxLevel();
+  int getMaxLevel();
 
-   default int getLevel(ItemStack stack) {
-      CompoundTag nbt = LegacyNbt.getOrCreate(stack);
-      return nbt.getInt("ArcLevel");
-   }
+  default int getLevel(ItemStack stack) {
+    CompoundTag nbt = LegacyNbt.getOrCreate(stack);
+    return nbt.getInt("ArcLevel");
+  }
 
-   int getFunctionalLevel(ItemStack var1, Player var2);
+  int getFunctionalLevel(ItemStack var1, Player var2);
 
-   default void setLevel(ItemStack stack, int level) {
-      CompoundTag nbt = LegacyNbt.getOrCreate(stack);
-      nbt.putInt("ArcLevel", Mth.clamp(level, 0, this.getMaxLevel() > 0 ? this.getMaxLevel() - 1 : 0));
-   }
+  default void setLevel(ItemStack stack, int level) {
+    CompoundTag nbt = LegacyNbt.getOrCreate(stack);
+    nbt.putInt(
+        "ArcLevel", Mth.clamp(level, 0, this.getMaxLevel() > 0 ? this.getMaxLevel() - 1 : 0));
+  }
 }

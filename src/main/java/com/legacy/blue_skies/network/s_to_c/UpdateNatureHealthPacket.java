@@ -12,41 +12,42 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public class UpdateNatureHealthPacket implements PacketHandler.ModPacket<UpdateNatureHealthPacket, UpdateNatureHealthPacket.Handler> {
-   private float health;
+public class UpdateNatureHealthPacket
+    implements PacketHandler.ModPacket<UpdateNatureHealthPacket, UpdateNatureHealthPacket.Handler> {
+  private float health;
 
-   public UpdateNatureHealthPacket(float health) {
-      this.health = health;
-   }
+  public UpdateNatureHealthPacket(float health) {
+    this.health = health;
+  }
 
-   public UpdateNatureHealthPacket.Handler handler() {
-      return new UpdateNatureHealthPacket.Handler();
-   }
+  public UpdateNatureHealthPacket.Handler handler() {
+    return new UpdateNatureHealthPacket.Handler();
+  }
 
-   public static class Handler implements PacketHandler.PlayHandler<UpdateNatureHealthPacket> {
-      @Override
-      public ResourceLocation id() {
-         return BlueSkies.locate("update_nature_health");
+  public static class Handler implements PacketHandler.PlayHandler<UpdateNatureHealthPacket> {
+    @Override
+    public ResourceLocation id() {
+      return BlueSkies.locate("update_nature_health");
+    }
+
+    public void encoder(UpdateNatureHealthPacket packet, RegistryFriendlyByteBuf buff) {
+      buff.writeFloat(packet.health);
+    }
+
+    public UpdateNatureHealthPacket decoder(RegistryFriendlyByteBuf buff) {
+      return new UpdateNatureHealthPacket(buff.readFloat());
+    }
+
+    public void handler(UpdateNatureHealthPacket packet, IPayloadContext context) {
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+        context.enqueueWork(() -> handlePacket(packet));
       }
+    }
 
-      public void encoder(UpdateNatureHealthPacket packet, RegistryFriendlyByteBuf buff) {
-         buff.writeFloat(packet.health);
-      }
-
-      public UpdateNatureHealthPacket decoder(RegistryFriendlyByteBuf buff) {
-         return new UpdateNatureHealthPacket(buff.readFloat());
-      }
-
-      public void handler(UpdateNatureHealthPacket packet, IPayloadContext context) {
-         if (FMLEnvironment.dist == Dist.CLIENT) {
-            context.enqueueWork(() -> handlePacket(packet));
-         }
-      }
-
-      @OnlyIn(Dist.CLIENT)
-      private static void handlePacket(UpdateNatureHealthPacket packet) {
-         Player player = Minecraft.getInstance().player;
-         SkiesPlayer.ifPresent(player, skiesPlayer -> skiesPlayer.setNatureHealth(packet.health));
-      }
-   }
+    @OnlyIn(Dist.CLIENT)
+    private static void handlePacket(UpdateNatureHealthPacket packet) {
+      Player player = Minecraft.getInstance().player;
+      SkiesPlayer.ifPresent(player, skiesPlayer -> skiesPlayer.setNatureHealth(packet.health));
+    }
+  }
 }

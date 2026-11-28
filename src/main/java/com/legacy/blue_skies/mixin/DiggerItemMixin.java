@@ -23,18 +23,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = DiggerItem.class, remap = false)
 public class DiggerItemMixin {
-   @Inject(
+  @Inject(
       at = @At("HEAD"),
-      method = "hurtEnemy(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Z",
-      cancellable = true
-   )
-   private void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker, CallbackInfoReturnable<Boolean> callback) {
-      if (stack.getItem() instanceof AxeItem && (target instanceof StarlitCrusherEntity || target instanceof EntWallEntity)
-         || stack.getItem() instanceof PickaxeItem && (target instanceof ArmoredFrostSpiritEntity || target instanceof StoneletEntity)) {
-         // 1.21.1 removed Entity#broadcastBreakEvent; the EquipmentSlot overload of
-         // hurtAndBreak now performs the break animation through onEquippedItemBroken.
-         stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
-         callback.setReturnValue(true);
-      }
-   }
+      method =
+          "hurtEnemy(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Z",
+      cancellable = true)
+  private void hurtEnemy(
+      ItemStack stack,
+      LivingEntity target,
+      LivingEntity attacker,
+      CallbackInfoReturnable<Boolean> callback) {
+    if (stack.getItem() instanceof AxeItem
+            && (target instanceof StarlitCrusherEntity || target instanceof EntWallEntity)
+        || stack.getItem() instanceof PickaxeItem
+            && (target instanceof ArmoredFrostSpiritEntity || target instanceof StoneletEntity)) {
+      // 1.21.1 removed Entity#broadcastBreakEvent; the EquipmentSlot overload of
+      // hurtAndBreak now performs the break animation through onEquippedItemBroken.
+      stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
+      callback.setReturnValue(true);
+    }
+  }
 }

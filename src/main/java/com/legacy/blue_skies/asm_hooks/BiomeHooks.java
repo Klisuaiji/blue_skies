@@ -10,12 +10,16 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 public class BiomeHooks {
-   public static boolean preventSnow(Biome biome, LevelReader reader, BlockPos pos) {
-      return biome.coldEnoughToSnow(pos)
-         && reader instanceof WorldGenLevel levelGen
-         && pos.getY() > 145
-         && StructureAccessHelper.isInStructure(
-            levelGen, (Structure)SkiesStructures.NATURE_DUNGEON.getStructure().get(levelGen.registryAccess().registryOrThrow(Registries.STRUCTURE)), pos
-         );
-   }
+  public static boolean preventSnow(Biome biome, LevelReader reader, BlockPos pos) {
+    return biome.coldEnoughToSnow(pos)
+        && reader instanceof WorldGenLevel levelGen
+        && pos.getY() > 145
+        && StructureAccessHelper.isInStructure(
+            levelGen,
+            (Structure)
+                SkiesStructures.NATURE_DUNGEON
+                    .getStructure()
+                    .get(levelGen.registryAccess().registryOrThrow(Registries.STRUCTURE)),
+            pos);
+  }
 }

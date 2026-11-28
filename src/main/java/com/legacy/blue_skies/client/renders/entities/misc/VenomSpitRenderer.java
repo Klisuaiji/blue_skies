@@ -17,27 +17,38 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class VenomSpitRenderer<T extends VenomSpitEntity> extends EntityRenderer<T> {
-   private static final ResourceLocation LLAMA_SPIT_TEXTURE = ResourceLocation.parse("textures/entity/llama/spit.png");
-   private final LlamaSpitModel<VenomSpitEntity> model;
+  private static final ResourceLocation LLAMA_SPIT_TEXTURE =
+      ResourceLocation.parse("textures/entity/llama/spit.png");
+  private final LlamaSpitModel<VenomSpitEntity> model;
 
-   public VenomSpitRenderer(Context context) {
-      super(context);
-      this.model = new LlamaSpitModel(context.bakeLayer(ModelLayers.LLAMA_SPIT));
-   }
+  public VenomSpitRenderer(Context context) {
+    super(context);
+    this.model = new LlamaSpitModel(context.bakeLayer(ModelLayers.LLAMA_SPIT));
+  }
 
-   public void render(T entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn) {
-      matrixStackIn.pushPose();
-      matrixStackIn.translate(0.0, 0.15F, 0.0);
-      matrixStackIn.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
-      matrixStackIn.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
-      this.model.setupAnim(entityIn, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
-      VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.model.renderType(LLAMA_SPIT_TEXTURE));
-      this.model.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
-      matrixStackIn.popPose();
-      super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
-   }
+  public void render(
+      T entityIn,
+      float entityYaw,
+      float partialTicks,
+      PoseStack matrixStackIn,
+      MultiBufferSource bufferIn,
+      int packedLightIn) {
+    matrixStackIn.pushPose();
+    matrixStackIn.translate(0.0, 0.15F, 0.0);
+    matrixStackIn.mulPose(
+        Axis.YP.rotationDegrees(
+            Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90.0F));
+    matrixStackIn.mulPose(
+        Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot())));
+    this.model.setupAnim(entityIn, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
+    VertexConsumer ivertexbuilder = bufferIn.getBuffer(this.model.renderType(LLAMA_SPIT_TEXTURE));
+    this.model.renderToBuffer(
+        matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+    matrixStackIn.popPose();
+    super.render(entityIn, entityYaw, partialTicks, matrixStackIn, bufferIn, packedLightIn);
+  }
 
-   public ResourceLocation getTextureLocation(T entity) {
-      return LLAMA_SPIT_TEXTURE;
-   }
+  public ResourceLocation getTextureLocation(T entity) {
+    return LLAMA_SPIT_TEXTURE;
+  }
 }

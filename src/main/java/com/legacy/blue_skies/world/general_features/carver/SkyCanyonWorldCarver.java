@@ -11,22 +11,25 @@ import net.minecraft.world.level.levelgen.carver.CanyonWorldCarver;
 import net.minecraft.world.level.levelgen.carver.CarvingContext;
 
 public class SkyCanyonWorldCarver extends CanyonWorldCarver {
-   protected final Random setRand = new Random(1337L);
-   private final boolean cold;
+  protected final Random setRand = new Random(1337L);
+  private final boolean cold;
 
-   public SkyCanyonWorldCarver(Codec<CanyonCarverConfiguration> config, boolean cold) {
-      super(config);
-      this.cold = cold;
-   }
+  public SkyCanyonWorldCarver(Codec<CanyonCarverConfiguration> config, boolean cold) {
+    super(config);
+    this.cold = cold;
+  }
 
-   public BlockState getCarveState(CarvingContext context, CanyonCarverConfiguration config, BlockPos pos, Aquifer aquifer) {
-      int lavaLevel = config.lavaLevel.resolveY(context);
-      if (pos.getY() > lavaLevel) {
-         return AIR;
-      } else {
-         return this.cold
-            ? (pos.getY() == lavaLevel && this.setRand.nextFloat() < 0.4F ? Blocks.PACKED_ICE.defaultBlockState() : Blocks.ICE.defaultBlockState())
-            : LAVA.createLegacyBlock();
-      }
-   }
+  public BlockState getCarveState(
+      CarvingContext context, CanyonCarverConfiguration config, BlockPos pos, Aquifer aquifer) {
+    int lavaLevel = config.lavaLevel.resolveY(context);
+    if (pos.getY() > lavaLevel) {
+      return AIR;
+    } else {
+      return this.cold
+          ? (pos.getY() == lavaLevel && this.setRand.nextFloat() < 0.4F
+              ? Blocks.PACKED_ICE.defaultBlockState()
+              : Blocks.ICE.defaultBlockState())
+          : LAVA.createLegacyBlock();
+    }
+  }
 }

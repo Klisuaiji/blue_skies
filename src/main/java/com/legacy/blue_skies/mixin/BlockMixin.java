@@ -19,12 +19,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = Block.class, remap = false)
 public class BlockMixin {
-   @Inject(at = @At("HEAD"), method = "shouldRenderFace", cancellable = true)
-   private static void shouldRenderFace(
-      BlockState state, BlockGetter world, BlockPos pos, Direction dir, BlockPos pos2, CallbackInfoReturnable<Boolean> callback
-   ) {
-      if (BlockHooks.isTranslucentBlock(state, world, pos, dir)) {
-         callback.setReturnValue(false);
-      }
-   }
+  @Inject(at = @At("HEAD"), method = "shouldRenderFace", cancellable = true)
+  private static void shouldRenderFace(
+      BlockState state,
+      BlockGetter world,
+      BlockPos pos,
+      Direction dir,
+      BlockPos pos2,
+      CallbackInfoReturnable<Boolean> callback) {
+    if (BlockHooks.isTranslucentBlock(state, world, pos, dir)) {
+      callback.setReturnValue(false);
+    }
+  }
 }

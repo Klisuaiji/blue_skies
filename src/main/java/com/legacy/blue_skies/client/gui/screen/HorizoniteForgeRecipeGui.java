@@ -8,9 +8,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 public class HorizoniteForgeRecipeGui extends SmeltingRecipeBookComponent {
-   protected Set<Item> getFuelItems() {
-      return (Set<Item>)(!BlueSkiesData.HORIZONITE_FORGE_FUEL.getData().isEmpty()
-         ? BlueSkiesData.HORIZONITE_FORGE_FUEL.getData().keySet()
-         : ImmutableSet.of(Items.AIR));
-   }
+  protected Set<Item> getFuelItems() {
+    return (Set<Item>)
+        (!BlueSkiesData.HORIZONITE_FORGE_FUEL.getData().isEmpty()
+            ? BlueSkiesData.HORIZONITE_FORGE_FUEL.getData().keySet()
+            : ImmutableSet.of(Items.AIR));
+  }
 }

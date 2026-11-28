@@ -17,26 +17,25 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  */
 @Mixin(value = ClientPacketListener.class, remap = false)
 public class ClientPacketListenerMixin {
-   private static Entity blue_skies$lastRidden;
+  private static Entity blue_skies$lastRidden;
 
-   @ModifyVariable(
-      at = @At("STORE"),
-      method = "handleSetEntityPassengersPacket",
-      index = 2
-   )
-   private Entity modify$entity(Entity entity) {
-      blue_skies$lastRidden = entity;
-      return entity;
-   }
+  @ModifyVariable(at = @At("STORE"), method = "handleSetEntityPassengersPacket", index = 2)
+  private Entity modify$entity(Entity entity) {
+    blue_skies$lastRidden = entity;
+    return entity;
+  }
 
-   @ModifyArg(
-      at = @At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/network/chat/Component;translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;"
-      ),
-      method = "handleSetEntityPassengersPacket"
-   )
-   private String modify$pKey(String pKey) {
-      return blue_skies$lastRidden != null && blue_skies$lastRidden.getType().is(SkiesEntityTags.BOSSES) ? "gui.blue_skies.tooltip.boss_grab" : pKey;
-   }
+  @ModifyArg(
+      at =
+          @At(
+              value = "INVOKE",
+              target =
+                  "Lnet/minecraft/network/chat/Component;translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;"),
+      method = "handleSetEntityPassengersPacket")
+  private String modify$pKey(String pKey) {
+    return blue_skies$lastRidden != null
+            && blue_skies$lastRidden.getType().is(SkiesEntityTags.BOSSES)
+        ? "gui.blue_skies.tooltip.boss_grab"
+        : pKey;
+  }
 }

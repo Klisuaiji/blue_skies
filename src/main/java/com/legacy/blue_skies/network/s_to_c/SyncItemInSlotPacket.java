@@ -13,38 +13,42 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SyncItemInSlotPacket(ItemStack mainItem, ItemStack offItem, int selectedSlot)
-   implements PacketHandler.ModPacket<SyncItemInSlotPacket, SyncItemInSlotPacket.Handler> {
-   public SyncItemInSlotPacket.Handler handler() {
-      return new SyncItemInSlotPacket.Handler();
-   }
+    implements PacketHandler.ModPacket<SyncItemInSlotPacket, SyncItemInSlotPacket.Handler> {
+  public SyncItemInSlotPacket.Handler handler() {
+    return new SyncItemInSlotPacket.Handler();
+  }
 
-   public static class Handler implements PacketHandler.PlayHandler<SyncItemInSlotPacket> {
-      @Override
-      public ResourceLocation id() {
-         return BlueSkies.locate("sync_item_in_slot");
-      }
+  public static class Handler implements PacketHandler.PlayHandler<SyncItemInSlotPacket> {
+    @Override
+    public ResourceLocation id() {
+      return BlueSkies.locate("sync_item_in_slot");
+    }
 
-      public void encoder(SyncItemInSlotPacket packet, RegistryFriendlyByteBuf buff) {
-         ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.mainItem);
-         ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.offItem);
-         buff.writeInt(packet.selectedSlot);
-      }
+    public void encoder(SyncItemInSlotPacket packet, RegistryFriendlyByteBuf buff) {
+      ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.mainItem);
+      ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.offItem);
+      buff.writeInt(packet.selectedSlot);
+    }
 
-      public SyncItemInSlotPacket decoder(RegistryFriendlyByteBuf buff) {
-         return new SyncItemInSlotPacket(ItemStack.OPTIONAL_STREAM_CODEC.decode(buff), ItemStack.OPTIONAL_STREAM_CODEC.decode(buff), buff.readInt());
-      }
+    public SyncItemInSlotPacket decoder(RegistryFriendlyByteBuf buff) {
+      return new SyncItemInSlotPacket(
+          ItemStack.OPTIONAL_STREAM_CODEC.decode(buff),
+          ItemStack.OPTIONAL_STREAM_CODEC.decode(buff),
+          buff.readInt());
+    }
 
-      public void handler(SyncItemInSlotPacket packet, IPayloadContext context) {
-         if (FMLEnvironment.dist == Dist.CLIENT) {
-            context.enqueueWork(() -> {
-               LocalPlayer player = Minecraft.getInstance().player;
-               if (player.getInventory().selected == packet.selectedSlot) {
-                  player.setItemInHand(InteractionHand.MAIN_HAND, packet.mainItem);
-               }
+    public void handler(SyncItemInSlotPacket packet, IPayloadContext context) {
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+        context.enqueueWork(
+            () -> {
+              LocalPlayer player = Minecraft.getInstance().player;
+              if (player.getInventory().selected == packet.selectedSlot) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, packet.mainItem);
+              }
 
-               player.setItemInHand(InteractionHand.OFF_HAND, packet.offItem);
+              player.setItemInHand(InteractionHand.OFF_HAND, packet.offItem);
             });
-         }
       }
-   }
+    }
+  }
 }

@@ -11,16 +11,16 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 
 @EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
 public final class SkiesClientExtensions {
-    private SkiesClientExtensions() {
-    }
+  private SkiesClientExtensions() {}
 
-    @SubscribeEvent
-    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new IClientItemExtensions() {
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return SkiesBEWLR.INSTANCE;
-            }
+  @SubscribeEvent
+  public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+    event.registerItem(
+        new IClientItemExtensions() {
+          @Override
+          public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            return SkiesBEWLR.INSTANCE;
+          }
         },
         SkiesItems.bluebright_chest,
         SkiesItems.starlit_chest,
@@ -29,5 +29,5 @@ public final class SkiesClientExtensions {
         SkiesItems.dusk_chest,
         SkiesItems.maple_chest,
         SkiesItems.comet_chest);
-    }
+  }
 }

@@ -11,22 +11,24 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class BagOfSpoilsScreen extends AbstractContainerScreen<BagOfSpoilsMenu> {
-   private static final ResourceLocation HOPPER_LOCATION = ResourceLocation.parse("textures/gui/container/hopper.png");
+  private static final ResourceLocation HOPPER_LOCATION =
+      ResourceLocation.parse("textures/gui/container/hopper.png");
 
-   public BagOfSpoilsScreen(BagOfSpoilsMenu container, Inventory playerInv, Component containerName) {
-      super(container, playerInv, containerName);
-      this.imageHeight = 133;
-      this.inventoryLabelY = this.imageHeight - 94;
-   }
+  public BagOfSpoilsScreen(
+      BagOfSpoilsMenu container, Inventory playerInv, Component containerName) {
+    super(container, playerInv, containerName);
+    this.imageHeight = 133;
+    this.inventoryLabelY = this.imageHeight - 94;
+  }
 
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
-      this.renderTooltip(graphics, mouseX, mouseY);
-   }
+  public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    super.render(graphics, mouseX, mouseY, partialTicks);
+    this.renderTooltip(graphics, mouseX, mouseY);
+  }
 
-   protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
-      int i = (this.width - this.imageWidth) / 2;
-      int j = (this.height - this.imageHeight) / 2;
-      graphics.blit(HOPPER_LOCATION, i, j, 0, 0, this.imageWidth, this.imageHeight);
-   }
+  protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    int i = (this.width - this.imageWidth) / 2;
+    int j = (this.height - this.imageHeight) / 2;
+    graphics.blit(HOPPER_LOCATION, i, j, 0, 0, this.imageWidth, this.imageHeight);
+  }
 }

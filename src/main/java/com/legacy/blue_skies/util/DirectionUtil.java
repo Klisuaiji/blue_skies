@@ -7,9 +7,12 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.util.RandomSource;
 
 public class DirectionUtil {
-   public static final Direction[] HORIZONTAL = Arrays.stream(Direction.values()).filter(d -> d.getAxis() != Axis.Y).toArray(Direction[]::new);
+  public static final Direction[] HORIZONTAL =
+      Arrays.stream(Direction.values())
+          .filter(d -> d.getAxis() != Axis.Y)
+          .toArray(Direction[]::new);
 
-   public static Direction randHorizontal(RandomSource rand) {
-      return (Direction)Util.getRandom(HORIZONTAL, rand);
-   }
+  public static Direction randHorizontal(RandomSource rand) {
+    return (Direction) Util.getRandom(HORIZONTAL, rand);
+  }
 }

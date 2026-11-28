@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.GrassBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -29,130 +29,169 @@ import net.minecraft.world.level.lighting.LightEngine;
 import net.neoforged.neoforge.common.util.Lazy;
 
 public class SkyGrassBlock extends GrassBlock {
-   private final SkyGrassBlock.GrassProperties grassProp;
+  private final SkyGrassBlock.GrassProperties grassProp;
 
-   public SkyGrassBlock(SkyGrassBlock.GrassProperties grassProp) {
-      super(Properties.of().randomTicks().strength(0.6F).sound(SoundType.GRASS));
-      this.grassProp = grassProp;
-   }
+  public SkyGrassBlock(SkyGrassBlock.GrassProperties grassProp) {
+    super(Properties.of().randomTicks().strength(0.6F).sound(SoundType.GRASS));
+    this.grassProp = grassProp;
+  }
 
-   public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
-      Block block = level.getBlockState(pos.above()).getBlock();
-      return (BlockState)state.setValue(SNOWY, block == Blocks.SNOW || block == Blocks.SNOW_BLOCK);
-   }
+  public BlockState updateShape(
+      BlockState state,
+      Direction facing,
+      BlockState facingState,
+      LevelAccessor level,
+      BlockPos pos,
+      BlockPos facingPos) {
+    Block block = level.getBlockState(pos.above()).getBlock();
+    return (BlockState) state.setValue(SNOWY, block == Blocks.SNOW || block == Blocks.SNOW_BLOCK);
+  }
 
-   private static boolean isLightAbove(BlockState state, LevelReader level, BlockPos pos) {
-      BlockPos blockpos = pos.above();
-      BlockState blockstate = level.getBlockState(blockpos);
-      if (blockstate.getBlock() == Blocks.SNOW && (Integer)blockstate.getValue(SnowLayerBlock.LAYERS) == 1) {
-         return true;
+  private static boolean isLightAbove(BlockState state, LevelReader level, BlockPos pos) {
+    BlockPos blockpos = pos.above();
+    BlockState blockstate = level.getBlockState(blockpos);
+    if (blockstate.getBlock() == Blocks.SNOW
+        && (Integer) blockstate.getValue(SnowLayerBlock.LAYERS) == 1) {
+      return true;
+    }
+
+    int i =
+        LightEngine.getLightBlockInto(
+            level,
+            state,
+            pos,
+            blockstate,
+            blockpos,
+            Direction.UP,
+            blockstate.getLightBlock(level, blockpos));
+    return i < level.getMaxLightLevel();
+  }
+
+  private static boolean isCovered(BlockState state, LevelReader level, BlockPos pos) {
+    return isLightAbove(state, level, pos) && !level.getFluidState(pos.above()).is(FluidTags.WATER);
+  }
+
+  public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
+    if (!level.isClientSide) {
+      if (!level.isAreaLoaded(pos, 3)) {
+        return;
       }
 
-      int i = LightEngine.getLightBlockInto(level, state, pos, blockstate, blockpos, Direction.UP, blockstate.getLightBlock(level, blockpos));
-      return i < level.getMaxLightLevel();
-   }
+      if (!isLightAbove(state, level, pos)) {
+        level.setBlockAndUpdate(pos, this.grassProp.getDirtBlock());
+      } else if (level.getMaxLocalRawBrightness(pos.above()) >= 9) {
+        for (int i = 0; i < 4; i++) {
+          BlockPos blockpos =
+              pos.offset(rand.nextInt(3) - 1, rand.nextInt(5) - 3, rand.nextInt(3) - 1);
+          Block dirt = level.getBlockState(blockpos).getBlock();
+          BlockState spreadResult = this.grassProp.getSpreadResult(dirt);
+          if (spreadResult != null && isCovered(this.defaultBlockState(), level, blockpos)) {
+            level.setBlockAndUpdate(
+                blockpos,
+                (BlockState)
+                    spreadResult.setValue(
+                        SNOWY, level.getBlockState(blockpos.above()).getBlock() == Blocks.SNOW));
+          }
+        }
+      }
+    }
+  }
 
-   private static boolean isCovered(BlockState state, LevelReader level, BlockPos pos) {
-      return isLightAbove(state, level, pos) && !level.getFluidState(pos.above()).is(FluidTags.WATER);
-   }
+  public void performBonemeal(
+      ServerLevel level, RandomSource rand, BlockPos pos, BlockState state) {
+    BlockPos abovePos = pos.above();
+    BlockState grassState = this.grassProp.getTallGrass();
 
-   public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
-      if (!level.isClientSide) {
-         if (!level.isAreaLoaded(pos, 3)) {
-            return;
-         }
+    label44:
+    for (int i = 0; i < 128; i++) {
+      BlockPos placePos = abovePos;
 
-         if (!isLightAbove(state, level, pos)) {
-            level.setBlockAndUpdate(pos, this.grassProp.getDirtBlock());
-         } else if (level.getMaxLocalRawBrightness(pos.above()) >= 9) {
-            for (int i = 0; i < 4; i++) {
-               BlockPos blockpos = pos.offset(rand.nextInt(3) - 1, rand.nextInt(5) - 3, rand.nextInt(3) - 1);
-               Block dirt = level.getBlockState(blockpos).getBlock();
-               BlockState spreadResult = this.grassProp.getSpreadResult(dirt);
-               if (spreadResult != null && isCovered(this.defaultBlockState(), level, blockpos)) {
-                  level.setBlockAndUpdate(blockpos, (BlockState)spreadResult.setValue(SNOWY, level.getBlockState(blockpos.above()).getBlock() == Blocks.SNOW));
-               }
+      for (int j = 0; j < i / 16; j++) {
+        placePos =
+            placePos.offset(
+                rand.nextInt(3) - 1,
+                (rand.nextInt(3) - 1) * rand.nextInt(3) / 2,
+                rand.nextInt(3) - 1);
+        if (!level.getBlockState(placePos.below()).is(this)
+            || level.getBlockState(placePos).isCollisionShapeFullBlock(level, placePos)) {
+          continue label44;
+        }
+      }
+
+      BlockState blockAtPlace = level.getBlockState(placePos);
+      if (blockAtPlace.is(grassState.getBlock()) && rand.nextInt(10) == 0) {
+        ((BonemealableBlock) grassState.getBlock())
+            .performBonemeal(level, rand, placePos, blockAtPlace);
+      }
+
+      if (blockAtPlace.isAir()) {
+        if (rand.nextInt(8) == 0) {
+          if (this.grassProp.flowerProvider == null) {
+            List<ConfiguredFeature<?, ?>> flowerFeatures =
+                ((Biome) level.getBiome(placePos).value())
+                    .getGenerationSettings()
+                    .getFlowerFeatures();
+            if (!flowerFeatures.isEmpty()) {
+              PlacedFeature placedFeature =
+                  (PlacedFeature)
+                      ((RandomPatchConfiguration)
+                              flowerFeatures.get(rand.nextInt(flowerFeatures.size())).config())
+                          .feature()
+                          .value();
+              placedFeature.place(level, level.getChunkSource().getGenerator(), rand, placePos);
             }
-         }
+          } else {
+            level.setBlockAndUpdate(
+                placePos, this.grassProp.flowerProvider.apply(rand).get().defaultBlockState());
+          }
+        } else {
+          level.setBlockAndUpdate(placePos, grassState);
+        }
       }
-   }
+    }
+  }
 
-   public void performBonemeal(ServerLevel level, RandomSource rand, BlockPos pos, BlockState state) {
-      BlockPos abovePos = pos.above();
-      BlockState grassState = this.grassProp.getTallGrass();
+  public static class GrassProperties {
+    private final Lazy<BlockState> tallGrass;
+    private final Lazy<BlockState> dirtBlock;
+    private final Lazy<Map<Block, BlockState>> spreadMap;
+    @Nullable public final Function<RandomSource, Supplier<Block>> flowerProvider;
 
-      label44:
-      for (int i = 0; i < 128; i++) {
-         BlockPos placePos = abovePos;
+    public GrassProperties(
+        Supplier<Block> grass,
+        Supplier<Block> dirtBlock,
+        Map<Supplier<Block>, Supplier<Block>> spreadMap,
+        Function<RandomSource, Supplier<Block>> flowerProvider) {
+      this.tallGrass = Lazy.of(() -> grass.get().defaultBlockState());
+      this.dirtBlock = Lazy.of(() -> dirtBlock.get().defaultBlockState());
+      this.spreadMap =
+          Lazy.of(
+              () ->
+                  spreadMap.entrySet().stream()
+                      .collect(
+                          Collectors.toMap(
+                              e -> e.getKey().get(), e -> e.getValue().get().defaultBlockState())));
+      this.flowerProvider = flowerProvider;
+    }
 
-         for (int j = 0; j < i / 16; j++) {
-            placePos = placePos.offset(rand.nextInt(3) - 1, (rand.nextInt(3) - 1) * rand.nextInt(3) / 2, rand.nextInt(3) - 1);
-            if (!level.getBlockState(placePos.below()).is(this) || level.getBlockState(placePos).isCollisionShapeFullBlock(level, placePos)) {
-               continue label44;
-            }
-         }
+    public GrassProperties(
+        Supplier<Block> grass,
+        Supplier<Block> dirtBlock,
+        Map<Supplier<Block>, Supplier<Block>> spreadMap) {
+      this(grass, dirtBlock, spreadMap, null);
+    }
 
-         BlockState blockAtPlace = level.getBlockState(placePos);
-         if (blockAtPlace.is(grassState.getBlock()) && rand.nextInt(10) == 0) {
-            ((BonemealableBlock)grassState.getBlock()).performBonemeal(level, rand, placePos, blockAtPlace);
-         }
+    public BlockState getTallGrass() {
+      return (BlockState) this.tallGrass.get();
+    }
 
-         if (blockAtPlace.isAir()) {
-            if (rand.nextInt(8) == 0) {
-               if (this.grassProp.flowerProvider == null) {
-                  List<ConfiguredFeature<?, ?>> flowerFeatures = ((Biome)level.getBiome(placePos).value()).getGenerationSettings().getFlowerFeatures();
-                  if (!flowerFeatures.isEmpty()) {
-                     PlacedFeature placedFeature = (PlacedFeature)((RandomPatchConfiguration)flowerFeatures.get(rand.nextInt(flowerFeatures.size())).config())
-                        .feature()
-                        .value();
-                     placedFeature.place(level, level.getChunkSource().getGenerator(), rand, placePos);
-                  }
-               } else {
-                  level.setBlockAndUpdate(placePos, this.grassProp.flowerProvider.apply(rand).get().defaultBlockState());
-               }
-            } else {
-               level.setBlockAndUpdate(placePos, grassState);
-            }
-         }
-      }
-   }
+    public BlockState getDirtBlock() {
+      return (BlockState) this.dirtBlock.get();
+    }
 
-   public static class GrassProperties {
-      private final Lazy<BlockState> tallGrass;
-      private final Lazy<BlockState> dirtBlock;
-      private final Lazy<Map<Block, BlockState>> spreadMap;
-      @Nullable
-      public final Function<RandomSource, Supplier<Block>> flowerProvider;
-
-      public GrassProperties(
-         Supplier<Block> grass,
-         Supplier<Block> dirtBlock,
-         Map<Supplier<Block>, Supplier<Block>> spreadMap,
-         Function<RandomSource, Supplier<Block>> flowerProvider
-      ) {
-         this.tallGrass = Lazy.of(() -> grass.get().defaultBlockState());
-         this.dirtBlock = Lazy.of(() -> dirtBlock.get().defaultBlockState());
-         this.spreadMap = Lazy.of(
-            () -> spreadMap.entrySet().stream().collect(Collectors.toMap(e -> e.getKey().get(), e -> e.getValue().get().defaultBlockState()))
-         );
-         this.flowerProvider = flowerProvider;
-      }
-
-      public GrassProperties(Supplier<Block> grass, Supplier<Block> dirtBlock, Map<Supplier<Block>, Supplier<Block>> spreadMap) {
-         this(grass, dirtBlock, spreadMap, null);
-      }
-
-      public BlockState getTallGrass() {
-         return (BlockState)this.tallGrass.get();
-      }
-
-      public BlockState getDirtBlock() {
-         return (BlockState)this.dirtBlock.get();
-      }
-
-      @Nullable
-      public BlockState getSpreadResult(Block dirt) {
-         return (BlockState)((Map)this.spreadMap.get()).get(dirt);
-      }
-   }
+    @Nullable
+    public BlockState getSpreadResult(Block dirt) {
+      return (BlockState) ((Map) this.spreadMap.get()).get(dirt);
+    }
+  }
 }

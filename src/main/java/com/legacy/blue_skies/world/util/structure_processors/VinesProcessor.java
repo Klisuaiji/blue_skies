@@ -14,25 +14,25 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class VinesProcessor extends StructureProcessor {
-   public static final VinesProcessor INSTANCE = new VinesProcessor();
-   public static final MapCodec<VinesProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
+  public static final VinesProcessor INSTANCE = new VinesProcessor();
+  public static final MapCodec<VinesProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
-   @Nullable
-   public StructureBlockInfo process(
+  @Nullable
+  public StructureBlockInfo process(
       LevelReader world,
       BlockPos pos,
       BlockPos pos2,
       StructureBlockInfo existing,
       StructureBlockInfo placed,
       StructurePlaceSettings settings,
-      StructureTemplate template
-   ) {
-      return placed.state().hasProperty(SkyVineBlock.CAN_GROW)
-         ? new StructureBlockInfo(placed.pos(), (BlockState)placed.state().setValue(SkyVineBlock.CAN_GROW, false), null)
-         : placed;
-   }
+      StructureTemplate template) {
+    return placed.state().hasProperty(SkyVineBlock.CAN_GROW)
+        ? new StructureBlockInfo(
+            placed.pos(), (BlockState) placed.state().setValue(SkyVineBlock.CAN_GROW, false), null)
+        : placed;
+  }
 
-   protected StructureProcessorType<VinesProcessor> getType() {
-      return SkiesStructureProcessors.VINES;
-   }
+  protected StructureProcessorType<VinesProcessor> getType() {
+    return SkiesStructureProcessors.VINES;
+  }
 }

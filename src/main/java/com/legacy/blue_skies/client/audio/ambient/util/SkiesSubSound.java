@@ -11,25 +11,25 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class SkiesSubSound extends AbstractTickableSoundInstance {
-   private final LocalPlayer player;
+  private final LocalPlayer player;
 
-   public SkiesSubSound(LocalPlayer playerIn, SoundEvent soundIn) {
-      this(playerIn, soundIn, 1.0F);
-   }
+  public SkiesSubSound(LocalPlayer playerIn, SoundEvent soundIn) {
+    this(playerIn, soundIn, 1.0F);
+  }
 
-   public SkiesSubSound(LocalPlayer playerIn, SoundEvent soundIn, float pitchIn) {
-      super(soundIn, SoundSource.AMBIENT, SoundInstance.createUnseededRandom());
-      this.pitch = pitchIn;
-      this.player = playerIn;
-      this.looping = false;
-      this.delay = 0;
-      this.volume = 0.7F;
-      this.relative = true;
-   }
+  public SkiesSubSound(LocalPlayer playerIn, SoundEvent soundIn, float pitchIn) {
+    super(soundIn, SoundSource.AMBIENT, SoundInstance.createUnseededRandom());
+    this.pitch = pitchIn;
+    this.player = playerIn;
+    this.looping = false;
+    this.delay = 0;
+    this.volume = 0.7F;
+    this.relative = true;
+  }
 
-   public void tick() {
-      if (!this.player.isAlive() || Minecraft.getInstance().isPaused()) {
-         this.stop();
-      }
-   }
+  public void tick() {
+    if (!this.player.isAlive() || Minecraft.getInstance().isPaused()) {
+      this.stop();
+    }
+  }
 }

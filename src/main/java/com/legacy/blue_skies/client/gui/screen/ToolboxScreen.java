@@ -10,23 +10,26 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class ToolboxScreen extends ItemCombinerScreen<ToolboxMenu> {
-   private static final ResourceLocation GUI_TEXTURE = BlueSkies.locate("textures/gui/tool_box.png");
+  private static final ResourceLocation GUI_TEXTURE = BlueSkies.locate("textures/gui/tool_box.png");
 
-   public ToolboxScreen(ToolboxMenu container, Inventory playerInventory, Component title) {
-      super(container, playerInventory, title, GUI_TEXTURE);
-      this.titleLabelX = 60;
-      this.titleLabelY = 18;
-   }
+  public ToolboxScreen(ToolboxMenu container, Inventory playerInventory, Component title) {
+    super(container, playerInventory, title, GUI_TEXTURE);
+    this.titleLabelX = 60;
+    this.titleLabelY = 18;
+  }
 
-   protected void renderLabels(GuiGraphics graphics, int x, int y) {
-      RenderSystem.disableBlend();
-      super.renderLabels(graphics, x, y);
-   }
+  protected void renderLabels(GuiGraphics graphics, int x, int y) {
+    RenderSystem.disableBlend();
+    super.renderLabels(graphics, x, y);
+  }
 
-   protected void renderErrorIcon(GuiGraphics graphics, int x, int y) {
-      if ((((ToolboxMenu)this.menu).getSlot(0).hasItem() || ((ToolboxMenu)this.menu).getSlot(1).hasItem())
-         && !((ToolboxMenu)this.menu).getSlot(((ToolboxMenu)this.menu).getResultSlot()).hasItem()) {
-         graphics.blit(GUI_TEXTURE, x + 99, y + 45, this.imageWidth, 0, 28, 21);
-      }
-   }
+  protected void renderErrorIcon(GuiGraphics graphics, int x, int y) {
+    if ((((ToolboxMenu) this.menu).getSlot(0).hasItem()
+            || ((ToolboxMenu) this.menu).getSlot(1).hasItem())
+        && !((ToolboxMenu) this.menu)
+            .getSlot(((ToolboxMenu) this.menu).getResultSlot())
+            .hasItem()) {
+      graphics.blit(GUI_TEXTURE, x + 99, y + 45, this.imageWidth, 0, 28, 21);
+    }
+  }
 }

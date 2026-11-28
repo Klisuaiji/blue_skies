@@ -11,40 +11,42 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public class SetMouseStackPacket implements PacketHandler.ModPacket<SetMouseStackPacket, SetMouseStackPacket.Handler> {
-   private final ItemStack stack;
+public class SetMouseStackPacket
+    implements PacketHandler.ModPacket<SetMouseStackPacket, SetMouseStackPacket.Handler> {
+  private final ItemStack stack;
 
-   public SetMouseStackPacket(ItemStack stack) {
-      this.stack = stack;
-   }
+  public SetMouseStackPacket(ItemStack stack) {
+    this.stack = stack;
+  }
 
-   public SetMouseStackPacket.Handler handler() {
-      return new SetMouseStackPacket.Handler();
-   }
+  public SetMouseStackPacket.Handler handler() {
+    return new SetMouseStackPacket.Handler();
+  }
 
-   public static class Handler implements PacketHandler.PlayHandler<SetMouseStackPacket> {
-      @Override
-      public ResourceLocation id() {
-         return BlueSkies.locate("set_mouse_stack");
-      }
+  public static class Handler implements PacketHandler.PlayHandler<SetMouseStackPacket> {
+    @Override
+    public ResourceLocation id() {
+      return BlueSkies.locate("set_mouse_stack");
+    }
 
-      public void encoder(SetMouseStackPacket packet, RegistryFriendlyByteBuf buff) {
-         ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.stack);
-      }
+    public void encoder(SetMouseStackPacket packet, RegistryFriendlyByteBuf buff) {
+      ItemStack.OPTIONAL_STREAM_CODEC.encode(buff, packet.stack);
+    }
 
-      public SetMouseStackPacket decoder(RegistryFriendlyByteBuf buff) {
-         return new SetMouseStackPacket(ItemStack.OPTIONAL_STREAM_CODEC.decode(buff));
-      }
+    public SetMouseStackPacket decoder(RegistryFriendlyByteBuf buff) {
+      return new SetMouseStackPacket(ItemStack.OPTIONAL_STREAM_CODEC.decode(buff));
+    }
 
-      public void handler(SetMouseStackPacket packet, IPayloadContext context) {
-         if (FMLEnvironment.dist == Dist.CLIENT) {
-            context.enqueueWork(() -> {
-               LocalPlayer player = Minecraft.getInstance().player;
-               if (player != null) {
-                  player.containerMenu.setCarried(packet.stack.copy());
-               }
+    public void handler(SetMouseStackPacket packet, IPayloadContext context) {
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+        context.enqueueWork(
+            () -> {
+              LocalPlayer player = Minecraft.getInstance().player;
+              if (player != null) {
+                player.containerMenu.setCarried(packet.stack.copy());
+              }
             });
-         }
       }
-   }
+    }
+  }
 }

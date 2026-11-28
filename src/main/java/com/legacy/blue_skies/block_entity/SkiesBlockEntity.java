@@ -9,20 +9,20 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class SkiesBlockEntity extends BlockEntity {
-   public SkiesBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-      super(type, pos, state);
-   }
+  public SkiesBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    super(type, pos, state);
+  }
 
-   /** 1.21.1: getUpdateTag takes a Provider; serialization goes through saveAdditional. */
-   @Override
-   public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-      CompoundTag tag = new CompoundTag();
-      this.saveAdditional(tag, registries);
-      return tag;
-   }
+  /** 1.21.1: getUpdateTag takes a Provider; serialization goes through saveAdditional. */
+  @Override
+  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    CompoundTag tag = new CompoundTag();
+    this.saveAdditional(tag, registries);
+    return tag;
+  }
 
-   @Override
-   public ClientboundBlockEntityDataPacket getUpdatePacket() {
-      return ClientboundBlockEntityDataPacket.create(this);
-   }
+  @Override
+  public ClientboundBlockEntityDataPacket getUpdatePacket() {
+    return ClientboundBlockEntityDataPacket.create(this);
+  }
 }

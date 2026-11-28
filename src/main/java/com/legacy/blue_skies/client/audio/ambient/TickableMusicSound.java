@@ -7,20 +7,19 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 
 public class TickableMusicSound extends AbstractTickableSoundInstance {
-   public TickableMusicSound(SoundEvent soundIn, SoundSource categoryIn, boolean repeat) {
-      super(soundIn, categoryIn, SoundInstance.createUnseededRandom());
-      this.looping = repeat;
-      if (repeat) {
-         this.delay = 0;
-      }
+  public TickableMusicSound(SoundEvent soundIn, SoundSource categoryIn, boolean repeat) {
+    super(soundIn, categoryIn, SoundInstance.createUnseededRandom());
+    this.looping = repeat;
+    if (repeat) {
+      this.delay = 0;
+    }
 
-      this.relative = true;
-   }
+    this.relative = true;
+  }
 
-   public void tick() {
-   }
+  public void tick() {}
 
-   public Attenuation getAttenuation() {
-      return Attenuation.NONE;
-   }
+  public Attenuation getAttenuation() {
+    return Attenuation.NONE;
+  }
 }

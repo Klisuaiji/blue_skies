@@ -10,24 +10,24 @@ import java.util.Optional;
 import net.minecraft.world.item.ItemStack;
 
 public class ToolboxRecipeManager {
-   public static final ToolboxRecipeManager INSTANCE = new ToolboxRecipeManager();
-   private final List<ToolboxRecipe> recipes = new ArrayList<>();
+  public static final ToolboxRecipeManager INSTANCE = new ToolboxRecipeManager();
+  private final List<ToolboxRecipe> recipes = new ArrayList<>();
 
-   private ToolboxRecipeManager() {
-      this.recipes.add(new ApplyFalsiteRecipe());
-      this.recipes.add(new ModifyToolHandleRecipe());
-      this.recipes.add(new ModifySpearHandleRecipe());
-   }
+  private ToolboxRecipeManager() {
+    this.recipes.add(new ApplyFalsiteRecipe());
+    this.recipes.add(new ModifyToolHandleRecipe());
+    this.recipes.add(new ModifySpearHandleRecipe());
+  }
 
-   public Optional<ToolboxRecipe> getMatching(ItemStack inputItem, ItemStack modifierItem) {
-      return this.recipes.stream().filter(r -> r.matches(inputItem, modifierItem)).findFirst();
-   }
+  public Optional<ToolboxRecipe> getMatching(ItemStack inputItem, ItemStack modifierItem) {
+    return this.recipes.stream().filter(r -> r.matches(inputItem, modifierItem)).findFirst();
+  }
 
-   public void addRecipe(ToolboxRecipe recipe) {
-      this.recipes.add(recipe);
-   }
+  public void addRecipe(ToolboxRecipe recipe) {
+    this.recipes.add(recipe);
+  }
 
-   public List<ToolboxRecipe> getRecipes() {
-      return this.recipes;
-   }
+  public List<ToolboxRecipe> getRecipes() {
+    return this.recipes;
+  }
 }

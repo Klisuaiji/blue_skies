@@ -8,9 +8,10 @@ import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class SkiesRecipes {
-   public static final Lazy<RecipeSerializer<?>> TOOL_RECIPE = Lazy.of(() -> new ToolRecipe.Serializer());
+  public static final Lazy<RecipeSerializer<?>> TOOL_RECIPE =
+      Lazy.of(() -> new ToolRecipe.Serializer());
 
-   public static void init(RegisterEvent event) {
-      event.register(Registries.RECIPE_SERIALIZER, BlueSkies.locate("tool_recipe"), TOOL_RECIPE);
-   }
+  public static void init(RegisterEvent event) {
+    event.register(Registries.RECIPE_SERIALIZER, BlueSkies.locate("tool_recipe"), TOOL_RECIPE);
+  }
 }

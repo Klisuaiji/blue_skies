@@ -11,42 +11,44 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public class IllagerTeleportPacket implements PacketHandler.ModPacket<IllagerTeleportPacket, IllagerTeleportPacket.Handler> {
-   private int entityId;
+public class IllagerTeleportPacket
+    implements PacketHandler.ModPacket<IllagerTeleportPacket, IllagerTeleportPacket.Handler> {
+  private int entityId;
 
-   public IllagerTeleportPacket(int entityIdIn) {
-      this.entityId = entityIdIn;
-   }
+  public IllagerTeleportPacket(int entityIdIn) {
+    this.entityId = entityIdIn;
+  }
 
-   public IllagerTeleportPacket.Handler handler() {
-      return new IllagerTeleportPacket.Handler();
-   }
+  public IllagerTeleportPacket.Handler handler() {
+    return new IllagerTeleportPacket.Handler();
+  }
 
-   public static class Handler implements PacketHandler.PlayHandler<IllagerTeleportPacket> {
-      @Override
-      public ResourceLocation id() {
-         return BlueSkies.locate("illager_teleport");
+  public static class Handler implements PacketHandler.PlayHandler<IllagerTeleportPacket> {
+    @Override
+    public ResourceLocation id() {
+      return BlueSkies.locate("illager_teleport");
+    }
+
+    public void encoder(IllagerTeleportPacket packet, RegistryFriendlyByteBuf buff) {
+      buff.writeInt(packet.entityId);
+    }
+
+    public IllagerTeleportPacket decoder(RegistryFriendlyByteBuf buff) {
+      return new IllagerTeleportPacket(buff.readInt());
+    }
+
+    public void handler(IllagerTeleportPacket packet, IPayloadContext context) {
+      if (FMLEnvironment.dist == Dist.CLIENT) {
+        context.enqueueWork(() -> handlePacket(packet));
       }
+    }
 
-      public void encoder(IllagerTeleportPacket packet, RegistryFriendlyByteBuf buff) {
-         buff.writeInt(packet.entityId);
+    @OnlyIn(Dist.CLIENT)
+    private static void handlePacket(IllagerTeleportPacket packet) {
+      if (Minecraft.getInstance().level.getEntity(packet.entityId)
+          instanceof SkiesIllagerBossEntity illager) {
+        illager.noLerp = true;
       }
-
-      public IllagerTeleportPacket decoder(RegistryFriendlyByteBuf buff) {
-         return new IllagerTeleportPacket(buff.readInt());
-      }
-
-      public void handler(IllagerTeleportPacket packet, IPayloadContext context) {
-         if (FMLEnvironment.dist == Dist.CLIENT) {
-            context.enqueueWork(() -> handlePacket(packet));
-         }
-      }
-
-      @OnlyIn(Dist.CLIENT)
-      private static void handlePacket(IllagerTeleportPacket packet) {
-         if (Minecraft.getInstance().level.getEntity(packet.entityId) instanceof SkiesIllagerBossEntity illager) {
-            illager.noLerp = true;
-         }
-      }
-   }
+    }
+  }
 }

@@ -10,28 +10,28 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class HorizofinTunidEntity extends SkySchoolingFishEntity {
-   public HorizofinTunidEntity(EntityType<? extends HorizofinTunidEntity> typeIn, Level worldIn) {
-      super(typeIn, worldIn);
-   }
+  public HorizofinTunidEntity(EntityType<? extends HorizofinTunidEntity> typeIn, Level worldIn) {
+    super(typeIn, worldIn);
+  }
 
-   @Override
-   public ItemStack getVentiumBucket() {
-      return new ItemStack(SkiesItems.ventium_horizofin_tunid_bucket);
-   }
+  @Override
+  public ItemStack getVentiumBucket() {
+    return new ItemStack(SkiesItems.ventium_horizofin_tunid_bucket);
+  }
 
-   protected SoundEvent getAmbientSound() {
-      return SoundEvents.COD_AMBIENT;
-   }
+  protected SoundEvent getAmbientSound() {
+    return SoundEvents.COD_AMBIENT;
+  }
 
-   protected SoundEvent getDeathSound() {
-      return SoundEvents.COD_DEATH;
-   }
+  protected SoundEvent getDeathSound() {
+    return SoundEvents.COD_DEATH;
+  }
 
-   protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-      return SoundEvents.COD_HURT;
-   }
+  protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
+    return SoundEvents.COD_HURT;
+  }
 
-   protected SoundEvent getFlopSound() {
-      return SoundEvents.COD_FLOP;
-   }
+  protected SoundEvent getFlopSound() {
+    return SoundEvents.COD_FLOP;
+  }
 }

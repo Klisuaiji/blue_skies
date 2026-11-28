@@ -13,22 +13,30 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 
 public class EverdawnChunkGenerator extends SkiesChunkGenerator {
-   public static final MapCodec<EverdawnChunkGenerator> EVERDAWN_CODEC = RecordCodecBuilder.mapCodec(
-      instance -> instance.group(RegistryOps.retrieveGetter(Registries.BIOME), RegistryOps.retrieveGetter(Registries.NOISE_SETTINGS))
-         .apply(instance, EverdawnChunkGenerator::new)
-   );
+  public static final MapCodec<EverdawnChunkGenerator> EVERDAWN_CODEC =
+      RecordCodecBuilder.mapCodec(
+          instance ->
+              instance
+                  .group(
+                      RegistryOps.retrieveGetter(Registries.BIOME),
+                      RegistryOps.retrieveGetter(Registries.NOISE_SETTINGS))
+                  .apply(instance, EverdawnChunkGenerator::new));
 
-   public EverdawnChunkGenerator(HolderGetter<Biome> biomeRegistry, HolderGetter<NoiseGeneratorSettings> noiseSettingsRegistry) {
-      super(new EverdawnBiomeSource(biomeRegistry, 0, 320), noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERDAWN.getNoiseSettings().getKey()));
-   }
+  public EverdawnChunkGenerator(
+      HolderGetter<Biome> biomeRegistry,
+      HolderGetter<NoiseGeneratorSettings> noiseSettingsRegistry) {
+    super(
+        new EverdawnBiomeSource(biomeRegistry, 0, 320),
+        noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERDAWN.getNoiseSettings().getKey()));
+  }
 
-   @Override
-   protected int getSeedModifier() {
-      return 1337;
-   }
+  @Override
+  protected int getSeedModifier() {
+    return 1337;
+  }
 
-   @Override
-   protected MapCodec<? extends ChunkGenerator> codec() {
-      return EVERDAWN_CODEC;
-   }
+  @Override
+  protected MapCodec<? extends ChunkGenerator> codec() {
+    return EVERDAWN_CODEC;
+  }
 }

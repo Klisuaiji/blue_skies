@@ -5,10 +5,10 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 public class DummyManager extends SimplePreparableReloadListener<Boolean> {
-   protected Boolean prepare(ResourceManager pResourceManager, ProfilerFiller pProfiler) {
-      return true;
-   }
+  protected Boolean prepare(ResourceManager pResourceManager, ProfilerFiller pProfiler) {
+    return true;
+  }
 
-   protected void apply(Boolean pObject, ResourceManager pResourceManager, ProfilerFiller pProfiler) {
-   }
+  protected void apply(
+      Boolean pObject, ResourceManager pResourceManager, ProfilerFiller pProfiler) {}
 }

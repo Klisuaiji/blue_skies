@@ -13,15 +13,15 @@ import org.spongepowered.asm.mixin.injection.At;
 /**
  * Applies Blue Skies map colors at query time.
  *
- * <p>Block states are immutable in Minecraft 1.21.1. The former implementation
- * attempted to mutate private state fields after construction; this mixin keeps
- * the same per-block color table while leaving vanilla state instances intact.
+ * <p>Block states are immutable in Minecraft 1.21.1. The former implementation attempted to mutate
+ * private state fields after construction; this mixin keeps the same per-block color table while
+ * leaving vanilla state instances intact.
  */
 @Mixin(value = BlockBehaviour.BlockStateBase.class, remap = false)
 public abstract class BlockStateBaseMixin {
-   @ModifyReturnValue(
-      remap = false,method = "getMapColor", at = @At("RETURN"))
-   private MapColor blue_skies$applyMapColorOverride(MapColor original, BlockGetter level, BlockPos pos) {
-      return MapColors.getMapColor((BlockState)(Object)this, original);
-   }
+  @ModifyReturnValue(remap = false, method = "getMapColor", at = @At("RETURN"))
+  private MapColor blue_skies$applyMapColorOverride(
+      MapColor original, BlockGetter level, BlockPos pos) {
+    return MapColors.getMapColor((BlockState) (Object) this, original);
+  }
 }

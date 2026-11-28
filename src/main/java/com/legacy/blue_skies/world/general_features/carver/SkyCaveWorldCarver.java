@@ -11,22 +11,25 @@ import net.minecraft.world.level.levelgen.carver.CaveCarverConfiguration;
 import net.minecraft.world.level.levelgen.carver.CaveWorldCarver;
 
 public class SkyCaveWorldCarver extends CaveWorldCarver {
-   protected final Random setRand = new Random(1337L);
-   private final boolean cold;
+  protected final Random setRand = new Random(1337L);
+  private final boolean cold;
 
-   public SkyCaveWorldCarver(Codec<CaveCarverConfiguration> configIn, boolean cold) {
-      super(configIn);
-      this.cold = cold;
-   }
+  public SkyCaveWorldCarver(Codec<CaveCarverConfiguration> configIn, boolean cold) {
+    super(configIn);
+    this.cold = cold;
+  }
 
-   public BlockState getCarveState(CarvingContext context, CaveCarverConfiguration config, BlockPos pos, Aquifer aquifer) {
-      int lavaLevel = config.lavaLevel.resolveY(context);
-      if (pos.getY() > lavaLevel) {
-         return AIR;
-      } else {
-         return this.cold
-            ? (pos.getY() == lavaLevel && this.setRand.nextFloat() < 0.4F ? Blocks.PACKED_ICE.defaultBlockState() : Blocks.ICE.defaultBlockState())
-            : LAVA.createLegacyBlock();
-      }
-   }
+  public BlockState getCarveState(
+      CarvingContext context, CaveCarverConfiguration config, BlockPos pos, Aquifer aquifer) {
+    int lavaLevel = config.lavaLevel.resolveY(context);
+    if (pos.getY() > lavaLevel) {
+      return AIR;
+    } else {
+      return this.cold
+          ? (pos.getY() == lavaLevel && this.setRand.nextFloat() < 0.4F
+              ? Blocks.PACKED_ICE.defaultBlockState()
+              : Blocks.ICE.defaultBlockState())
+          : LAVA.createLegacyBlock();
+    }
+  }
 }

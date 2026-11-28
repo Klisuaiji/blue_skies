@@ -13,43 +13,44 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EverbrightPortalBlock extends SkyPortalBlock {
-   public static final MapCodec<EverbrightPortalBlock> CODEC = simpleCodec(EverbrightPortalBlock::new);
+  public static final MapCodec<EverbrightPortalBlock> CODEC =
+      simpleCodec(EverbrightPortalBlock::new);
 
-   public EverbrightPortalBlock(Properties props) {
-      super(props);
-   }
+  public EverbrightPortalBlock(Properties props) {
+    super(props);
+  }
 
-   @Override
-   boolean isEverbright() {
-      return true;
-   }
+  @Override
+  boolean isEverbright() {
+    return true;
+  }
 
-   public MapCodec<? extends GelPortalBlock> codec() {
-      return CODEC;
-   }
+  public MapCodec<? extends GelPortalBlock> codec() {
+    return CODEC;
+  }
 
-   @Override
-   public ResourceKey<Level> getDestination() {
-      return SkiesDimensions.everbrightKey();
-   }
+  @Override
+  public ResourceKey<Level> getDestination() {
+    return SkiesDimensions.everbrightKey();
+  }
 
-   @Override
-   public ResourceKey<Level> getSource() {
-      return Level.OVERWORLD;
-   }
+  @Override
+  public ResourceKey<Level> getSource() {
+    return Level.OVERWORLD;
+  }
 
-   @Override
-   public ResourceKey<PoiType> getPortalPoi() {
-      return SkiesPoiTypes.EVERBRIGHT_PORTAL.getKey();
-   }
+  @Override
+  public ResourceKey<PoiType> getPortalPoi() {
+    return SkiesPoiTypes.EVERBRIGHT_PORTAL.getKey();
+  }
 
-   @Override
-   public BlockState getFrameBlock() {
-      return SkiesBlocks.turquoise_stonebrick.defaultBlockState();
-   }
+  @Override
+  public BlockState getFrameBlock() {
+    return SkiesBlocks.turquoise_stonebrick.defaultBlockState();
+  }
 
-   @Override
-   public BlockState getIgnitionBlock() {
-      return Blocks.FIRE.defaultBlockState();
-   }
+  @Override
+  public BlockState getIgnitionBlock() {
+    return Blocks.FIRE.defaultBlockState();
+  }
 }

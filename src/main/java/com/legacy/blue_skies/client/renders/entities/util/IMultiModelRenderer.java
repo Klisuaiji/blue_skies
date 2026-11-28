@@ -4,5 +4,5 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface IMultiModelRenderer<T extends LivingEntity> {
-   EntityModel<T> getGlowModels(T var1);
+  EntityModel<T> getGlowModels(T var1);
 }

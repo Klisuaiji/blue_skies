@@ -12,16 +12,22 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class FluctuantSphereRenderer<T extends FluctuantSphereEntity> extends EntityRenderer<T> {
-   private static final ResourceLocation SPHERE_TEXTURE = BlueSkies.locate("textures/entity/summoner/fluctuant_sphere.png");
+  private static final ResourceLocation SPHERE_TEXTURE =
+      BlueSkies.locate("textures/entity/summoner/fluctuant_sphere.png");
 
-   public FluctuantSphereRenderer(Context context) {
-      super(context);
-   }
+  public FluctuantSphereRenderer(Context context) {
+    super(context);
+  }
 
-   public void render(T entityIn, float entityYaw, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn) {
-   }
+  public void render(
+      T entityIn,
+      float entityYaw,
+      float partialTicks,
+      PoseStack matrixStackIn,
+      MultiBufferSource bufferIn,
+      int packedLightIn) {}
 
-   public ResourceLocation getTextureLocation(FluctuantSphereEntity entity) {
-      return SPHERE_TEXTURE;
-   }
+  public ResourceLocation getTextureLocation(FluctuantSphereEntity entity) {
+    return SPHERE_TEXTURE;
+  }
 }

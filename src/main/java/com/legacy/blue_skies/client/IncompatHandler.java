@@ -10,72 +10,79 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 public class IncompatHandler {
-   public static void initStartup() {
-      IncompatHandler.Optifine.check();
-   }
+  public static void initStartup() {
+    IncompatHandler.Optifine.check();
+  }
 
-   public static class Optifine {
-      public static final boolean OPTIFINE_LOADED = isOptifineLoaded();
-      public static final MutableComponent SHADER_MSG = Component.literal("" + ChatFormatting.AQUA + ChatFormatting.BOLD + "Blue Skies: ")
-         .append(
-            Component.literal(
-               ChatFormatting.RESET
-                  + "Shaders detected. Shaders cause many problems with the mod, some of which being: \nGlowing/transparent mobs turning black, the sky missing/glitching/displaying incorrectly, commom items turning into pink/black boxes, block glow overlays missing entirely, and custom fog missing. \nWe highly recommend disabling shaders within the dimensions for the best experience. Please do not report grapical issues related to shaders!"
-            )
-         );
-      public static boolean shadersLoaded = false;
-      public static boolean shouldWarn = false;
+  public static class Optifine {
+    public static final boolean OPTIFINE_LOADED = isOptifineLoaded();
+    public static final MutableComponent SHADER_MSG =
+        Component.literal("" + ChatFormatting.AQUA + ChatFormatting.BOLD + "Blue Skies: ")
+            .append(
+                Component.literal(
+                    ChatFormatting.RESET
+                        + "Shaders detected. Shaders cause many problems with the mod, some of"
+                        + " which being: \n"
+                        + "Glowing/transparent mobs turning black, the sky"
+                        + " missing/glitching/displaying incorrectly, commom items turning into"
+                        + " pink/black boxes, block glow overlays missing entirely, and custom fog"
+                        + " missing. \n"
+                        + "We highly recommend disabling shaders within the dimensions for the best"
+                        + " experience. Please do not report grapical issues related to shaders!"));
+    public static boolean shadersLoaded = false;
+    public static boolean shouldWarn = false;
 
-      public static void check() {
-         if (OPTIFINE_LOADED) {
-            File file = new File("optionsshaders.txt");
-            if (file.exists()) {
-               try {
-                  BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+    public static void check() {
+      if (OPTIFINE_LOADED) {
+        File file = new File("optionsshaders.txt");
+        if (file.exists()) {
+          try {
+            BufferedReader reader =
+                new BufferedReader(new InputStreamReader(new FileInputStream(file)));
 
-                  String line;
-                  while ((line = reader.readLine()) != null) {
-                     if (line.startsWith("shaderPack=")) {
-                        if (!line.endsWith("=OFF")) {
-                           if (shadersLoaded) {
-                              reader.close();
-                              return;
-                           }
-
-                           shadersLoaded = true;
-                           break;
-                        }
-
-                        shadersLoaded = false;
-                     }
+            String line;
+            while ((line = reader.readLine()) != null) {
+              if (line.startsWith("shaderPack=")) {
+                if (!line.endsWith("=OFF")) {
+                  if (shadersLoaded) {
+                    reader.close();
+                    return;
                   }
 
-                  reader.close();
-               } catch (Exception e) {
-                  e.printStackTrace();
-               }
+                  shadersLoaded = true;
+                  break;
+                }
+
+                shadersLoaded = false;
+              }
             }
 
-            shouldWarn = shadersLoaded;
-         }
-      }
+            reader.close();
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+        }
 
-      private static boolean isOptifineLoaded() {
-         try {
-            Class.forName("net.optifine.Lang");
-            return true;
-         } catch (Throwable t) {
-            return false;
-         }
+        shouldWarn = shadersLoaded;
       }
+    }
 
-      public static TimerTask getTask() {
-         return new TimerTask() {
-            @Override
-            public void run() {
-               IncompatHandler.Optifine.check();
-            }
-         };
+    private static boolean isOptifineLoaded() {
+      try {
+        Class.forName("net.optifine.Lang");
+        return true;
+      } catch (Throwable t) {
+        return false;
       }
-   }
+    }
+
+    public static TimerTask getTask() {
+      return new TimerTask() {
+        @Override
+        public void run() {
+          IncompatHandler.Optifine.check();
+        }
+      };
+    }
+  }
 }

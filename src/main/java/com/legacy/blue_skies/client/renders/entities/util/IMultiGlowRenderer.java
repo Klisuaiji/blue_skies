@@ -4,5 +4,5 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface IMultiGlowRenderer<T extends LivingEntity> {
-   ResourceLocation getGlowTextures(T var1);
+  ResourceLocation getGlowTextures(T var1);
 }

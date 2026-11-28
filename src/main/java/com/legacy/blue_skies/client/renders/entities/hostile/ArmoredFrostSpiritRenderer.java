@@ -10,22 +10,28 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
-public class ArmoredFrostSpiritRenderer<T extends ArmoredFrostSpiritEntity> extends TranslucentMobRenderer<T, ArmoredFrostSpiritModel<T>> {
-   private static final ResourceLocation TEXTURE = BlueSkies.locate("textures/entity/frost_spirit/frost_spirit_ice.png");
-   private static final ResourceLocation TEXTURE_PACKED = BlueSkies.locate("textures/entity/frost_spirit/frost_spirit_packed_ice.png");
+public class ArmoredFrostSpiritRenderer<T extends ArmoredFrostSpiritEntity>
+    extends TranslucentMobRenderer<T, ArmoredFrostSpiritModel<T>> {
+  private static final ResourceLocation TEXTURE =
+      BlueSkies.locate("textures/entity/frost_spirit/frost_spirit_ice.png");
+  private static final ResourceLocation TEXTURE_PACKED =
+      BlueSkies.locate("textures/entity/frost_spirit/frost_spirit_packed_ice.png");
 
-   public ArmoredFrostSpiritRenderer(Context context) {
-      super(context, new ArmoredFrostSpiritModel<>(context.bakeLayer(SkiesRenderRefs.ARMORED_FROST_SPIRIT)), 0.5F);
-      this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
-   }
+  public ArmoredFrostSpiritRenderer(Context context) {
+    super(
+        context,
+        new ArmoredFrostSpiritModel<>(context.bakeLayer(SkiesRenderRefs.ARMORED_FROST_SPIRIT)),
+        0.5F);
+    this.addLayer(new ItemInHandLayer(this, context.getItemInHandRenderer()));
+  }
 
-   protected void scale(T entityIn, PoseStack matrixStackIn, float partialTicks) {
-      if (entityIn.deathTime > 0.0F) {
-         matrixStackIn.scale(0.0F, 0.0F, 0.0F);
-      }
-   }
+  protected void scale(T entityIn, PoseStack matrixStackIn, float partialTicks) {
+    if (entityIn.deathTime > 0.0F) {
+      matrixStackIn.scale(0.0F, 0.0F, 0.0F);
+    }
+  }
 
-   public ResourceLocation getTextureLocation(T entity) {
-      return entity.getIceType() == 1 ? TEXTURE_PACKED : TEXTURE;
-   }
+  public ResourceLocation getTextureLocation(T entity) {
+    return entity.getIceType() == 1 ? TEXTURE_PACKED : TEXTURE;
+  }
 }

@@ -12,16 +12,18 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public interface ITranslucentBlock {
-   @OnlyIn(Dist.CLIENT)
-   default boolean isSideInvisible(BlockGetter world, BlockState state, BlockState adjacentState, Direction side, BlockPos pos) {
-      return this.getCullingBlocks().contains(adjacentState.getBlock())
-         ? !Shapes.joinIsNotEmpty(
-            adjacentState.getBlockSupportShape(world, pos.relative(side)).getFaceShape(side.getOpposite()),
+  @OnlyIn(Dist.CLIENT)
+  default boolean isSideInvisible(
+      BlockGetter world, BlockState state, BlockState adjacentState, Direction side, BlockPos pos) {
+    return this.getCullingBlocks().contains(adjacentState.getBlock())
+        ? !Shapes.joinIsNotEmpty(
+            adjacentState
+                .getBlockSupportShape(world, pos.relative(side))
+                .getFaceShape(side.getOpposite()),
             state.getBlockSupportShape(world, pos).getFaceShape(side),
-            BooleanOp.ONLY_SECOND
-         )
-         : false;
-   }
+            BooleanOp.ONLY_SECOND)
+        : false;
+  }
 
-   Set<Block> getCullingBlocks();
+  Set<Block> getCullingBlocks();
 }

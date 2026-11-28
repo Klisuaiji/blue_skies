@@ -11,15 +11,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Makes Blue Skies glass-like blocks connect to iron bars.
  *
- * <p>1.21.1 keeps {@code IronBarsBlock#attachsTo(BlockState, boolean)} with the same descriptor,
- * so the injection point is unchanged.
+ * <p>1.21.1 keeps {@code IronBarsBlock#attachsTo(BlockState, boolean)} with the same descriptor, so
+ * the injection point is unchanged.
  */
 @Mixin(value = IronBarsBlock.class, remap = false)
 public class IronBarsBlockMixin {
-   @Inject(at = @At("HEAD"), method = "attachsTo", cancellable = true)
-   private void attachsTo(BlockState state, boolean solidSide, CallbackInfoReturnable<Boolean> callback) {
-      if (IronBarsBlockHooks.shouldAttach(state)) {
-         callback.setReturnValue(true);
-      }
-   }
+  @Inject(at = @At("HEAD"), method = "attachsTo", cancellable = true)
+  private void attachsTo(
+      BlockState state, boolean solidSide, CallbackInfoReturnable<Boolean> callback) {
+    if (IronBarsBlockHooks.shouldAttach(state)) {
+      callback.setReturnValue(true);
+    }
+  }
 }

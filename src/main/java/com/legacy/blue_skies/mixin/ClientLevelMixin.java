@@ -16,10 +16,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(value = ClientLevel.class, remap = false)
 public class ClientLevelMixin {
-   @Inject(at = @At("HEAD"), method = "addParticle", cancellable = true)
-   private void addParticle(ParticleOptions particleData, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, CallbackInfo callback) {
-      if (ClientLevelHooks.shouldCancelParticle(particleData, x, y, z, (ClientLevel)(Object)this)) {
-         callback.cancel();
-      }
-   }
+  @Inject(at = @At("HEAD"), method = "addParticle", cancellable = true)
+  private void addParticle(
+      ParticleOptions particleData,
+      double x,
+      double y,
+      double z,
+      double xSpeed,
+      double ySpeed,
+      double zSpeed,
+      CallbackInfo callback) {
+    if (ClientLevelHooks.shouldCancelParticle(particleData, x, y, z, (ClientLevel) (Object) this)) {
+      callback.cancel();
+    }
+  }
 }

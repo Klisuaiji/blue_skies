@@ -16,83 +16,88 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-public abstract class SkiesSyncedDataManager<K, V, T extends SkiesSyncedDataManager<K, V, T>> extends SkiesDataManager<K, V> {
-   public SkiesSyncedDataManager(String name) {
-      super(name);
-   }
+public abstract class SkiesSyncedDataManager<K, V, T extends SkiesSyncedDataManager<K, V, T>>
+    extends SkiesDataManager<K, V> {
+  public SkiesSyncedDataManager(String name) {
+    super(name);
+  }
 
-   public void syncToClient(ServerPlayer serverPlayer) {
-      PacketHandler.sendToClient(this.getPacket(), serverPlayer);
-   }
+  public void syncToClient(ServerPlayer serverPlayer) {
+    PacketHandler.sendToClient(this.getPacket(), serverPlayer);
+  }
 
-   @Internal
-   public void setData(SkiesSyncedDataManager<?, ?, ?> newInstance) {
-      this.data = (Map<K, V>)newInstance.getData();
-   }
+  @Internal
+  public void setData(SkiesSyncedDataManager<?, ?, ?> newInstance) {
+    this.data = (Map<K, V>) newInstance.getData();
+  }
 
-   public SyncDataRegistryPacket getPacket() {
-      return new SyncDataRegistryPacket(this.getId(), this);
-   }
+  public SyncDataRegistryPacket getPacket() {
+    return new SyncDataRegistryPacket(this.getId(), this);
+  }
 
-   public int getId() {
-      for (int id = 0; id < BlueSkiesData.SYNCED_MANAGERS.size(); id++) {
-         if (BlueSkiesData.SYNCED_MANAGERS.get(id).getClass() == this.getClass()) {
-            return id;
-         }
+  public int getId() {
+    for (int id = 0; id < BlueSkiesData.SYNCED_MANAGERS.size(); id++) {
+      if (BlueSkiesData.SYNCED_MANAGERS.get(id).getClass() == this.getClass()) {
+        return id;
       }
+    }
 
-      return 0;
-   }
+    return 0;
+  }
 
-   public abstract T newInstance();
+  public abstract T newInstance();
 
-   public CompoundTag toNBT() {
-      CompoundTag nbt = new CompoundTag();
-      ListTag list = new ListTag();
-      this.data.forEach((key, value) -> {
-         CompoundTag entry = new CompoundTag();
-         Pair<CompoundTag, CompoundTag> entryNbt = this.entryToNbt((K)key, (V)value);
-         entry.put("key", (Tag)entryNbt.getFirst());
-         entry.put("value", (Tag)entryNbt.getSecond());
-         list.add(entry);
-      });
-      nbt.put("data", list);
-      return nbt;
-   }
+  public CompoundTag toNBT() {
+    CompoundTag nbt = new CompoundTag();
+    ListTag list = new ListTag();
+    this.data.forEach(
+        (key, value) -> {
+          CompoundTag entry = new CompoundTag();
+          Pair<CompoundTag, CompoundTag> entryNbt = this.entryToNbt((K) key, (V) value);
+          entry.put("key", (Tag) entryNbt.getFirst());
+          entry.put("value", (Tag) entryNbt.getSecond());
+          list.add(entry);
+        });
+    nbt.put("data", list);
+    return nbt;
+  }
 
-   public abstract Pair<CompoundTag, CompoundTag> entryToNbt(K var1, V var2);
+  public abstract Pair<CompoundTag, CompoundTag> entryToNbt(K var1, V var2);
 
-   public T fromNBT(CompoundTag nbt) {
-      T manager = this.newInstance();
-      ((ListTag)nbt.get("data")).forEach(entryInbt -> {
-         if (entryInbt instanceof CompoundTag entry) {
-            CompoundTag keyNbt = entry.getCompound("key");
-            CompoundTag valueNbt = entry.getCompound("value");
-            Pair<K, V> dataEntry = this.entryFromNbt(keyNbt, valueNbt);
-            if (dataEntry != null) {
-               manager.registerData(manager.getData(), (K)dataEntry.getFirst(), (V)dataEntry.getSecond());
-            }
-         }
-      });
-      return manager;
-   }
+  public T fromNBT(CompoundTag nbt) {
+    T manager = this.newInstance();
+    ((ListTag) nbt.get("data"))
+        .forEach(
+            entryInbt -> {
+              if (entryInbt instanceof CompoundTag entry) {
+                CompoundTag keyNbt = entry.getCompound("key");
+                CompoundTag valueNbt = entry.getCompound("value");
+                Pair<K, V> dataEntry = this.entryFromNbt(keyNbt, valueNbt);
+                if (dataEntry != null) {
+                  manager.registerData(
+                      manager.getData(), (K) dataEntry.getFirst(), (V) dataEntry.getSecond());
+                }
+              }
+            });
+    return manager;
+  }
 
-   @Nullable
-   public abstract Pair<K, V> entryFromNbt(CompoundTag var1, CompoundTag var2);
+  @Nullable
+  public abstract Pair<K, V> entryFromNbt(CompoundTag var1, CompoundTag var2);
 
-   public void putItem(CompoundTag nbt, String key, Item item) {
-      nbt.putString(key, BuiltInRegistries.ITEM.getKey(item).toString());
-   }
+  public void putItem(CompoundTag nbt, String key, Item item) {
+    nbt.putString(key, BuiltInRegistries.ITEM.getKey(item).toString());
+  }
 
-   public Item getItem(CompoundTag nbt, String key) {
-      return (Item)BuiltInRegistries.ITEM.get(ResourceLocation.parse(nbt.getString(key)));
-   }
+  public Item getItem(CompoundTag nbt, String key) {
+    return (Item) BuiltInRegistries.ITEM.get(ResourceLocation.parse(nbt.getString(key)));
+  }
 
-   public void putBlock(CompoundTag nbt, String key, Block block) {
-      nbt.putString(key, BuiltInRegistries.BLOCK.getKey(block).toString());
-   }
+  public void putBlock(CompoundTag nbt, String key, Block block) {
+    nbt.putString(key, BuiltInRegistries.BLOCK.getKey(block).toString());
+  }
 
-   public Block getBlock(CompoundTag nbt, String key) {
-      return (Block)BuiltInRegistries.BLOCK.get(ResourceLocation.parse(nbt.getString(key)));
-   }
+  public Block getBlock(CompoundTag nbt, String key) {
+    return (Block) BuiltInRegistries.BLOCK.get(ResourceLocation.parse(nbt.getString(key)));
+  }
 }

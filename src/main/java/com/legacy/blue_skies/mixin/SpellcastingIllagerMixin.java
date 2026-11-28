@@ -16,17 +16,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(value = SpellcasterIllager.class, remap = false)
 public class SpellcastingIllagerMixin {
-   @Inject(
-      at = @At(
-         value = "INVOKE_ASSIGN",
-         target = "Lnet/minecraft/world/entity/monster/SpellcasterIllager;getCurrentSpell()Lnet/minecraft/world/entity/monster/SpellcasterIllager$IllagerSpell;"
-      ),
+  @Inject(
+      at =
+          @At(
+              value = "INVOKE_ASSIGN",
+              target =
+                  "Lnet/minecraft/world/entity/monster/SpellcasterIllager;getCurrentSpell()Lnet/minecraft/world/entity/monster/SpellcasterIllager$IllagerSpell;"),
       method = "tick",
-      cancellable = true
-   )
-   private void tick(CallbackInfo callback) {
-      if (SpellcasterIllagerHooks.shouldCancelParticles((SpellcasterIllager)(Object)this)) {
-         callback.cancel();
-      }
-   }
+      cancellable = true)
+  private void tick(CallbackInfo callback) {
+    if (SpellcasterIllagerHooks.shouldCancelParticles((SpellcasterIllager) (Object) this)) {
+      callback.cancel();
+    }
+  }
 }

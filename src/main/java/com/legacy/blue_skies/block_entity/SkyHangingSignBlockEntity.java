@@ -7,11 +7,11 @@ import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class SkyHangingSignBlockEntity extends HangingSignBlockEntity {
-   public SkyHangingSignBlockEntity(BlockPos pos, BlockState state) {
-      super(pos, state);
-   }
+  public SkyHangingSignBlockEntity(BlockPos pos, BlockState state) {
+    super(pos, state);
+  }
 
-   public BlockEntityType<? extends SkyHangingSignBlockEntity> getType() {
-      return SkiesBlockEntityTypes.SKY_HANGING_SIGN;
-   }
+  public BlockEntityType<? extends SkyHangingSignBlockEntity> getType() {
+    return SkiesBlockEntityTypes.SKY_HANGING_SIGN;
+  }
 }

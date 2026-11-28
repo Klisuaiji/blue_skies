@@ -9,17 +9,20 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CraftingTableBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class SkyWorkbenchBlock extends CraftingTableBlock {
-   private static final Component GUI_TITLE = Component.translatable("container.crafting");
+  private static final Component GUI_TITLE = Component.translatable("container.crafting");
 
-   public SkyWorkbenchBlock() {
-      super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE));
-   }
+  public SkyWorkbenchBlock() {
+    super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE));
+  }
 
-   public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
-      return new SimpleMenuProvider((id, inventory, entity) -> new SkyWorkbenchMenu(id, inventory, ContainerLevelAccess.create(worldIn, pos), this), GUI_TITLE);
-   }
+  public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
+    return new SimpleMenuProvider(
+        (id, inventory, entity) ->
+            new SkyWorkbenchMenu(id, inventory, ContainerLevelAccess.create(worldIn, pos), this),
+        GUI_TITLE);
+  }
 }

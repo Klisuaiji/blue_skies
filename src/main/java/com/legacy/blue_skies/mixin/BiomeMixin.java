@@ -18,10 +18,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = Biome.class, remap = false)
 public class BiomeMixin {
-   @Inject(at = @At("HEAD"), method = "shouldSnow(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z", cancellable = true)
-   private void preventSnow(LevelReader worldIn, BlockPos pos, CallbackInfoReturnable<Boolean> callback) {
-      if (BiomeHooks.preventSnow((Biome)(Object)this, worldIn, pos)) {
-         callback.setReturnValue(false);
-      }
-   }
+  @Inject(
+      at = @At("HEAD"),
+      method = "shouldSnow(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z",
+      cancellable = true)
+  private void preventSnow(
+      LevelReader worldIn, BlockPos pos, CallbackInfoReturnable<Boolean> callback) {
+    if (BiomeHooks.preventSnow((Biome) (Object) this, worldIn, pos)) {
+      callback.setReturnValue(false);
+    }
+  }
 }

@@ -12,28 +12,29 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.util.Lazy;
 
 public class VillagerHooks {
-   private static final Lazy<Set<Item>> PLANTABLES = Lazy.of(
-      () -> Set.of(
-         SkiesItems.solnut,
-         SkiesItems.cryo_root,
-         SkiesItems.fiery_bean_seeds,
-         SkiesItems.pine_fruit_seeds,
-         SkiesItems.scalefruit_seeds,
-         SkiesItems.winter_leaf_seeds
-      )
-   );
+  private static final Lazy<Set<Item>> PLANTABLES =
+      Lazy.of(
+          () ->
+              Set.of(
+                  SkiesItems.solnut,
+                  SkiesItems.cryo_root,
+                  SkiesItems.fiery_bean_seeds,
+                  SkiesItems.pine_fruit_seeds,
+                  SkiesItems.scalefruit_seeds,
+                  SkiesItems.winter_leaf_seeds));
 
-   public static void registerBrainGoals(Villager villager, Brain<Villager> villagerBrain) {
-      if (!villager.isBaby() && villager.getVillagerData().getProfession() == SkiesVillagers.NIGHTWATCHER.get()) {
-         villagerBrain.setSchedule((Schedule)SkiesSchedules.NIGHT_OWL.get());
-      }
-   }
+  public static void registerBrainGoals(Villager villager, Brain<Villager> villagerBrain) {
+    if (!villager.isBaby()
+        && villager.getVillagerData().getProfession() == SkiesVillagers.NIGHTWATCHER.get()) {
+      villagerBrain.setSchedule((Schedule) SkiesSchedules.NIGHT_OWL.get());
+    }
+  }
 
-   public static boolean hasFarmSeeds(Villager villager) {
-      return villager.getInventory().hasAnyOf((Set)PLANTABLES.get());
-   }
+  public static boolean hasFarmSeeds(Villager villager) {
+    return villager.getInventory().hasAnyOf((Set) PLANTABLES.get());
+  }
 
-   public static void dimBasedTrades(Villager villager) {
-      SkiesTradeModifiers.replaceOffers(villager);
-   }
+  public static void dimBasedTrades(Villager villager) {
+    SkiesTradeModifiers.replaceOffers(villager);
+  }
 }

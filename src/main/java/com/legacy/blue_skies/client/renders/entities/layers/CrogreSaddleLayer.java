@@ -16,15 +16,17 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class CrogreSaddleLayer<T extends CrogreEntity> extends RenderLayer<T, CrogreModel<T>> {
-   private static final ResourceLocation TEXTURE = BlueSkies.locate("textures/entity/crogre/saddle.png");
-   private final CrogreModel<T> entityModel;
+  private static final ResourceLocation TEXTURE =
+      BlueSkies.locate("textures/entity/crogre/saddle.png");
+  private final CrogreModel<T> entityModel;
 
-   public CrogreSaddleLayer(RenderLayerParent<T, CrogreModel<T>> parent, CrogreModel<T> crogreModel) {
-      super(parent);
-      this.entityModel = crogreModel;
-   }
+  public CrogreSaddleLayer(
+      RenderLayerParent<T, CrogreModel<T>> parent, CrogreModel<T> crogreModel) {
+    super(parent);
+    this.entityModel = crogreModel;
+  }
 
-   public void render(
+  public void render(
       PoseStack matrixStackIn,
       MultiBufferSource bufferIn,
       int packedLightIn,
@@ -34,14 +36,16 @@ public class CrogreSaddleLayer<T extends CrogreEntity> extends RenderLayer<T, Cr
       float partialTicks,
       float ageInTicks,
       float netHeadYaw,
-      float headPitch
-   ) {
-      if (entitylivingbaseIn.isSaddled()) {
-         ((CrogreModel)this.getParentModel()).copyPropertiesTo(this.entityModel);
-         this.entityModel.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
-         this.entityModel.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-         VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-         this.entityModel.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
-      }
-   }
+      float headPitch) {
+    if (entitylivingbaseIn.isSaddled()) {
+      ((CrogreModel) this.getParentModel()).copyPropertiesTo(this.entityModel);
+      this.entityModel.prepareMobModel(
+          entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
+      this.entityModel.setupAnim(
+          entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+      VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+      this.entityModel.renderToBuffer(
+          matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+    }
+  }
 }

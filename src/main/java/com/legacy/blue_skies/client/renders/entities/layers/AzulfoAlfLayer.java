@@ -16,15 +16,16 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class AzulfoAlfLayer<T extends AzulfoEntity> extends RenderLayer<T, AzulfoModel<T>> {
-   private static final ResourceLocation TEXTURE = BlueSkies.locate("textures/entity/azulfo/alf.png");
-   private final AzulfoModel<T> azulfoModel;
+  private static final ResourceLocation TEXTURE =
+      BlueSkies.locate("textures/entity/azulfo/alf.png");
+  private final AzulfoModel<T> azulfoModel;
 
-   public AzulfoAlfLayer(RenderLayerParent<T, AzulfoModel<T>> model, AzulfoModel<T> azulfoModel) {
-      super(model);
-      this.azulfoModel = azulfoModel;
-   }
+  public AzulfoAlfLayer(RenderLayerParent<T, AzulfoModel<T>> model, AzulfoModel<T> azulfoModel) {
+    super(model);
+    this.azulfoModel = azulfoModel;
+  }
 
-   public void render(
+  public void render(
       PoseStack matrixStackIn,
       MultiBufferSource bufferIn,
       int packedLightIn,
@@ -34,14 +35,17 @@ public class AzulfoAlfLayer<T extends AzulfoEntity> extends RenderLayer<T, Azulf
       float partialTicks,
       float ageInTicks,
       float netHeadYaw,
-      float headPitch
-   ) {
-      if (entitylivingbaseIn.hasCustomName() && "alf".equals(entitylivingbaseIn.getName().getContents())) {
-         ((AzulfoModel)this.getParentModel()).copyPropertiesTo(this.azulfoModel);
-         this.azulfoModel.prepareMobModel(entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
-         this.azulfoModel.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-         VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE));
-         this.azulfoModel.renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
-      }
-   }
+      float headPitch) {
+    if (entitylivingbaseIn.hasCustomName()
+        && "alf".equals(entitylivingbaseIn.getName().getContents())) {
+      ((AzulfoModel) this.getParentModel()).copyPropertiesTo(this.azulfoModel);
+      this.azulfoModel.prepareMobModel(
+          entitylivingbaseIn, limbSwing, limbSwingAmount, partialTicks);
+      this.azulfoModel.setupAnim(
+          entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+      VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE));
+      this.azulfoModel.renderToBuffer(
+          matrixStackIn, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+    }
+  }
 }

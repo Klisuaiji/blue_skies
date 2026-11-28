@@ -18,43 +18,51 @@ import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.Logger;
 
 public abstract class SkiesDataProvider<D extends IToJson<D>> implements DataProvider {
-   protected static final Logger LOGGER = BlueSkies.makeLogger(SkiesDataProvider.class);
-   protected static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-   protected Map<ResourceLocation, D> data;
-   protected final DataGenerator generator;
-   protected final String name;
+  protected static final Logger LOGGER = BlueSkies.makeLogger(SkiesDataProvider.class);
+  protected static final Gson GSON =
+      new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+  protected Map<ResourceLocation, D> data;
+  protected final DataGenerator generator;
+  protected final String name;
 
-   public SkiesDataProvider(DataGenerator generator, String name) {
-      this.generator = generator;
-      this.name = "blue_skies/" + name;
-   }
+  public SkiesDataProvider(DataGenerator generator, String name) {
+    this.generator = generator;
+    this.name = "blue_skies/" + name;
+  }
 
-   public CompletableFuture<?> run(CachedOutput cache) {
-      this.data = this.gatherData();
-      Path outputFolder = this.generator.getPackOutput().getOutputFolder();
-      List<CompletableFuture<?>> list = new ArrayList<>();
+  public CompletableFuture<?> run(CachedOutput cache) {
+    this.data = this.gatherData();
+    Path outputFolder = this.generator.getPackOutput().getOutputFolder();
+    List<CompletableFuture<?>> list = new ArrayList<>();
 
-      for (Entry<ResourceLocation, D> dataEntry : this.data.entrySet()) {
-         Path outputFile = this.createPath(outputFolder, dataEntry.getKey());
+    for (Entry<ResourceLocation, D> dataEntry : this.data.entrySet()) {
+      Path outputFile = this.createPath(outputFolder, dataEntry.getKey());
 
-         try {
-            JsonObject json = dataEntry.getValue().toJson();
-            list.add(DataProvider.saveStable(cache, json, outputFile));
-         } catch (Exception e) {
-            LOGGER.error("Couldn't save {} {}", this.name, outputFile, e);
-         }
+      try {
+        JsonObject json = dataEntry.getValue().toJson();
+        list.add(DataProvider.saveStable(cache, json, outputFile));
+      } catch (Exception e) {
+        LOGGER.error("Couldn't save {} {}", this.name, outputFile, e);
       }
+    }
 
-      return CompletableFuture.allOf(list.toArray(CompletableFuture[]::new));
-   }
+    return CompletableFuture.allOf(list.toArray(CompletableFuture[]::new));
+  }
 
-   protected abstract Map<ResourceLocation, D> gatherData();
+  protected abstract Map<ResourceLocation, D> gatherData();
 
-   protected Path createPath(Path outputFolder, ResourceLocation dataEntryName) {
-      return outputFolder.resolve("data/" + dataEntryName.getNamespace() + "/" + this.name + "/" + dataEntryName.getPath() + ".json");
-   }
+  protected Path createPath(Path outputFolder, ResourceLocation dataEntryName) {
+    return outputFolder.resolve(
+        "data/"
+            + dataEntryName.getNamespace()
+            + "/"
+            + this.name
+            + "/"
+            + dataEntryName.getPath()
+            + ".json");
+  }
 
-   public String getName() {
-      return this.name;
-   }
+  public String getName() {
+    return this.name;
+  }
 }

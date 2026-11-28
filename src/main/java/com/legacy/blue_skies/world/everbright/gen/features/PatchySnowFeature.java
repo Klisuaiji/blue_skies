@@ -19,27 +19,41 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.neoforged.neoforge.common.util.Lazy;
 
 public class PatchySnowFeature extends PatchyBlockFeature<NoneFeatureConfiguration> {
-   private static final Lazy<Set<Block>> INVALID_BLOCKS = Lazy.of(
-      () -> ImmutableSet.of(SkiesBlocks.stripped_frostbright_wood, SkiesBlocks.frostbright_planks, SkiesBlocks.midnight_glass)
-   );
+  private static final Lazy<Set<Block>> INVALID_BLOCKS =
+      Lazy.of(
+          () ->
+              ImmutableSet.of(
+                  SkiesBlocks.stripped_frostbright_wood,
+                  SkiesBlocks.frostbright_planks,
+                  SkiesBlocks.midnight_glass));
 
-   public PatchySnowFeature(Codec<NoneFeatureConfiguration> codec) {
-      super(codec);
-   }
+  public PatchySnowFeature(Codec<NoneFeatureConfiguration> codec) {
+    super(codec);
+  }
 
-   public void placeBlock(WorldGenLevel world, ChunkGenerator generator, RandomSource rand, BlockPos pos, NoneFeatureConfiguration config) {
-      BlockPos placementPos = world.getHeightmapPos(Types.WORLD_SURFACE, pos);
-      if (world.isEmptyBlock(placementPos)) {
-         BlockState placementState = Blocks.SNOW.defaultBlockState();
-         if (placementState.canSurvive(world, placementPos) && !((Set)INVALID_BLOCKS.get()).contains(world.getBlockState(placementPos.below()).getBlock())) {
-            BlockState lowerState = world.getBlockState(placementPos.below());
-            if (!(lowerState.getBlock() instanceof HugeMushroomBlock)) {
-               world.setBlock(placementPos, placementState, 2);
-               if (lowerState.hasProperty(BlockStateProperties.SNOWY)) {
-                  world.setBlock(placementPos.below(), (BlockState)lowerState.setValue(BlockStateProperties.SNOWY, true), 2);
-               }
-            }
-         }
+  public void placeBlock(
+      WorldGenLevel world,
+      ChunkGenerator generator,
+      RandomSource rand,
+      BlockPos pos,
+      NoneFeatureConfiguration config) {
+    BlockPos placementPos = world.getHeightmapPos(Types.WORLD_SURFACE, pos);
+    if (world.isEmptyBlock(placementPos)) {
+      BlockState placementState = Blocks.SNOW.defaultBlockState();
+      if (placementState.canSurvive(world, placementPos)
+          && !((Set) INVALID_BLOCKS.get())
+              .contains(world.getBlockState(placementPos.below()).getBlock())) {
+        BlockState lowerState = world.getBlockState(placementPos.below());
+        if (!(lowerState.getBlock() instanceof HugeMushroomBlock)) {
+          world.setBlock(placementPos, placementState, 2);
+          if (lowerState.hasProperty(BlockStateProperties.SNOWY)) {
+            world.setBlock(
+                placementPos.below(),
+                (BlockState) lowerState.setValue(BlockStateProperties.SNOWY, true),
+                2);
+          }
+        }
       }
-   }
+    }
+  }
 }

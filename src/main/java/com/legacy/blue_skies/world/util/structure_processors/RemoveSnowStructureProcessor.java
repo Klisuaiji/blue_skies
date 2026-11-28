@@ -16,33 +16,33 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class RemoveSnowStructureProcessor extends StructureProcessor {
-   public static final RemoveSnowStructureProcessor INSTANCE = new RemoveSnowStructureProcessor();
-   public static final MapCodec<RemoveSnowStructureProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
+  public static final RemoveSnowStructureProcessor INSTANCE = new RemoveSnowStructureProcessor();
+  public static final MapCodec<RemoveSnowStructureProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
-   @Nullable
-   public StructureBlockInfo process(
+  @Nullable
+  public StructureBlockInfo process(
       LevelReader world,
       BlockPos pos,
       BlockPos pos2,
       StructureBlockInfo existing,
       StructureBlockInfo placed,
       StructurePlaceSettings settings,
-      StructureTemplate template
-   ) {
-      if (GenerationBiomes.at(world, pos).getPrecipitationAt(pos) != Precipitation.SNOW) {
-         if (placed.state() == Blocks.GRASS_BLOCK.defaultBlockState().setValue(GrassBlock.SNOWY, true) || placed.state().getBlock() == Blocks.DIRT) {
-            return new StructureBlockInfo(placed.pos(), Blocks.GRASS_BLOCK.defaultBlockState(), null);
-         }
-
-         if (placed.state().getBlock() == Blocks.SNOW) {
-            return new StructureBlockInfo(placed.pos(), Blocks.AIR.defaultBlockState(), null);
-         }
+      StructureTemplate template) {
+    if (GenerationBiomes.at(world, pos).getPrecipitationAt(pos) != Precipitation.SNOW) {
+      if (placed.state() == Blocks.GRASS_BLOCK.defaultBlockState().setValue(GrassBlock.SNOWY, true)
+          || placed.state().getBlock() == Blocks.DIRT) {
+        return new StructureBlockInfo(placed.pos(), Blocks.GRASS_BLOCK.defaultBlockState(), null);
       }
 
-      return placed;
-   }
+      if (placed.state().getBlock() == Blocks.SNOW) {
+        return new StructureBlockInfo(placed.pos(), Blocks.AIR.defaultBlockState(), null);
+      }
+    }
 
-   protected StructureProcessorType<RemoveSnowStructureProcessor> getType() {
-      return SkiesStructureProcessors.REMOVE_SNOW;
-   }
+    return placed;
+  }
+
+  protected StructureProcessorType<RemoveSnowStructureProcessor> getType() {
+    return SkiesStructureProcessors.REMOVE_SNOW;
+  }
 }
