@@ -58,7 +58,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -76,7 +75,6 @@ import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent.Detonate;
 import net.neoforged.neoforge.event.level.ExplosionEvent.Start;
-import net.neoforged.neoforge.event.level.LevelEvent.Load;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
@@ -94,13 +92,6 @@ public class SkiesEvents {
           1, new AvoidEntityGoal(villager, AlchemistEntity.class, 8.0F, 0.6, 0.6));
       villager.goalSelector.addGoal(
           1, new AvoidEntityGoal(villager, ArmoredFrostSpiritEntity.class, 8.0F, 0.6, 0.6));
-    }
-  }
-
-  @SubscribeEvent
-  public static void onLevelLoad(Load event) {
-    if (event.getLevel() instanceof Level level) {
-      SkiesDamageSources.create(level);
     }
   }
 
