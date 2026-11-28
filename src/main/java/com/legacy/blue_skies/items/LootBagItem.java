@@ -72,7 +72,8 @@ public class LootBagItem extends Item implements IRarityItem, ISpecialTabItem {
 
       return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     } else {
-      BlueSkies.LOGGER.error("Tag not valid: {}", stackNbt);
+      BlueSkies.LOGGER.warn(
+          "Loot bag has no loot table assigned, ignoring use (data: {})", stackNbt);
       return InteractionResultHolder.fail(stack);
     }
   }

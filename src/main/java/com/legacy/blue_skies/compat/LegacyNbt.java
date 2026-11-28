@@ -6,8 +6,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 /**
- * 1.20.4 ItemStack NBT API -> 1.21.1 data components. CustomData.of() retains the tag reference, so
- * writes to the returned tag persist.
+ * 1.20.4 ItemStack NBT API -> 1.21.1 data components.
+ *
+ * <p>{@link CustomData#copyTag()} returns a detached copy, so writing into it would silently lose
+ * the data. Mutations therefore have to go through {@link CustomData#getUnsafe()}, which exposes
+ * the tag actually stored in the component.
  */
 public final class LegacyNbt {
   private LegacyNbt() {}
@@ -18,10 +21,14 @@ public final class LegacyNbt {
   }
 
   public static CompoundTag getOrCreate(ItemStack stack) {
-    CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-    CompoundTag tag = data.copyTag();
-    stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-    return tag;
+    CompoundTag tag = new CompoundTag();
+    CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+    if (data == null) {
+      data = CustomData.of(tag);
+      stack.set(DataComponents.CUSTOM_DATA, data);
+    }
+
+    return data.getUnsafe();
   }
 
   public static boolean hasTag(ItemStack stack) {

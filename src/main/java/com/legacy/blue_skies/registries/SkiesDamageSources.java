@@ -1,8 +1,8 @@
 package com.legacy.blue_skies.registries;
 
 import com.legacy.blue_skies.entities.util.damage_source.SummonedDamageSource;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 import javax.annotation.Nonnull;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -15,7 +15,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 public class SkiesDamageSources {
-  private static Map<ResourceKey<Level>, SkiesDamageSources> instances = new HashMap<>();
+  // Keyed by the registry access rather than the dimension: a cached source keeps a reference to
+  // the
+  // DamageType it was built from, so caching by dimension would survive a world reload and end up
+  // with types from the previous world's registry, which the network encoder cannot resolve.
+  private static final Map<RegistryAccess, SkiesDamageSources> instances = new WeakHashMap<>();
   private final DamageSource summon;
   private final Registry<DamageType> damageTypes;
 
@@ -25,8 +29,7 @@ public class SkiesDamageSources {
   }
 
   public static SkiesDamageSources get(Level level) {
-    return instances.computeIfAbsent(
-        level.dimension(), k -> new SkiesDamageSources(level.registryAccess()));
+    return instances.computeIfAbsent(level.registryAccess(), SkiesDamageSources::new);
   }
 
   public static SkiesDamageSources get(Entity entityToHurt) {
@@ -34,7 +37,7 @@ public class SkiesDamageSources {
   }
 
   public static void create(Level level) {
-    instances.put(level.dimension(), new SkiesDamageSources(level.registryAccess()));
+    instances.put(level.registryAccess(), new SkiesDamageSources(level.registryAccess()));
   }
 
   private DamageSource source(ResourceKey<DamageType> type) {
