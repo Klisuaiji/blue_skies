@@ -5,11 +5,15 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageSetter;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -37,6 +41,15 @@ public class TreeFeatureMixin {
       return;
     }
 
+    // The Blue Skies tree configs only carry oak samples as placeholders. If a data pack supplies
+    // real
+    // providers for this feature, let vanilla generate the tree instead of overriding it here, so
+    // the
+    // mixin and the JSON config never fight over the same tree.
+    if (!usesPlaceholderProviders(context.config())) {
+      return;
+    }
+
     WorldGenLevel level = context.level();
     RandomSource random = context.random();
     BlockPos origin = context.origin();
@@ -57,5 +70,15 @@ public class TreeFeatureMixin {
 
     cir.setReturnValue(
         feature.doPlace(level, random, origin, logs, leaves, setter, context.config()));
+  }
+
+  private static boolean usesPlaceholderProviders(TreeConfiguration config) {
+    return isBlock(config.trunkProvider, Blocks.OAK_LOG)
+        && isBlock(config.foliageProvider, Blocks.OAK_LEAVES);
+  }
+
+  private static boolean isBlock(BlockStateProvider provider, Block block) {
+    return provider instanceof SimpleStateProvider simple
+        && simple.getState(null, BlockPos.ZERO).is(block);
   }
 }
