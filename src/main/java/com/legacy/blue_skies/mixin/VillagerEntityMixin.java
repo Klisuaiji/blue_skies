@@ -3,14 +3,10 @@ package com.legacy.blue_skies.mixin;
 import com.legacy.blue_skies.asm_hooks.VillagerHooks;
 import com.legacy.blue_skies.entities.villager.SkiesTradeModifiers;
 import com.legacy.blue_skies.registries.SkiesVillagers;
-import java.util.Set;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -25,14 +21,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(value = Villager.class, remap = false)
 public class VillagerEntityMixin {
-  @Shadow @Final private static Set<Item> WANTED_ITEMS;
-
-  @Inject(at = @At("HEAD"), method = "wantsToPickUp")
+  // Villager.WANTED_ITEMS is an ImmutableSet in 1.21.1, so modded items can no longer be added to
+  // it; the pickup check is answered here instead of mutating the vanilla collection.
+  @Inject(at = @At("HEAD"), method = "wantsToPickUp", cancellable = true)
   private void blue_skies$registerModdedPickupItem(
       ItemStack stack, CallbackInfoReturnable<Boolean> callback) {
-    Item item = stack.getItem();
-    if (SkiesVillagers.isPickupItem(item)) {
-      WANTED_ITEMS.add(item);
+    if (SkiesVillagers.isPickupItem(stack.getItem())) {
+      callback.setReturnValue(true);
     }
   }
 
