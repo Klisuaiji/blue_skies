@@ -81,7 +81,7 @@ public class SpearItem extends Item implements IFalsiteItem {
 
    public void releaseUsing(ItemStack stack, Level world, LivingEntity entityLiving, int timeLeft) {
       if (entityLiving instanceof Player player) {
-         int i = this.getUseDuration(stack, entityIn) - timeLeft;
+         int i = this.getUseDuration(stack, entityLiving) - timeLeft;
          if (i >= 10) {
             if (!world.isClientSide) {
                stack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);

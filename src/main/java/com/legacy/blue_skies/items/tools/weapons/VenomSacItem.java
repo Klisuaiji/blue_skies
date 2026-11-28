@@ -45,7 +45,7 @@ public class VenomSacItem extends Item {
    }
 
    public void releaseUsing(ItemStack stack, Level world, LivingEntity entity, int timeLeft) {
-      int i = this.getUseDuration(stack, entityIn) - timeLeft;
+      int i = this.getUseDuration(stack, entity) - timeLeft;
       if (entity instanceof Player && i >= 20) {
          Player player = (Player)entity;
          ItemStack heldStack = player.getItemInHand(player.getUsedItemHand());
