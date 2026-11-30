@@ -39,6 +39,10 @@ import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
+/**
+ * Chunk generator of the Everbright and Everdawn. It wraps the vanilla noise generator and reshapes
+ * the column so the dimensions stay as floating islands.
+ */
 public class SkiesChunkGenerator extends NoiseBasedChunkGenerator {
   public static final MapCodec<SkiesChunkGenerator> SKIES_CODEC =
       RecordCodecBuilder.mapCodec(

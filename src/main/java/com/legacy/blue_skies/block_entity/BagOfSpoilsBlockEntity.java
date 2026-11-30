@@ -20,6 +20,10 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+/**
+ * Container behind the bag of spoils block; it opens like a chest and unpacks its loot table on
+ * first use.
+ */
 public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
   private NonNullList<ItemStack> bagContents = NonNullList.withSize(5, ItemStack.EMPTY);
   private int numPlayersUsing;

@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * BlockPos)} overload, so the injection point is unchanged.
  */
 @Mixin(value = LevelRenderer.class, remap = false)
+/** Adds the Blue Skies sky and weather rendering to the vanilla level renderer. */
 public class LevelRendererMixin {
   @Inject(
       at = @At("RETURN"),

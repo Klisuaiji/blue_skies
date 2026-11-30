@@ -38,6 +38,10 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlac
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluids;
 
+/**
+ * Base class of the Blue Skies tree features. The 1.21.1 placement path is restored by {@code
+ * TreeFeatureMixin}.
+ */
 public abstract class AbstractSkyTreeFeature extends TreeFeature implements IStructureRestricted {
   public static final TreeConfiguration DUMMY_CONFIG =
       new TreeConfigurationBuilder(

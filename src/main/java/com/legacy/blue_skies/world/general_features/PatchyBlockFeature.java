@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
+/** Feature that paints scattered patches of a block across the surface. */
 public abstract class PatchyBlockFeature<C extends FeatureConfiguration> extends Feature<C> {
   private static MLSimplexNoise noise;
 

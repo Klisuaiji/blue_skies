@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HangingSignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Hanging sign block entity for the Blue Skies wood types. */
 public class SkyHangingSignBlockEntity extends HangingSignBlockEntity {
   public SkyHangingSignBlockEntity(BlockPos pos, BlockState state) {
     super(pos, state);

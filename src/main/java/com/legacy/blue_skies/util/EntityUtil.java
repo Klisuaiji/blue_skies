@@ -53,6 +53,10 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/**
+ * Entity and position helpers: heightmap lookups, structure containment checks and spawn placement
+ * tests.
+ */
 public class EntityUtil {
   public static final Predicate<Entity> CAN_ATTACK =
       EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(EntitySelector.LIVING_ENTITY_STILL_ALIVE);

@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
+/** Geometry utilities used by projectile and beam entities. */
 public final class GeometryHelper {
   public static void drawParticleLine(
       ServerLevel world,

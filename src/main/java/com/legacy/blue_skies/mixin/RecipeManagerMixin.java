@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * simple name so the refmap resolves the right overload.
  */
 @Mixin(value = RecipeManager.class, remap = false)
+/** Registers the Blue Skies recipe types with the vanilla recipe manager. */
 public class RecipeManagerMixin {
   @ModifyReceiver(
       remap = false,

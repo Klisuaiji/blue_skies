@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * injection point is unchanged.
  */
 @Mixin(value = DiggerItem.class, remap = false)
+/** Applies Blue Skies tool behaviour tweaks to the vanilla digger item implementations. */
 public class DiggerItemMixin {
   @Inject(
       at = @At("HEAD"),

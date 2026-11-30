@@ -17,6 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * dimension check stays in one place.
  */
 @Mixin(value = Biome.class, remap = false)
+/**
+ * Hooks {@link Biome#shouldSnow} so Blue Skies biomes can keep snow cover consistent with their own
+ * surface rules.
+ */
 public class BiomeMixin {
   @Inject(
       at = @At("HEAD"),

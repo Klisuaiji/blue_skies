@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.common.util.Lazy;
 
+/** Tree feature of the comet wood type, including its dungeon variant. */
 public class CometTreeFeature extends AbstractSkyTreeFeature {
   private static final Lazy<BlockState> LOG =
       Lazy.of(() -> SkiesBlocks.comet_log.defaultBlockState());

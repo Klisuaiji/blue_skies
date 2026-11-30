@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Chest block entity for the Blue Skies wood types, including the seasonal chest textures. */
 public class SkyChestBlockEntity extends ChestBlockEntity {
   private final Component localizedName;
 

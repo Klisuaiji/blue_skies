@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * in 1.21.1, which does not affect the descriptor used for remapping.
  */
 @Mixin(value = SpellcasterIllager.class, remap = false)
+/** Drives the Blue Skies spell-casting behaviour on evoker-style illagers. */
 public class SpellcastingIllagerMixin {
   @Inject(
       at =

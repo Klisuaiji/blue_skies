@@ -55,6 +55,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 
 @RegistrarHolder
+/** Registers the jigsaw structures of the dungeons and other world features. */
 public class SkiesStructures {
   public static final RegistrarHandler<StructureTemplatePool> HANDLER =
       RegistrarHandler.getOrCreate(Registries.TEMPLATE_POOL, "blue_skies")

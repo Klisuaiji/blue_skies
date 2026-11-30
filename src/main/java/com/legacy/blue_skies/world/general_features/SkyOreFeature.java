@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
 
+/** Ore feature used by the Blue Skies dimensions, with their own height and vein rules. */
 public class SkyOreFeature extends OreFeature {
   public SkyOreFeature(Codec<OreConfiguration> codec) {
     super(codec);

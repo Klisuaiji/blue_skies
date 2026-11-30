@@ -18,6 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Direction, BlockPos)} helper, so the injection point is unchanged.
  */
 @Mixin(value = Block.class, remap = false)
+/**
+ * Lets Blue Skies blocks opt out of vanilla face culling, which is required by their custom models.
+ */
 public class BlockMixin {
   @Inject(at = @At("HEAD"), method = "shouldRenderFace", cancellable = true)
   private static void shouldRenderFace(

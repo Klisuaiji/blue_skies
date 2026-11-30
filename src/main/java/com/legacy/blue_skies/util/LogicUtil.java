@@ -2,6 +2,7 @@ package com.legacy.blue_skies.util;
 
 import net.minecraft.util.RandomSource;
 
+/** Random helpers for adding a random offset or picking a random value around a base number. */
 public class LogicUtil {
   public static double plusOrMinus(double original, double range, RandomSource rand) {
     double value = range * rand.nextDouble();

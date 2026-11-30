@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Block entity of the snowcap oven, which freezes items instead of smelting them. */
 public class SnowcapOvenBlockEntity extends AbstractFurnaceBlockEntity {
   public final RecipeType<SmeltingRecipe> ovenRecipeType;
 

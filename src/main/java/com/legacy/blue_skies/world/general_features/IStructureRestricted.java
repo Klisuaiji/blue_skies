@@ -10,6 +10,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
+/** Implemented by features that must not generate inside a given structure. */
 public interface IStructureRestricted {
   default TagKey<Structure> disallowedStructures() {
     return SkiesStructureTags.DUNGEONS;

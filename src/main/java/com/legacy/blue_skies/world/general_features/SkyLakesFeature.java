@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 
+/** Feature that carves the small surface lakes of the Everbright and Everdawn. */
 public class SkyLakesFeature extends Feature<BlockStateConfiguration>
     implements IStructureRestricted {
   private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();

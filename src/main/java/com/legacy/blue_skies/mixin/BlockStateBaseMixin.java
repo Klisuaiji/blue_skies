@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * leaving vanilla state instances intact.
  */
 @Mixin(value = BlockBehaviour.BlockStateBase.class, remap = false)
+/** Supplies map colours for Blue Skies blocks that do not map onto a vanilla material. */
 public abstract class BlockStateBaseMixin {
   @ModifyReturnValue(remap = false, method = "getMapColor", at = @At("RETURN"))
   private MapColor blue_skies$applyMapColorOverride(

@@ -137,6 +137,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/** Registers every block of the mod, grouped by the material sets they belong to. */
 public class SkiesBlocks {
   public static Block turquoise_grass_block;
   public static Block short_turquoise_grass;

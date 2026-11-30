@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * to the Blue Skies hook.
  */
 @Mixin(value = Player.class, remap = false)
+/** Prevents the player from being forced off Blue Skies mounts by vanilla riding checks. */
 public class PlayerEntityMixin {
   @Inject(at = @At("HEAD"), method = "wantsToStopRiding", cancellable = true)
   private void wantsToStopRiding(CallbackInfoReturnable<Boolean> callback) {

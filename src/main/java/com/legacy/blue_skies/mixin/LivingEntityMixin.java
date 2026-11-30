@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * breakItem(ItemStack)} with the same descriptors, so the injection points are unchanged.
  */
 @Mixin(value = LivingEntity.class, remap = false)
+/** Hooks armour calculation, break-item sound and dismount handling for Blue Skies content. */
 public class LivingEntityMixin {
   @Inject(at = @At("RETURN"), method = "getArmorValue", cancellable = true)
   private void getArmorValue(CallbackInfoReturnable<Integer> callback) {

@@ -31,6 +31,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+/**
+ * Block entity of the dungeon keystone blocks; stores teleport and spawn offsets for the boss
+ * fight.
+ */
 public abstract class KeystoneBlockEntity extends SkiesBlockEntity {
   public static BlockPos posUp = new BlockPos(0, 1, 0);
   protected EntityType<?> containedMob;

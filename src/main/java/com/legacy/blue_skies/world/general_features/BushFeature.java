@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
+/** Feature that grows a small two-block bush from a log and leaf pair. */
 public class BushFeature extends Feature<BushFeature.Config> {
   public BushFeature(Codec<BushFeature.Config> config) {
     super(config);

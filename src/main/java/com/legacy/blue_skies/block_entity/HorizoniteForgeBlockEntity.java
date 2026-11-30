@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+/** Block entity of the horizonite forge, handling its fuel and smelting progress. */
 public class HorizoniteForgeBlockEntity extends BaseContainerBlockEntity
     implements WorldlyContainer, RecipeCraftingHolder, StackedContentsCompatible, IRecipeUnlocker {
   private static final int[] SLOTS_UP = new int[] {0};

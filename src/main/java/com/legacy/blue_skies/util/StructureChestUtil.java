@@ -25,6 +25,10 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.storage.loot.LootTable;
 
+/**
+ * Places the loot containers of Blue Skies structures and attaches their loot tables during world
+ * generation.
+ */
 public class StructureChestUtil {
   private static final Map<String, ChestType> CHEST_TYPE_BY_ID =
       (Map<String, ChestType>)

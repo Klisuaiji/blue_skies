@@ -15,6 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * double, double)}, so the injection point is unchanged.
  */
 @Mixin(value = ClientLevel.class, remap = false)
+/**
+ * Routes Blue Skies particle spawning through the client level so they appear without a server
+ * packet.
+ */
 public class ClientLevelMixin {
   @Inject(at = @At("HEAD"), method = "addParticle", cancellable = true)
   private void addParticle(

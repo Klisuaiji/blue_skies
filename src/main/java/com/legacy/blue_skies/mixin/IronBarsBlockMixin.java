@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * the injection point is unchanged.
  */
 @Mixin(value = IronBarsBlock.class, remap = false)
+/** Makes iron bars connect to the Blue Skies bar-like blocks. */
 public class IronBarsBlockMixin {
   @Inject(at = @At("HEAD"), method = "attachsTo", cancellable = true)
   private void attachsTo(

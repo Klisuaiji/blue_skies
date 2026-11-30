@@ -9,6 +9,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 
+/** Feature that scatters the large rock formations found on the floating islands. */
 public class LargeRockFeature extends Feature<BlockStateConfiguration>
     implements IStructureRestricted {
   public LargeRockFeature(Codec<BlockStateConfiguration> p_i231931_1_) {

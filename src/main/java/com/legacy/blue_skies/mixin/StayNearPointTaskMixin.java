@@ -11,4 +11,5 @@ import org.spongepowered.asm.mixin.Mixin;
  * configuration stays valid and the target stays anchored for future behaviour work.
  */
 @Mixin(value = SetWalkTargetFromBlockMemory.class, remap = false)
+/** Adjusts villager walk-target selection around Blue Skies blocks. */
 public class StayNearPointTaskMixin {}

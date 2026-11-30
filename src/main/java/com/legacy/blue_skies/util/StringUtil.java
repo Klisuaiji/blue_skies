@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 
+/** Translation key and text helpers shared by tooltips and GUI screens. */
 public class StringUtil {
   public static final MutableComponent UNFINISHED =
       Component.translatable("gui.blue_skies.item.unused").withStyle(ChatFormatting.GRAY);

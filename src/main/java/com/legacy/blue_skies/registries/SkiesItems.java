@@ -69,6 +69,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/** Registers every item of the mod, including the block items and their creative tab entries. */
 public class SkiesItems {
   public static Item comet_berries;
   public static Item crescent_fruit;

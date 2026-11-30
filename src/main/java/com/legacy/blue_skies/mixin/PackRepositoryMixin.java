@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * getPack(String)} accessor, so the injection point is unchanged.
  */
 @Mixin(value = PackRepository.class, remap = false)
+/** Keeps the Blue Skies legacy resource pack selected right after the programmer art pack. */
 public abstract class PackRepositoryMixin {
   @ModifyReturnValue(remap = false, method = "rebuildSelected", at = @At("RETURN"))
   private List<Pack> gns$rebuildSelected(List<Pack> original) {

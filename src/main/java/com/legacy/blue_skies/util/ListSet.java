@@ -17,6 +17,7 @@ import java.util.stream.Collector;
 import java.util.stream.Collector.Characteristics;
 import javax.annotation.Nullable;
 
+/** A collection that preserves insertion order while also implementing {@link java.util.Set}. */
 public class ListSet<E> implements List<E>, Set<E>, Cloneable {
   private final List<E> list;
   @Nullable private Set<E> set;

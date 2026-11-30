@@ -4,6 +4,7 @@ import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
+/** Simplex noise wrapper that keeps the seed around for reproducible generation. */
 public class MLSimplexNoise extends SimplexNoise {
   private final long seed;
 

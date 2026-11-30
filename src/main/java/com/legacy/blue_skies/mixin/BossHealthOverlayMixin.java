@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * the injection point is unchanged.
  */
 @Mixin(value = BossHealthOverlay.class, remap = false)
+/** Draws the custom boss bars used by the Blue Skies dungeon bosses. */
 public class BossHealthOverlayMixin {
   @Final @Shadow private Minecraft minecraft;
   @Final @Shadow private Map<UUID, LerpingBossEvent> events;

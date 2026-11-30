@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * 1.20.4 intent of capping the sky-dimension brightness.
  */
 @Mixin(value = LightTexture.class, remap = false)
+/** Adjusts the darkness gamma inside the Blue Skies dimensions so they stay readable at night. */
 public class LightTextureMixin {
   @Inject(at = @At("RETURN"), method = "getDarknessGamma", cancellable = true)
   private void blue_skies$limitSkyBrightness(

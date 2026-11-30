@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * intended 1.20.4 behaviour without relying on a specific bytecode shape.
  */
 @Mixin(value = SecondaryPoiSensor.class, remap = false)
+/** Adds Blue Skies farmland to the farmer's secondary point-of-interest scan. */
 public class SecondaryPoiSensorMixin {
   @ModifyVariable(at = @At("STORE"), method = "doTick")
   private List<GlobalPos> blue_skies$addSkyFarmland(

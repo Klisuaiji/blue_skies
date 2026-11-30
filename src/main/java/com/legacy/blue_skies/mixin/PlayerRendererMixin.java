@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * InteractionHand)} helper, so the injection point is unchanged.
  */
 @Mixin(value = PlayerRenderer.class, remap = false)
+/** Adds the Blue Skies armour layers to the player renderer. */
 public class PlayerRendererMixin {
   @Inject(
       at = @At("HEAD"),

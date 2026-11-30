@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 
 @RegistrarHolder
+/** Registers the two Blue Skies dimension types together with their chunk generator settings. */
 public class SkiesDimensions {
   public static final ResourceLocation EVERBRIGHT_ID = BlueSkies.locate("everbright");
   public static final ResourceLocation EVERDAWN_ID = BlueSkies.locate("everdawn");

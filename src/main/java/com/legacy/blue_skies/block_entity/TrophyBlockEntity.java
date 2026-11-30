@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Component.Serializer;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Block entity behind the boss trophies, used for their rotation and rendering data. */
 public class TrophyBlockEntity extends SkiesBlockEntity {
   private Component label = Component.empty();
 

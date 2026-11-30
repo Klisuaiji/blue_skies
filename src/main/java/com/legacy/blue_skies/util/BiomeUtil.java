@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 
+/** Helpers for resolving biome keys and biome lookups through the level's registry access. */
 public class BiomeUtil {
   public static Optional<ResourceKey<Biome>> getOptionalKeyFromBiome(
       LevelAccessor world, Biome biomeIn) {

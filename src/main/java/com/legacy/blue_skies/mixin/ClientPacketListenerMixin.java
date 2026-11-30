@@ -16,6 +16,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * original capture point still matches.
  */
 @Mixin(value = ClientPacketListener.class, remap = false)
+/**
+ * Forces a client-side collision refresh when entity passengers change, keeping mounts and riders
+ * in sync.
+ */
 public class ClientPacketListenerMixin {
   private static Entity blue_skies$lastRidden;
 

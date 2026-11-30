@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.util.RandomSource;
 
+/** Small direction helpers used by structure placement and entity code. */
 public class DirectionUtil {
   public static final Direction[] HORIZONTAL =
       Arrays.stream(Direction.values())

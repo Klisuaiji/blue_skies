@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 
+/** Shared placement logic for the large mushroom features of both dimensions. */
 public abstract class BaseLargeMushroomFeature extends AbstractSkyTreeFeature {
   public BaseLargeMushroomFeature(Codec<TreeConfiguration> config) {
     super(config, true);
