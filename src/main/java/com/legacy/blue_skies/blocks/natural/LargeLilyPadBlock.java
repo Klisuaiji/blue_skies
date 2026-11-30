@@ -29,6 +29,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Large Lily Pad block. */
 public class LargeLilyPadBlock extends BushBlock {
   public static final MapCodec<LargeLilyPadBlock> CODEC = simpleCodec(LargeLilyPadBlock::new);
   public static final EnumProperty<LargeLilyPadBlock.Corner> CORNER =

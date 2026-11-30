@@ -49,6 +49,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Emberback entity. */
 public class EmberbackEntity extends SkiesMonsterEntity {
   private static final EntityDataAccessor<Boolean> FLYING =
       SynchedEntityData.defineId(EmberbackEntity.class, EntityDataSerializers.BOOLEAN);

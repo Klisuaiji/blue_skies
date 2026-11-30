@@ -15,6 +15,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Poison Keystone block. */
 public class PoisonKeystoneBlock extends KeystoneBlock.DirectionalKeystoneBlock {
   public static final MapCodec<PoisonKeystoneBlock> CODEC = MapCodec.unit(PoisonKeystoneBlock::new);
   public static final VoxelShape SHAPE_Z =

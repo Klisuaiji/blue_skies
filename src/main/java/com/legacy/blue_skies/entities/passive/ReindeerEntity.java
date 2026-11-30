@@ -48,6 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Reindeer entity. */
 public class ReindeerEntity extends SkiesMountEntity {
   private static final float NATURAL_FESTIVE_CHANCE = 0.4F;
   private static final EntityDataAccessor<Integer> FESTIVE_STATUS =

@@ -56,6 +56,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.tuple.Pair;
 
+/**
+ * Boss of the Everdawn summoner dungeon; summons the fluctuant spheres and the artificial golem.
+ */
 public class SummonerEntity extends SkiesIllagerBossEntity {
   public static final Predicate<ArtificialGolemEntity> NOT_RANGED =
       golem -> !golem.isRanged() && !golem.playerSpawned();

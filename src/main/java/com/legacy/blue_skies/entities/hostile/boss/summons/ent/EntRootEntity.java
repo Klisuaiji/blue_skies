@@ -24,6 +24,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.ItemAbilities;
 
+/** Ent Root entity. */
 public class EntRootEntity extends Entity {
   protected static final EntityDataAccessor<Boolean> LARGE =
       SynchedEntityData.defineId(EntRootEntity.class, EntityDataSerializers.BOOLEAN);

@@ -17,6 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
+/** I Fluid Loggable block. */
 public interface IFluidLoggable extends BucketPickup, LiquidBlockContainer {
   EnumProperty<IFluidLoggable.FluidLogging> FLUIDLOGGED =
       EnumProperty.create("fluidlogged", IFluidLoggable.FluidLogging.class);

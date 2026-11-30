@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
 import net.neoforged.neoforge.entity.PartEntity;
 
+/** Wall Extension entity. */
 public class WallExtensionEntity extends PartEntity<EntWallEntity> {
   public final EntWallEntity wall;
   public final String name;

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/** Horizofin Tunid entity. */
 public class HorizofinTunidEntity extends SkySchoolingFishEntity {
   public HorizofinTunidEntity(EntityType<? extends HorizofinTunidEntity> typeIn, Level worldIn) {
     super(typeIn, worldIn);

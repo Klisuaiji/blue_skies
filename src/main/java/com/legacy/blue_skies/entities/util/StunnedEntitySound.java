@@ -4,6 +4,7 @@ import com.legacy.blue_skies.entities.util.interfaces.IStunnableMob;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Stunned Entity Sound entity. */
 public class StunnedEntitySound extends MovingEntitySound {
   private int ticksPlayed = 2;
 

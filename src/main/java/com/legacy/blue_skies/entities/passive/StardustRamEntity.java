@@ -36,6 +36,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Stardust Ram entity. */
 public class StardustRamEntity extends Sheep {
   private StardustRamEntity.EatSkyGrassGoal eatGrassGoal;
   private int ramEatAnimationTick;

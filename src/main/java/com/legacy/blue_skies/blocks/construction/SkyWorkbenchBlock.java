@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.CraftingTableBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Workbench block. */
 public class SkyWorkbenchBlock extends CraftingTableBlock {
   private static final Component GUI_TITLE = Component.translatable("container.crafting");
 

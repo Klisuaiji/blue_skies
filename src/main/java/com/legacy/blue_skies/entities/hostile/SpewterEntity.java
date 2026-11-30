@@ -40,6 +40,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Spewter entity. */
 public class SpewterEntity extends SkiesMonsterEntity implements ISkyBossMob, RangedAttackMob {
   protected static final EntityDataAccessor<Boolean> GROWN =
       SynchedEntityData.defineId(SpewterEntity.class, EntityDataSerializers.BOOLEAN);

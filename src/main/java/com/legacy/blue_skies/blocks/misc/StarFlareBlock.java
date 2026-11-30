@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Star Flare block. */
 public class StarFlareBlock extends Block {
   private static final VoxelShape FLARE_SHAPE = Block.box(6.0, 6.0, 6.0, 10.0, 10.0, 10.0);
   private static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 15);

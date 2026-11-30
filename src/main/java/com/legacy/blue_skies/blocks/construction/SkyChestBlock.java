@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Chest block. */
 public class SkyChestBlock extends ChestBlock {
   private final Supplier<BlockEntityType<? extends ChestBlockEntity>> tileSupplier;
 

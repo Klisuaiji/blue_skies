@@ -20,6 +20,7 @@ import net.neoforged.neoforge.common.FarmlandWaterManager;
 import net.neoforged.neoforge.common.SpecialPlantable;
 import net.neoforged.neoforge.common.util.TriState;
 
+/** Farmland block used by the Blue Skies villagers; it is recognised by the farmer POI mixin. */
 public class SkyFarmlandBlock extends FarmBlock {
   private final Supplier<Block> dirt;
 

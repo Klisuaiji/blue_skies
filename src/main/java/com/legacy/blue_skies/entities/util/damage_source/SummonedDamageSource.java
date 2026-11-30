@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
+/** Summoned Damage Source entity. */
 public class SummonedDamageSource extends DamageSource {
   protected final Entity summonerEntity;
 

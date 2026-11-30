@@ -2,6 +2,7 @@ package com.legacy.blue_skies.entities.util.interfaces;
 
 import net.minecraft.world.item.ItemStack;
 
+/** I Ventium Catchable entity. */
 public interface IVentiumCatchable {
   void setFromVentiumBucket(boolean var1);
 

@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 
+/** Gatekeeper Clear Hurt Task entity. */
 public class GatekeeperClearHurtTask extends Behavior<GatekeeperEntity> {
   public GatekeeperClearHurtTask() {
     super(ImmutableMap.of());

@@ -39,6 +39,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.entity.PartEntity;
 
+/** Ent Wall entity. */
 public class EntWallEntity extends LivingEntity {
   protected static final EntityDataAccessor<Boolean> FACING_Z =
       SynchedEntityData.defineId(EntWallEntity.class, EntityDataSerializers.BOOLEAN);

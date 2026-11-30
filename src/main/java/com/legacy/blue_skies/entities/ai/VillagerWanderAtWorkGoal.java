@@ -7,6 +7,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.Villager;
 
+/** Villager Wander At Work Goal entity. */
 public class VillagerWanderAtWorkGoal extends WaterAvoidingRandomStrollGoal {
   private final Villager villager;
 

@@ -43,6 +43,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blue Skies Dripstone block. */
 public class SkyDripstoneBlock extends Block implements IFluidLoggable, Fallable {
   private static final VoxelShape[] STALAGMITE_SHAPES =
       new VoxelShape[] {

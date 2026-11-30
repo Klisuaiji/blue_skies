@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.CommonHooks;
 
+/** Leaves block that can drop a fruit when harvested. */
 public class FruitLeavesBlock extends SkyLeavesBlock implements BonemealableBlock {
   public static final EnumProperty<FruitLeavesBlock.Growth> GROWTH =
       EnumProperty.create("growth", FruitLeavesBlock.Growth.class);

@@ -58,6 +58,7 @@ import net.minecraft.world.level.pathfinder.Node;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Artificial Golem entity. */
 public class ArtificialGolemEntity extends SkiesMonsterEntity
     implements ISkyBossMob, RangedAttackMob {
   public static final EntityDataAccessor<Boolean> ENRAGED =

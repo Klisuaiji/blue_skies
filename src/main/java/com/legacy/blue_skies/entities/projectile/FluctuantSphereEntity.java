@@ -30,6 +30,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Magic projectile cast by the summoner boss; its damage uses the fluctuant sphere damage type. */
 public class FluctuantSphereEntity extends AbstractHurtingProjectile {
   // 1.21.1: AbstractHurtingProjectile no longer carries per-axis acceleration fields, so the
   // sphere keeps its own (constant) acceleration, which is added to the movement every tick.

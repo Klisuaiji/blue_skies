@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Cosmic Fox entity. */
 public class CosmicFoxEntity extends TamableAnimal {
   public Block spawnableBlock = SkiesBlocks.lunar_grass_block;
 

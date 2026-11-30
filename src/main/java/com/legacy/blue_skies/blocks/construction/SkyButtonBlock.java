@@ -4,6 +4,7 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
+/** Blue Skies Button block. */
 public class SkyButtonBlock {
   public static class Stone extends ButtonBlock {
     public Stone(Properties properties) {

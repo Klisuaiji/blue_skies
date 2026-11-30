@@ -28,6 +28,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.IShearable;
 
+/** Dispenser Behaviors block. */
 public class DispenserBehaviors {
   public static void init() {
     for (Item item :

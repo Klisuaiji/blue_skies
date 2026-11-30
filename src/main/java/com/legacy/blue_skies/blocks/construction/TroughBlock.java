@@ -35,6 +35,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Trough block. */
 public class TroughBlock extends HorizontalDirectionalBlock implements WorldlyContainerHolder {
   public static final MapCodec<TroughBlock> CODEC = simpleCodec(TroughBlock::new);
   public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 4);

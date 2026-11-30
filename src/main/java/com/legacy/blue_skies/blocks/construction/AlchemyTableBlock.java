@@ -32,6 +32,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Alchemy table block; opens the alchemy recipe screen. */
 public class AlchemyTableBlock extends HorizontalDirectionalBlock {
   public static final MapCodec<AlchemyTableBlock> CODEC = simpleCodec(AlchemyTableBlock::new);
   private static final Component CONTAINER_NAME = Component.translatable("gui.blue_skies.alchemy");

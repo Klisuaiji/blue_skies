@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.Property;
 
+/** Spider Nest block. */
 public class SpiderNestBlock extends DirectionalBlock {
   public static final MapCodec<SpiderNestBlock> CODEC = simpleCodec(SpiderNestBlock::new);
 

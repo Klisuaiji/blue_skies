@@ -27,6 +27,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Food preparation table block; opens its crafting screen. */
 public class FoodPrepTableBlock extends HorizontalDirectionalBlock {
   public static final MapCodec<FoodPrepTableBlock> CODEC = simpleCodec(FoodPrepTableBlock::new);
   private static final Component CONTAINER_NAME =

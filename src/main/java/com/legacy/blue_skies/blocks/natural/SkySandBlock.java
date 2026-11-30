@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Sand block. */
 public class SkySandBlock extends ColoredFallingBlock implements BonemealableBlock {
   private final Function<RandomSource, Block> flowerProvider;
 

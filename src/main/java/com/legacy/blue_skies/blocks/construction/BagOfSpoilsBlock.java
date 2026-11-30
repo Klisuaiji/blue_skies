@@ -35,6 +35,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Bag Of Spoils block. */
 public class BagOfSpoilsBlock extends BaseEntityBlock {
   public static final MapCodec<BagOfSpoilsBlock> CODEC = simpleCodec(BagOfSpoilsBlock::new);
   private static final VoxelShape SHAPE =

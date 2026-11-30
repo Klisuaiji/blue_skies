@@ -15,6 +15,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Skies Monster entity. */
 public class SkiesMonsterEntity extends Monster {
   protected SkiesMonsterEntity(EntityType<? extends SkiesMonsterEntity> type, Level worldIn) {
     super(type, worldIn);

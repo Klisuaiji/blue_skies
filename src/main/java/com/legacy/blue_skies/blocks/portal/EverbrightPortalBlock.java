@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Everbright Portal block. */
 public class EverbrightPortalBlock extends SkyPortalBlock {
   public static final MapCodec<EverbrightPortalBlock> CODEC =
       simpleCodec(EverbrightPortalBlock::new);

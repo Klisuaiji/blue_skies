@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blue Skies Mushroom block. */
 public class SkyMushroomBlock extends BushBlock {
   public static final MapCodec<SkyMushroomBlock> CODEC = simpleCodec(SkyMushroomBlock::new);
   protected static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 9.0, 12.0);

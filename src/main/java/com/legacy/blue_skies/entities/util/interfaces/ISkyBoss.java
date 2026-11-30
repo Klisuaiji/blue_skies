@@ -47,6 +47,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+/** I Blue Skies Boss entity. */
 public interface ISkyBoss extends ISkyBossMob {
   Predicate<Mob> IS_BOSS = entity -> entity instanceof ISkyBoss;
 

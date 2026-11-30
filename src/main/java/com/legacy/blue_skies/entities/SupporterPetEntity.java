@@ -52,6 +52,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Supporter Pet entity. */
 public class SupporterPetEntity extends TamableAnimal {
   private static final EntityDataAccessor<Byte> TYPE_ID =
       SynchedEntityData.defineId(SupporterPetEntity.class, EntityDataSerializers.BYTE);

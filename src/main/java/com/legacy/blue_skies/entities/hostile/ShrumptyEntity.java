@@ -32,6 +32,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Shrumpty entity. */
 public class ShrumptyEntity extends SkiesMonsterEntity {
   public boolean shouldSpreadLegs = false;
   public boolean safeDistance = true;

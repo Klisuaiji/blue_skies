@@ -21,6 +21,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
+/** Brumble Vine Top block. */
 public class BrumbleVineTopBlock extends GrowingPlantHeadBlock implements LiquidBlockContainer {
   public static final MapCodec<BrumbleVineTopBlock> CODEC = simpleCodec(BrumbleVineTopBlock::new);
 

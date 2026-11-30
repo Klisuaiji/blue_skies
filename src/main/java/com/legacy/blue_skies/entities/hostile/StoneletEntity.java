@@ -37,6 +37,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+/** Stonelet entity. */
 public class StoneletEntity extends SkiesMonsterEntity {
   public StoneletEntity(EntityType<? extends StoneletEntity> type, Level worldIn) {
     super(type, worldIn);

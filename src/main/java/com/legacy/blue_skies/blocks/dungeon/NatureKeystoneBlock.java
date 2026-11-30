@@ -16,6 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Nature Keystone block. */
 public class NatureKeystoneBlock extends KeystoneBlock.DirectionalKeystoneBlock {
   public static final MapCodec<NatureKeystoneBlock> CODEC = MapCodec.unit(NatureKeystoneBlock::new);
   private static final VoxelShape SHAPE =

@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Glass Pane block. */
 public class SkyGlassPaneBlock extends IronBarsBlock {
   private final float[] rgb = new float[3];
 

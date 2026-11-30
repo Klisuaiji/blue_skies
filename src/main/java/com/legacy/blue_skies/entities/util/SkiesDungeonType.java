@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.entities.util;
 
+/** Skies Dungeon Type entity. */
 public enum SkiesDungeonType {
   NONE(0),
   BLINDING(1),

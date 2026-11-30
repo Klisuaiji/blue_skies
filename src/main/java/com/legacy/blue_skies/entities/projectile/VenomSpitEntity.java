@@ -34,6 +34,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Venom projectile of the alchemist boss. */
 public class VenomSpitEntity extends Projectile {
   protected static final EntityDataAccessor<Boolean> DEADLY =
       SynchedEntityData.defineId(VenomSpitEntity.class, EntityDataSerializers.BOOLEAN);

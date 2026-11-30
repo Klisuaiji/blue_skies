@@ -34,6 +34,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 
+/** Gatekeeper Tasks entity. */
 public class GatekeeperTasks {
   public static ImmutableList<Pair<Integer, ? extends BehaviorControl<? super GatekeeperEntity>>>
       core(float speed) {

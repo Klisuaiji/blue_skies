@@ -23,6 +23,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blue Skies Decaying Spike block. */
 public class SkyDecayingSpikeBlock extends Block {
   private static final VoxelShape DOWNWARD_SHAPE =
       Shapes.or(

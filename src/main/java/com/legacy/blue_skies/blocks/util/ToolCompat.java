@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
 
+/** Tool Compat block. */
 public class ToolCompat {
   public static final Map<Block, Block> AXE_STRIPPING = new HashMap<>();
   public static final Map<Block, Block> HOE_TILLING = new HashMap<>();

@@ -26,6 +26,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Wall Moonstone block. */
 public class WallMoonstoneBlock extends FaceAttachedHorizontalDirectionalBlock
     implements SimpleWaterloggedBlock {
   public static final MapCodec<WallMoonstoneBlock> CODEC = simpleCodec(WallMoonstoneBlock::new);

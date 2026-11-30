@@ -19,6 +19,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
+/** Skies Trade Modifiers entity. */
 public class SkiesTradeModifiers {
   public static void replaceOffers(Villager villager) {
     boolean everbright = villager.level().dimension() == SkiesDimensions.everbrightKey();

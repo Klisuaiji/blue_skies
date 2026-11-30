@@ -72,6 +72,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.tuple.Pair;
 
+/** Boss of the alchemist dungeon; throws potions and spawns the venom spit projectiles. */
 public class AlchemistEntity extends SkiesIllagerBossEntity {
   private static final Set<Holder<MobEffect>> IMMUNE_EFFECTS =
       ImmutableSet.of(

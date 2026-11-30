@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Frost Spirit entity. */
 public class FrostSpiritEntity extends AmbientCreature {
   private BlockPos spawnPosition;
   public float wingRotation;

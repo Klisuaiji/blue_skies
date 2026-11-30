@@ -42,6 +42,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 
+/** Brewberry bush; grows berries and can be harvested by right-clicking. */
 public class BrewberryBushBlock extends BushBlock implements BonemealableBlock {
   public static final MapCodec<BrewberryBushBlock> CODEC = MapCodec.unit(BrewberryBushBlock::new);
   private static final VoxelShape BUSH_SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);

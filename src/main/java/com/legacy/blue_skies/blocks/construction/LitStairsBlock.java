@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Lit Stairs block. */
 public class LitStairsBlock extends StairBlock {
   public static final MapCodec<LitStairsBlock> CODEC =
       RecordCodecBuilder.mapCodec(

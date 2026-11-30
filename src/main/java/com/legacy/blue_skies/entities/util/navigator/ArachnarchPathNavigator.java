@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
 
+/** Arachnarch Path Navigator entity. */
 public class ArachnarchPathNavigator extends GroundPathNavigation {
   private BlockPos targetPosition;
   private ArachnarchEntity spiderBoss;

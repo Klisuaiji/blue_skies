@@ -11,6 +11,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** I Translucent block. */
 public interface ITranslucentBlock {
   @OnlyIn(Dist.CLIENT)
   default boolean isSideInvisible(

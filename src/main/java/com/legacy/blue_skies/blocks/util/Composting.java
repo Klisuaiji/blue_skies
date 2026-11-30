@@ -5,6 +5,7 @@ import com.legacy.blue_skies.registries.SkiesItems;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.ComposterBlock;
 
+/** Composting block. */
 public class Composting {
   public static void init() {
     register(

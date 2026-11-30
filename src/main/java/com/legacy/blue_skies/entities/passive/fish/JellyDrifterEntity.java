@@ -47,6 +47,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
+/** Jelly Drifter entity. */
 public class JellyDrifterEntity extends WaterAnimal implements IVentiumCatchable {
   private static final EntityDataAccessor<Byte> COLOR =
       SynchedEntityData.defineId(JellyDrifterEntity.class, EntityDataSerializers.BYTE);

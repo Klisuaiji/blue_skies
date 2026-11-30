@@ -36,6 +36,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.IShearable;
 
+/** Sea Moss Plant block. */
 public class SeaMossPlantBlock extends BushBlock
     implements LiquidBlockContainer, BonemealableBlock, IShearable {
   public static final MapCodec<SeaMossPlantBlock> CODEC = simpleCodec(SeaMossPlantBlock::new);

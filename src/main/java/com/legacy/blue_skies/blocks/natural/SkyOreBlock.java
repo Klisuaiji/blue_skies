@@ -4,6 +4,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
+/** Blue Skies Ore block. */
 public class SkyOreBlock extends DropExperienceBlock {
   public SkyOreBlock(Properties properties) {
     super(UniformInt.of(0, 1), properties);

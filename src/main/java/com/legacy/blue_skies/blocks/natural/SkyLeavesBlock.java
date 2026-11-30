@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
+/** Blue Skies Leaves block. */
 public class SkyLeavesBlock extends LeavesBlock {
   public static final BooleanProperty SNOWY = BlockStateProperties.SNOWY;
 

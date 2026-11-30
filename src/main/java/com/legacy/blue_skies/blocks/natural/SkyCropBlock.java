@@ -25,6 +25,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blue Skies Crop block. */
 public class SkyCropBlock extends CropBlock {
   public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
   private final Supplier<? extends Item> seed;

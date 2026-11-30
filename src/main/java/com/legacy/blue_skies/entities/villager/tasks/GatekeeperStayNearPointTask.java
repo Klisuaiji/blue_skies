@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.phys.Vec3;
 
+/** Gatekeeper Stay Near Point Task entity. */
 public class GatekeeperStayNearPointTask extends Behavior<GatekeeperEntity> {
   private final MemoryModuleType<GlobalPos> memoryType;
   private final float speedModifier;

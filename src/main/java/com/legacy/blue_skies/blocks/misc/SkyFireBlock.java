@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Fire block. */
 public class SkyFireBlock extends FireBlock {
   private final Supplier<MobEffectInstance> effect;
   public final Supplier<GelPortalBlock> portalBlock;

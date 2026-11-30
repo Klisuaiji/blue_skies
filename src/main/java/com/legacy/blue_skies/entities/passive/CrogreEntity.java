@@ -52,6 +52,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.fluids.FluidType;
 
+/** Crogre entity. */
 public class CrogreEntity extends SkiesMountEntity {
   private float prevJumpAnim;
   private float jumpAnim;

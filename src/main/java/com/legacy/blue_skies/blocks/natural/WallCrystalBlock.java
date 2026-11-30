@@ -26,6 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Wall Crystal block. */
 public class WallCrystalBlock extends DirectionalBlock implements SimpleWaterloggedBlock {
   public static final MapCodec<WallCrystalBlock> CODEC = simpleCodec(WallCrystalBlock::new);
   public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;

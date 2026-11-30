@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Skies Mount entity. */
 public abstract class SkiesMountEntity extends SkiesAnimalEntity
     implements ContainerListener, PlayerRideableJumping {
   private static final EntityDataAccessor<Boolean> TAMED =

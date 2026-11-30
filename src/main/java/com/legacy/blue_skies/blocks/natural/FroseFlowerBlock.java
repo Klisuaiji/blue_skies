@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Frose Flower block. */
 public class FroseFlowerBlock extends FlowerBlock {
   public FroseFlowerBlock(Holder<MobEffect> effect, float effectDuration, Properties properties) {
     super(effect, effectDuration, properties);

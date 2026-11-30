@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 
+/** Non Creature Attack Goal entity. */
 public class NonCreatureAttackGoal extends Goal {
   protected final Mob mob;
   protected int attackTick;

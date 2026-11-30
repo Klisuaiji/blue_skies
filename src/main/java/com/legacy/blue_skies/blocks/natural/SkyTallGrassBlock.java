@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.TallGrassBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Tall Grass block. */
 public class SkyTallGrassBlock extends TallGrassBlock {
   private final Supplier<DoublePlantBlock> doublePlant;
 

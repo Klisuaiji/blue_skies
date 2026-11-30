@@ -4,6 +4,7 @@ import com.legacy.blue_skies.entities.util.interfaces.IStunnableMob;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.LookControl;
 
+/** Stunnable Look Controller entity. */
 public class StunnableLookController extends LookControl {
   public StunnableLookController(Mob mob) {
     super(mob);

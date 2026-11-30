@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Seed Bomb entity. */
 public class SeedBombEntity extends LlamaSpit {
   public SeedBombEntity(EntityType<? extends SeedBombEntity> type, Level world) {
     super(type, world);

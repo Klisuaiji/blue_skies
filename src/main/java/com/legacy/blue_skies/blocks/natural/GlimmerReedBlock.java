@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
+/** Glimmer Reed block. */
 public class GlimmerReedBlock extends BushBlock implements SimpleWaterloggedBlock {
   public static final MapCodec<GlimmerReedBlock> CODEC = simpleCodec(GlimmerReedBlock::new);
   public static final BooleanProperty TOP = BooleanProperty.create("top");

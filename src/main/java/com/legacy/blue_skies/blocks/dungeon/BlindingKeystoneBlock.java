@@ -13,6 +13,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blinding Keystone block. */
 public class BlindingKeystoneBlock extends KeystoneBlock {
   public static final MapCodec<BlindingKeystoneBlock> CODEC =
       MapCodec.unit(BlindingKeystoneBlock::new);

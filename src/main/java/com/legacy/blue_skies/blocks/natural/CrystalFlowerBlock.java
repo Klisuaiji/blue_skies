@@ -21,6 +21,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
+/** Crystal Flower block. */
 public class CrystalFlowerBlock extends FlowerBlock implements BonemealableBlock {
   public CrystalFlowerBlock(Holder<MobEffect> effect, float effectDuration, Properties properties) {
     super(effect, effectDuration, properties);

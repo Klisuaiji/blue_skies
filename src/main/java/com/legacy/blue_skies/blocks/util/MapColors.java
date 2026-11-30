@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
+/** Map Colors block. */
 public class MapColors {
   private static final Map<Block, MapColor> OVERRIDES = new IdentityHashMap<>();
 

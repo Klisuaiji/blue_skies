@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
+/** Blue Skies Schooling Fish entity. */
 public abstract class SkySchoolingFishEntity extends AbstractSchoolingFish
     implements IVentiumCatchable {
   public SkySchoolingFishEntity(EntityType<? extends SkySchoolingFishEntity> type, Level worldIn) {

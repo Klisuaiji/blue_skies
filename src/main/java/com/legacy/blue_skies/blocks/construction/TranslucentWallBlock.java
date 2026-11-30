@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
+/** Translucent Wall block. */
 public class TranslucentWallBlock extends WallBlock implements ITranslucentBlock {
   private final Supplier<Set<Block>> cullingBlocks;
 

@@ -27,6 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Summoning table used together with the summoning tome; it opens the summon menu. */
 public class SummoningTableBlock extends HorizontalDirectionalBlock {
   public static final MapCodec<SummoningTableBlock> CODEC = simpleCodec(SummoningTableBlock::new);
   private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 12.0, 16.0);

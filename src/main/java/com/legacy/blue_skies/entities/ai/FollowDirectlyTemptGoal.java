@@ -4,6 +4,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.item.crafting.Ingredient;
 
+/** Follow Directly Tempt Goal entity. */
 public class FollowDirectlyTemptGoal extends TemptGoal {
   private final double speed;
 

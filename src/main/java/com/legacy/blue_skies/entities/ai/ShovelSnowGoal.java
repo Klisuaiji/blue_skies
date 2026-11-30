@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Shovel Snow Goal entity. */
 public class ShovelSnowGoal extends MoveToBlockGoal {
   private final Villager villager;
   private int currentTask;

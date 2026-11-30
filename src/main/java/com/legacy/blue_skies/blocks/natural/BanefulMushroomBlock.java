@@ -26,6 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Baneful Mushroom block. */
 public class BanefulMushroomBlock extends BushBlock {
   public static final MapCodec<BanefulMushroomBlock> CODEC = simpleCodec(BanefulMushroomBlock::new);
   private static final BooleanProperty OPEN = BooleanProperty.create("open");

@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/** Skies Animal entity. */
 public abstract class SkiesAnimalEntity extends Animal {
   protected SkiesAnimalEntity(EntityType<? extends SkiesAnimalEntity> type, Level worldIn) {
     super(type, worldIn);

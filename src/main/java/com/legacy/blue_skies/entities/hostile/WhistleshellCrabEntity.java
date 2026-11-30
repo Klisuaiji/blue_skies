@@ -36,6 +36,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
+/** Whistleshell Crab entity. */
 public class WhistleshellCrabEntity extends SkiesMonsterEntity {
   public static final EntityDataAccessor<Byte> TYPE =
       SynchedEntityData.defineId(WhistleshellCrabEntity.class, EntityDataSerializers.BYTE);

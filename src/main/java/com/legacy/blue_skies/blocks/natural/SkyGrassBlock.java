@@ -28,6 +28,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.lighting.LightEngine;
 import net.neoforged.neoforge.common.util.Lazy;
 
+/** Blue Skies Grass block. */
 public class SkyGrassBlock extends GrassBlock {
   private final SkyGrassBlock.GrassProperties grassProp;
 

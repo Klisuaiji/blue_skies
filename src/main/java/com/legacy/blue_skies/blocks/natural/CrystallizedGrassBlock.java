@@ -13,6 +13,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.IShearable;
 
+/** Crystallized Grass block. */
 public class CrystallizedGrassBlock extends BushBlock implements IShearable {
   public static final MapCodec<CrystallizedGrassBlock> CODEC =
       simpleCodec(CrystallizedGrassBlock::new);

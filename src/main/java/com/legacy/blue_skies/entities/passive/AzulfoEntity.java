@@ -43,6 +43,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+/** Azulfo entity. */
 public class AzulfoEntity extends SkiesAnimalEntity {
   private AzulfoEntity herdLeader;
   private int herdSize = 1;

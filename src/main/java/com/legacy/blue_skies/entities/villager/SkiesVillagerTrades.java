@@ -38,6 +38,7 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
+/** Skies Villager Trades entity. */
 public class SkiesVillagerTrades {
   private static final List<Item> EVERBRIGHT_STICKS =
       Lists.newArrayList(

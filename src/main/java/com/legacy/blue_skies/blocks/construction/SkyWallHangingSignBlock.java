@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
+/** Blue Skies Wall Hanging Sign block. */
 public class SkyWallHangingSignBlock extends WallHangingSignBlock {
   public SkyWallHangingSignBlock(Properties properties, WoodType type) {
     super(type, properties);

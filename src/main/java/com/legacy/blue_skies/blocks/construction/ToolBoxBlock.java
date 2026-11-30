@@ -26,6 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Tool box block that stores the player's tools and opens its container menu. */
 public class ToolBoxBlock extends HorizontalDirectionalBlock {
   public static final MapCodec<SummoningTableBlock> CODEC = simpleCodec(SummoningTableBlock::new);
   private static final Component CONTAINER_NAME = Component.translatable("gui.blue_skies.tool_box");

@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 
+/** Decaying Spike entity. */
 public class DecayingSpikeEntity extends FallingBlockEntity {
   public static final EntityDataAccessor<Boolean> DOWNWARD =
       SynchedEntityData.defineId(DecayingSpikeEntity.class, EntityDataSerializers.BOOLEAN);

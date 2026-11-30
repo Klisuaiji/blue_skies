@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
+/** Crynocerous entity. */
 public class CrynocerousEntity extends ArmoredFrostSpiritEntity {
   public int attackTimer = 11;
 

@@ -48,6 +48,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 
+/** Shade Monitor entity. */
 public class ShadeMonitorEntity extends SkiesAnimalEntity {
   private static final float NATURAL_FESTIVE_CHANCE = 0.4F;
   private static final EntityDataAccessor<Byte> BIOME =

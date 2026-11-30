@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+/** Skies Entity Hooks entity. */
 public class SkiesEntityHooks {
   public static float nerfDamage(DamageSource source, float amount) {
     if (source.getDirectEntity() instanceof Player player

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 
+/** Moonstone Pressure Plate block. */
 public class MoonstonePressurePlateBlock extends BasePressurePlateBlock {
   public static final MapCodec<MoonstonePressurePlateBlock> CODEC =
       RecordCodecBuilder.mapCodec(

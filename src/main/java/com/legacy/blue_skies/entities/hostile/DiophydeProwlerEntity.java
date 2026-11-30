@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Diophyde Prowler entity. */
 public class DiophydeProwlerEntity extends SkiesMonsterEntity {
   private float prevChargeAnim;
   private float chargeAnim;

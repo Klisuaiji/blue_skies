@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.player.Player;
 
+/** Gatekeeper Trade Task entity. */
 public class GatekeeperTradeTask extends Behavior<GatekeeperEntity> {
   private final float speedModifier;
 

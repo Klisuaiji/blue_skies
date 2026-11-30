@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Snowcap Oven block. */
 public class SnowcapOvenBlock extends AbstractFurnaceBlock {
   public static final MapCodec<SnowcapOvenBlock> CODEC = simpleCodec(SnowcapOvenBlock::new);
 

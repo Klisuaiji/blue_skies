@@ -45,6 +45,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags.Items;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Crystal Camel entity. */
 public class CrystalCamelEntity extends SkiesMountEntity {
   private static final EntityDataAccessor<Boolean> CHESTED =
       SynchedEntityData.defineId(CrystalCamelEntity.class, EntityDataSerializers.BOOLEAN);

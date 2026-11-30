@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/** Municipal Monkfish entity. */
 public class MunicipalMonkfishEntity extends SkySchoolingFishEntity {
   public MunicipalMonkfishEntity(
       EntityType<? extends MunicipalMonkfishEntity> typeIn, Level worldIn) {

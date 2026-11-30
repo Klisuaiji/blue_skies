@@ -37,6 +37,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
+/** Infested Swarmer entity. */
 public class InfestedSwarmerEntity extends SkiesMonsterEntity {
   public InfestedSwarmerEntity(EntityType<? extends InfestedSwarmerEntity> type, Level worldIn) {
     super(type, worldIn);

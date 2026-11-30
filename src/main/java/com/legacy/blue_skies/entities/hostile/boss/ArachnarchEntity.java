@@ -92,6 +92,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.ItemAbilities;
 
+/** Spider boss of the Everdawn dungeon; spawns the decaying spike projectiles. */
 public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob, IStunnableMob {
   protected static final EntityDataAccessor<Byte> CLIMBING =
       SynchedEntityData.defineId(ArachnarchEntity.class, EntityDataSerializers.BYTE);

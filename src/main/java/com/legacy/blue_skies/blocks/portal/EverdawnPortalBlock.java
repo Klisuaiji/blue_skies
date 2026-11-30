@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Everdawn Portal block. */
 public class EverdawnPortalBlock extends SkyPortalBlock {
   public static final MapCodec<EverdawnPortalBlock> CODEC = simpleCodec(EverdawnPortalBlock::new);
 

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+/** Boss Item entity. */
 public class BossItemEntity extends ItemEntity {
   protected static final EntityDataAccessor<Optional<UUID>> VISIBLE_PLAYER_UNIQUE_ID =
       SynchedEntityData.defineId(BossItemEntity.class, EntityDataSerializers.OPTIONAL_UUID);

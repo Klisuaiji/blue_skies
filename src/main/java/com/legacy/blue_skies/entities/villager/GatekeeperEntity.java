@@ -99,6 +99,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Gatekeeper entity. */
 public class GatekeeperEntity extends AbstractVillager implements RangedAttackMob {
   public static final Predicate<LivingEntity> IS_POSSIBLE_DANGER =
       entity -> entity instanceof Enemy || entity instanceof Player;

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
+/** Blue Skies Vine block. */
 public class SkyVineBlock extends VineBlock {
   public static final BooleanProperty CAN_GROW = BooleanProperty.create("can_grow");
   public static final Map<Direction, BooleanProperty> HORIZONTAL_FACING_MAP =

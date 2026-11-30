@@ -90,6 +90,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.ItemAbilities;
 
+/** First dungeon boss of the Everbright. Uses the slam and root attacks. */
 public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableMob {
   public static final Predicate<SnowOwlEntity> OWL_HOSTILE = owl -> owl.isOwlHostile();
   protected static final EntityDataAccessor<Boolean> ROOTED =

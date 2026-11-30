@@ -21,6 +21,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Strange Lightning entity. */
 public class StrangeLightningEntity extends Entity {
   private int lightningState;
   public long boltVertex;

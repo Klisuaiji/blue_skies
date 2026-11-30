@@ -29,6 +29,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+/** Firefly entity. */
 public class FireflyEntity extends SkiesAnimalEntity implements FlyingAnimal {
   public FireflyEntity(EntityType<? extends FireflyEntity> type, Level world) {
     super(type, world);

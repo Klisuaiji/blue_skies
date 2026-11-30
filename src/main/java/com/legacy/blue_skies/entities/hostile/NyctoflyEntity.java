@@ -46,6 +46,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
+/** Nyctofly entity. */
 public class NyctoflyEntity extends FlyingMob implements Enemy {
   public float wingRotation;
   public float destPos;

@@ -4,6 +4,7 @@ import com.legacy.blue_skies.registries.SkiesRefs;
 import java.util.Optional;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
+/** Skies Tree Growers block. */
 public class SkiesTreeGrowers {
   public static final TreeGrower BLUEBRIGHT =
       new TreeGrower(

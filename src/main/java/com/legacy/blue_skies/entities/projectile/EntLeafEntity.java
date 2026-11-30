@@ -13,6 +13,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 
+/** Ent Leaf entity. */
 public class EntLeafEntity extends ThrowableProjectile {
   public EntLeafEntity(EntityType<? extends EntLeafEntity> type, Level world) {
     super(type, world);

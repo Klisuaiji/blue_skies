@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.CommonHooks;
 
+/** Blue Skies Brewberry Bush Pot block. */
 public class SkyBrewberryBushPotBlock extends SkyFlowerPotBlock implements BonemealableBlock {
   public static final MapCodec<FlowerPotBlock> CODEC =
       RecordCodecBuilder.mapCodec(

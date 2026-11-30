@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Translucent Pillar block. */
 public class TranslucentPillarBlock extends RotatedPillarBlock implements ITranslucentBlock {
   private final Supplier<Set<Block>> cullingBlocks;
 

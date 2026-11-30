@@ -32,6 +32,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
+/** Skies Boss entity. */
 public abstract class SkiesBossEntity extends SkiesMonsterEntity implements ISkyBoss {
   protected static final EntityDataAccessor<Boolean> DUNGEON_SPAWNED =
       SynchedEntityData.defineId(SkiesBossEntity.class, EntityDataSerializers.BOOLEAN);

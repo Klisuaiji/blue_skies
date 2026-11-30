@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.phys.Vec3;
 
+/** Gatekeeper Walk To Village Task entity. */
 public class GatekeeperWalkToVillageTask extends Behavior<GatekeeperEntity> {
   private final float speedModifier;
   private final int closeEnoughDistance;

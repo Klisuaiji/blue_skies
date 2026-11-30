@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+/** Nightwatcher Rob Goal entity. */
 public class NightwatcherRobGoal extends Goal {
   private final Villager villager;
   private final double speed;

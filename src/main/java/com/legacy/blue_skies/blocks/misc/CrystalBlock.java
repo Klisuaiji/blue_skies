@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Crystal block. */
 public class CrystalBlock extends Block {
   private final Supplier<WallCrystalBlock> crystal;
 

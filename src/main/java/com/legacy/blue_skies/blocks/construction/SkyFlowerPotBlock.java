@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
+/** Blue Skies Flower Pot block. */
 public class SkyFlowerPotBlock extends FlowerPotBlock {
   public static final MapCodec<FlowerPotBlock> CODEC =
       RecordCodecBuilder.mapCodec(

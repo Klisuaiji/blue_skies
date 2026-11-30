@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 
+/** Keystone block. */
 public abstract class KeystoneBlock extends BaseEntityBlock {
   public KeystoneBlock() {
     super(Properties.ofFullCopy(Blocks.BEDROCK));

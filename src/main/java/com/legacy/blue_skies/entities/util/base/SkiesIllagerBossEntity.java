@@ -58,6 +58,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.tuple.Pair;
 
+/** Skies Illager Boss entity. */
 public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implements ISkyBoss {
   public static final EntityDataAccessor<Boolean> DUNGEON_SPAWNED =
       SynchedEntityData.defineId(SkiesIllagerBossEntity.class, EntityDataSerializers.BOOLEAN);

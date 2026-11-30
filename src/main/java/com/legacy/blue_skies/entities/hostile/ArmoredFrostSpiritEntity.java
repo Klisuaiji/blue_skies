@@ -56,6 +56,7 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
+/** Armored Frost Spirit entity. */
 public class ArmoredFrostSpiritEntity extends SkiesMonsterEntity {
   public static final EntityDataAccessor<Integer> TYPE =
       SynchedEntityData.defineId(ArmoredFrostSpiritEntity.class, EntityDataSerializers.INT);

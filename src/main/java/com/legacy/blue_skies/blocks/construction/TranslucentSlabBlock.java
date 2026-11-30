@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
+/** Translucent Slab block. */
 public class TranslucentSlabBlock extends SlabBlock implements ITranslucentBlock {
   private final Supplier<Set<Block>> cullingBlocks;
 

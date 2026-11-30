@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.common.CommonHooks;
 
+/** Hanging Fruit Leaves block. */
 public class HangingFruitLeavesBlock extends SkyLeavesBlock implements BonemealableBlock {
   public static final BooleanProperty CAN_GROW = BooleanProperty.create("mature");
   private final Supplier<FruitBlock> fruit;

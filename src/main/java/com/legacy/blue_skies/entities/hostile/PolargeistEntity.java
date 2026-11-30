@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Polargeist entity. */
 public class PolargeistEntity extends SkiesMonsterEntity {
   private static final EntityDataAccessor<Boolean> STANDING =
       SynchedEntityData.defineId(PolargeistEntity.class, EntityDataSerializers.BOOLEAN);

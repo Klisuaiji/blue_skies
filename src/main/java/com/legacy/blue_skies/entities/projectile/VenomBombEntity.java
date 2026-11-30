@@ -18,6 +18,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 
+/** Venom Bomb entity. */
 public class VenomBombEntity extends ThrowableProjectile {
   public MobEffectInstance effect;
   public boolean lingering = false;

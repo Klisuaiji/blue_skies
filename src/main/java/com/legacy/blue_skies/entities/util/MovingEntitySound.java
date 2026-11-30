@@ -8,6 +8,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Moving Entity Sound entity. */
 public class MovingEntitySound extends AbstractTickableSoundInstance {
   protected LivingEntity entity;
   protected float movingVolume = 2.0F;

@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Horizonite Forge block. */
 public class HorizoniteForgeBlock extends AbstractFurnaceBlock {
   public static final MapCodec<HorizoniteForgeBlock> CODEC = simpleCodec(HorizoniteForgeBlock::new);
 

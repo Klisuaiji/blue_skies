@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Translucent Stairs block. */
 public class TranslucentStairsBlock extends StairBlock implements ITranslucentBlock {
   private final Supplier<Set<Block>> cullingBlocks;
 

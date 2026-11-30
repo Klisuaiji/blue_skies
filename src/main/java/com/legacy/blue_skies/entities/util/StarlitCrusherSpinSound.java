@@ -3,6 +3,7 @@ package com.legacy.blue_skies.entities.util;
 import com.legacy.blue_skies.entities.hostile.boss.StarlitCrusherEntity;
 import net.minecraft.sounds.SoundEvent;
 
+/** Starlit Crusher Spin Sound entity. */
 public class StarlitCrusherSpinSound extends MovingEntitySound {
   private final StarlitCrusherEntity crusher;
   private int ticksPlayed;

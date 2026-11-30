@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Blue Skies Snowcap Pot block. */
 public class SkySnowcapPotBlock extends SkyFlowerPotBlock {
   public static final MapCodec<FlowerPotBlock> CODEC =
       RecordCodecBuilder.mapCodec(

@@ -35,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Spear entity. */
 public class SpearEntity extends AbstractArrow {
   private static final ItemStack DEFAULT_SPEAR_STACK = new ItemStack(SkiesItems.bluebright_spear);
   private static final EntityDataAccessor<Byte> LOYALTY_LEVEL =

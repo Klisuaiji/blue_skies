@@ -32,6 +32,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Star emitter, the light source placed by the dungeon generators. */
 public class StarEmitterBlock extends Block {
   private static final VoxelShape SHAPE =
       Shapes.or(

@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
+/** Snowcap Mushroom block. */
 public class SnowcapMushroomBlock extends DoublePlantBlock implements BonemealableBlock {
   private static final VoxelShape STEM_BOUNDS = Block.box(6.0, 0.0, 6.0, 10.0, 16.0, 10.0);
   private static final VoxelShape CAP_COLLISION = Block.box(0.0, 12.0, 0.0, 16.0, 13.0, 16.0);

@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Fruit block. */
 public class FruitBlock extends Block {
   private static final VoxelShape SHAPE = Block.box(4.0, 7.0, 4.0, 12.0, 16.0, 12.0);
   private Supplier<LeavesBlock> leaves;

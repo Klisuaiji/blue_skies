@@ -40,6 +40,10 @@ import net.minecraft.world.level.border.WorldBorder;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/**
+ * Portal block that links the two Blue Skies dimensions; the actual teleport logic lives in the
+ * Structure Gel portal framework.
+ */
 public abstract class SkyPortalBlock extends GelPortalBlock {
   public static final List<Block> ALLOWED_INSIDE_BLOCKS =
       ImmutableList.of(

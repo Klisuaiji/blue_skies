@@ -15,6 +15,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Blue Skies Upsidedown Fire block. */
 public class SkyUpsidedownFireBlock extends Block {
   private final Supplier<MobEffectInstance> effect;
 

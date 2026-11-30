@@ -36,6 +36,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
+/** Seclam entity. */
 public class SeclamEntity extends SkiesMonsterEntity {
   private static final UUID SHELL_ARMOR_BONUS_ID =
       UUID.fromString("bdf8660c-ccee-43fd-bbf2-40e7d4ddbea2");

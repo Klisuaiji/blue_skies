@@ -48,6 +48,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Trophy block. */
 public class TrophyBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
   public static final MapCodec<TrophyBlock> CODEC =
       RecordCodecBuilder.mapCodec(

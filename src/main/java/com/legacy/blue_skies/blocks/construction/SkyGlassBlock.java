@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Blue Skies Glass block. */
 public class SkyGlassBlock extends TransparentBlock {
   private final float[] rgb = new float[3];
 

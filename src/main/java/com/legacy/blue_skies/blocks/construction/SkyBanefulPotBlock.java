@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Blue Skies Baneful Pot block. */
 public class SkyBanefulPotBlock extends SkyFlowerPotBlock {
   public static final MapCodec<FlowerPotBlock> CODEC =
       RecordCodecBuilder.mapCodec(

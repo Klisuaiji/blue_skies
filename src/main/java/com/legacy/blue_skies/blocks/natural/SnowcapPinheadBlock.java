@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
+/** Snowcap Pinhead block. */
 public class SnowcapPinheadBlock extends SkyMushroomBlock implements BonemealableBlock {
   public SnowcapPinheadBlock(Properties properties) {
     super(properties);

@@ -57,6 +57,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 
+/** Snow Owl entity. */
 public class SnowOwlEntity extends SkiesAnimalEntity implements FlyingAnimal {
   protected static final EntityDataAccessor<Boolean> HOSTILE =
       SynchedEntityData.defineId(SnowOwlEntity.class, EntityDataSerializers.BOOLEAN);

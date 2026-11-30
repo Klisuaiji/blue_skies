@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
+/** Chilled Lily Pad block. */
 public class ChilledLilyPadBlock extends WaterlilyBlock {
   public ChilledLilyPadBlock() {
     super(Properties.ofFullCopy(Blocks.LILY_PAD));
