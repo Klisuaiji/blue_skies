@@ -24,6 +24,9 @@ jobs:
         with:
           repository: Klisuaiji/structure_gel
           path: structure_gel
+          # structure_gel is a separate, private repository; the default GITHUB_TOKEN
+          # only has access to this repository, so a PAT is supplied via the SG_TOKEN secret.
+          token: ${{ secrets.SG_TOKEN }}
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
