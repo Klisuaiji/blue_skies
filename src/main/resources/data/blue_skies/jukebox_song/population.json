@@ -1,0 +1,8 @@
+{
+  "comparator_output": 4,
+  "description": {
+    "translate": "jukebox_song.blue_skies.population"
+  },
+  "length_in_seconds": 214.0,
+  "sound_event": "blue_skies:records.population"
+}

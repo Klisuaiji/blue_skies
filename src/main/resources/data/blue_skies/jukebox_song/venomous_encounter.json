@@ -1,0 +1,8 @@
+{
+  "comparator_output": 3,
+  "description": {
+    "translate": "jukebox_song.blue_skies.venomous_encounter"
+  },
+  "length_in_seconds": 140.0,
+  "sound_event": "blue_skies:records.venomous_encounter"
+}

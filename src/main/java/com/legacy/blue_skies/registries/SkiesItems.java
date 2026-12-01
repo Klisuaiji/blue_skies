@@ -10,7 +10,6 @@ import com.legacy.blue_skies.items.BossSpawnEggItem;
 import com.legacy.blue_skies.items.LargeLilyPadItem;
 import com.legacy.blue_skies.items.LootBagItem;
 import com.legacy.blue_skies.items.PreparedFoodItem;
-import com.legacy.blue_skies.items.SkiesMusicDiscItem;
 import com.legacy.blue_skies.items.SkyArmorItem;
 import com.legacy.blue_skies.items.SkyPlantableBlockItem;
 import com.legacy.blue_skies.items.arcs.AquaticArcItem;
@@ -49,12 +48,17 @@ import java.util.List;
 import java.util.Map.Entry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.EitherHolder;
+import net.minecraft.world.item.JukeboxPlayable;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
@@ -1103,42 +1107,12 @@ public class SkiesItems {
             "shadow_boots",
             new SkyArmorItem(
                 SkiesArmorMaterial.SHADOW, boots, new Properties().rarity(Rarity.RARE)));
-    blinding_rage_record =
-        register(
-            "blinding_rage",
-            new SkiesMusicDiscItem(
-                SkiesSounds.RECORDS_BLINDING_RAGE,
-                "Jonathing",
-                "Blinding Rage",
-                221,
-                new Properties().stacksTo(1).rarity(Rarity.RARE)));
+    blinding_rage_record = register("blinding_rage", new Item(musicDisc(SKIES_SONG_BLINDING_RAGE)));
     defying_starlight_record =
-        register(
-            "defying_starlight",
-            new SkiesMusicDiscItem(
-                SkiesSounds.RECORDS_DEFYING_STARLIGHT,
-                "Jonathing",
-                "Defying Starlight",
-                136,
-                new Properties().stacksTo(1).rarity(Rarity.RARE)));
+        register("defying_starlight", new Item(musicDisc(SKIES_SONG_DEFYING_STARLIGHT)));
     venomous_encounter_record =
-        register(
-            "venomous_encounter",
-            new SkiesMusicDiscItem(
-                SkiesSounds.RECORDS_VENOMOUS_ENCOUNTER,
-                "Jonathing",
-                "Venomous Encounter",
-                140,
-                new Properties().stacksTo(1).rarity(Rarity.RARE)));
-    population_record =
-        register(
-            "population",
-            new SkiesMusicDiscItem(
-                SkiesSounds.RECORDS_POPULATION,
-                "Lachney",
-                "Population",
-                214,
-                new Properties().stacksTo(1).rarity(Rarity.RARE)));
+        register("venomous_encounter", new Item(musicDisc(SKIES_SONG_VENOMOUS_ENCOUNTER)));
+    population_record = register("population", new Item(musicDisc(SKIES_SONG_POPULATION)));
     winter_leaf_seeds =
         register(
             "winter_leaf_seeds",
@@ -1364,6 +1338,48 @@ public class SkiesItems {
     }
 
     SkiesBlocks.dungeonBlockItemMap.clear();
+  }
+
+  /* ---------------------------------------------------------------------------------------- */
+  /* Music discs                                                                               */
+  /* ---------------------------------------------------------------------------------------- */
+
+  /**
+   * Jukebox song keys for the mod's music discs.
+   *
+   * <p>The songs themselves are data: {@code data/blue_skies/jukebox_song/<name>.json} holds the
+   * sound event, the length and the comparator output. 1.21 removed {@code RecordItem}, so a disc
+   * is now a plain item carrying the {@code JUKEBOX_PLAYABLE} component; the jukebox reads the key
+   * from that component and resolves the song through the data registry.
+   */
+  public static final ResourceKey<JukeboxSong> SKIES_SONG_BLINDING_RAGE =
+      songKey("blinding_rage");
+
+  public static final ResourceKey<JukeboxSong> SKIES_SONG_DEFYING_STARLIGHT =
+      songKey("defying_starlight");
+
+  public static final ResourceKey<JukeboxSong> SKIES_SONG_VENOMOUS_ENCOUNTER =
+      songKey("venomous_encounter");
+
+  public static final ResourceKey<JukeboxSong> SKIES_SONG_POPULATION = songKey("population");
+
+  private static ResourceKey<JukeboxSong> songKey(String name) {
+    return ResourceKey.create(Registries.JUKEBOX_SONG, BlueSkies.locate(name));
+  }
+
+  /**
+   * Builds the properties of a music disc.
+   *
+   * <p>Discs are stack size 1 and rare; the playable component is what makes the jukebox accept
+   * them and what shows the "creator - title" line in the tooltip.
+   */
+  private static Properties musicDisc(ResourceKey<JukeboxSong> song) {
+    return new Properties()
+        .stacksTo(1)
+        .rarity(Rarity.RARE)
+        .component(
+            DataComponents.JUKEBOX_PLAYABLE,
+            new JukeboxPlayable(new EitherHolder<JukeboxSong>(song), true));
   }
 
   private static <T extends Item> T registerTool(String name, T item) {

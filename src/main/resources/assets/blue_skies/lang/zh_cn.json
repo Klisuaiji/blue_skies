@@ -616,7 +616,6 @@
   "item.blue_skies.blue_journal": "蔚蓝旅记",
   "item.blue_skies.blue_journal.info": "旅人指南-守门人",
   "item.blue_skies.blue_journal.notice": "这本书只需要打开过一次即可。",
-  "item.blue_skies.sky_music_disc": "浩空音乐唱片",
   "item.blue_skies.ventium_shears": "镰鼬剪刀",
   "item.blue_skies.ventium_bucket": "镰鼬铁桶",
   "item.blue_skies.ventium_water_bucket": "镰鼬水桶",
@@ -1363,5 +1362,17 @@
   "gui.structure_gel.data_handler.structure_gel:block_state.tag.label": "NBT标签",
   "gui.structure_gel.data_handler.structure_gel:block_state.tag.description": "会加载进去的NBT标签。（如果这是一个方块实体）",
   "gui.structure_gel.data_handler.structure_gel:block_state.generation_chance.label": "生成率",
-  "gui.structure_gel.data_handler.structure_gel:block_state.generation_chance.description": "放置方块率"
+  "gui.structure_gel.data_handler.structure_gel:block_state.generation_chance.description": "放置方块率",
+  "item.blue_skies.blinding_rage": "音乐唱片",
+  "item.blue_skies.blinding_rage.desc": "Jonathing - Blinding Rage",
+  "jukebox_song.blue_skies.blinding_rage": "Jonathing - Blinding Rage",
+  "item.blue_skies.defying_starlight": "音乐唱片",
+  "item.blue_skies.defying_starlight.desc": "Jonathing - Defying Starlight",
+  "jukebox_song.blue_skies.defying_starlight": "Jonathing - Defying Starlight",
+  "item.blue_skies.venomous_encounter": "音乐唱片",
+  "item.blue_skies.venomous_encounter.desc": "Jonathing - Venomous Encounter",
+  "jukebox_song.blue_skies.venomous_encounter": "Jonathing - Venomous Encounter",
+  "item.blue_skies.population": "音乐唱片",
+  "item.blue_skies.population.desc": "Lachney - Population",
+  "jukebox_song.blue_skies.population": "Lachney - Population"
 }

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 2,
+  "description": {
+    "translate": "jukebox_song.blue_skies.defying_starlight"
+  },
+  "length_in_seconds": 136.0,
+  "sound_event": "blue_skies:records.defying_starlight"
+}

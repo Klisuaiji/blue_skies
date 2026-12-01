@@ -1,0 +1,8 @@
+{
+  "comparator_output": 1,
+  "description": {
+    "translate": "jukebox_song.blue_skies.blinding_rage"
+  },
+  "length_in_seconds": 221.0,
+  "sound_event": "blue_skies:records.blinding_rage"
+}

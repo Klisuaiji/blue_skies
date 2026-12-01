@@ -620,7 +620,6 @@
   "item.blue_skies.blue_journal": "Blue Journal",
   "item.blue_skies.blue_journal.info": "An adventurer's guide - The Gatekeeper",
   "item.blue_skies.blue_journal.notice": "This item only needs to be used once.",
-  "item.blue_skies.sky_music_disc": "Sky Music Disc",
   "item.blue_skies.ventium_shears": "Ventium Shears",
   "item.blue_skies.ventium_bucket": "Ventium Bucket",
   "item.blue_skies.ventium_water_bucket": "Ventium Water Bucket",
@@ -1539,5 +1538,17 @@
   "gui.structure_gel.data_handler.structure_gel:archaeology.loot_table.description": "The loot table to give the block.",
   "gui.structure_gel.data_handler.structure_gel:archaeology.generation_chance.label": "Generation Chance",
   "gui.structure_gel.data_handler.structure_gel:archaeology.generation_chance.description": "The percent chance that this will place a block.",
-  "gui.structure_gel.structure_block.show_block": "Show %s"
+  "gui.structure_gel.structure_block.show_block": "Show %s",
+  "item.blue_skies.blinding_rage": "Music Disc",
+  "item.blue_skies.blinding_rage.desc": "Jonathing - Blinding Rage",
+  "item.blue_skies.defying_starlight": "Music Disc",
+  "item.blue_skies.defying_starlight.desc": "Jonathing - Defying Starlight",
+  "item.blue_skies.venomous_encounter": "Music Disc",
+  "item.blue_skies.venomous_encounter.desc": "Jonathing - Venomous Encounter",
+  "item.blue_skies.population": "Music Disc",
+  "item.blue_skies.population.desc": "Lachney - Population",
+  "jukebox_song.blue_skies.blinding_rage": "Jonathing - Blinding Rage",
+  "jukebox_song.blue_skies.defying_starlight": "Jonathing - Defying Starlight",
+  "jukebox_song.blue_skies.venomous_encounter": "Jonathing - Venomous Encounter",
+  "jukebox_song.blue_skies.population": "Lachney - Population"
 }
