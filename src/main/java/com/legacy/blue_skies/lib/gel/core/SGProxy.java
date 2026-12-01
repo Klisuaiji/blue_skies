@@ -17,6 +17,10 @@ public class SGProxy
 
 	
 
+	public void openDynamicSpawnerScreen(DynamicSpawnerBlockEntity spawner)
+	{
+	}
+
 	public void clearRegistryKeyCache()
 	{
 	}
