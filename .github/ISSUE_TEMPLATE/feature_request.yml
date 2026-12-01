@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest a change, an improvement or new content.
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Blue Skies: Redux is a port first: the priority is a faithful, stable 1.21.1
+        version of the original mod. Suggestions that restore original content or
+        improve porting quality are welcome; brand new gameplay systems are
+        evaluated case by case.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - World generation / biomes / structures
+        - Blocks and block entities
+        - Items, tools and equipment
+        - Entities and AI
+        - GUI, rendering and audio
+        - Data packs, recipes and advancement
+        - Build, CI or repository infrastructure
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the current behaviour and why it is a problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should happen instead? Mention the original Blue Skies behaviour if you know it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: This request is not already covered by an existing issue.
+          required: true
+        - label: I understand the All Rights Reserved notice of this repository.
+          required: true

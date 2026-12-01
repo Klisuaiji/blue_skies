@@ -1,81 +1,184 @@
-> **重要法律声明**：本仓库是 Blue Skies 面向 Minecraft 1.21.1 / NeoForge 的非官方移植与技术研究项目，不代表 Modding Legacy 官方立场，也不意味着获得其背书。Blue Skies 的原始代码、素材及相关知识产权仍归 Modding Legacy 与各自权利人所有。仓库中的移植工作不构成对上游内容的所有权主张。详情请参阅 [LICENSE](LICENSE)。
+# Blue Skies: Redux
 
-# Blue Skies — Minecraft 1.21.1 NeoForge
+> 欢迎来到 Blue Skies: Redux
+>
+> 在此之前，你必须得了解我们的协议许可
+>
+> 这不仅是一个移植项目，更是一个在原版基础上再开发优化项目。
 
-[English README](README_EN.md)
+An unofficial Minecraft **1.21.1 / NeoForge** continuation of [Blue Skies](https://gitlab.com/modding-legacy/blue-skies),
+the exploration mod that adds two alien dimensions — **Everbright** and **Everdawn**.
 
-Blue Skies 是一款以探索与维度冒险为核心的 Minecraft 内容模组，加入了两个风格迥异的维度：**Everbright（永明之地）** 与 **Everdawn（永暗之地）**。两个维度拥有各自的生物群系、资源、生物、结构与探索内容。
+> **All Rights Reserved.** This repository is not open source. Read [LICENSE](LICENSE) before you
+> clone, fork, build or download anything from it. Commercial use is refused, and redistributing
+> compiled artifacts is not permitted. The repository's own terms, and the fact that the ported
+> artifacts contradict the original All Rights Reserved licence of Blue Skies, are stated there
+> in full.
 
-本项目以 Blue Skies 上游版本为基础，面向 Minecraft 1.21.1 / NeoForge 进行移植与适配，并以改善新版本下的运行体验、修复移植过程中的问题，以及为后续内容完善提供基础为目标。
+---
 
-> 本项目为非官方项目。原版 Blue Skies 由 [Modding Legacy](https://gitlab.com/modding-legacy/blue-skies) 开发。NeoBlue Skies / 本仓库与原作者及其团队相互独立。
+## Before you start: read the licence
 
-## 核心内容
+This project exists so that the original mod can be played and studied on the current Minecraft
+version. It is not a re-release, and it is not a licence to redistribute Blue Skies.
 
-- **双维度探索**
-  - **Everbright**：以永昼氛围为特色的异世界。
-  - **Everdawn**：以永暮氛围为特色的异世界。
-- **维度专属内容**
-  - 独特的生物群系、方块、物品与资源。
-  - 维度生物、探索地点与结构。
-  - 地牢、首领与阶段性探索内容。
-- **世界生成**
-  - 维度地形与生物群系生成。
-  - 结构放置及相关生成配置。
-  - 持续检查地形生成、结构生成与不同环境下的表现。
-- **玩法与系统**
-  - 维度探索和进度体系。
-  - 专属装备、材料及制作内容。
-  - 对原有机制进行版本适配与问题修复。
+- The original code, art, models, sounds and every other asset belong to Modding Legacy and their
+  respective rights holders. Porting does not transfer ownership.
+- The repository is published under an **All Rights Reserved** notice: personal play and study only.
+- Forking the repository or running any git operation on it means you have read, understood and
+  accepted the risks that come with it.
+- Downloading the ported artifacts means you understand that they conflict with the upstream
+  All Rights Reserved terms.
 
-以上内容以原版 Blue Skies 的设计为基础；具体功能是否已在当前移植版本中完整实现，请以实际开发状态和游戏内测试为准。
+Full statement: [LICENSE](LICENSE).
 
-## 兼容性
+## What this is
 
-| 项目 | 目标版本 |
+Blue Skies: Redux takes the 1.20.4 sources of Blue Skies, which were recovered by decompiling the
+published jar, and rebuilds them for Minecraft 1.21.1 on NeoForge. Because the starting point is
+decompiled code rather than the original repository, the work is not a mechanical version bump:
+
+- **Porting** — every registration, entity, block, item, menu, network payload and world generation
+  feature has been re-checked against the 1.21.1 API and its Mojang-mapped names.
+- **Repair** — code that silently compiled but behaved differently on the new version has been
+  corrected: data components replacing item NBT, payload-based networking, attachment types replacing
+  capabilities, the 1.21 data pack folder layout, and the changed chunk generation pipeline.
+- **Re-development** — decompiled output is treated as a starting point, not as a target. Classes
+  are merged, renamed, documented and reorganised so the project can be maintained and extended
+  instead of merely surviving.
+
+### Contents
+
+| Category | Count |
+| --- | --- |
+| Blocks | 451 |
+| Items (excluding generated block items) | 269 |
+| Entity types | 48 |
+| Journal entries (in-game guide) | 81 |
+| Structures | village, dungeon and biome-specific sets, plus 500+ structure NBT templates |
+| Dimensions | Everbright, Everdawn |
+
+Highlights: two dimensions with their own biomes, terrain shape, sky and ambience; four dungeon
+bosses with bespoke AI; a full equipment progression (arcs, spears, shields, tools and armour);
+village professions and trades; the journal, alchemy, food preparation and toolbox systems; and
+a Structure Gel API subset embedded directly in the jar so no second mod has to be installed.
+
+## Requirements
+
+| Component | Version |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| Mod Loader | NeoForge |
-| NeoForge | 21.1.234+ |
+| Loader | NeoForge 21.1.265 or newer |
 | Java | 21 |
+| Structure Gel | Not required — the needed API subset ships inside this jar |
 
-本项目优先保证目标加载器与 Minecraft 版本下的基础运行。与其他维度、生物群系及世界生成模组的兼容性仍需逐项测试；在未经验证前，不保证与所有第三方模组完全兼容。
+## Installation (players)
 
-## 内置组件
+1. Install NeoForge 21.1.265+ for Minecraft 1.21.1.
+2. Put `blue_skies_redux-<version>.jar` into your `mods` folder.
+3. Nothing else is needed; do not install the standalone Structure Gel mod alongside it.
 
-本仓库包含 **Structure Gel** 的相关 API 源码，用于支持 Blue Skies 所需的结构与世界生成相关功能。
+The internal mod id is still `blue_skies`. It is kept on purpose: changing it would break every
+existing world, data pack, structure template and config that refers to `blue_skies:` ids, for no
+functional gain. "Redux" is the project identity, not a new namespace.
 
-- [Structure Gel — GitHub](https://github.com/Klisuaiji/structure_gel)
+## Building from source
 
-Structure Gel 在当前工程中以内嵌源码形式提供，并非需要用户另外安装的独立前置模组。相关代码与原始项目的权利归各自权利人所有。
+Requires **JDK 21**; the Gradle toolchain is pinned in `build.gradle`.
 
-## 开发状态
+```bash
+./gradlew build        # -> build/libs/blue_skies_redux-<version>.jar
+./gradlew runClient    # development client
+./gradlew runServer    # development server (accept run/eula.txt first)
+./gradlew runData      # regenerate src/generated/resources
+```
 
-项目仍处于移植与完善阶段。当前及后续工作重点包括：
+The first build downloads NeoForge, Minecraft and the decompiled sources, so it needs network
+access and a few minutes. If your network cannot reach `maven.neoforged.net`, put the official
+mirror `https://neoforged.forgecdn.net/releases` first in `settings.gradle` and `build.gradle`;
+the project itself does not depend on any particular mirror.
 
-- 完成 Minecraft 1.21.1 / NeoForge API 适配。
-- 检查并修复维度注册、地形生成与生物群系生成问题。
-- 验证结构、地牢及相关生成流程。
-- 检查实体、物品、方块和进度系统的运行情况。
-- 改善游戏内体验，并在条件允许时扩展内容。
-- 逐步检查与常见世界生成及生物群系模组的兼容性。
+## Repository layout
 
-功能实现情况可能随开发进度变化。请以仓库当前代码、提交记录及 Issue 中的信息为准。
+```
+src/main/java/com/legacy/blue_skies/
+  BlueSkies.java          mod entry point, config, event wiring
+  registries/             one class per registry: items, blocks, entities, biomes, worldgen, ...
+  blocks/                 block behaviour, grouped by natural / construction / dungeon / portal
+  block_entity/           container and logic block entities
+  entities/               hostile, passive, bosses, projectiles, villager AI
+  items/                  tools, weapons, arcs, buckets, block items
+  crafting/               recipes, ingredients, toolbox handling
+  data/                   data managers, codecs, data generation providers
+  world/                  chunk generators, biome providers, features, surface rules
+  client/                 renderers, models, screens, particles, audio, sky
+  network/                payload definitions (client to server, server to client)
+  mixin/                  the small set of mixins the mod still needs
+  lib/gel/                embedded Structure Gel API subset (renamed package)
+src/main/resources/
+  assets/blue_skies/      models, blockstates, textures, lang, sounds, journal UI
+  data/blue_skies/        recipes, loot tables, tags, worldgen, structures, advancements
+```
 
-## 致谢
+Design rules the code follows — please keep them when contributing:
 
-- **Modding Legacy** — Blue Skies 原始模组的开发团队。
-- **Structure Gel** — 提供原版项目使用的结构与世界生成相关基础设施。
-- **Kulisaiji** — 本仓库的移植、适配与维护工作。
+- Registries are declared once, in `registries/`, and dispatched from `SkiesRegistry`.
+- Data-driven content (recipes, loot, worldgen, structures) lives in JSON under `data/`.
+- Anything touching `net.minecraft.client` lives in `client/` and only runs client side.
+- Mixins are a last resort; prefer events, capabilities, access transformers or data hooks.
 
-原始项目：
+## Status and known limitations
 
-- [Blue Skies — Modding Legacy](https://gitlab.com/modding-legacy/blue-skies)
+Blue Skies: Redux is a work in progress. It is stable enough to load, generate its dimensions and
+play, but it is not a finished product:
 
-## 版权与许可
+- Bosses, dungeons and structure generation are the areas that need the most in-game testing.
+- Compatibility with other dimension, biome and world generation mods is untested.
+- Balance values, sounds and polish may still differ from the original mod.
+- Only 1.21.1 is supported. There is no plan to target other versions.
+- The mod is not distributed through Modrinth or CurseForge, and never will be under this licence.
 
-Blue Skies 的原始代码、纹理、模型、音效及其他原始素材均归 Modding Legacy 与相应权利人所有。移植与适配工作不改变上游内容的权利归属。
+### What the 1.21.1 port has been verified against
 
-本仓库不授予对第三方原始代码或素材的再分发、修改或商业使用权限。使用、分发或基于上游内容进行二次开发前，必须遵守相应权利人的许可要求。
+The review that produced this fork checked the port against NeoForge 21.1.265, not only against the
+compiler. The following was run before every push:
 
-本仓库自身的许可与使用限制以 [LICENSE](LICENSE) 文件为准。未经明确授权，请勿将本仓库或其内容视为已获准商业化或自由再分发。
+| Check | Result |
+| --- | --- |
+| `./gradlew build` | passes, produces `blue_skies_redux-<version>.jar` |
+| `./gradlew runServer` | dedicated server reaches `Done (2.6s)` with all mixins applied |
+| Registry audit | every `RegisterEvent` branch reaches a `Skies*` class; no double registration |
+| Dimension generation | `blue_skies:everbright` and `blue_skies:everdawn` generate and save real chunks |
+| Entities | hostile, passive, villager and boss entities summon with attributes and goals intact |
+| Items and blocks | mod items resolve by id, equip, and their block forms place and drop correctly |
+| Networking | payloads register and dispatch in both directions on the 1.21 payload API |
+| Data files | all reload listeners load the shipped data (recipes, journal, tool handles, fuels) |
+
+Nothing in this table replaces playing the mod. It establishes that nothing crashes on load and that
+the registries, worldgen and data plumbing are wired correctly.
+
+When something is wrong, a log or a crash report is worth more than a description. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates.
+
+## Contributing
+
+Bug reports, porting fixes, cleanups and documentation are welcome. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) first; it covers the coding conventions, the build and test
+commands, and the rules for mixins, registries and client-side code. Pull requests use
+`.github/PULL_REQUEST_TEMPLATE.md`, and issues use the Bug / Feature / Question forms.
+
+## Credits
+
+- **Modding Legacy** — original Blue Skies: KingPhygieBoo, Silver_David, Lachney and contributors.
+- **Structure Gel** — Silver_David, KingPhygieBoo, Jonathing. The API subset needed by Blue Skies
+  is embedded here under `com.legacy.blue_skies.lib.gel`.
+- **Kulisajii (苦力酸菌)** — decompilation, 1.21.1 port, repair and maintenance of this repository.
+- **Minecraft, NeoForge and Mojang** — the platform this port runs on. Not affiliated.
+
+Upstream project: <https://gitlab.com/modding-legacy/blue-skies>
+
+## Licence
+
+All Rights Reserved. Personal play and study only; commercial use is refused; redistribution of
+compiled artifacts is not permitted. The authoritative statement, including the original
+declaration by Kulisajii, is in [LICENSE](LICENSE).

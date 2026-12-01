@@ -1,0 +1,26 @@
+# Normalise line endings for every text file in the repository.
+# Binary assets (textures, sounds, structure NBT) must stay untouched.
+* text=auto eol=lf
+
+*.java    text eol=lf diff=java
+*.gradle  text eol=lf
+*.properties text eol=lf
+*.json    text eol=lf
+*.json5   text eol=lf
+*.toml    text eol=lf
+*.cfg     text eol=lf
+*.mcmeta  text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.txt     text eol=lf
+
+*.png     binary
+*.jpg     binary
+*.ogg     binary
+*.nbt     binary
+*.jar     binary
+
+# Keep generated build output and local run directories out of diffs.
+build/    export-ignore
+run/      export-ignore

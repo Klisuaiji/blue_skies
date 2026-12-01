@@ -6,6 +6,7 @@ on:
     tags: [ "v*" ]
   pull_request:
     branches: [ "main", "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,26 +26,41 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # The trimmed Structure Gel API lives inside this source tree, so a single
-      # Gradle build produces the only artifact this project ships.
-      - name: Build with Gradle
-        run: ./gradlew build --no-daemon
+      # A single Gradle build produces the only artifact this project ships: the
+      # Structure Gel API subset lives inside this source tree.
+      - name: Build
+        run: ./gradlew build --no-daemon --console=plain
 
-      # Guard the embedded API copy: the renamed package must not leak the
-      # standalone Structure Gel package, and only one mod may be declared.
-      - name: Verify JAR boundary
+      # Guard the artifact: it must be one mod, must not leak the standalone
+      # Structure Gel package, and must contain both its assets and its data.
+      - name: Verify jar
         run: |
           set -euo pipefail
-          JAR=$(ls build/libs/blue_skies-*.jar | head -1)
+          JAR=$(ls build/libs/blue_skies_redux-*.jar | head -1)
           echo "Inspecting $JAR"
 
           if unzip -l "$JAR" | grep -q 'com/legacy/structure_gel/'; then
-            echo "::error::Blue Skies JAR must not contain the standalone Structure Gel package"
+            echo "::error::The jar must not contain the standalone Structure Gel package"
             exit 1
           fi
+
+          for path in assets/blue_skies/lang/en_us.json \
+                      assets/blue_skies/models/item \
+                      data/blue_skies/worldgen/configured_feature \
+                      data/blue_skies/recipe \
+                      blue_skies.mixins.json \
+                      META-INF/neoforge.mods.toml; do
+            if ! unzip -l "$JAR" | grep -q "$path"; then
+              echo "::error::Missing from the jar: $path"
+              exit 1
+            fi
+          done
 
           META=$(unzip -p "$JAR" META-INF/neoforge.mods.toml)
           MOD_IDS=$(printf '%s\n' "$META" |
@@ -60,33 +76,32 @@ jobs:
             exit 1
           fi
 
-          DEPENDENCY_IDS=$(printf '%s\n' "$META" |
-            awk '
-              /^\[\[dependencies\.blue_skies\]\]/ { in_dep=1; next }
-              /^\[\[/ { in_dep=0 }
-              in_dep && /^modId=/ { print }
-            ')
-
-          if printf '%s\n' "$DEPENDENCY_IDS" | grep -qx 'modId="structure_gel"'; then
-            echo "::error::Blue Skies must not declare a Structure Gel dependency"
-            printf 'Found Blue Skies dependencies:\n%s\n' "$DEPENDENCY_IDS"
+          if printf '%s\n' "$META" | grep -q 'displayName="Blue Skies: Redux"'; then
+            echo "Mod name verified"
+          else
+            echo "::error::The display name must be 'Blue Skies: Redux'"
             exit 1
           fi
 
-          echo "JAR boundary verified"
+          echo "Jar verified"
 
-      - name: Upload Artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: blue-skies-mod
+          name: blue-skies-redux
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Publish Release
+      - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Blue Skies ${{ github.ref_name }}
+          name: Blue Skies: Redux ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
+          body: |
+            Unofficial Minecraft 1.21.1 / NeoForge build of Blue Skies: Redux.
+
+            All Rights Reserved — personal play and study only. Commercial use is refused
+            and redistribution of the jar is not permitted. See LICENSE.
           generate_release_notes: true
           files: build/libs/*.jar

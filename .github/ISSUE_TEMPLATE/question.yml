@@ -1,0 +1,49 @@
+name: Question / support
+description: Ask how something works, or how to build, install or test the project.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For build problems, please include the full Gradle output. For gameplay
+        questions, mention the Minecraft and NeoForge versions you are on.
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Installing / running the mod
+        - Building from source
+        - How a mechanic works in game
+        - Data pack / resource pack integration
+        - Porting and code structure
+        - Licensing and redistribution
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Be as specific as you can; include what you already tried.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Logs, screenshots, links to related issues or code.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I read the README and the existing issues first.
+          required: true

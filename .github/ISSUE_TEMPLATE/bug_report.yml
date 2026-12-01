@@ -1,0 +1,88 @@
+name: Bug report
+description: Report something that does not work in Blue Skies: Redux.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Blue Skies: Redux is an unofficial
+        1.21.1 / NeoForge continuation of Blue Skies and is still under active porting,
+        so please make sure the problem is not already listed in the README's
+        "Known limitations" section before filing.
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: The file name of the jar you are running, e.g. `blue_skies_redux-1.3.32-redux0.1.0.jar`.
+      placeholder: blue_skies_redux-...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Minecraft version, NeoForge version, Java version and whether you are on a client, an integrated server or a dedicated server.
+      placeholder: 1.21.1 / NeoForge 21.1.265 / Java 21 / dedicated server
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably lead to the problem.
+      placeholder: |
+        1. Create a new world
+        2. Enter the Everbright through the portal
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: |
+        Attach `logs/latest.log` and `crash-reports/*` (or paste the relevant part).
+        Logs are the fastest way to find a broken registration or a failed mixin.
+      render: text
+    validations:
+      required: false
+
+  - type: dropdown
+    id: other-mods
+    attributes:
+      label: Is the problem reproducible with only Blue Skies: Redux installed?
+      options:
+        - "Yes — reproduces on a clean instance"
+        - "No — only with other mods installed"
+        - "Not tested"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: I understand that this repository is published under an All Rights Reserved notice and that I may not use it commercially.
+          required: true

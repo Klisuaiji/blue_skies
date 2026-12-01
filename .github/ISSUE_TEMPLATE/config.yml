@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the README first
+    url: https://github.com/Klisuaiji/blue_skies/blob/main/README.md
+    about: Requirements, build instructions, known limitations and the All Rights Reserved notice.
+  - name: Licensing and redistribution
+    url: https://github.com/Klisuaiji/blue_skies/blob/main/LICENSE
+    about: Blue Skies: Redux is All Rights Reserved. Commercial use and redistribution of builds are not permitted.
