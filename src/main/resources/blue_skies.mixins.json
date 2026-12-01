@@ -45,7 +45,9 @@
     "ClientLevelMixin",
     "ClientPacketListenerMixin",
     "LightTextureMixin",
-    "PackRepositoryMixin"
+    "PackRepositoryMixin",
+    "gel.client.ArmorTrimMixins$SpriteSourceListMixin",
+    "gel.client.ArmorTrimMixins$EquipmentLayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
