@@ -7,6 +7,9 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Mob effects the mod adds.
+ */
 public class SkiesEffects {
   public static final Holder<MobEffect> DEADLY_VENOM =
       Holder.direct(new MobEffect(MobEffectCategory.HARMFUL, 9481987) {});

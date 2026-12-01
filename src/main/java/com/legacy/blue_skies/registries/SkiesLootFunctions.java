@@ -7,6 +7,9 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Loot functions the mod adds to its loot tables.
+ */
 public class SkiesLootFunctions {
   public static final Lazy<LootItemFunctionType<?>> SET_ARC_RARITY =
       Lazy.of(() -> new LootItemFunctionType<>(SetArcRarity.CODEC));

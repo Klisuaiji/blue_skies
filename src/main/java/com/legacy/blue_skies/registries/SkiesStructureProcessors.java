@@ -10,6 +10,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 
+/**
+ * Structure processor types registered by the mod.
+ *
+ * <p>Processors are referenced by name from the structure JSON, so the ids here are part of the
+ * data pack contract and must not change without a migration.
+ */
 public class SkiesStructureProcessors {
   @Deprecated
   public static final StructureProcessorType<RemoveGelStructureProcessor> REMOVE_FILLER =

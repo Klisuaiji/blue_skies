@@ -9,6 +9,9 @@ import com.legacy.blue_skies.triggers.UsedToolboxTrigger;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.CriterionTrigger;
 
+/**
+ * Custom advancement triggers, such as defeating a specific dungeon boss.
+ */
 public class SkiesTriggers {
   public static final UsedAlchemyTableTrigger USED_ALCHEMY_TABLE =
       register("used_alchemy_table", new UsedAlchemyTableTrigger());

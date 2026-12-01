@@ -181,16 +181,4 @@ public class BlueSkies {
   public static boolean isIndevBuild() {
     return IDE;
   }
-
-  public static void printStackTrace() {
-    if (IDE) {
-      StackTraceElement[] stackArray = Thread.currentThread().getStackTrace();
-      System.out.println("---------- Stack Trace ----------");
-
-      for (StackTraceElement stack : stackArray) {
-        System.out.println(
-            stack.getClassName() + " " + stack.getMethodName() + " " + stack.getLineNumber());
-      }
-    }
-  }
 }

@@ -39,6 +39,9 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
+/**
+ * Configured features used by the two sky dimensions.
+ */
 public class SkiesConfiguredFeatures {
   public static final RegistrarHandler<ConfiguredFeature<?, ?>> HANDLER =
       RegistrarHandler.getOrCreate(Registries.CONFIGURED_FEATURE, "blue_skies")

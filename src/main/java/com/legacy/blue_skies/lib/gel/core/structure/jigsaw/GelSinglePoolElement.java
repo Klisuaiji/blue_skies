@@ -5,7 +5,6 @@ import java.util.function.Function;
 
 import com.legacy.blue_skies.lib.gel.api.data_handler.handlers.DataHandler;
 import com.legacy.blue_skies.lib.gel.api.structure.GelTemplate;
-import com.legacy.blue_skies.lib.gel.api.structure.base.IModifyState;
 import com.legacy.blue_skies.lib.gel.api.structure.jigsaw.ExtendedJigsawStructurePiece;
 import com.legacy.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
 import com.legacy.blue_skies.lib.gel.core.registry.SGRegistry;

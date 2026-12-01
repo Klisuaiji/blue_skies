@@ -81,6 +81,14 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Entity types, their attributes and spawn placements.
+ *
+ * <p>The type is built with {@code Builder.build(BlueSkies.find(key))} and registered in the entity
+ * type registry; attributes are attached in {@code EntityAttributeCreationEvent} and spawning rules
+ * in {@code RegisterSpawnPlacementsEvent}. Both fire before the world loads, so an entity can rely
+ * on its attributes being present.
+ */
 public class SkiesEntityTypes {
   public static final EntityType<AzulfoEntity> AZULFO =
       buildEntity(

@@ -8,6 +8,7 @@ import java.util.TimerTask;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import com.legacy.blue_skies.BlueSkies;
 
 /** Incompat Handler. */
 public class IncompatHandler {
@@ -60,7 +61,7 @@ public class IncompatHandler {
 
             reader.close();
           } catch (Exception e) {
-            e.printStackTrace();
+            BlueSkies.LOGGER.error("Unhandled exception in IncompatHandler", e);
           }
         }
 

@@ -1,7 +1,6 @@
 package com.legacy.blue_skies.lib.gel.core.registry;
 
 import java.util.List;
-import java.util.Set;
 import java.util.function.Supplier;
 
 import com.legacy.blue_skies.lib.gel.api.block.gel.GelSpreadBehavior;
@@ -23,7 +22,6 @@ import com.legacy.blue_skies.lib.gel.api.registry.RegistrarHolder;
 import com.legacy.blue_skies.lib.gel.api.registry.StructureGelRegistries;
 import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar;
 import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.BlockRef;
-import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.ItemRef;
 import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
 import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import com.legacy.blue_skies.lib.gel.api.structure.ExtendedJigsawStructure;

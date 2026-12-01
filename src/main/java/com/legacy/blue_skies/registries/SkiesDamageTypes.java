@@ -7,6 +7,12 @@ import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageType;
 
+/**
+ * Damage type keys the mod uses.
+ *
+ * <p>The types are declared in {@code data/blue_skies/damage_type}; code should hold the key and create
+ * a {@code DamageSource} per call rather than caching one.
+ */
 @RegistrarHolder
 public class SkiesDamageTypes {
   public static final RegistrarHandler<DamageType> HANDLER =

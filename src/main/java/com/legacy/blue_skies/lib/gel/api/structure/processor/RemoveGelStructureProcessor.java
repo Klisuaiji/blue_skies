@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 import com.legacy.blue_skies.lib.gel.api.block.gel.StructureGelBlock;
 import com.legacy.blue_skies.lib.gel.api.data.tags.SGTags;
 import com.legacy.blue_skies.lib.gel.core.registry.SGRegistry;
-import com.legacy.blue_skies.lib.gel.core.structure.jigsaw.GelSinglePoolElement;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;

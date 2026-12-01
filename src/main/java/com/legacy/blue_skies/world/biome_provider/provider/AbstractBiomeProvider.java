@@ -123,7 +123,7 @@ public abstract class AbstractBiomeProvider {
                     return new BakedWorldRegion(
                         NbtIo.readCompressed(file.toPath(), NbtAccounter.unlimitedHeap()));
                   } catch (IOException e) {
-                    e.printStackTrace();
+                    BlueSkies.LOGGER.error("Unhandled exception in AbstractBiomeProvider", e);
                     return null;
                   }
                 });
@@ -159,7 +159,7 @@ public abstract class AbstractBiomeProvider {
             file.getParentFile().mkdirs();
             NbtIo.writeCompressed(worldRegion.save(), file.toPath());
           } catch (IOException e) {
-            e.printStackTrace();
+            BlueSkies.LOGGER.error("Unhandled exception in AbstractBiomeProvider", e);
           }
         }
       }

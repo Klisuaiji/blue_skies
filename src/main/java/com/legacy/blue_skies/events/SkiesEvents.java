@@ -78,6 +78,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent.Start;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
+import com.legacy.blue_skies.BlueSkies;
 
 /** Forge/NeoForge event handlers that wire the mod's content into vanilla behaviour. */
 public class SkiesEvents {
@@ -194,7 +195,7 @@ public class SkiesEvents {
         ((List) event.getTrades().get(3)).add(SkiesVillagerTrades.POPULATION_DUNGEON_OFFER);
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      BlueSkies.LOGGER.error("Unhandled exception in SkiesEvents", e);
     }
   }
 

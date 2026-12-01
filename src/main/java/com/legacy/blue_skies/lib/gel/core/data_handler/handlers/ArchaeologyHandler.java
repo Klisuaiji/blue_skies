@@ -4,7 +4,6 @@ import com.legacy.blue_skies.lib.gel.api.data_handler.handlers.ProbabilityDataHa
 import com.legacy.blue_skies.lib.gel.api.data_handler.parsing.DataMap;
 import com.legacy.blue_skies.lib.gel.api.data_handler.parsing.DataParser;
 import com.legacy.blue_skies.lib.gel.api.registry.StructureGelRegistries;
-import com.legacy.blue_skies.lib.gel.core.registry.SGRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

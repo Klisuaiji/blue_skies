@@ -9,6 +9,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.SoundType;
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 
+/**
+ * Sound events added by the mod.
+ *
+ * <p>Sound events must be registered before any {@code SoundEvent} instance is used; this class registers
+ * in a static initialiser and is therefore only safe to touch inside the registry event.
+ */
 public class SkiesSounds {
   public static final SoundEvent BLOCK_EVERBRIGHT_PORTAL = create("block.everbright.portal");
   public static final SoundEvent BLOCK_EVERBRIGHT_PORTAL_TRIGGER =

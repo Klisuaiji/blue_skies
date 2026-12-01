@@ -339,7 +339,7 @@ public class SkiesPlayerEvents {
             }
           }
         } catch (Throwable e) {
-          e.printStackTrace();
+          BlueSkies.LOGGER.error("Unhandled exception in SkiesPlayerEvents", e);
         }
       } else {
         if (entity.level() instanceof ServerLevel) {

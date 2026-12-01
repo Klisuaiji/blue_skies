@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import javax.annotation.Nullable;
 
-import com.legacy.blue_skies.lib.gel.api.data_handler.DataHandlerType;
 import com.legacy.blue_skies.lib.gel.api.data_handler.parsing.DataMap;
 import com.legacy.blue_skies.lib.gel.core.SGAccessor;
 import com.legacy.blue_skies.lib.gel.core.StructureGelMod;
@@ -34,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
+import com.legacy.blue_skies.BlueSkies;
 
 /**
  * Created using a {@link DataHandlerType}. Uses parsed data to perform an
@@ -128,7 +128,7 @@ public abstract class DataHandler<T extends DataHandler<T>>
 				catch (Exception e)
 				{
 					StructureGelMod.LOGGER.error("Failed to process DataHandlerBlockEntity", e);
-					e.printStackTrace();
+					BlueSkies.LOGGER.error("Unhandled exception in DataHandler", e);
 				}
 			}
 		}

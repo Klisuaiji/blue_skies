@@ -5,6 +5,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.FoodProperties.Builder;
 
+/**
+ * Food properties shared by the mod's edible items.
+ *
+ * <p>Nutrition and saturation are defined once here so a food's numbers stay consistent between the
+ * raw and the prepared version.
+ */
 public class SkiesFoods {
   public static final FoodProperties COMET_BERRY =
       new Builder().nutrition(2).saturationModifier(0.1F).fast().build();

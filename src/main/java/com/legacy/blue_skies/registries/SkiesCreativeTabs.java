@@ -25,6 +25,9 @@ import net.neoforged.neoforge.common.util.MutableHashedLinkedMap;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * The mod's creative tabs and the order in which items appear inside them.
+ */
 @EventBusSubscriber(modid = "blue_skies")
 public class SkiesCreativeTabs {
   public static final Lazy<List<Item>> SPAWN_EGGS =
@@ -755,10 +758,10 @@ public class SkiesCreativeTabs {
                       BuiltInRegistries.ITEM.getKey(block).getNamespace().equals("blue_skies")
                           && !items.contains(block))
               .collect(Collectors.toList())) {
-        System.out.println(BuiltInRegistries.ITEM.getKey(e));
+        BlueSkies.LOGGER.debug("Creative tab is missing {}", BuiltInRegistries.ITEM.getKey(e));
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      BlueSkies.LOGGER.error("Unhandled exception in SkiesCreativeTabs", e);
     }
   }
 }

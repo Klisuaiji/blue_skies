@@ -8,6 +8,12 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 
+/**
+ * The mod's data attachment types.
+ *
+ * <p>These replace the 1.16 capabilities: {@code SkiesPlayer} data lives here, serialised by the
+ * attached serializer and copied on death so a player keeps their progression.
+ */
 @RegistrarHolder
 public class SkiesAttachmentTypes {
   public static final RegistrarHandler<AttachmentType<?>> HANDLER =

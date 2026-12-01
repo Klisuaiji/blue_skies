@@ -18,6 +18,9 @@ import net.minecraft.world.inventory.MenuType.MenuSupplier;
 import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Menu (container) types and their client screens' registration.
+ */
 public class SkiesContainers {
   public static final MenuType<ArcsMenu> ARC_INVENTORY =
       make((id, inv) -> new ArcsMenu(id, inv, inv.player));

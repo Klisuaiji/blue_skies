@@ -8,6 +8,12 @@ import com.mojang.serialization.MapCodec;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 
+/**
+ * Biome modifier codecs the mod ships with.
+ *
+ * <p>The modifiers themselves are data files under {@code data/blue_skies/biome_modifier}; this class
+ * only exposes the codec registry entries they refer to.
+ */
 @RegistrarHolder
 public class SkiesBiomeModifiers {
   public static final RegistrarHandler<MapCodec<? extends BiomeModifier>> SERIALIZER_HANDLER =

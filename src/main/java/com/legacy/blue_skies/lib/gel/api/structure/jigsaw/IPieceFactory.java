@@ -2,7 +2,6 @@ package com.legacy.blue_skies.lib.gel.api.structure.jigsaw;
 
 import java.util.Optional;
 
-import com.legacy.blue_skies.lib.gel.api.structure.ExtendedJigsawStructure;
 import com.legacy.blue_skies.lib.gel.core.structure.jigsaw.VanillaJigsawStructurePiece;
 
 import net.minecraft.core.BlockPos;

@@ -339,7 +339,7 @@ public class BlueSkiesCommand {
                 true);
       }
     } catch (Exception e) {
-      e.printStackTrace();
+      BlueSkies.LOGGER.error("Unhandled exception in BlueSkiesCommand", e);
     }
 
     return 1;

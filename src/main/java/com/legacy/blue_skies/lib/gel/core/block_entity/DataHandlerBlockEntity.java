@@ -152,7 +152,6 @@ public class DataHandlerBlockEntity extends SGBlockEntity/* implements IRotatabl
 	@Override
 	public void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup)
 	{
-		//System.out.println("Loaded data handler");
 		//this.testDir = tag.contains("test_dir") ? Direction.byName(tag.getString("test_dir")) : Direction.NORTH;
 
 		super.loadAdditional(tag, lookup);

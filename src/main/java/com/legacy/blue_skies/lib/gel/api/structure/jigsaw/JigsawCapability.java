@@ -2,7 +2,6 @@ package com.legacy.blue_skies.lib.gel.api.structure.jigsaw;
 
 import com.legacy.blue_skies.lib.gel.api.registry.StructureGelRegistries;
 import com.legacy.blue_skies.lib.gel.api.structure.ExtendedJigsawStructure;
-import com.legacy.blue_skies.lib.gel.api.structure.base.IPieceBuilderModifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 

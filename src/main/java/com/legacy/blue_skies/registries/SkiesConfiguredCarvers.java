@@ -26,6 +26,9 @@ import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
 import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 
+/**
+ * Carvers used by the sky dimensions for cave generation.
+ */
 @RegistrarHolder
 public class SkiesConfiguredCarvers {
   public static final RegistrarHandler<ConfiguredWorldCarver<?>> HANDLER =

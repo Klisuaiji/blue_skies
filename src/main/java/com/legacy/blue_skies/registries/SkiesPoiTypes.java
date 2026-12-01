@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Point of interest types used by the villager professions.
+ */
 @RegistrarHolder
 public class SkiesPoiTypes {
   public static final RegistrarHandler<PoiType> HANDLER =

@@ -8,6 +8,9 @@ import net.minecraft.world.entity.schedule.ScheduleBuilder;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Villager schedules, including the night owl schedule of the nightwatcher profession.
+ */
 public class SkiesSchedules {
   public static final Lazy<Schedule> NIGHT_OWL =
       Lazy.of(

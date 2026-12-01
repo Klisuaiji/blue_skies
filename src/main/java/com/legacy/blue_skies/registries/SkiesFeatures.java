@@ -86,6 +86,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.apache.commons.lang3.tuple.Pair;
 
+/**
+ * Feature type registration for the mod's custom feature classes.
+ */
 public class SkiesFeatures {
   public static final TreeFeature BLUEBRIGHT_TREE =
       new BluebrightTreeFeature(TreeConfiguration.CODEC, 5);

@@ -7,6 +7,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Recipe serializers and types for the mod's custom crafting blocks.
+ */
 public class SkiesRecipes {
   public static final Lazy<RecipeSerializer<?>> TOOL_RECIPE =
       Lazy.of(() -> new ToolRecipe.Serializer());

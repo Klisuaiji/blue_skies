@@ -17,6 +17,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.legacy.blue_skies.BlueSkies;
 
 public class NetworkUtil
 {
@@ -44,7 +45,7 @@ public class NetworkUtil
 		}
 		catch (IOException e)
 		{
-			e.printStackTrace();
+			BlueSkies.LOGGER.error("Unhandled exception in NetworkUtil", e);
 			bytes = new byte[0];
 		}
 
@@ -73,7 +74,7 @@ public class NetworkUtil
 			}
 			catch (IOException e)
 			{
-				e.printStackTrace();
+				BlueSkies.LOGGER.error("Unhandled exception in NetworkUtil", e);
 			}
 		}
 		return defaultVal.get();

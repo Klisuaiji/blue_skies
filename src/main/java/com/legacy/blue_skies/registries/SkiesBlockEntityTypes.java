@@ -16,6 +16,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Block entity types, their valid blocks and (where needed) their tickers.
+ */
 public class SkiesBlockEntityTypes {
   public static final BlockEntityType<SkyChestBlockEntity.BluebrightChestBlockEntity>
       BLUEBRIGHT_CHEST =

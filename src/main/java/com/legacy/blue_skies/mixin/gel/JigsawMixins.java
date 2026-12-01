@@ -49,7 +49,6 @@ public class JigsawMixins
 			// Add the structure to the generation context. Jigsaws use this to reference capability in their placement.
 			((GenerationContextData) (Object) context).structure_gel$setStructure((JigsawStructure) (Object) this);
 
-			//System.out.println("Added structure to context " + ((GenerationContextData) (Object) context).structure_gel$getStructure().getClass());
 		}
 	}
 

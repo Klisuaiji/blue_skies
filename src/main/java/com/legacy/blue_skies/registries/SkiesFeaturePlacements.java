@@ -31,6 +31,9 @@ import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
+/**
+ * Placed features: the configured features plus their placement modifiers.
+ */
 public class SkiesFeaturePlacements {
   public static final RegistrarHandler<PlacedFeature> HANDLER =
       RegistrarHandler.getOrCreate(Registries.PLACED_FEATURE, "blue_skies")

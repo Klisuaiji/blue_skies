@@ -6,6 +6,13 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockSetType.PressurePlateSensitivity;
 
+/**
+ * Helper for the "one block, many variants" pattern.
+ *
+ * <p>Each entry bundles the base block together with its stairs, slab, wall, fence and door variants
+ * so {@link SkiesBlocks} can declare a whole family in one line. A variant that the material does not
+ * support is simply left {@code null}.
+ */
 public class SkiesBlockSets {
   // 1.21.1: BlockSetType is a final record and its registry helper is private. Custom
   // block set types are simply constructed; the internal name->type map only exists to

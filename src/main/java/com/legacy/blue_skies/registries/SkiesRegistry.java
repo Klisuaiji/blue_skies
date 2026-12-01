@@ -18,7 +18,24 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Single entry point for all of the mod's registry writes.
+ *
+ * <p>{@code RegisterEvent} fires once per registry; this class dispatches on the registry key so
+ * every {@code Skies*} class is only touched during the window in which its registry accepts
+ * entries. Keeping the dispatch in one place means the order of registration is explicit and a new
+ * registry only needs one branch and one {@code init} call.
+ *
+ * <p>Capabilities are registered separately in {@link #registerCapabilities}; NeoForge requires
+ * them to be attached to the block entity type rather than to the registry object.
+ */
 public class SkiesRegistry {
+  /**
+   * Registers every object the mod owns.
+   *
+   * <p>The branches are intentionally ordered by dependency (blocks before block items, entity
+   * types before attributes) so a class can rely on the objects registered by an earlier branch.
+   */
   @SubscribeEvent
   public static void onRegistry(RegisterEvent event) {
     if (event.getRegistryKey().equals(Registries.ENTITY_TYPE)) {

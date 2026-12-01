@@ -33,11 +33,17 @@ public class SkiesStats {
   public static final ResourceLocation OPEN_BAG_OF_SPOILS =
       registerCustom("open_bag_of_spoils", StatFormatter.DEFAULT);
 
+  /**
+   * No-op hook: the statistics above register themselves when {@link SkiesRegistry} reaches the
+   * custom stat registry. It exists so every registry keeps the same dispatch shape.
+   */
   public static void init() {}
 
   private static ResourceLocation registerCustom(String key, StatFormatter formatter) {
     ResourceLocation resourcelocation = BlueSkies.locate(key);
-    Registry.register(BuiltInRegistries.CUSTOM_STAT, key, resourcelocation);
+    // The namespaced id must be used here: Registry#register(Registry, String, V) defaults to the
+    // "minecraft" namespace, which would create a vanilla stat nobody refers to.
+    Registry.register(BuiltInRegistries.CUSTOM_STAT, resourcelocation, resourcelocation);
     Stats.CUSTOM.get(resourcelocation, formatter);
     return resourcelocation;
   }

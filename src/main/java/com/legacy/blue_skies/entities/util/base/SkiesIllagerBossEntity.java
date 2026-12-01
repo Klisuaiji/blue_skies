@@ -501,7 +501,6 @@ public abstract class SkiesIllagerBossEntity extends SpellcasterIllager implemen
       int distance = 22;
       if (EntityUtil.getDistanceToPos(this.blockPosition(), this.getHome()) >= distance
           || this.getY() < this.getHome().getY()) {
-        System.out.println(this.position());
         this.teleportTo(this.getHome().getX(), this.getHome().getY(), this.getHome().getZ());
         this.playSound(SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.0F, 1.0F);
         this.spawnAnim();

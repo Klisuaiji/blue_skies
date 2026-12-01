@@ -12,6 +12,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.level.biome.Biome;
 
+/**
+ * Biome keys and the mod's biome registration helpers.
+ */
 @RegistrarHolder
 public class SkiesBiomes {
   public static final RegistrarHandler<Biome> HANDLER =

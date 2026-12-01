@@ -6,6 +6,12 @@ import java.util.Set;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 
+/**
+ * Registry-like map of blocks the mod treats as emissive.
+ *
+ * <p>Used by the chunk renderer hook to give emissive blocks light from their neighbours. It is a
+ * plain map because NeoForge has no emissive registry; entries are added from the block classes.
+ */
 public class SkiesEmissives {
   public static final Map<Block, Set<RenderType>> EMISSIVES = Maps.newHashMap();
 

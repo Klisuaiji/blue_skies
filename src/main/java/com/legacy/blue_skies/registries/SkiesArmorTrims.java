@@ -19,6 +19,9 @@ import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.armortrim.TrimPattern;
 import net.minecraft.world.level.ItemLike;
 
+/**
+ * Armor trim materials and patterns added by the mod.
+ */
 @RegistrarHolder
 public class SkiesArmorTrims {
   public static final RegistrarHandler<TrimPattern> PATTERN_HANDLER =

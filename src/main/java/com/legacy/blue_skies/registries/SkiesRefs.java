@@ -6,6 +6,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
+/**
+ * Resource location constants for the mod's registered names.
+ *
+ * <p>Keeping the ids in one place means a rename can be done by changing a constant rather than by
+ * hunting for string literals, and it makes the ids used by resource files greppable.
+ */
 public interface SkiesRefs {
   ResourceKey<ConfiguredFeature<?, ?>> BLUEBRIGHT_TREE = feature("bluebright_tree");
   ResourceKey<ConfiguredFeature<?, ?>> STARLIT_TREE = feature("starlit_tree");

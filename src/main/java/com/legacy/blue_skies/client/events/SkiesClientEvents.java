@@ -683,7 +683,7 @@ public class SkiesClientEvents {
       try {
         Screen.MENU_BACKGROUND = panorama.menuBackground();
       } catch (Exception e) {
-        e.printStackTrace();
+        BlueSkies.LOGGER.error("Unhandled exception in SkiesClientEvents", e);
       }
     }
 

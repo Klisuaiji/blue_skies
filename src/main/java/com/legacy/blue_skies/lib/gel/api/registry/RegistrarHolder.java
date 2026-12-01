@@ -5,9 +5,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 
-import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Put this annotation on a class that has {@link RegistrarHandler} fields it to

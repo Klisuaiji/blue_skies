@@ -43,7 +43,6 @@ public class TemplateMixins
 		@Override
 		public void structure_gel$setNatural(boolean natural)
 		{
-			//System.out.println("setNatural: " + natural);
 			structure_gel$setNatural = natural;
 		}
 
@@ -82,7 +81,6 @@ public class TemplateMixins
 			{
 				// Add the processor as the first one that operates. If we do it last, jigsaws that place air end up getting their air voided
 				settings.getProcessors().add(0, RemoveGelStructureProcessor.INSTANCE);
-				//System.out.println("Added processor");
 			}
 		}
 

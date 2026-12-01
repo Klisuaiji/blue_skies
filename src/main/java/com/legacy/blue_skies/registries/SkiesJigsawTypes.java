@@ -9,6 +9,11 @@ import com.legacy.blue_skies.lib.gel.api.structure.jigsaw.JigsawCapabilityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Jigsaw structure element types registered by the mod (from the embedded Structure Gel API).
+ *
+ * <p>They are used by the structure JSON files to describe pieces with extra data.
+ */
 public class SkiesJigsawTypes {
   public static final JigsawCapabilityType<FrozenBunkerStructure.Capability> FROZEN_BUNKER =
       () -> FrozenBunkerStructure.Capability.CODEC;

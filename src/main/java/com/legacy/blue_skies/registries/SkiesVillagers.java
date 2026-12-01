@@ -25,6 +25,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * The mod's villager professions, their points of interest and their trade lists.
+ */
 public class SkiesVillagers {
 
   public static final Lazy<VillagerProfession> STARGAZER =

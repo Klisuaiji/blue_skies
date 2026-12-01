@@ -30,6 +30,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+/**
+ * Particle types and their client providers.
+ */
 public class SkiesParticles {
   public static final SimpleParticleType BLUE_FLAME = new SimpleParticleType(false) {};
   public static final SimpleParticleType BLACK_FLAME = new SimpleParticleType(false) {};

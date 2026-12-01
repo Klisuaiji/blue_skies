@@ -16,6 +16,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
 
+/**
+ * Block entity type facade kept for content classes that only need the type reference.
+ *
+ * The actual registration happens in {@link SkiesBlockEntityTypes}.
+ */
 @RegistrarHolder
 public class SkiesBlockTypes {
   public static final RegistrarHandler<MapCodec<? extends Block>> HANDLER =

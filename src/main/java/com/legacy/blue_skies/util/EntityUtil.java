@@ -10,6 +10,7 @@ import com.legacy.blue_skies.registries.SkiesDimensions;
 import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Pointer;
 import com.legacy.blue_skies.lib.gel.api.structure.StructureAccessHelper;
 import com.legacy.blue_skies.lib.gel.api.util.Positions;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -145,14 +146,25 @@ public class EntityUtil {
     FireworkExplosion explosion =
         new FireworkExplosion(
             FireworkExplosion.Shape.LARGE_BALL,
-            IntList.of(color.getFireworkColor()),
-            IntList.of(fadeColor.getFireworkColor()),
+            singleColor(color),
+            singleColor(fadeColor),
             true,
             false);
     ItemStack itemstack = new ItemStack(Items.FIREWORK_ROCKET, 1);
     itemstack.set(
         DataComponents.FIREWORKS, new Fireworks(flightTime, Lists.newArrayList(explosion)));
     return itemstack;
+  }
+
+  /**
+   * Wraps a dye's firework colour into a one element {@link IntList}.
+   *
+   * <p>{@link FireworkExplosion} stores colours as a list of RGB ints. The {@code IntList#of} static
+   * factories are only present in newer fastutil releases, while Minecraft ships the older 8.3.x
+   * build on some launch paths, so the constructor form is used here to stay compatible with both.
+   */
+  private static IntList singleColor(DyeColor color) {
+    return new IntArrayList(new int[] {color.getFireworkColor()});
   }
 
   public static boolean hasAdvancement(ServerPlayer player, ResourceLocation advancement) {
