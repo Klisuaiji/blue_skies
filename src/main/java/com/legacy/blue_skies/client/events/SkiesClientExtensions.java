@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
+/** Skies Client Extensions. */
 public final class SkiesClientExtensions {
   private SkiesClientExtensions() {}
 

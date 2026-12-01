@@ -8,6 +8,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.sounds.SoundEvents;
 
+/** Journal Page Button. */
 public class JournalPageButton extends JournalButton {
   private final boolean isForward;
 

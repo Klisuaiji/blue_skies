@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Crystal Camel. */
 public class CrystalCamelModel<T extends CrystalCamelEntity> extends EntityModel<T> {
   protected final ModelPart body;
   protected final ModelPart leftHindLeg;

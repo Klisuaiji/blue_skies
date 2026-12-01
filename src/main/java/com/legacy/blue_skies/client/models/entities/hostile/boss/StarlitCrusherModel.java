@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Starlit Crusher. */
 public class StarlitCrusherModel<T extends StarlitCrusherEntity> extends ListModel<T> {
   protected final ModelPart leftHindLeg;
   protected final ModelPart rightHindLeg;

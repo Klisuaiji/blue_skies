@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Charscale Moki. */
 public class CharscaleMokiRenderer<T extends CharscaleMokiEntity>
     extends MobRenderer<T, CharscaleMokiModel<T>> {
   private static final ResourceLocation TEXTURE =

@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Azulfo. */
 public class AzulfoRenderer<T extends AzulfoEntity> extends MobRenderer<T, AzulfoModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/azulfo/azulfo.png");

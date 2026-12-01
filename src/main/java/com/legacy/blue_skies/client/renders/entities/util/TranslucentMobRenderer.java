@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.world.entity.Mob;
 
+/** Translucent Mob. */
 public abstract class TranslucentMobRenderer<T extends Mob, M extends EntityModel<T>>
     extends MobRenderer<T, M> {
   public TranslucentMobRenderer(Context context, M entityModelIn, float shadowSizeIn) {

@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+/** Arc Slot. */
 public class ArcSlot extends Slot {
   private final Player player;
 

@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
+/** Perks. */
 public class PerksScreen extends Screen {
   private static final Minecraft mc = Minecraft.getInstance();
   private static final ResourceLocation BACKGROUND = BlueSkies.locate("textures/gui/empty.png");

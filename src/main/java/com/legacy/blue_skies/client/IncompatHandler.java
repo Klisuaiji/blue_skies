@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+/** Incompat Handler. */
 public class IncompatHandler {
   public static void initStartup() {
     IncompatHandler.Optifine.check();

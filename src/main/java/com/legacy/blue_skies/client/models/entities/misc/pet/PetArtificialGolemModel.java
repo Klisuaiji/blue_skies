@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Pet Artificial Golem. */
 public class PetArtificialGolemModel<T extends LivingEntity> extends ListModel<T> {
   protected final ModelPart rightLeg;
   protected final ModelPart leftLeg;

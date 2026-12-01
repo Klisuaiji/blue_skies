@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Infested Swarmer. */
 public class InfestedSwarmerModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart head;
   protected final ModelPart rightAntenna;

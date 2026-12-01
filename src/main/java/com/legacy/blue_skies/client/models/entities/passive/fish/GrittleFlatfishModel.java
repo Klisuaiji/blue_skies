@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Grittle Flatfish. */
 public class GrittleFlatfishModel<T extends LivingEntity> extends ListModel<T> {
   private final ModelPart body;
   private final ModelPart backFin;

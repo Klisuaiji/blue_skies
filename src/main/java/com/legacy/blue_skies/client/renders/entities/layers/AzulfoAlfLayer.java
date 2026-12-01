@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Azulfo Alf. */
 public class AzulfoAlfLayer<T extends AzulfoEntity> extends RenderLayer<T, AzulfoModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/azulfo/alf.png");

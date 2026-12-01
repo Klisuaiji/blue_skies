@@ -9,6 +9,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Star Glimmer Particle. */
 public class StarGlimmerParticle extends TextureSheetParticle {
   private StarGlimmerParticle(
       ClientLevel worldIn, double x, double y, double z, SpriteSet spriteSet) {

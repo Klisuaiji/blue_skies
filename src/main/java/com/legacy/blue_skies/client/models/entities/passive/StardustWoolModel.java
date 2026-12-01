@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Stardust Wool. */
 public class StardustWoolModel<T extends Entity> extends QuadrupedModel<T> {
   protected final ModelPart body;
   protected final ModelPart rightHindLeg;

@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Stonelet. */
 public class StoneletModel<T extends LivingEntity> extends HumanoidModel<T> {
   private final ModelPart body;
   private final ModelPart lowerBody;

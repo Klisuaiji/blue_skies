@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
+/** Snowcap Oven. */
 public class SnowcapOvenScreen extends AbstractFurnaceScreen<SnowcapOvenMenu> {
   private static final ResourceLocation GUI_TEXTURE =
       BlueSkies.locate("textures/gui/snowcap_oven.png");

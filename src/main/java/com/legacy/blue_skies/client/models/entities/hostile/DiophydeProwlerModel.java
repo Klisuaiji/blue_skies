@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Diophyde Prowler. */
 public class DiophydeProwlerModel<T extends DiophydeProwlerEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart scales;

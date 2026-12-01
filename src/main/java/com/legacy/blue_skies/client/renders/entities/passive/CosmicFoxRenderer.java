@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
+/** Cosmic Fox. */
 public class CosmicFoxRenderer<T extends CosmicFoxEntity>
     extends MobRenderer<T, CosmicFoxModel<T>> {
   private static final ResourceLocation TEXTURE =

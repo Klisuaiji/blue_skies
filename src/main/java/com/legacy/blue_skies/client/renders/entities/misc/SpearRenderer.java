@@ -21,6 +21,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Spear. */
 public class SpearRenderer<T extends SpearEntity> extends EntityRenderer<T> {
   public static final ResourceLocation BLUEBRIGHT_SPEAR =
       BlueSkies.locate("textures/entity/spear/bluebright_spear.png");

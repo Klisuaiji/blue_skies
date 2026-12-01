@@ -10,6 +10,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Fluctuant Sphere Beam Particle. */
 public class FluctuantSphereBeamParticle extends TextureSheetParticle {
   private final float rotationSpeed;
 

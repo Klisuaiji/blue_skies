@@ -6,6 +6,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
+/** Arcs Menu. */
 public class ArcsMenuProvider implements MenuProvider {
   public AbstractContainerMenu createMenu(int id, Inventory playerInv, Player player) {
     return new ArcsMenu(id, playerInv, player);

@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 
+/** Journal Search Text Field. */
 public class JournalSearchTextField extends EditBox {
   public JournalSearchTextField(Font font, int x, int y, int width, int height, Component text) {
     super(font, x, y, width, height, text);

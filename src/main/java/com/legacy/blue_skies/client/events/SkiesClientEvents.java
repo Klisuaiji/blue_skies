@@ -100,6 +100,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.internal.versions.neoforge.NeoForgeVersion;
 import org.joml.Matrix4f;
 
+/** Skies Client Events. */
 public class SkiesClientEvents {
   private static final Minecraft mc = Minecraft.getInstance();
   public static float sandstormStrength = 0.0F;

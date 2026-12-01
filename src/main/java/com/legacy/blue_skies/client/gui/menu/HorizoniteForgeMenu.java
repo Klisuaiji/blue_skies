@@ -25,6 +25,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.EventHooks;
 
+/** Horizonite Forge Menu. */
 public class HorizoniteForgeMenu extends RecipeBookMenu<SingleRecipeInput, SmeltingRecipe> {
   private final Container tile;
   private final ContainerData furnaceData;

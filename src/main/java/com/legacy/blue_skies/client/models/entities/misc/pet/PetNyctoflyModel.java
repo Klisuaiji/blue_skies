@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Pet Nyctofly. */
 public class PetNyctoflyModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart head;
   protected final ModelPart rightEye;

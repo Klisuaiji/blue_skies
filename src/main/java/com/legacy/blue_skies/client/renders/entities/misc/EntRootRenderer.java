@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
+/** Ent Root. */
 public class EntRootRenderer<T extends EntRootEntity> extends EntityRenderer<T> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/starlit_crusher/small_root.png");

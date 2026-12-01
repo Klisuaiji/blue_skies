@@ -10,6 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Bag Of Spoils. */
 public class BagOfSpoilsScreen extends AbstractContainerScreen<BagOfSpoilsMenu> {
   private static final ResourceLocation HOPPER_LOCATION =
       ResourceLocation.parse("textures/gui/container/hopper.png");

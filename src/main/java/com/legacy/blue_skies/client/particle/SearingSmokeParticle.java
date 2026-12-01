@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Searing Smoke Particle. */
 public class SearingSmokeParticle extends BaseAshSmokeParticle {
   protected SearingSmokeParticle(
       ClientLevel world,

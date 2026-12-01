@@ -12,6 +12,7 @@ import net.minecraft.world.item.DyeColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Star Flare Particle. */
 public class StarFlareParticle extends TextureSheetParticle {
   private final SpriteSet spriteSet;
 

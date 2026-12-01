@@ -3,6 +3,7 @@ package com.legacy.blue_skies.client.init;
 import com.legacy.blue_skies.registries.SkiesWoodTypes;
 import net.minecraft.client.renderer.Sheets;
 
+/** Skies Atlases. */
 public class SkiesAtlases {
   public static void initWoodTypes() {
     Sheets.addWoodType(SkiesWoodTypes.BLUEBRIGHT);

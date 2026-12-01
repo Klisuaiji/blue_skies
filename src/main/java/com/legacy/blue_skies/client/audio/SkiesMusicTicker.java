@@ -22,6 +22,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidType;
 
 @OnlyIn(Dist.CLIENT)
+/** Skies Music Ticker. */
 public class SkiesMusicTicker implements Tickable {
   private final Minecraft mc;
   public SoundInstance ambientMusic;

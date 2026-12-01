@@ -17,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Gatekeeper. */
 public class GatekeeperModel<T extends GatekeeperEntity> extends VillagerModel<T>
     implements ArmedModel {
   protected final ModelPart gatekeeperRoot;

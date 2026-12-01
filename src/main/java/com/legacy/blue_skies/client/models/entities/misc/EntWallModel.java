@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.Entity;
 
+/** Ent Wall. */
 public class EntWallModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart wall;
   protected final ModelPart wallDecor;

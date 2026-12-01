@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Emberback. */
 public class EmberbackRenderer<T extends EmberbackEntity>
     extends MobRenderer<T, EmberbackModel<T>> {
   private static final ResourceLocation TEXTURE =

@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
+/** Spirit. */
 public class SpiritRenderer<T extends FrostSpiritEntity>
     extends MobRenderer<T, FrostSpiritModel<T>> {
   private static final ResourceLocation TEXTURE =

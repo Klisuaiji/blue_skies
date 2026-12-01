@@ -17,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Emissive Render. */
 public class EmissiveRenderLayer<T extends LivingEntity, M extends EntityModel<T>>
     extends RenderLayer<T, M> {
   protected final RenderLayerParent<T, M> parentRenderer;

@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Snow Owl. */
 public class SnowOwlRenderer<T extends SnowOwlEntity> extends MobRenderer<T, SnowOwlModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/snow_owl/snow_owl.png");

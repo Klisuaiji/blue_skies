@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Monkfish. */
 public class MonkfishModel<T extends LivingEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart topFin;

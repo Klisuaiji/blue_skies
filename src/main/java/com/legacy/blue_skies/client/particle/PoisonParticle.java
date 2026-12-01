@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Poison Particle. */
 public class PoisonParticle extends TextureSheetParticle {
   private final PoisonData data;
 

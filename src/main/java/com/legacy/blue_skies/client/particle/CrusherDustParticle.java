@@ -3,6 +3,7 @@ package com.legacy.blue_skies.client.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;
 
+/** Crusher Dust Particle. */
 public class CrusherDustParticle extends DustParticle {
   protected CrusherDustParticle(
       ClientLevel world,

@@ -15,6 +15,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforgespi.locating.IModFile;
 
+/** Skies Resource Pack Handler. */
 public class SkiesResourcePackHandler {
   public static final Pack LEGACY_PACK =
       createPack(Component.literal("Blue Skies Legacy Art"), "legacy_pack").hidden();

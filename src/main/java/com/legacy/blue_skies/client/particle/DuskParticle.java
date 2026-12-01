@@ -10,6 +10,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Dusk Particle. */
 public class DuskParticle extends TextureSheetParticle {
   public DuskParticle(
       ClientLevel worldIn,

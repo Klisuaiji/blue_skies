@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 
+/** Scroll. */
 public class ScrollModel extends Model {
   protected final ModelPart topHandle;
   protected final ModelPart bottomHandle;

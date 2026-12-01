@@ -10,6 +10,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.sounds.SoundEvents;
 
+/** Journal Section Button. */
 public class JournalSectionButton extends JournalButton
     implements Comparable<JournalSectionButton> {
   public final JournalSection section;

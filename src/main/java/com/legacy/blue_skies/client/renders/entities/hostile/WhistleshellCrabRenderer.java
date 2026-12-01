@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Whistleshell Crab. */
 public class WhistleshellCrabRenderer<T extends WhistleshellCrabEntity>
     extends MobRenderer<T, WhistleshellCrabModel<T>> {
   private static final ResourceLocation TEXTURE_GREEN =

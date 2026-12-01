@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.world.entity.item.ItemEntity;
 
+/** Boss Item. */
 public class BossItemRenderer extends ItemEntityRenderer {
   public BossItemRenderer(Context context) {
     super(context);

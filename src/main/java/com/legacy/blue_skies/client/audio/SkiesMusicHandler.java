@@ -8,6 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
+/** Skies Music Handler. */
 public class SkiesMusicHandler {
   private static Minecraft mc = Minecraft.getInstance();
   private static SkiesMusicTicker musicTicker = new SkiesMusicTicker(mc);

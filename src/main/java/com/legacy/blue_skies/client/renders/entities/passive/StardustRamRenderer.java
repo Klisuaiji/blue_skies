@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Stardust Ram. */
 public class StardustRamRenderer<T extends StardustRamEntity>
     extends MobRenderer<T, StardustRamModel<T>> {
   private static final ResourceLocation TEXTURE =

@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
 
+/** Crynocerous. */
 public class CrynocerousRenderer<T extends CrynocerousEntity>
     extends TranslucentMobRenderer<T, CrynocerousModel<T>> {
   private static final ResourceLocation TEXTURE =

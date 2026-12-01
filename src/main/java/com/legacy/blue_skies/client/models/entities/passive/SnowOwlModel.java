@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.Entity;
 
+/** Snow Owl. */
 public class SnowOwlModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart head;
   protected final ModelPart rightBrow;

@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Cosmic Fox. */
 public class CosmicFoxModel<T extends CosmicFoxEntity> extends AgeableListModel<T> {
   public ModelPart head;
   public ModelPart nose;

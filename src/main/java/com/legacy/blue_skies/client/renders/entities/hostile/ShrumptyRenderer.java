@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Shrumpty. */
 public class ShrumptyRenderer<T extends ShrumptyEntity> extends MobRenderer<T, ShrumptyModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/shrumpty/shrumpty.png");

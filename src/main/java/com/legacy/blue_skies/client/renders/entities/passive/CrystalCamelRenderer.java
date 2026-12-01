@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
+/** Crystal Camel. */
 public class CrystalCamelRenderer<T extends CrystalCamelEntity>
     extends MobRenderer<T, CrystalCamelModel<T>> {
   private static final ResourceLocation TEXTURE =

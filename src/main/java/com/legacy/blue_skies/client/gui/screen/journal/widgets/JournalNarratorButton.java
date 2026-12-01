@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button.OnPress;
 import net.minecraft.network.chat.FormattedText;
 
+/** Journal Narrator Button. */
 public class JournalNarratorButton extends JournalButton {
   public JournalNarratorButton(int x, int y, OnPress pressedAction) {
     super(

@@ -31,6 +31,7 @@ import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** Dawn Weather Tick. */
 public class DawnWeatherTick {
   public static final DawnWeatherTick INSTANCE = new DawnWeatherTick();
   private int rainSoundTime;

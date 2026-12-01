@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Nested Spider. */
 public class NestedSpiderRenderer<T extends NestedSpiderEntity>
     extends MobRenderer<T, VenomSpiderModel<T>> {
   private static final ResourceLocation TEXTURE =

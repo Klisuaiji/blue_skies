@@ -17,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Screen of the summoning table. */
 public class SummoningTableScreen extends AbstractContainerScreen<SummoningTableMenu> {
   private static final ResourceLocation SUMMONING_TABLE_GUI_TEXTURE =
       BlueSkies.locate("textures/gui/summoning_table.png");

@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Sliv. */
 public class SlivModel<T extends SlivEntity> extends ListModel<T> {
   protected final ModelPart head;
   protected final ModelPart tounge;

@@ -10,6 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Snowstorm Ambient Sound Handler. */
 public class SnowstormAmbientSoundHandler implements AmbientSoundHandler {
   private LocalPlayer player;
   private final SoundManager soundHandler;

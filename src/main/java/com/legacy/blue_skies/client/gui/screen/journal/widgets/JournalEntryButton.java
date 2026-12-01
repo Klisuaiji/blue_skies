@@ -13,6 +13,7 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 
+/** Journal Entry Button. */
 public class JournalEntryButton extends JournalButton implements Comparable<JournalEntryButton> {
   public final JournalEntry entry;
 

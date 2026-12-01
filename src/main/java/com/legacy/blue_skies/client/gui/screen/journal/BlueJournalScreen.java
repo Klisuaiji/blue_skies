@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 
+/** Blue Journal. */
 public abstract class BlueJournalScreen extends Screen {
   public static final ResourceLocation PAGE_LEFT =
       BlueSkies.locate("textures/gui/journal/page_left.png");

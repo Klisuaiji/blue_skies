@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
+/** Alchemy Table. */
 public class AlchemyTableScreen extends AbstractContainerScreen<AlchemyTableMenu> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/gui/alchemy_table.png");

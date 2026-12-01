@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.world.entity.Entity;
 
+/** Ent Leaf. */
 public class EntLeafModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart leaf;
 

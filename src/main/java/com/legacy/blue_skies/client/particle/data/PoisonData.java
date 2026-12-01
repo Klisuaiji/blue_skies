@@ -10,6 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
+/** Poison Data. */
 public class PoisonData implements ParticleOptions {
   // 1.21.1 particle payloads serialize through a MapCodec on ParticleType and a StreamCodec on the
   // network,

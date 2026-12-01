@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Mount Inventory Menu. */
 public class MountInventoryMenu extends AbstractContainerMenu {
   private final Container mountInventory;
   private final Container playerInventory;

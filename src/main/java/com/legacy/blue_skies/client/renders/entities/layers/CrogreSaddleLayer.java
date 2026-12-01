@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Crogre Saddle. */
 public class CrogreSaddleLayer<T extends CrogreEntity> extends RenderLayer<T, CrogreModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/crogre/saddle.png");

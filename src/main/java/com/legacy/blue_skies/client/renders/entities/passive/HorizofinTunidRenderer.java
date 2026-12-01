@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Horizofin Tunid. */
 public class HorizofinTunidRenderer<T extends HorizofinTunidEntity>
     extends MobRenderer<T, HorizofinTunidModel<T>> {
   private static final ResourceLocation TEXTURE =

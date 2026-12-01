@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Municipal Monkfish. */
 public class MunicipalMonkfishRenderer<T extends MunicipalMonkfishEntity>
     extends MobRenderer<T, MonkfishModel<T>> {
   private static final ResourceLocation TEXTURE =

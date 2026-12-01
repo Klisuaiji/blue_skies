@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
+/** Seclam. */
 public class SeclamModel<T extends SeclamEntity> extends ListModel<T> {
   private final ModelPart bottomShell;
   private final ModelPart pearl;

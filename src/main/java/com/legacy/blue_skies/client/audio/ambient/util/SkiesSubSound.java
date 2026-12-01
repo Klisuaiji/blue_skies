@@ -10,6 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Skies Sub Sound. */
 public class SkiesSubSound extends AbstractTickableSoundInstance {
   private final LocalPlayer player;
 

@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
+/** Polargeist. */
 public class PolargeistModel<T extends PolargeistEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart bodyMid;

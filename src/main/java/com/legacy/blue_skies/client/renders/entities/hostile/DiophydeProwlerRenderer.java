@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Diophyde Prowler. */
 public class DiophydeProwlerRenderer<T extends DiophydeProwlerEntity>
     extends MobRenderer<T, DiophydeProwlerModel<T>> {
   private static final ResourceLocation TEXTURE =

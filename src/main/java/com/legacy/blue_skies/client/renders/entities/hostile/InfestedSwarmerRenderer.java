@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Infested Swarmer. */
 public class InfestedSwarmerRenderer<T extends InfestedSwarmerEntity>
     extends MobRenderer<T, InfestedSwarmerModel<T>> {
   private static final ResourceLocation TEXTURE =

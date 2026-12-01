@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
+/** Ent Wall. */
 public class EntWallRenderer<T extends EntWallEntity>
     extends LivingEntityRenderer<T, EntWallModel<T>> {
   private static final ResourceLocation TEXTURE =

@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 
+/** Armored Frost Spirit. */
 public class ArmoredFrostSpiritRenderer<T extends ArmoredFrostSpiritEntity>
     extends TranslucentMobRenderer<T, ArmoredFrostSpiritModel<T>> {
   private static final ResourceLocation TEXTURE =

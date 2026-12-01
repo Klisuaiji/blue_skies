@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Journal Entry Renderers. */
 public class JournalEntryRenderers {
   public static class EntityDisplay implements JournalEntryRenderers.IRenderable {
     private static float rotation = 0.0F;

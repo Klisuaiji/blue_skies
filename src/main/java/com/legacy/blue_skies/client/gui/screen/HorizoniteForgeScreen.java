@@ -14,6 +14,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.Slot;
 
+/** Horizonite Forge. */
 public class HorizoniteForgeScreen extends AbstractContainerScreen<HorizoniteForgeMenu>
     implements RecipeUpdateListener {
   private static final ResourceLocation GUI_TEXTURE =

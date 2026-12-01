@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+/** Food Prep. */
 public class FoodPrepScreen extends AbstractContainerScreen<FoodPrepMenu> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/gui/food_prep_table.png");

@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
+/** Crogre. */
 public class CrogreModel<T extends CrogreEntity> extends AgeableListModel<T> {
   protected final ModelPart head;
   protected final ModelPart rightEye;

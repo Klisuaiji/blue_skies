@@ -21,6 +21,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 
+/** Bright Weather. */
 public class BrightWeatherRenderer {
   private static final ResourceLocation RAIN_TEXTURES =
       ResourceLocation.parse("textures/environment/rain.png");

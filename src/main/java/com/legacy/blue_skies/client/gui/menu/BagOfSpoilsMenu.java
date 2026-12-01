@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
+/** Bag Of Spoils Menu. */
 public class BagOfSpoilsMenu extends AbstractContainerMenu {
   private final Container bag;
 

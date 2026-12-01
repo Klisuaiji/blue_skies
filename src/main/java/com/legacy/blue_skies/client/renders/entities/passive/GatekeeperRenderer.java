@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Gatekeeper. */
 public class GatekeeperRenderer<T extends GatekeeperEntity>
     extends MobRenderer<T, GatekeeperModel<T>> {
   private static final ResourceLocation TEXTURE =

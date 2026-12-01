@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Polargeist. */
 public class PolargeistRenderer<T extends PolargeistEntity>
     extends TranslucentMobRenderer<T, PolargeistModel<T>> {
   private static final ResourceLocation TEXTURE =

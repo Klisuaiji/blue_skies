@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Reindeer. */
 public class ReindeerRenderer<T extends ReindeerEntity> extends MobRenderer<T, ReindeerModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/reindeer/reindeer.png");

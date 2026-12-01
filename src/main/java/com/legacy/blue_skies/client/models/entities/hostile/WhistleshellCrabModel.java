@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Whistleshell Crab. */
 public class WhistleshellCrabModel<T extends WhistleshellCrabEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart rightEye;

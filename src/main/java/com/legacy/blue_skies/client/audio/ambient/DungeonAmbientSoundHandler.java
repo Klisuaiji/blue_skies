@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Dungeon Ambient Sound Handler. */
 public class DungeonAmbientSoundHandler implements AmbientSoundHandler {
   private Minecraft mc = Minecraft.getInstance();
   private LocalPlayer player;

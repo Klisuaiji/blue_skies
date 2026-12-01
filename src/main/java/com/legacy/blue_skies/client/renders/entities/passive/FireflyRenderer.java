@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
+/** Firefly. */
 public class FireflyRenderer<T extends FireflyEntity> extends MobRenderer<T, FireflyModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/firefly/firefly.png");

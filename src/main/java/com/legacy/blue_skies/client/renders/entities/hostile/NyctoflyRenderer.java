@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Nyctofly. */
 public class NyctoflyRenderer<T extends NyctoflyEntity> extends MobRenderer<T, NyctoflyModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/nyctofly/nyctofly.png");

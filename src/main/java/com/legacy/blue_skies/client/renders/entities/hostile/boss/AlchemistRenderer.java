@@ -21,6 +21,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Alchemist. */
 public class AlchemistRenderer<T extends AlchemistEntity> extends IllagerRenderer<T> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/alchemist/alchemist.png");

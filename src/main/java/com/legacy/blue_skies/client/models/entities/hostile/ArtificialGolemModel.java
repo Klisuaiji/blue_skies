@@ -15,6 +15,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
+/** Artificial Golem. */
 public class ArtificialGolemModel<T extends ArtificialGolemEntity> extends ListModel<T>
     implements ArmedModel {
   protected final ModelPart body;

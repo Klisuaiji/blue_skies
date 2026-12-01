@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Emberback. */
 public class EmberbackModel<T extends EmberbackEntity> extends ListModel<T> {
   public ModelPart head;
   public ModelPart body;

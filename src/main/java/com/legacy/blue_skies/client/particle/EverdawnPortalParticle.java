@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Everdawn Portal Particle. */
 public class EverdawnPortalParticle extends TextureSheetParticle {
   private final SpriteSet spriteSet;
 

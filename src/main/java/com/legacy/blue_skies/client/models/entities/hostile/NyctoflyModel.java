@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Nyctofly. */
 public class NyctoflyModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart tail;
   protected final ModelPart frontRightLeg;

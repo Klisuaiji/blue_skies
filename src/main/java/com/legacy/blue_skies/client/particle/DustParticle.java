@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Dust Particle. */
 public class DustParticle extends TextureSheetParticle {
   private final SpriteSet spriteSet;
 

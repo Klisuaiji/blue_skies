@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Ent Root. */
 public class EntRootModel<T extends EntRootEntity> extends ListModel<T> {
   protected final ModelPart rootBottom;
   protected final ModelPart rootBottom2;

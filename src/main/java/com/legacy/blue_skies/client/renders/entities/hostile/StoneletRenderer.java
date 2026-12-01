@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Stonelet. */
 public class StoneletRenderer<T extends StoneletEntity> extends MobRenderer<T, StoneletModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/stonelet/stonelet.png");

@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Grittle Flatfish. */
 public class GrittleFlatfishRenderer<T extends GrittleFlatfishEntity>
     extends MobRenderer<T, GrittleFlatfishModel<T>> {
   private static final ResourceLocation TEXTURE =

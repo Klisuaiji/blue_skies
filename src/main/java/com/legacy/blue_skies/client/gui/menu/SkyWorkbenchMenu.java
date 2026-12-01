@@ -6,6 +6,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.level.block.Block;
 
+/** Blue Skies Workbench Menu. */
 public class SkyWorkbenchMenu extends CraftingMenu {
   private final Block workbench;
   private ContainerLevelAccess worldPos;

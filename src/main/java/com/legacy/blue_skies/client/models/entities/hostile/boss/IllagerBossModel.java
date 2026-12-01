@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
+/** Illager Boss. */
 public class IllagerBossModel {
   public static MeshDefinition createMesh() {
     MeshDefinition mesh = new MeshDefinition();

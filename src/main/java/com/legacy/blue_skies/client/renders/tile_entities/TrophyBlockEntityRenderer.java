@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Trophy Block Entity. */
 public class TrophyBlockEntityRenderer implements BlockEntityRenderer<TrophyBlockEntity> {
   private final Font font;
 

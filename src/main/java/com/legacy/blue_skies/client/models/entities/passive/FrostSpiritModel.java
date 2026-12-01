@@ -11,6 +11,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
+/** Frost Spirit. */
 public class FrostSpiritModel<T extends FrostSpiritEntity> extends HumanoidModel<T> {
   protected final ModelPart spirit;
   protected final ModelPart rightWing;

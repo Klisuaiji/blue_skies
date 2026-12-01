@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Shade Monitor. */
 public class ShadeMonitorRenderer<T extends ShadeMonitorEntity>
     extends MobRenderer<T, ShadeMonitorModel<T>> {
   private static final ResourceLocation TEXTURE_HALLOWEEN =

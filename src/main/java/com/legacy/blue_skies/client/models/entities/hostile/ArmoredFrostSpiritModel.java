@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 
+/** Armored Frost Spirit. */
 public class ArmoredFrostSpiritModel<T extends ArmoredFrostSpiritEntity> extends HumanoidModel<T> {
   protected final ModelPart spirit;
 

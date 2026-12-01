@@ -3,6 +3,7 @@ package com.legacy.blue_skies.client.audio.ambient;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 
+/** Fading Music Sound. */
 public class FadingMusicSound extends TickableMusicSound {
   public int ticksPlayed;
   public boolean shouldNotFade = true;

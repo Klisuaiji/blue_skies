@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Seclam. */
 public class SeclamRenderer<T extends SeclamEntity> extends MobRenderer<T, SeclamModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/seclam/seclam.png");

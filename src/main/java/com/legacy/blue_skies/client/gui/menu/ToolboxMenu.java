@@ -20,6 +20,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** Toolbox Menu. */
 public class ToolboxMenu extends ItemCombinerMenu {
   private ToolboxRecipe recipe;
 

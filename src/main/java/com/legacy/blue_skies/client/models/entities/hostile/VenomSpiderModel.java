@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Venom Spider. */
 public class VenomSpiderModel<T extends Entity> extends HierarchicalModel<T> {
   private final ModelPart root;
   protected final ModelPart head;

@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Shade Monitor. */
 public class ShadeMonitorModel<T extends LivingEntity> extends QuadrupedModel<T> {
   protected final ModelPart body;
   protected final ModelPart bodyBack;

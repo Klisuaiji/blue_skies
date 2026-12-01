@@ -9,6 +9,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Frose Snow Particle. */
 public class FroseSnowParticle extends TextureSheetParticle {
   protected FroseSnowParticle(
       ClientLevel world,

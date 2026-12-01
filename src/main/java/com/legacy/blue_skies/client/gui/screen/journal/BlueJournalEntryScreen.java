@@ -22,6 +22,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
+/** Blue Journal Entry. */
 public class BlueJournalEntryScreen extends BlueJournalScreen {
   private final JournalEntry entry;
   public final JournalSectionButton sectionButton;

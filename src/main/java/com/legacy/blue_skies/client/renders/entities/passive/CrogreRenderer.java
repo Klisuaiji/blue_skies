@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Crogre. */
 public class CrogreRenderer<T extends CrogreEntity> extends MobRenderer<T, CrogreModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/crogre/crogre.png");

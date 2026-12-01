@@ -16,6 +16,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Starlit Crusher. */
 public class StarlitCrusherRenderer<T extends StarlitCrusherEntity>
     extends MobRenderer<T, StarlitCrusherModel<T>> {
   private static final ResourceLocation TEXTURE =

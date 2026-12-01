@@ -6,6 +6,7 @@ import net.minecraft.client.resources.sounds.SoundInstance.Attenuation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 
+/** Tickable Music Sound. */
 public class TickableMusicSound extends AbstractTickableSoundInstance {
   public TickableMusicSound(SoundEvent soundIn, SoundSource categoryIn, boolean repeat) {
     super(soundIn, categoryIn, SoundInstance.createUnseededRandom());

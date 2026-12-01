@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Sliv. */
 public class SlivRenderer<T extends SlivEntity> extends MobRenderer<T, SlivModel<T>> {
   private static final ResourceLocation TEXTURE = BlueSkies.locate("textures/entity/sliv/sliv.png");
 

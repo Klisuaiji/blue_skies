@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Fluctuant Sphere. */
 public class FluctuantSphereRenderer<T extends FluctuantSphereEntity> extends EntityRenderer<T> {
   private static final ResourceLocation SPHERE_TEXTURE =
       BlueSkies.locate("textures/entity/summoner/fluctuant_sphere.png");

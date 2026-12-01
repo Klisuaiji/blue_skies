@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Artificial Golem. */
 public class ArtificialGolemRenderer<T extends ArtificialGolemEntity>
     extends MobRenderer<T, ArtificialGolemModel<T>> implements IMultiGlowRenderer<T> {
   private static final ResourceLocation TEXTURE =

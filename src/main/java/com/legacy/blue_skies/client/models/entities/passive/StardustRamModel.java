@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Stardust Ram. */
 public class StardustRamModel<T extends StardustRamEntity> extends QuadrupedModel<T> {
   protected final ModelPart body;
   protected final ModelPart rightHindLeg;

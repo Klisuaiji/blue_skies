@@ -24,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 
+/** Inventory Tab Button. */
 public class InventoryTabButton extends Button {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/gui/inventory_tabs.png");

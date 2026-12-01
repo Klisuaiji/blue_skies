@@ -19,6 +19,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
+/** Blue Journal Start. */
 public class BlueJournalStartScreen extends BlueJournalScreen {
   private static final String TAGLINE = "blue_skies.blue_journal.tagline";
   private static final String WELCOME = "blue_skies.blue_journal.welcome";

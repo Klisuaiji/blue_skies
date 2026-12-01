@@ -16,6 +16,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Ent Leaf. */
 public class EntLeafRenderer<T extends EntLeafEntity> extends EntityRenderer<T> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/starlit_crusher/leaf.png");

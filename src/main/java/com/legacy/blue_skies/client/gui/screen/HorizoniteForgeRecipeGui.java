@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.recipebook.SmeltingRecipeBookComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
+/** Horizonite Forge Recipe Gui. */
 public class HorizoniteForgeRecipeGui extends SmeltingRecipeBookComponent {
   protected Set<Item> getFuelItems() {
     return (Set<Item>)

@@ -24,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Food Prep Menu. */
 public class FoodPrepMenu extends AbstractContainerMenu {
   private final Container inputInventory =
       new SimpleContainer(5) {

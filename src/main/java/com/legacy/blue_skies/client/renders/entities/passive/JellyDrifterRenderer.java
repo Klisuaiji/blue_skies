@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
+/** Jelly Drifter. */
 public class JellyDrifterRenderer<T extends JellyDrifterEntity>
     extends TranslucentMobRenderer<T, JellyDrifterModel<T>> {
   public JellyDrifterRenderer(Context context) {

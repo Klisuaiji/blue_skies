@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 
+/** Arachnarch. */
 public class ArachnarchModel<T extends ArachnarchEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart head;

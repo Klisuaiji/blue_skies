@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Matrix4f;
 
 @OnlyIn(Dist.CLIENT)
+/** Strange Lightning. */
 public class StrangeLightningRenderer<T extends StrangeLightningEntity> extends EntityRenderer<T> {
   public StrangeLightningRenderer(Context context) {
     super(context);

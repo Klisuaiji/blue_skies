@@ -14,6 +14,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 
+/** Bright Weather Tick. */
 public class BrightWeatherTick {
   public static final BrightWeatherTick INSTANCE = new BrightWeatherTick();
   private SoundInstance snowWind;

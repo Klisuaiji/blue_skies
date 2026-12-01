@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
+/** Reindeer. */
 public class ReindeerModel<T extends LivingEntity> extends QuadrupedModel<T> {
   protected final ModelPart leftEar;
   protected final ModelPart rightEar;

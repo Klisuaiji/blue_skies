@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
+/** Skies Client Util. */
 public class SkiesClientUtil {
   private static final ResourceLocation NOTIFICATION_SPRITE = BlueSkies.locate("notification");
 

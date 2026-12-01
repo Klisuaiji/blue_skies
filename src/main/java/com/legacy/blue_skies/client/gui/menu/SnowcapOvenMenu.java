@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 
+/** Snowcap Oven Menu. */
 public class SnowcapOvenMenu extends AbstractFurnaceMenu {
   public SnowcapOvenMenu(int id, Inventory playerInv) {
     this(id, playerInv, new SimpleContainer(4), new SimpleContainerData(4));

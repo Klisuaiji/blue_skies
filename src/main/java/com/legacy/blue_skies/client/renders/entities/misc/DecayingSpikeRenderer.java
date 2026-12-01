@@ -25,6 +25,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 @OnlyIn(Dist.CLIENT)
+/** Decaying Spike. */
 public class DecayingSpikeRenderer<T extends DecayingSpikeEntity> extends EntityRenderer<T> {
   private final BlockRenderDispatcher dispatcher;
   protected boolean upwardModel;

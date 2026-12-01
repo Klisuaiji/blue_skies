@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
+/** Skies Toast. */
 public class SkiesToast implements Toast {
   private static final ResourceLocation BACKGROUND_SPRITE =
       ResourceLocation.parse("toast/advancement");

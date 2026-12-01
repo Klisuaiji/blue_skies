@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
 
+/** Skies Render Refs. */
 public class SkiesRenderRefs {
   public static final Material BLUEBRIGHT_CHEST_LOCATION = chest("bluebright");
   public static final Material BLUEBRIGHT_CHEST_LOCATION_LEFT = chest("bluebright_left");

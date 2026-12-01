@@ -21,6 +21,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Skies B E W L R. */
 public class SkiesBEWLR extends BlockEntityWithoutLevelRenderer {
   public static final SkiesBEWLR INSTANCE =
       new SkiesBEWLR(

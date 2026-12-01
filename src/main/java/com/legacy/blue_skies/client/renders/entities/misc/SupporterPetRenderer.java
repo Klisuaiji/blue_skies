@@ -19,6 +19,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Supporter Pet. */
 public class SupporterPetRenderer<T extends SupporterPetEntity>
     extends MobRenderer<T, EntityModel<T>>
     implements IMultiGlowRenderer<T>, IMultiModelRenderer<T> {

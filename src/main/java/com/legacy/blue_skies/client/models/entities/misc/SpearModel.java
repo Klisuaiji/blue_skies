@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 
+/** Spear. */
 public class SpearModel extends Model {
   protected final ModelPart stick;
   protected final ModelPart cross1;

@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Firefly. */
 public class FireflyModel<T extends Entity> extends ListModel<T> {
   private final ModelPart body;
   private final ModelPart rightLegs;

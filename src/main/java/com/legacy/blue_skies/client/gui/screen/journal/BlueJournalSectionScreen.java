@@ -14,6 +14,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientAdvancements;
 import net.minecraft.client.player.LocalPlayer;
 
+/** Blue Journal Section. */
 public class BlueJournalSectionScreen extends BlueJournalScreen {
   protected final List<List<JournalEntryButton>> entryButtons = new ArrayList<>();
   public final JournalSection section;

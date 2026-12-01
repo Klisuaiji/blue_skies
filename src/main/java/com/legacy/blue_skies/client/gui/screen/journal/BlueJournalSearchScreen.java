@@ -10,6 +10,7 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 
+/** Blue Journal Search. */
 public class BlueJournalSearchScreen extends BlueJournalSectionScreen {
   private EditBox searchBox;
 

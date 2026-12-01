@@ -12,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Spewter. */
 public class SpewterRenderer<T extends SpewterEntity> extends MobRenderer<T, SpewterModel<T>> {
   private static final ResourceLocation TEXTURE =
       BlueSkies.locate("textures/entity/spewter/spewter.png");

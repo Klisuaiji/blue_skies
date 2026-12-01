@@ -17,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Arachnarch. */
 public class ArachnarchRenderer<T extends ArachnarchEntity>
     extends MobRenderer<T, ArachnarchModel<T>> {
   private static final ResourceLocation TEXTURE =

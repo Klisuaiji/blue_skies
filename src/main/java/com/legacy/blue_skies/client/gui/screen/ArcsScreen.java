@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+/** Arcs. */
 public class ArcsScreen extends EffectRenderingInventoryScreen<ArcsMenu> {
   private static final ResourceLocation ARC_INVENTORY_BACKGROUND =
       BlueSkies.locate("textures/gui/arc_inventory.png");

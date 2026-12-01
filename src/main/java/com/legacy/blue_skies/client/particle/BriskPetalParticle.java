@@ -9,6 +9,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Brisk Petal Particle. */
 public class BriskPetalParticle extends TextureSheetParticle {
   private final SpriteSet spriteSet;
   private final float rotationSpeed;

@@ -106,6 +106,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDef
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 
 @EventBusSubscriber(modid = "blue_skies", value = Dist.CLIENT)
+/** Skies Entity Rendering. */
 public class SkiesEntityRendering {
   @SubscribeEvent
   public static void initLayers(RegisterLayerDefinitions event) {

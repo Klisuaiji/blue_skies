@@ -20,6 +20,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.apache.commons.lang3.tuple.Triple;
 
 @OnlyIn(Dist.CLIENT)
+/** Blue Skies Chest. */
 public class SkyChestRenderer<T extends BlockEntity & LidBlockEntity> extends ChestRenderer<T> {
   private static final Map<BlockEntityType<?>, Triple<Material, Material, Material>>
       CHEST_MATERIALS =

@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 
+/** Skies Block Layers. */
 public class SkiesBlockLayers {
   public static void init() {
     translucent(SkiesBlocks.everbright_portal);

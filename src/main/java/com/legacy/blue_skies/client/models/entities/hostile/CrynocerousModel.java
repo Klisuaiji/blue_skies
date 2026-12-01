@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
+/** Crynocerous. */
 public class CrynocerousModel<T extends CrynocerousEntity> extends ListModel<T> {
   protected final ModelPart body;
   protected final ModelPart tail;

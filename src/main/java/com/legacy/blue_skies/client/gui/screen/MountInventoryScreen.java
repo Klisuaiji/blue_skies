@@ -13,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Mount Inventory. */
 public class MountInventoryScreen extends AbstractContainerScreen<MountInventoryMenu> {
   private static final ResourceLocation HORSE_GUI_TEXTURES =
       ResourceLocation.parse("textures/gui/container/horse.png");

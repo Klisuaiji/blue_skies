@@ -16,6 +16,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Venom Bomb. */
 public class VenomBombRenderer<T extends VenomBombEntity> extends EntityRenderer<T> {
   private static final ResourceLocation LLAMA_SPIT_TEXTURE =
       ResourceLocation.parse("textures/entity/llama/spit.png");

@@ -13,6 +13,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 
+/** Skies Weather Ambient Sounds. */
 public class SkiesWeatherAmbientSounds {
   public static class SandstormSound extends AbstractTickableSoundInstance {
     private final LocalPlayer player;

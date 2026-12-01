@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Blue Skies Flame Particle. */
 public class SkyFlameParticle extends TextureSheetParticle {
   private final SpriteSet spriteSet;
 

@@ -25,6 +25,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+/** Alchemy Table Menu. */
 public class AlchemyTableMenu extends AbstractContainerMenu {
   private List<Item> outputs = new ArrayList<>();
   private final DataSlot selectedItem = DataSlot.standalone();

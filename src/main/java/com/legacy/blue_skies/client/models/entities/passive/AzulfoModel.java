@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
+/** Azulfo. */
 public class AzulfoModel<T extends AzulfoEntity> extends QuadrupedModel<T> {
   protected final ModelPart body;
   protected final ModelPart leftHindLeg;

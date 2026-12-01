@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
+/** Jelly Drifter. */
 public class JellyDrifterModel<T extends Entity> extends ListModel<T> {
   protected final ModelPart cap;
   protected final ModelPart capTop;

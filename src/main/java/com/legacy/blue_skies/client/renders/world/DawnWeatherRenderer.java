@@ -23,6 +23,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 
+/** Dawn Weather. */
 public class DawnWeatherRenderer {
   private static final ResourceLocation RAIN_TEXTURES =
       BlueSkies.locate("textures/environment/everdawn_rain.png");

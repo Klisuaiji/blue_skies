@@ -16,6 +16,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Seed Bomb. */
 public class SeedBombRenderer<T extends SeedBombEntity> extends EntityRenderer<T> {
   private static final ResourceLocation LLAMA_SPIT_TEXTURE =
       ResourceLocation.parse("textures/entity/llama/spit.png");

@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+/** Arcs Menu. */
 public class ArcsMenu extends AbstractContainerMenu {
   public ArcsMenu(int id, Inventory playerInv, Player player) {
     super(SkiesContainers.ARC_INVENTORY, id);

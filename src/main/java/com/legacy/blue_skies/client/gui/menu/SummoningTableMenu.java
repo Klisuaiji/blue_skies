@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+/** Summoning Table Menu. */
 public class SummoningTableMenu extends AbstractContainerMenu {
   private final Container tableInventory = new SimpleContainer(2);
   private final ContainerLevelAccess worldPosCallable;

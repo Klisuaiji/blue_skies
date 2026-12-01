@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult;
 import net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional;
 
+/** Skies Block Models. */
 public class SkiesBlockModels {
   private static final ModelResourceLocation HALLOWEEN_GLIMMER_REED =
       new ModelResourceLocation(BlueSkies.locate("glimmer_reed_halloween"), "standalone");

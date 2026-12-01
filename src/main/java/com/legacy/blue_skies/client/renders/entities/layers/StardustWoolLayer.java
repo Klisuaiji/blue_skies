@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Stardust Wool. */
 public class StardustWoolLayer<T extends StardustRamEntity>
     extends RenderLayer<T, StardustRamModel<T>> {
   private static final ResourceLocation TEXTURE =

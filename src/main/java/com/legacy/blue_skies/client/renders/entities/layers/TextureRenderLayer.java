@@ -15,6 +15,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
+/** Texture Render. */
 public abstract class TextureRenderLayer<T extends LivingEntity, M extends EntityModel<T>>
     extends RenderLayer<T, M> {
   protected final RenderLayerParent<T, M> parentRenderer;
