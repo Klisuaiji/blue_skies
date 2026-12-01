@@ -7,7 +7,7 @@ plugins {
 version = mod_version
 group = mod_group_id
 
-base { archivesName = 'blue_skies' }
+base { archivesName = 'blue_skies_redux' }
 
 // 1.21.1 ships Java 21.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -23,16 +23,17 @@ repositories {
 
 // ---------------------------------------------------------------------------
 // Sources:
-//  * src/main/java -> Blue Skies only (decompiled 1.20.4 baseline, ARR).
+//  * src/main/java  -> Blue Skies: Redux (1.20.4 decompiled baseline, ARR).
+//  * src/main/templates -> neoforge.mods.toml, expanded by generateModMetadata.
 //
-// The small Structure Gel API subset that Blue Skies needs is compiled into this
-// project (package com.legacy.blue_skies.lib.gel) instead of depending on the
-// standalone Structure Gel mod, so only one JAR has to be installed.
+// The Structure Gel API subset Blue Skies needs is compiled into this project
+// (package com.legacy.blue_skies.lib.gel) instead of depending on the standalone
+// Structure Gel mod, so only one jar has to be installed.
 // ---------------------------------------------------------------------------
 dependencies {
-    // MixinExtras supplies the ModifyReturnValue / ModifyReceiver / ModifyExpressionValue
-    // injectors that the Blue Skies mixins rely on. It must be on the compile classpath
-    // and the annotation processor path so the refmap is generated correctly.
+    // MixinExtras supplies ModifyReturnValue / ModifyReceiver / ModifyExpressionValue,
+    // which several mixins rely on. It has to be on both the compile classpath and the
+    // annotation processor path so the injector declarations are validated.
     compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
     annotationProcessor 'io.github.llamalad7:mixinextras-neoforge:0.4.1'
 
@@ -70,8 +71,7 @@ neoForge {
         }
     }
 
-    // Blue Skies ships as its own mod. Structure Gel is a separate mod loaded
-    // from its own JAR and is declared as a dependency in neoforge.mods.toml.
+    // Blue Skies: Redux ships as a single, self-contained mod.
     mods {
         "${mod_id}" { sourceSet(sourceSets.main) }
     }
@@ -87,7 +87,6 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_name                : mod_name,
             mod_license             : mod_license,
             mod_version             : mod_version,
-            sg_version_range        : sg_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -107,9 +106,8 @@ tasks.withType(JavaCompile).configureEach {
     ]
 }
 
-// Ship only Blue Skies classes and resources. Structure Gel classes must never
-// end up in this JAR; the prerequisite ships from its own artifact.
+// The jar task only needs the compiled classes plus the normal resource processing;
+// the generated neoforge.mods.toml already arrives through the modMetadata source dir.
 jar {
-    from('src/main/resources') { exclude 'META-INF/neoforge.mods.toml' }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
