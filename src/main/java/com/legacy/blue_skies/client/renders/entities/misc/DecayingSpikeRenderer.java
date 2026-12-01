@@ -3,7 +3,7 @@ package com.legacy.blue_skies.client.renders.entities.misc;
 import com.legacy.blue_skies.blocks.dungeon.SkyDecayingSpikeBlock;
 import com.legacy.blue_skies.entities.hostile.boss.summons.DecayingSpikeEntity;
 import com.legacy.blue_skies.registries.SkiesBlocks;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

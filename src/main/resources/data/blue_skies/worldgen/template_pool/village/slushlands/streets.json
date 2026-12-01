@@ -2,7 +2,7 @@
   "elements": [
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_5",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -11,7 +11,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_4",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -20,7 +20,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_3",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -29,7 +29,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_2",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -38,7 +38,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_1",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -47,7 +47,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/straight_0",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -56,7 +56,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/corner_2",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -65,7 +65,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/corner_0",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -74,7 +74,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/corner_1",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -83,7 +83,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_3",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -92,7 +92,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_2",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -101,7 +101,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_1",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -110,7 +110,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_0",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -119,7 +119,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_5",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"
@@ -128,7 +128,7 @@
     },
     {
       "element": {
-        "element_type": "structure_gel:gel_single_pool_element",
+        "element_type": "blue_skies_gel:gel_single_pool_element",
         "location": "blue_skies:village/slushlands/streets/intersection_4",
         "processors": "blue_skies:slushlands_street",
         "projection": "terrain_matching"

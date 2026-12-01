@@ -1,6 +1,6 @@
 package com.legacy.blue_skies.blocks.construction;
 
-import com.legacy.structure_gel.api.util.VoxelShapeUtil;
+import com.legacy.blue_skies.lib.gel.api.util.VoxelShapeUtil;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -3,7 +3,7 @@ package com.legacy.blue_skies.blocks.misc;
 import com.legacy.blue_skies.blocks.portal.SkyPortalBlock;
 import com.legacy.blue_skies.entities.util.interfaces.ISkyBossMob;
 import com.legacy.blue_skies.events.SkiesPlayerEvents;
-import com.legacy.structure_gel.api.block.GelPortalBlock;
+import com.legacy.blue_skies.lib.gel.api.block.GelPortalBlock;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;

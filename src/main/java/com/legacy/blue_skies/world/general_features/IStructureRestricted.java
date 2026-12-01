@@ -1,8 +1,8 @@
 package com.legacy.blue_skies.world.general_features;
 
 import com.legacy.blue_skies.data.objects.tags.SkiesStructureTags;
-import com.legacy.structure_gel.api.registry.RegistryHelper;
-import com.legacy.structure_gel.api.structure.StructureAccessHelper;
+import com.legacy.blue_skies.lib.gel.api.registry.RegistryHelper;
+import com.legacy.blue_skies.lib.gel.api.structure.StructureAccessHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;

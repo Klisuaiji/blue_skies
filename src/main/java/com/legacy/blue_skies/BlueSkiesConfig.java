@@ -1,8 +1,8 @@
 package com.legacy.blue_skies;
 
 import com.google.common.collect.ImmutableSet;
-import com.legacy.structure_gel.api.config.ConfigBuilder;
-import com.legacy.structure_gel.api.config.ConfigValueWrapper;
+import com.legacy.blue_skies.lib.gel.api.config.ConfigBuilder;
+import com.legacy.blue_skies.lib.gel.api.config.ConfigValueWrapper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

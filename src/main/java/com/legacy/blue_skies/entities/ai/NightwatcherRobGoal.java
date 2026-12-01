@@ -5,7 +5,7 @@ import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.registries.SkiesVillagers;
 import com.legacy.blue_skies.util.EntityUtil;
 import com.legacy.blue_skies.util.GeometryHelper;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;

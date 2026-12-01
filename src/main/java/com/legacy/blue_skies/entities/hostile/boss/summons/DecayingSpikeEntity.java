@@ -6,7 +6,7 @@ import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesDamageSources;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.util.EntityUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;

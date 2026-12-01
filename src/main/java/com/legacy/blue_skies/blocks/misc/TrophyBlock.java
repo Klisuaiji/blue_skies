@@ -4,7 +4,7 @@ import com.legacy.blue_skies.block_entity.TrophyBlockEntity;
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.util.DirectionUtil;
-import com.legacy.structure_gel.api.util.VoxelShapeUtil;
+import com.legacy.blue_skies.lib.gel.api.util.VoxelShapeUtil;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

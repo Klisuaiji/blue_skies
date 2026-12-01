@@ -3,7 +3,7 @@ package com.legacy.blue_skies.blocks.portal;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesDimensions;
 import com.legacy.blue_skies.registries.SkiesPoiTypes;
-import com.legacy.structure_gel.api.block.GelPortalBlock;
+import com.legacy.blue_skies.lib.gel.api.block.GelPortalBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;

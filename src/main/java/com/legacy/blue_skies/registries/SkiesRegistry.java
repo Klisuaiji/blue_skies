@@ -6,7 +6,7 @@ import com.legacy.blue_skies.world.everbright.EverbrightChunkGenerator;
 import com.legacy.blue_skies.world.everbright.biome.provider.EverbrightBiomeSource;
 import com.legacy.blue_skies.world.everdawn.EverdawnChunkGenerator;
 import com.legacy.blue_skies.world.everdawn.biome.provider.EverdawnBiomeSource;
-import com.legacy.structure_gel.api.registry.StructureGelRegistries.Keys;
+import com.legacy.blue_skies.lib.gel.api.registry.StructureGelRegistries.Keys;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;

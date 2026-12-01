@@ -2,7 +2,7 @@ package com.legacy.blue_skies.world.general_features.carver;
 
 import com.legacy.blue_skies.data.objects.tags.SkiesBlockTags;
 import com.legacy.blue_skies.util.MLSimplexNoise;
-import com.legacy.structure_gel.core.util.Internal;
+import com.legacy.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;

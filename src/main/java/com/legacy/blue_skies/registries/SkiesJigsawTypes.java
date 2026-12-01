@@ -4,8 +4,8 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.world.everbright.gen.structures.bunker.FrozenBunkerStructure;
 import com.legacy.blue_skies.world.general_features.structures.GatekeeperHouseStructure;
 import com.legacy.blue_skies.world.general_features.structures.villages.SkiesVillageStructure;
-import com.legacy.structure_gel.api.registry.StructureGelRegistries.Keys;
-import com.legacy.structure_gel.api.structure.jigsaw.JigsawCapabilityType;
+import com.legacy.blue_skies.lib.gel.api.registry.StructureGelRegistries.Keys;
+import com.legacy.blue_skies.lib.gel.api.structure.jigsaw.JigsawCapabilityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 

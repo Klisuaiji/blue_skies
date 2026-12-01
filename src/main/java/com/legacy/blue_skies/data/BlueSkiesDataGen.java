@@ -14,7 +14,7 @@ import com.legacy.blue_skies.data.providers.journal.JournalRequirementProv;
 import com.legacy.blue_skies.data.providers.journal.JournalSectionProv;
 import com.legacy.blue_skies.registries.SkiesConfiguredFeatures;
 import com.legacy.blue_skies.registries.SkiesFeaturePlacements;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup.Provider;

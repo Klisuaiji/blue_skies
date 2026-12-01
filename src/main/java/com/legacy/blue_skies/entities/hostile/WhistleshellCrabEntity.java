@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.entities.hostile;
 
 import com.legacy.blue_skies.entities.util.base.SkiesMonsterEntity;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;

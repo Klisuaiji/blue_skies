@@ -8,7 +8,7 @@ import com.legacy.blue_skies.items.util.ToolUtils;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesDimensions;
 import com.legacy.blue_skies.registries.SkiesItems;
-import com.legacy.structure_gel.api.registry.RegistryHelper;
+import com.legacy.blue_skies.lib.gel.api.registry.RegistryHelper;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;

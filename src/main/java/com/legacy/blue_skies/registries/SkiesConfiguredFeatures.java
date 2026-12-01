@@ -11,7 +11,7 @@ import com.legacy.blue_skies.world.general_features.cave.CavePlantFeature;
 import com.legacy.blue_skies.world.general_features.cave.CaveVineFeature;
 import com.legacy.blue_skies.world.general_features.cave.CaveWallFeature;
 import com.legacy.blue_skies.world.general_features.cave.SkyDripstoneFeature;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

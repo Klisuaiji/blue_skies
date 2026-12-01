@@ -1,7 +1,7 @@
 {
-  "type": "structure_gel:extended_jigsaw",
+  "type": "blue_skies_gel:extended_jigsaw",
   "biomes": {
-    "type": "structure_gel:filter",
+    "type": "blue_skies_gel:filter",
     "blacklist": [],
     "whitelist": {
       "type": "neoforge:or",

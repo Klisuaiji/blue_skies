@@ -13,7 +13,7 @@ import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.legacy.blue_skies.registries.SkiesParticles;
 import com.legacy.blue_skies.registries.SkiesSounds;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;

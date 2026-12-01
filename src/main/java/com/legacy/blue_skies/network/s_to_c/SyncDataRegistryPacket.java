@@ -5,7 +5,7 @@ import com.legacy.blue_skies.client.gui.screen.journal.BlueJournalScreen;
 import com.legacy.blue_skies.data.BlueSkiesData;
 import com.legacy.blue_skies.data.managers.SkiesSyncedDataManager;
 import com.legacy.blue_skies.network.PacketHandler;
-import com.legacy.structure_gel.api.util.NetworkUtil;
+import com.legacy.blue_skies.lib.gel.api.util.NetworkUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

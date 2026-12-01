@@ -2,7 +2,7 @@ package com.legacy.blue_skies.entities.villager.tasks;
 
 import com.google.common.collect.ImmutableMap;
 import com.legacy.blue_skies.entities.villager.GatekeeperEntity;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;

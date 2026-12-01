@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.world.general_features;
 
 import com.google.common.collect.Sets;
-import com.legacy.structure_gel.core.util.Internal;
+import com.legacy.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.Set;
 import java.util.function.BiConsumer;

@@ -4,7 +4,7 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.registries.SkiesBlockEntityTypes;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesItems;
-import com.legacy.structure_gel.core.registry.SGRegistry.Blocks;
+import com.legacy.blue_skies.lib.gel.core.registry.SGRegistry.Blocks;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;

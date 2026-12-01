@@ -1,6 +1,6 @@
 {
   "placement": {
-    "type": "structure_gel:grid_placement",
+    "type": "blue_skies_gel:grid_placement",
     "allowed_near_spawn": false,
     "exclusion_zone": {
       "radius": 10,

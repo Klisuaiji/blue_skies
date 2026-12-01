@@ -3,7 +3,7 @@ package com.legacy.blue_skies.world.biome_provider.biomes;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.registries.SkiesBiomes;
 import com.legacy.blue_skies.world.biome_provider.pixel_functions.HeightFuncs;
-import com.legacy.structure_gel.api.registry.registrar.Registrar.Pointer;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Pointer;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.List;

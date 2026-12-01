@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.asm_hooks;
 
 import com.legacy.blue_skies.registries.SkiesParticles;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleOptions;
 

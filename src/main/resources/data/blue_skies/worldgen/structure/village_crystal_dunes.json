@@ -1,5 +1,5 @@
 {
-  "type": "structure_gel:extended_jigsaw",
+  "type": "blue_skies_gel:extended_jigsaw",
   "biomes": "blue_skies:crystal_dunes",
   "capability": {
     "type": "blue_skies:village"

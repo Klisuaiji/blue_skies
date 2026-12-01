@@ -12,7 +12,7 @@ import com.legacy.blue_skies.network.s_to_c.IllagerTeleportPacket;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.legacy.blue_skies.util.EntityUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;

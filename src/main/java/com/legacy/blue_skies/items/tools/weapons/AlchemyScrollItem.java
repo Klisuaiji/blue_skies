@@ -5,7 +5,7 @@ import com.legacy.blue_skies.entities.hostile.boss.summons.DecayingSpikeEntity;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.StringUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;

@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.registries;
 
 import com.legacy.blue_skies.BlueSkies;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

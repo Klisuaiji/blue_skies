@@ -25,25 +25,11 @@ repositories {
 // Sources:
 //  * src/main/java -> Blue Skies only (decompiled 1.20.4 baseline, ARR).
 //
-// Structure Gel is NOT embedded any more. It ships as an independent JAR
-// (Klisuaiji/structure_gel, mod id `structure_gel`, version 2.20.0-port0.1.0)
-// and Blue Skies consumes it as a normal mod dependency. The JAR is expected
-// in libs/ and is produced by the CI workflow, which checks out and builds the
-// Structure Gel repository before building this one.
-//
-// Keep this source set free of any com.legacy.structure_gel package so the
-// two JARs never ship the same classes.
+// The small Structure Gel API subset that Blue Skies needs is compiled into this
+// project (package com.legacy.blue_skies.lib.gel) instead of depending on the
+// standalone Structure Gel mod, so only one JAR has to be installed.
 // ---------------------------------------------------------------------------
-// The independent Structure Gel JAR. Resolved from libs/ when present so the
-// build works both locally and in CI without publishing to an external Maven.
-def structureGelJar = fileTree(dir: "${projectDir}/libs", include: 'structure_gel-*.jar')
-
 dependencies {
-    // Structure Gel API: compile against it, and put it on the runtime classpath
-    // so the dev runs (client/server/data) load the real prerequisite mod.
-    compileOnly structureGelJar
-    runtimeOnly structureGelJar
-
     // MixinExtras supplies the ModifyReturnValue / ModifyReceiver / ModifyExpressionValue
     // injectors that the Blue Skies mixins rely on. It must be on the compile classpath
     // and the annotation processor path so the refmap is generated correctly.

@@ -8,7 +8,7 @@ import com.legacy.blue_skies.crafting.ToolRecipeBuilder;
 import com.legacy.blue_skies.data.objects.tags.SkiesItemTags;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesItems;
-import com.legacy.structure_gel.api.util.GelCollectors;
+import com.legacy.blue_skies.lib.gel.api.util.GelCollectors;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

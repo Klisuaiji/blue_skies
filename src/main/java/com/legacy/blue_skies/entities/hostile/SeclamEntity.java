@@ -3,7 +3,7 @@ package com.legacy.blue_skies.entities.hostile;
 import com.legacy.blue_skies.compat.*;
 import com.legacy.blue_skies.entities.util.base.SkiesMonsterEntity;
 import com.legacy.blue_skies.registries.SkiesItems;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;

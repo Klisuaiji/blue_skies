@@ -1,8 +1,8 @@
 package com.legacy.blue_skies.registries;
 
-import com.legacy.structure_gel.api.registry.RegistrarHolder;
-import com.legacy.structure_gel.api.registry.registrar.Registrar.Static;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.RegistrarHolder;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.function.Supplier;

@@ -8,7 +8,7 @@ import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.EntityUtil;
 import com.legacy.blue_skies.util.StringUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;

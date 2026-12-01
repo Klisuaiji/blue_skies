@@ -2,7 +2,7 @@ package com.legacy.blue_skies.blocks.construction;
 
 import com.legacy.blue_skies.data.objects.tags.SkiesItemTags;
 import com.legacy.blue_skies.util.DirectionUtil;
-import com.legacy.structure_gel.api.util.VoxelShapeUtil;
+import com.legacy.blue_skies.lib.gel.api.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.HashMap;

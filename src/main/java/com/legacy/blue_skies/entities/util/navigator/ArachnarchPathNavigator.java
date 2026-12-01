@@ -1,7 +1,7 @@
 package com.legacy.blue_skies.entities.util.navigator;
 
 import com.legacy.blue_skies.entities.hostile.boss.ArachnarchEntity;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;

@@ -2,7 +2,7 @@ package com.legacy.blue_skies.world.general_features;
 
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesStructures;
-import com.legacy.structure_gel.api.structure.StructureAccessHelper;
+import com.legacy.blue_skies.lib.gel.api.structure.StructureAccessHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Supplier;

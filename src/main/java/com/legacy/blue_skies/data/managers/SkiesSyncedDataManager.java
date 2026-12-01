@@ -3,7 +3,7 @@ package com.legacy.blue_skies.data.managers;
 import com.legacy.blue_skies.data.BlueSkiesData;
 import com.legacy.blue_skies.network.PacketHandler;
 import com.legacy.blue_skies.network.s_to_c.SyncDataRegistryPacket;
-import com.legacy.structure_gel.core.util.Internal;
+import com.legacy.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.datafixers.util.Pair;
 import java.util.Map;
 import javax.annotation.Nullable;

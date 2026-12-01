@@ -6,7 +6,7 @@ import com.legacy.blue_skies.registries.SkiesEntityTypes;
 import com.legacy.blue_skies.registries.SkiesItems;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.EntityUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;

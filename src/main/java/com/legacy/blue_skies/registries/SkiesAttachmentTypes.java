@@ -1,9 +1,9 @@
 package com.legacy.blue_skies.registries;
 
 import com.legacy.blue_skies.capability.SkiesPlayer;
-import com.legacy.structure_gel.api.registry.RegistrarHolder;
-import com.legacy.structure_gel.api.registry.registrar.Registrar.Static;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.RegistrarHolder;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;

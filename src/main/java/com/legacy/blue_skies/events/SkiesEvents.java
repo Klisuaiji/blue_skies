@@ -26,7 +26,7 @@ import com.legacy.blue_skies.registries.SkiesPoiTypes;
 import com.legacy.blue_skies.registries.SkiesTriggers;
 import com.legacy.blue_skies.util.EntityUtil;
 import com.legacy.blue_skies.world.biome_provider.provider.AbstractBiomeProvider;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

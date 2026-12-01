@@ -90,7 +90,7 @@ import com.legacy.blue_skies.blocks.util.SkiesTreeGrowers;
 import com.legacy.blue_skies.data.objects.tags.SkiesBlockTags;
 import com.legacy.blue_skies.entities.util.SkiesDungeonType;
 import com.legacy.blue_skies.events.SkiesMappingChanges;
-import com.legacy.structure_gel.api.util.GelCollectors;
+import com.legacy.blue_skies.lib.gel.api.util.GelCollectors;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

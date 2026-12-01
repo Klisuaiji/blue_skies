@@ -1,8 +1,8 @@
 package com.legacy.blue_skies.blocks.natural;
 
 import com.legacy.blue_skies.util.DirectionUtil;
-import com.legacy.structure_gel.api.util.GelCollectors;
-import com.legacy.structure_gel.api.util.VoxelShapeUtil;
+import com.legacy.blue_skies.lib.gel.api.util.GelCollectors;
+import com.legacy.blue_skies.lib.gel.api.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import javax.annotation.Nullable;

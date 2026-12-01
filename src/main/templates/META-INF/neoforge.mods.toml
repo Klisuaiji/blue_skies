@@ -25,15 +25,8 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.blue_skies]]
-modId="structure_gel"
-type="required"
-versionRange="${sg_version_range}"
-ordering="AFTER"
-side="BOTH"
-
-# Blue Skies ships as a single mod. Structure Gel is a separate mod that must be
-# installed alongside it (see Klisuaiji/structure_gel); its own mixin config and
-# access transformer are provided by that JAR.
+# Blue Skies ships as a single mod. The Structure Gel API subset it needs is
+# compiled into this JAR (com.legacy.blue_skies.lib.gel), so no separate
+# prerequisite mod has to be installed.
 [[mixins]]
 config="blue_skies.mixins.json"

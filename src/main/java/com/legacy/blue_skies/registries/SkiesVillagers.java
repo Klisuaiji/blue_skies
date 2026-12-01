@@ -5,7 +5,7 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.entities.villager.SkiesVillagerTrades;
-import com.legacy.structure_gel.api.registry.registrar.Registrar.Static;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import java.util.Set;
 import java.util.function.Supplier;

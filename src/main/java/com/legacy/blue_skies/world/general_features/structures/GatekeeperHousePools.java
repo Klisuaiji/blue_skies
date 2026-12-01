@@ -2,8 +2,8 @@ package com.legacy.blue_skies.world.general_features.structures;
 
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.registries.SkiesStructures;
-import com.legacy.structure_gel.api.structure.jigsaw.JigsawPoolBuilder;
-import com.legacy.structure_gel.api.structure.jigsaw.JigsawRegistryHelper;
+import com.legacy.blue_skies.lib.gel.api.structure.jigsaw.JigsawPoolBuilder;
+import com.legacy.blue_skies.lib.gel.api.structure.jigsaw.JigsawRegistryHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;

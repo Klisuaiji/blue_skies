@@ -9,7 +9,7 @@
         }
       },
       "condition": "blue_skies:frostbright_planks",
-      "processor_type": "structure_gel:replace_block"
+      "processor_type": "blue_skies_gel:replace_block"
     }
   ]
 }

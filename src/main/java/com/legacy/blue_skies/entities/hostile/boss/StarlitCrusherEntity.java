@@ -26,7 +26,7 @@ import com.legacy.blue_skies.registries.SkiesParticles;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import com.legacy.blue_skies.util.DirectionUtil;
 import com.legacy.blue_skies.util.EntityUtil;
-import com.legacy.structure_gel.api.util.Positions;
+import com.legacy.blue_skies.lib.gel.api.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

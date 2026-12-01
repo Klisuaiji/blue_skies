@@ -2,8 +2,8 @@ package com.legacy.blue_skies.registries;
 
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.data.objects.tags.SkiesBlockTags;
-import com.legacy.structure_gel.api.registry.RegistrarHolder;
-import com.legacy.structure_gel.api.registry.registrar.RegistrarHandler;
+import com.legacy.blue_skies.lib.gel.api.registry.RegistrarHolder;
+import com.legacy.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;

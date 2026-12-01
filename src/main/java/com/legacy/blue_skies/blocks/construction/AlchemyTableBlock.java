@@ -3,7 +3,7 @@ package com.legacy.blue_skies.blocks.construction;
 import com.legacy.blue_skies.client.gui.menu.AlchemyTableMenu;
 import com.legacy.blue_skies.registries.SkiesStats;
 import com.legacy.blue_skies.util.DirectionUtil;
-import com.legacy.structure_gel.api.util.VoxelShapeUtil;
+import com.legacy.blue_skies.lib.gel.api.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.HashMap;
 import java.util.Map;

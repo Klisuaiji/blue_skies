@@ -1,0 +1,8 @@
+package com.legacy.blue_skies.lib.gel.api.block.gel;
+
+import com.mojang.serialization.MapCodec;
+
+public interface GelSpreadBehaviorType
+{
+	MapCodec<? extends GelSpreadBehavior> codec();
+}

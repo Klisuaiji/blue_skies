@@ -2,7 +2,7 @@ package com.legacy.blue_skies.world.general_features;
 
 import com.legacy.blue_skies.blocks.misc.SkyWebbingBlock;
 import com.legacy.blue_skies.data.objects.tags.SkiesStructureTags;
-import com.legacy.structure_gel.core.util.Internal;
+import com.legacy.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.Map;
 import java.util.Map.Entry;

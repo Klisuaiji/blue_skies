@@ -4,7 +4,7 @@ import com.legacy.blue_skies.blocks.natural.FruitLeavesBlock;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesStructures;
 import com.legacy.blue_skies.util.DirectionUtil;
-import com.legacy.structure_gel.api.structure.StructureAccessHelper;
+import com.legacy.blue_skies.lib.gel.api.structure.StructureAccessHelper;
 import com.mojang.serialization.Codec;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;

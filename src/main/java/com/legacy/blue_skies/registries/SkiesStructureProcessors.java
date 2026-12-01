@@ -3,7 +3,7 @@ package com.legacy.blue_skies.registries;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.world.util.structure_processors.RemoveSnowStructureProcessor;
 import com.legacy.blue_skies.world.util.structure_processors.VinesProcessor;
-import com.legacy.structure_gel.api.structure.processor.RemoveGelStructureProcessor;
+import com.legacy.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
