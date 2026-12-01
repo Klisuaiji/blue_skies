@@ -1,8 +1,8 @@
 {
     "ambientocclusion": false,
     "textures": {
-        "particle": "block/flower_pot",
-        "dirt": "block/dirt"
+        "particle": "minecraft:block/flower_pot",
+        "dirt": "minecraft:block/dirt"
     },
     "elements": [
         {   "from": [ 2.6, 4, 8 ],

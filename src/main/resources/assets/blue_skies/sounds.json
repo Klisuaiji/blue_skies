@@ -1101,8 +1101,10 @@
     "category": "hostile",
     "subtitle": "subtitles.entity.summoner.cast_spell",
     "sounds": [
-      "mob/evocation_illager/cast1",
-      "mob/evocation_illager/cast2"
+      {
+        "type": "event",
+        "name": "entity.evocation_illager.cast_spell"
+      }
     ]
   },
   "entity.summoner.prepare_summon": {
@@ -1235,8 +1237,10 @@
     "category": "hostile",
     "subtitle": "subtitles.entity.alchemist.cast_spell",
     "sounds": [
-      "mob/evocation_illager/cast1",
-      "mob/evocation_illager/cast2"
+      {
+        "type": "event",
+        "name": "entity.evocation_illager.cast_spell"
+      }
     ]
   },
   "entity.alchemist.prepare_rocks": {
@@ -1258,7 +1262,10 @@
     "category": "hostile",
     "subtitle": "subtitles.entity.alchemist.prepare_blindness",
     "sounds": [
-      "mob/illusion_illager/prepare_blind"
+      {
+        "type": "event",
+        "name": "entity.illusioner.prepare_blind"
+      }
     ]
   },
   "entity.alchemist.prepare_conversion": {
