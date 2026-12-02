@@ -1,5 +1,7 @@
 package com.legacy.blue_skies.lib.gel.core.events;
 
+import com.legacy.blue_skies.BlueSkies;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -109,22 +111,44 @@ public class SGCommonEvents
 				}
 				insertAfter(event, structureBlocks, Items.STRUCTURE_BLOCK);
 
-				event.accept(SGRegistry.Blocks.RED_GEL);
-				event.accept(SGRegistry.Blocks.BLUE_GEL);
-				event.accept(SGRegistry.Blocks.GREEN_GEL);
-				event.accept(SGRegistry.Blocks.CYAN_GEL);
-				event.accept(SGRegistry.Blocks.ORANGE_GEL);
-				event.accept(SGRegistry.Blocks.YELLOW_GEL);
-				event.accept(Items.GUNPOWDER);
+				acceptIfPresent(event, SGRegistry.Blocks.RED_GEL);
+				acceptIfPresent(event, SGRegistry.Blocks.BLUE_GEL);
+				acceptIfPresent(event, SGRegistry.Blocks.GREEN_GEL);
+				acceptIfPresent(event, SGRegistry.Blocks.CYAN_GEL);
+				acceptIfPresent(event, SGRegistry.Blocks.ORANGE_GEL);
+				acceptIfPresent(event, SGRegistry.Blocks.YELLOW_GEL);
+				acceptIfPresent(event, Items.GUNPOWDER);
 
-				event.accept(SGRegistry.Blocks.DATA_HANDLER);
-				event.accept(SGRegistry.Blocks.DYNAMIC_SPAWNER);
-
+				acceptIfPresent(event, SGRegistry.Blocks.DATA_HANDLER);
+				acceptIfPresent(event, SGRegistry.Blocks.DYNAMIC_SPAWNER);
 			}
 
 			if (event.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS))
 			{
 				insertAfter(event, List.of(SGRegistry.Blocks.DYNAMIC_SPAWNER.asItem().getDefaultInstance()), Items.SPAWNER);
+			}
+		}
+
+		/**
+		 * Adds a stack to a tab only when it is a real one.
+		 *
+		 * <p>NeoForge validates every stack a mod puts into a tab and rejects air with a zero
+		 * count. Technical blocks such as the gel spreader are registered without an item, so
+		 * {@code asItem()} hands back air and inserting it used to throw inside
+		 * {@code BuildCreativeModeTabContentsEvent}, which in turn aborted
+		 * {@code CreativeModeInventoryScreen}'s constructor and left the player unable to open
+		 * the inventory. Skipping those entries keeps the tabs valid.
+		 */
+		private static void acceptIfPresent(BuildCreativeModeTabContentsEvent event, ItemLike item)
+		{
+			ItemStack stack = new ItemStack(item);
+			if (!stack.isEmpty())
+			{
+				event.accept(stack, TabVisibility.PARENT_AND_SEARCH_TABS);
+			}
+			else
+			{
+				BlueSkies.LOGGER.debug("Skipping {} in a creative tab: it has no item", item);
 			}
 		}
 
@@ -142,7 +166,19 @@ public class SGCommonEvents
 			}
 
 			for (var item : items)
-				event.insertAfter(currentStack, currentStack = item, TabVisibility.PARENT_AND_SEARCH_TABS);
+			{
+				if (item.isEmpty())
+					continue;
+
+				// A null predecessor means the anchor item is not in this tab; append instead
+				// of handing NeoForge a null stack, which it validates as a zero-count entry.
+				if (currentStack == null)
+					event.accept(item, TabVisibility.PARENT_AND_SEARCH_TABS);
+				else
+					event.insertAfter(currentStack, item, TabVisibility.PARENT_AND_SEARCH_TABS);
+
+				currentStack = item;
+			}
 		}
 
 		@SubscribeEvent

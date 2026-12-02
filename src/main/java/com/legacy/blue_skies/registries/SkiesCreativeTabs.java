@@ -736,10 +736,19 @@ public class SkiesCreativeTabs {
     }
 
     for (ItemLike item : items) {
-      entries.putAfter(
-          currentStack,
-          currentStack = item.asItem().getDefaultInstance(),
-          TabVisibility.PARENT_AND_SEARCH_TABS);
+      ItemStack stack = item.asItem().getDefaultInstance();
+      if (stack.isEmpty()) {
+        // Blocks registered without an item return air here; NeoForge rejects zero-count
+        // stacks when a tab is built, so skip them instead of crashing the creative screen.
+        continue;
+      }
+
+      if (currentStack == null) {
+        entries.put(stack, TabVisibility.PARENT_AND_SEARCH_TABS);
+      } else {
+        entries.putAfter(currentStack, stack, TabVisibility.PARENT_AND_SEARCH_TABS);
+      }
+      currentStack = stack;
     }
   }
 

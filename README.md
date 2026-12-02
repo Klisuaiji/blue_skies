@@ -150,8 +150,14 @@ src/main/java/com/legacy/blue_skies/
   lib/gel/                embedded Structure Gel API subset (renamed package)
 src/main/resources/
   assets/blue_skies/      models, blockstates, textures, lang, sounds, journal UI
+  assets/blue_skies_gel/  gel blockstates, item models and lang (block ids live here)
+  assets/structure_gel/   gel block models and textures, referenced by those blockstates
   data/blue_skies/        recipes, loot tables, tags, worldgen, structures, advancements
 ```
+
+The gel assets are split on purpose: the embedded API registers its blocks under
+`blue_skies_gel`, so blockstates and item models must sit in that namespace, while the models
+the blockstates point at keep the `structure_gel:` paths they were authored with.
 
 Design rules the code follows — please keep them when contributing:
 

@@ -55,6 +55,12 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // ./gradlew runClient -PjoinServer=127.0.0.1:25565 joins a server straight away,
+            // which is how the client-side GUI paths (creative tabs, inventories) get exercised
+            // without clicking through the menu.
+            if (project.hasProperty('joinServer')) {
+                programArguments.addAll '--quickPlayMultiplayer', project.property('joinServer').toString()
+            }
         }
         server {
             server()
