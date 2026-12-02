@@ -52,7 +52,9 @@ jobs:
 
           for path in assets/blue_skies/lang/en_us.json \
                       assets/blue_skies/models/item \
-                      assets/structure_gel/blockstates/blue_gel.json \
+                      assets/blue_skies_gel/blockstates/blue_gel.json \
+                      assets/blue_skies_gel/models/item \
+                      assets/structure_gel/models/block/blue_gel.json \
                       assets/structure_gel/textures/block \
                       data/blue_skies/worldgen/configured_feature \
                       data/blue_skies/recipe \
