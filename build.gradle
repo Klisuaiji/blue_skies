@@ -103,7 +103,17 @@ tasks.withType(JavaCompile).configureEach {
     // Porting diagnostics are collected separately by tools/analyze_compile.py.
     options.compilerArgs += [
             '-Xmaxerrs', '50000',
+            // Removal-level deprecations are always reported: those are the ones that will
+            // actually break the build on the next Minecraft bump.
+            '-Xlint:removal',
+            '-Xmaxwarns', '1000',
     ]
+    // The full audit (deprecation + unchecked) is opt-in, because the decompiled sources call
+    // dozens of vanilla accessors that 1.21.1 deprecated without offering a replacement.
+    // Run ./gradlew -PportLint compileJava --rerun-tasks to see every diagnostic.
+    if (project.hasProperty('portLint')) {
+        options.compilerArgs += ['-Xlint:deprecation,removal,unchecked']
+    }
 }
 
 // The jar task only needs the compiled classes plus the normal resource processing;

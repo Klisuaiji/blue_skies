@@ -57,8 +57,8 @@ public class SkyVineBlock extends VineBlock {
 
     for (Entry<Direction, BooleanProperty> property : HORIZONTAL_FACING_MAP.entrySet()) {
       if (aboveState.getBlock() == this
-          && (Boolean) state.getValue((Property) property.getValue())
-          && (Boolean) aboveState.getValue((Property) property.getValue())) {
+          && state.getValue(property.getValue())
+          && aboveState.getValue(property.getValue())) {
         return true;
       }
 

@@ -1375,5 +1375,6 @@
   "item.blue_skies.population": "音乐唱片",
   "item.blue_skies.population.desc": "Lachney - Population",
   "jukebox_song.blue_skies.population": "Lachney - Population",
-  "block.blue_skies.wall_warding_pearl": "珍珠灵匣"
+  "block.blue_skies.wall_warding_pearl": "珍珠灵匣",
+  "gui.blue_skies.structure_protected": "你不能在蓝空的结构里破坏方块。"
 }

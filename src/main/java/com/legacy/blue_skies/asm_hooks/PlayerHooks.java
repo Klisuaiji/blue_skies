@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.asm_hooks;
 
+import com.legacy.blue_skies.BlueSkiesConfig;
 import com.legacy.blue_skies.blocks.misc.SkyWebbingBlock;
 import com.legacy.blue_skies.capability.SkiesPlayer;
 import com.legacy.blue_skies.compat.*;
@@ -88,6 +89,10 @@ public class PlayerHooks {
     if (item != null && pos != null) {
       if (webHarvestCheck(block, item)) {
         return 15.0F;
+      }
+
+      if (BlueSkiesConfig.COMMON.allowOtherTools()) {
+        return speed;
       }
 
       if (SkiesDimensions.inSkyDimension(player) && isNerfableTool(player.getMainHandItem(), state)) {

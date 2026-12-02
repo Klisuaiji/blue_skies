@@ -51,7 +51,7 @@ public class StarEmitterBlock extends Block {
           new Vec3i(-1, 0, 1),
           new Vec3i(1, 0, 1));
   private static final ImmutableList<Vec3i> TELEPORT_POINTS =
-      new Builder()
+      new ImmutableList.Builder<Vec3i>()
           .addAll(HORIZONTAL_TELEPORT_POINTS)
           .addAll(HORIZONTAL_TELEPORT_POINTS.stream().map(Vec3i::below).iterator())
           .addAll(HORIZONTAL_TELEPORT_POINTS.stream().map(Vec3i::above).iterator())

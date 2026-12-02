@@ -1,5 +1,6 @@
 package com.legacy.blue_skies.commands;
 
+import com.legacy.blue_skies.compat.OriginalModGuard;
 import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.capability.SkiesPlayer;
 import com.legacy.blue_skies.items.LootBagItem;
@@ -107,6 +108,19 @@ public class BlueSkiesCommand {
                                 simulateLootTables(
                                     context, IntegerArgumentType.getInteger(context, "runs"))));
     command.then(lootBag);
+    // Shows which entitlement artifact the remaster is running on. The original jar never
+    // appears as a mod entry (it declares the same mod id), so this is where it is visible.
+    LiteralArgumentBuilder<CommandSourceStack> original =
+        (LiteralArgumentBuilder<CommandSourceStack>) Commands.literal("original");
+    original.executes(
+        context -> {
+          context
+              .getSource()
+              .sendSuccess(
+                  () -> Component.literal(OriginalModGuard.getDisplayLine()), false);
+          return 1;
+        });
+    command.then(original);
     dispatcher.register(command);
   }
 

@@ -9,7 +9,10 @@ modId="blue_skies"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="KingPhygieBoo, Silver_David, Lachney (original); Kulisajii (1.21.1 Redux port)"
-description="Unofficial 1.21.1 NeoForge continuation of Blue Skies: the Everbright and Everdawn dimensions. Ported for personal play and study; All Rights Reserved."
+description="""Remaster of Blue Skies for 1.21.1 NeoForge: the Everbright and Everdawn dimensions.
+Requires the original 1.20.4 blue_skies-1.20.4-1.3.32.jar as an entitlement artifact, which is
+verified and never loaded. Left unpublished: personal play and study only, All Rights Reserved.
+"""
 
 [[dependencies.blue_skies]]
 modId="neoforge"
@@ -27,6 +30,8 @@ side="BOTH"
 
 # Blue Skies ships as a single mod. The Structure Gel API subset it needs is
 # compiled into this JAR (com.legacy.blue_skies.lib.gel), so no separate
-# prerequisite mod has to be installed.
+# prerequisite mod has to be installed. The original 1.20.4 artifact is required by
+# OriginalModGuard instead of by a [[dependencies]] entry: FML cannot express "this
+# file must exist but must never be loaded".
 [[mixins]]
 config="blue_skies.mixins.json"

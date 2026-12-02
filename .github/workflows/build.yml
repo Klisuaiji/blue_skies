@@ -52,6 +52,8 @@ jobs:
 
           for path in assets/blue_skies/lang/en_us.json \
                       assets/blue_skies/models/item \
+                      assets/structure_gel/blockstates/blue_gel.json \
+                      assets/structure_gel/textures/block \
                       data/blue_skies/worldgen/configured_feature \
                       data/blue_skies/recipe \
                       blue_skies.mixins.json \
@@ -96,7 +98,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Blue Skies: Redux ${{ github.ref_name }}
+          name: "Blue Skies: Redux ${{ github.ref_name }}"
           tag_name: ${{ github.ref_name }}
           body: |
             Unofficial Minecraft 1.21.1 / NeoForge build of Blue Skies: Redux.

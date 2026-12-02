@@ -152,6 +152,9 @@ public class BlueSkiesConfig {
     private final ConfigValue<Boolean> allowHalloweenContent;
     private final ConfigValue<Boolean> allowChristmasContent;
     private final ConfigValue<Integer> zealLighterCost;
+    private final ConfigValue<Boolean> requireOriginalMod;
+    private final ConfigValue<Boolean> allowStructureBreaking;
+    private final ConfigValue<Boolean> allowOtherTools;
     private final ConfigValueWrapper<List<? extends String>, Set<String>> allowedModsForFeatureGen;
     private final ConfigValueWrapper<List<? extends String>, Set<EntityType<?>>>
         allowedMobsForSpawning;
@@ -213,7 +216,7 @@ public class BlueSkiesConfig {
                   + " Everdawn.\n"
                   + " This does not make them generate, it just allows them to pass the filter.",
               List.of("minecraft", "farlanders", "botania"),
-              new ArrayList(),
+              new ArrayList<>(),
               o -> true);
       this.allowedModsForFeatureGen =
           ConfigValueWrapper.create(
@@ -225,11 +228,41 @@ public class BlueSkiesConfig {
               "A list of mobs that are allowed to spawn in the Everbright and Everdawn.\n"
                   + " This does not make them spawn, it just allows them to pass the filter.",
               List.of("minecraft:bee", "moolands:awful_cow", "alexs_mobs:grizzly_bear"),
-              new ArrayList(),
+              new ArrayList<>(),
               o -> true);
       this.allowedMobsForSpawning =
           ConfigValueWrapper.create(
               mobs, BlueSkiesConfig.CommonConfig::parseAllowedSpawns, bus, "blue_skies");
+      builder.pop();
+
+      // The remaster ships the code, but not the right to decide whether the game may run.
+      // These three switches are the whole compatibility surface between this mod and the
+      // original Blue Skies artifact it is built on top of.
+      builder.push("Compatibility");
+      this.requireOriginalMod =
+          ConfigBuilder.makeBoolean(
+              builder,
+              "require_original_mod",
+              "Require the original Blue Skies 1.20.4 jar before the game starts. When true the"
+                  + " game refuses to load without it and shows an error instead of starting; when"
+                  + " false it only logs a warning. The original is never executed: it is verified,"
+                  + " then ignored.",
+              true);
+      this.allowStructureBreaking =
+          ConfigBuilder.makeBoolean(
+              builder,
+              "allow_structure_breaking",
+              "Allow breaking blocks inside Blue Skies structures (dungeons, the wizard tower,"
+                  + " bunkers). Off by default: those builds are meant to be explored, not mined.",
+              false);
+      this.allowOtherTools =
+          ConfigBuilder.makeBoolean(
+              builder,
+              "allow_other_tools",
+              "Allow tools from other mods to mine Blue Skies blocks at full speed. Off by"
+                  + " default; when off they are slowed down inside the two dimensions until the"
+                  + " player finishes the progression.",
+              false);
       builder.pop();
     }
 
@@ -251,6 +284,18 @@ public class BlueSkiesConfig {
 
     public boolean isChristmas() {
       return (Boolean) this.allowChristmasContent.get() && BlueSkies.isChristmas;
+    }
+
+    public boolean requireOriginalMod() {
+      return (Boolean) this.requireOriginalMod.get();
+    }
+
+    public boolean allowStructureBreaking() {
+      return (Boolean) this.allowStructureBreaking.get();
+    }
+
+    public boolean allowOtherTools() {
+      return (Boolean) this.allowOtherTools.get();
     }
 
     public int getZealLighterCost() {

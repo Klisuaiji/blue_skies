@@ -49,7 +49,23 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 @Internal
 public class SGCommonEvents
 {
-	@EventBusSubscriber(modid = "blue_skies", bus = EventBusSubscriber.Bus.MOD)
+	/**
+	 * Mod-bus listeners for the Gel subsystem.
+	 *
+	 * <p>Registered explicitly from {@link #register} instead of through
+	 * {@code @EventBusSubscriber(bus = Bus.MOD)}: the {@code Bus} selector was deprecated in
+	 * NeoForge 1.21.1 (marked for removal), so the mod hands its own bus to these static
+	 * handlers directly.
+	 */
+	public static void register(net.neoforged.bus.api.IEventBus modBus)
+	{
+		modBus.addListener((NewRegistryEvent event) -> ModBus.newRegistries(event));
+		modBus.addListener((RegisterEvent event) -> ModBus.onRegistry(event));
+		modBus.addListener((FMLCommonSetupEvent event) -> ModBus.commonSetup(event));
+		modBus.addListener((BuildCreativeModeTabContentsEvent event) -> ModBus.onTabLoad(event));
+		modBus.addListener((GatherDataEvent event) -> ModBus.gatherData(event));
+	}
+
 	public static class ModBus
 	{
 		@SubscribeEvent

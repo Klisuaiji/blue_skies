@@ -33,6 +33,7 @@ import com.legacy.blue_skies.data.objects.tags.SkiesItemTags;
 import com.legacy.blue_skies.events.SkiesEvents;
 import com.legacy.blue_skies.events.SkiesPlayerEvents;
 import com.legacy.blue_skies.items.util.FoodPrepUtils;
+import com.legacy.blue_skies.lib.gel.core.events.SGCommonEvents;
 import com.legacy.blue_skies.registries.SkiesArmorTrims;
 import com.legacy.blue_skies.registries.SkiesContainers;
 import com.legacy.blue_skies.registries.SkiesEntityTypes;
@@ -69,6 +70,8 @@ public class BlueSkies {
 
   public BlueSkies(IEventBus modBus, ModContainer modContainer) {
     MOD_BUS = modBus;
+    // Gel's mod-bus listeners are registered by hand; see SGCommonEvents#register.
+    SGCommonEvents.register(modBus);
     // 1.21.1 registers configs on the mod container injected into the constructor;
     // ModLoadingContext no longer exposes registerConfig.
     modContainer.registerConfig(Type.COMMON, BlueSkiesConfig.COMMON_SPEC);
@@ -118,6 +121,10 @@ public class BlueSkies {
   }
 
   public static void commonInit(FMLCommonSetupEvent event) {
+    // Entitlement check: the remaster only runs on top of the original 1.20.4 artifact, which is
+    // verified by digest and never injected. Throws here to stop startup with an explicit screen.
+    OriginalModGuard.verifyOrFail();
+
     if (isRunningFromIDE()) {
       LOGGER.warn("Blue Skies is being run from an IDE or via Gradle.");
       LOGGER.warn(

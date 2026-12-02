@@ -79,7 +79,7 @@ public class SeaMossPlantBlock extends BushBlock
     VoxelShape shape = MAIN_SHAPE;
 
     for (Direction dir : DirectionUtil.HORIZONTAL) {
-      if ((Boolean) state.getValue((Property) DIRECTION_TO_PROP.get(dir))) {
+      if ((Boolean) state.getValue(DIRECTION_TO_PROP.get(dir))) {
         shape = Shapes.or(shape, DIRECTION_TO_SHAPE.get(dir));
       }
     }
@@ -110,7 +110,7 @@ public class SeaMossPlantBlock extends BushBlock
       state =
           (BlockState)
               state.setValue(
-                  (Property) DIRECTION_TO_PROP.get(dir),
+                  DIRECTION_TO_PROP.get(dir),
                   world.getBlockState(offsetPos).isFaceSturdy(world, offsetPos, dir));
     }
 

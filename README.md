@@ -70,13 +70,46 @@ a Structure Gel API subset embedded directly in the jar so no second mod has to 
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.265 or newer |
 | Java | 21 |
+| Original Blue Skies | `blue_skies-1.20.4-1.3.32.jar`, SHA-256 `2b26ab48…4d97dfe412` — **required to start** |
 | Structure Gel | Not required — the needed API subset ships inside this jar |
+
+## Remaster rules
+
+Redux is a remaster, not a standalone re-release. It only runs on top of a genuine copy of the
+original 1.20.4 artifact, which it uses as proof of entitlement and never executes:
+
+- The original is **verified, not loaded**. Nothing is taken from it — no classes, mixins, assets,
+  data or registrations — so none of its features are injected into the game.
+- The dependency list the original declares for itself (`structure_gel`, `neoforge 20.4`,
+  `minecraft 1.20.4`) is **ignored on purpose**. Redux neither satisfies nor re-checks it.
+- If the original is missing and `require_original_mod` is true, startup stops with an error that
+  names the required file, its digest and where to put it.
+- The original is reported in the log as `Blue Skies (Original 1.20.4) 1.3.32 [verified, not
+  loaded]`, which is the only way it appears — it cannot be a real mod entry, because it declares
+  the same mod id (`blue_skies`) and rejects Minecraft 1.21.x in its own metadata.
+
+### Why the jar is not placed in `mods/`
+
+Both jars declare `modId="blue_skies"`. Dropping the 1.20.4 jar into `mods/` therefore either
+collides with Redux or aborts the launcher on its `minecraft [1.20.4,1.21)` requirement. Redux
+detects that mistake, refuses to start, and tells you to move the file to `blue_skies_original/`.
 
 ## Installation (players)
 
 1. Install NeoForge 21.1.265+ for Minecraft 1.21.1.
-2. Put `blue_skies_redux-<version>.jar` into your `mods` folder.
-3. Nothing else is needed; do not install the standalone Structure Gel mod alongside it.
+2. Create a folder named `blue_skies_original` next to your `mods` folder and put
+   `blue_skies-1.20.4-1.3.32.jar` (the untouched official release) in it.
+3. Put `blue_skies_redux-<version>.jar` into `mods`.
+4. Start the game once. `config/blue_skies-common.toml` is generated with the defaults below;
+   the game will not start if the original artifact is missing.
+
+### Configuration defaults
+
+| Key (section `Compatibility`) | Default | Effect |
+| --- | --- | --- |
+| `require_original_mod` | `true` | Refuse to start without the original artifact; `false` only logs a warning |
+| `allow_structure_breaking` | `false` | When off, blocks inside `blue_skies` structures cannot be broken |
+| `allow_other_tools` | `false` | When off, tools from other mods are slowed down by the progression gate |
 
 The internal mod id is still `blue_skies`. It is kept on purpose: changing it would break every
 existing world, data pack, structure template and config that refers to `blue_skies:` ids, for no
@@ -159,6 +192,24 @@ the registries, worldgen and data plumbing are wired correctly.
 
 When something is wrong, a log or a crash report is worth more than a description. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the issue templates.
+
+## Compiler warnings
+
+The build is warning-free by default, and `-Xlint:removal` is always on so that APIs Mojang marked
+for removal fail loudly instead of rotting quietly.
+
+The decompiled sources do call around 93 vanilla accessors that 1.21.1 deprecated without a public
+replacement (`BlockState#rotate`, `Level#getSeaLevel`, `ItemBlockRenderTypes#setRenderLayer`,
+`Entity#isPushedByFluid`, and so on), plus a large number of erased generics. They are not hidden:
+run the full audit when you touch ported code.
+
+```bash
+./gradlew -PportLint compileJava --rerun-tasks | grep ': warning:'
+```
+
+Raw-type (`unchecked`) diagnostics are excluded from the default build because re-typing
+decompiled generics is a separate project; deprecated ones are excluded for the same reason but
+are one flag away.
 
 ## Contributing
 
