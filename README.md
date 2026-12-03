@@ -17,6 +17,39 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 
 ---
 
+## 发布：1.0.0-alpha1（首个发布候选）
+
+我正式向您发布 **Blue Skies: Redux** 的第一个版本！在几周内我完成了 Blue Skies 的初步适配工作，
+使其能在 Minecraft 1.21.1 / NeoForge 上运行。这是第一个发布候选（Alpha1），仍有关卡和细节在修，
+我正在收集问题。
+
+**这一版与原版的差异（已实机验证的部分）**
+
+- 完整移植到 1.21.1 / NeoForge 21.1.x：注册表、实体、方块、物品、菜单、网络包、世界生成全部重写适配。
+- 数据结构迁移：物品组件取代 NBT、数据包目录改为 1.21 的单数形式、附着类型取代 capability。
+- 内置 Structure Gel API 子集，**不再需要额外安装 gel 模组**。
+- 中文文本覆盖全部 1273 条 Blue Skies 词条；凝胶方块与建筑工具文案此前挂在 `structure_gel` 前缀上，
+  游戏里读不到，现已并入 `blue_skies_gel` 命名空间并补齐中文。
+- 原版依赖门禁：启动时校验 `blue_skies-1.20.4-1.3.32.jar` 的哈希，校验通过但**从不加载**。
+
+**本版修复的实机崩溃/渲染问题**
+
+- 悬挂告示牌（hanging sign）渲染时客户端空指针崩溃 —— 自定义 `WoodType` 未注册进 `WoodType.register`。
+- 盔甲穿上后变成紫红"缺失贴图" —— 贴图路径被拼成 `textures/models/armor/armor/...`。
+- 内建 legacy 美术资源包从未被注册，导致其承载的盔甲图层贴图在游戏里不可见。
+
+**已知问题（下一版处理）**
+
+- `Starlit Crusher` 用命令召唤后长时间不行动，疑似还缺少结构内的激活条件。
+- `charoite` 剑的第一人称手持模型显示异常（贴图文件存在，尚未定位到是模型 UV 还是渲染层问题）。
+
+**安装**
+
+1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha1.jar`；
+2. 在 `mods` **同级**建 `blue_skies_original/`，放入未改动的 `blue_skies-1.20.4-1.3.32.jar`；
+3. 启动即可；`config/blue_skies-common.toml` 里 `require_original_mod = true` 是默认值。
+
+
 ## Before you start: read the licence
 
 This project exists so that the original mod can be played and studied on the current Minecraft
