@@ -117,7 +117,9 @@ public enum SkiesArmorMaterial {
     this.repairMaterial = Lazy.of(repairMaterial);
     this.compatWithFalsite = compatWithFalsite;
 
-    ResourceLocation texture = BlueSkies.locate("armor/" + nameIn);
+    // 1.21.1 resolves the layer asset to textures/models/armor/<path>_layer_<1|2>.png, so the path
+    // must be the bare set name; an "armor/" prefix produced .../armor/armor/... and a magenta model.
+    ResourceLocation texture = BlueSkies.locate(nameIn);
     List<ArmorMaterial.Layer> layers = List.of(new ArmorMaterial.Layer(texture));
     ArmorMaterial record =
         new ArmorMaterial(

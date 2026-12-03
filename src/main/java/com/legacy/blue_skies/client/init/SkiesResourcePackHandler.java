@@ -21,7 +21,9 @@ public class SkiesResourcePackHandler {
       createPack(Component.literal("Blue Skies Legacy Art"), "legacy_pack").hidden();
 
   public static void packRegistry(AddPackFindersEvent event) {
-    if (event.getPackType() == PackType.CLIENT_RESOURCES) {}
+    if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+      register(event, Component.literal("Blue Skies Legacy Art"), "legacy_pack");
+    }
   }
 
   private static void register(AddPackFindersEvent event, MutableComponent name, String folder) {
@@ -40,6 +42,8 @@ public class SkiesResourcePackHandler {
         location,
         BuiltInPackSource.fixedResources(packResources),
         PackType.CLIENT_RESOURCES,
-        new PackSelectionConfig(false, Pack.Position.TOP, false));
+        // Required so the fallback art is always present: it carries the armour layer textures and
+        // the block/item art the 1.21 port never re-generated. BOTTOM keeps modern assets on top.
+        new PackSelectionConfig(true, Pack.Position.BOTTOM, false));
   }
 }

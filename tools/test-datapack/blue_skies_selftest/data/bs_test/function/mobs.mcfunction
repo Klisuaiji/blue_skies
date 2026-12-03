@@ -1,0 +1,37 @@
+say spawning test mobs
+summon blue_skies:alchemist -16 300 0 {PersistenceRequired:1b}
+summon blue_skies:arachnarch -12 300 0 {PersistenceRequired:1b}
+summon blue_skies:armored_frost_spirit -8 300 0 {PersistenceRequired:1b}
+summon blue_skies:artificial_golem -4 300 0 {PersistenceRequired:1b}
+summon blue_skies:azulfo 0 300 0 {PersistenceRequired:1b}
+summon blue_skies:charscale_moki 4 300 0 {PersistenceRequired:1b}
+summon blue_skies:cosmic_fox 8 300 0 {PersistenceRequired:1b}
+summon blue_skies:crogre 12 300 0 {PersistenceRequired:1b}
+summon blue_skies:crynocerous 16 300 0 {PersistenceRequired:1b}
+summon blue_skies:crystal_camel -16 300 -6 {PersistenceRequired:1b}
+summon blue_skies:diophyde_prowler -12 300 -6 {PersistenceRequired:1b}
+summon blue_skies:emberback -8 300 -6 {PersistenceRequired:1b}
+summon blue_skies:frost_spirit -4 300 -6 {PersistenceRequired:1b}
+summon blue_skies:gatekeeper 0 300 -6 {PersistenceRequired:1b}
+summon blue_skies:grittle_flatfish 4 300 -6 {PersistenceRequired:1b}
+summon blue_skies:horizofin_tunid 8 300 -6 {PersistenceRequired:1b}
+summon blue_skies:infested_swarmer 12 300 -6 {PersistenceRequired:1b}
+summon blue_skies:jelly_drifter 16 300 -6 {PersistenceRequired:1b}
+summon blue_skies:municipal_monkfish -16 300 -12 {PersistenceRequired:1b}
+summon blue_skies:nested_spider -12 300 -12 {PersistenceRequired:1b}
+summon blue_skies:nyctofly -8 300 -12 {PersistenceRequired:1b}
+summon blue_skies:polargeist -4 300 -12 {PersistenceRequired:1b}
+summon blue_skies:reindeer 0 300 -12 {PersistenceRequired:1b}
+summon blue_skies:seclam 4 300 -12 {PersistenceRequired:1b}
+summon blue_skies:shade_monitor 8 300 -12 {PersistenceRequired:1b}
+summon blue_skies:shrumpty 12 300 -12 {PersistenceRequired:1b}
+summon blue_skies:sliv 16 300 -12 {PersistenceRequired:1b}
+summon blue_skies:snow_owl -16 300 -18 {PersistenceRequired:1b}
+summon blue_skies:spewter -12 300 -18 {PersistenceRequired:1b}
+summon blue_skies:stardust_ram -8 300 -18 {PersistenceRequired:1b}
+summon blue_skies:starlit_crusher -4 300 -18 {PersistenceRequired:1b}
+summon blue_skies:stonelet 0 300 -18 {PersistenceRequired:1b}
+summon blue_skies:summoner 4 300 -18 {PersistenceRequired:1b}
+summon blue_skies:venom_spider 8 300 -18 {PersistenceRequired:1b}
+summon blue_skies:whistleshell_crab 12 300 -18 {PersistenceRequired:1b}
+say summoned 35 mobs
