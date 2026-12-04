@@ -37,7 +37,10 @@ public final class RemoveGelStructureProcessor extends StructureProcessor
 	@Override
 	public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos pos, BlockPos pos2, StructureTemplate.StructureBlockInfo existing, StructureTemplate.StructureBlockInfo placed, StructurePlaceSettings settings)
 	{
-		if (placed.state().is(SGTags.BlockTags.GEL))
+		// The tag is the documented switch, but the class check is what actually keeps gel
+		// out of the world: a missing or half-populated blue_skies_gel:gel tag used to leave
+		// every filler gel block standing in dungeons, which is never the intended result.
+		if (placed.state().is(SGTags.BlockTags.GEL) || placed.state().getBlock() instanceof StructureGelBlock)
 			return new StructureTemplate.StructureBlockInfo(placed.pos(), placed.state().getBlock() instanceof StructureGelBlock gel ? gel.getReplacementState() : Blocks.AIR.defaultBlockState(), null);
 		return placed.state().is(Blocks.AIR) ? null : placed;
 	}

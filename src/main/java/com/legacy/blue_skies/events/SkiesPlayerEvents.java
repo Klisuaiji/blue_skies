@@ -3,6 +3,7 @@ package com.legacy.blue_skies.events;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.legacy.blue_skies.BlueSkies;
+import com.legacy.blue_skies.block_entity.BagOfSpoilsBlockEntity;
 import com.legacy.blue_skies.BlueSkiesConfig;
 import com.legacy.blue_skies.asm_hooks.PlayerHooks;
 import com.legacy.blue_skies.block_entity.KeystoneBlockEntity;
@@ -58,6 +59,7 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -204,6 +206,7 @@ public class SkiesPlayerEvents {
   @SubscribeEvent
   public static void onPlayerLogin(PlayerLoggedInEvent event) {
     SkiesPlayer.ifPresent(event.getEntity(), skiesPlayer -> skiesPlayer.syncDataToClient());
+    repairLegacySpoilsBags(event.getEntity());
     if (spawnDimensionID > 0 && spawnDimensionID <= 2) {
       MinecraftServer server = event.getEntity().getServer();
       if (server == null || !(event.getEntity() instanceof ServerPlayer sp)) {
@@ -217,6 +220,43 @@ public class SkiesPlayerEvents {
                   : SkiesDimensions.everdawnKey());
       teleportSafely(sp, transferWorld, sp.blockPosition());
       spawnDimensionID = 0;
+    }
+  }
+
+  /**
+   * Bags created before the {@code id} fix carry a {@code block_entity_data} component without a
+   * block entity id, which makes the stack unserialisable and crashes the server when the player is
+   * saved. Rewrite those stacks on login so existing worlds stay loadable.
+   */
+  private static void repairLegacySpoilsBags(Player player) {
+    if (player == null || player.level().isClientSide()) {
+      return;
+    }
+
+    Inventory inventory = player.getInventory();
+    for (ItemStack stack : inventory.items) {
+      repairSpoilsBag(stack);
+    }
+    for (ItemStack stack : inventory.offhand) {
+      repairSpoilsBag(stack);
+    }
+    for (ItemStack stack : inventory.armor) {
+      repairSpoilsBag(stack);
+    }
+  }
+
+  private static void repairSpoilsBag(ItemStack stack) {
+    if (stack == null
+        || stack.isEmpty()
+        || stack.getItem() != SkiesBlocks.bag_of_spoils.asItem()
+        || !(stack.get(DataComponents.BLOCK_ENTITY_DATA) instanceof CustomData data)
+        || data.contains("id")) {
+      return;
+    }
+
+    CompoundTag tag = data.copyTag();
+    if (BagOfSpoilsBlockEntity.ensureBlockEntityId(tag)) {
+      stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
     }
   }
 
@@ -296,6 +336,7 @@ public class SkiesPlayerEvents {
             compoundnbt = new CompoundTag();
             ContainerHelper.saveAllItems(
                 compoundnbt, originalItems, false, villager.level().registryAccess());
+            BagOfSpoilsBlockEntity.ensureBlockEntityId(compoundnbt);
             heldItem.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
           }
 
@@ -331,6 +372,7 @@ public class SkiesPlayerEvents {
 
             ContainerHelper.saveAllItems(
                 compoundnbt, originalItems, false, villager.level().registryAccess());
+            BagOfSpoilsBlockEntity.ensureBlockEntityId(compoundnbt);
             heldItem.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(compoundnbt));
             if (!hasItem && trueItems.size() < 5 || hasItem) {
               entity.playSound(SoundEvents.ITEM_PICKUP, 1.0F, 0.8F);

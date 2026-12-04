@@ -5,6 +5,7 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.capability.SkiesPlayer;
 import com.legacy.blue_skies.items.LootBagItem;
 import com.legacy.blue_skies.items.util.IRarityItem;
+import com.legacy.blue_skies.lib.gel.api.block.gel.StructureGelBlock;
 import com.legacy.blue_skies.network.PacketHandler;
 import com.legacy.blue_skies.network.s_to_c.UpdateSupportersPacket;
 import com.mojang.brigadier.CommandDispatcher;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -29,6 +31,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.NaturalSpawner.SpawnState;
 
 public class BlueSkiesCommand {
@@ -121,7 +124,42 @@ public class BlueSkiesCommand {
           return 1;
         });
     command.then(original);
+    // Structure templates carry coloured gel blocks as invisible fillers. They are stripped while
+    // the template is placed, but worlds generated before that filter existed still contain them.
+    LiteralArgumentBuilder<CommandSourceStack> cleanupGel =
+        (LiteralArgumentBuilder<CommandSourceStack>)
+            ((LiteralArgumentBuilder) Commands.literal("cleanup_gel").requires(BlueSkiesCommand::isOp))
+                .then(
+                    Commands.argument("radius", IntegerArgumentType.integer(1, 64))
+                        .executes(
+                            context ->
+                                cleanupGel(context, IntegerArgumentType.getInteger(context, "radius"))));
+    command.then(cleanupGel);
     dispatcher.register(command);
+  }
+
+  private static int cleanupGel(CommandContext<CommandSourceStack> context, int radius) {
+    CommandSourceStack source = (CommandSourceStack) context.getSource();
+    ServerLevel level = source.getLevel();
+    BlockPos center = BlockPos.containing(source.getPosition());
+    int removed = 0;
+
+    for (BlockPos pos :
+        BlockPos.betweenClosed(
+            center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+      if (level.getBlockState(pos).getBlock() instanceof StructureGelBlock gel) {
+        level.setBlock(pos, gel.getReplacementState(), Block.UPDATE_CLIENTS);
+        removed++;
+      }
+    }
+
+    int total = removed;
+    source.sendSuccess(
+        () ->
+            Component.literal(
+                "Removed " + total + " gel filler block(s) within " + radius + " blocks."),
+        true);
+    return removed;
   }
 
   private static boolean isOp(CommandSourceStack source) {

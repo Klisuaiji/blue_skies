@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "blue_skies_gel:red_gel",
+    "blue_skies_gel:blue_gel",
+    "blue_skies_gel:green_gel",
+    "blue_skies_gel:cyan_gel",
+    "blue_skies_gel:orange_gel",
+    "blue_skies_gel:yellow_gel"
+  ]
+}

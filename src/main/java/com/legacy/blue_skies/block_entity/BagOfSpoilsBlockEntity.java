@@ -5,6 +5,7 @@ import com.legacy.blue_skies.registries.SkiesBlockEntityTypes;
 import com.legacy.blue_skies.registries.SkiesBlocks;
 import com.legacy.blue_skies.registries.SkiesSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -52,6 +53,24 @@ public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
     }
   }
 
+  /**
+   * Adds the {@code id} a {@code minecraft:block_entity_data} component needs. The component is
+   * decoded as typed block entity data, so a bare {@code Items} list is not a valid payload and
+   * makes the whole item stack unserialisable.
+   */
+  public static boolean ensureBlockEntityId(CompoundTag compound) {
+    if (compound.contains("id")) {
+      return false;
+    }
+
+    compound.putString(
+        "id",
+        BuiltInRegistries.BLOCK_ENTITY_TYPE
+            .getKey(SkiesBlockEntityTypes.BAG_OF_SPOILS)
+            .toString());
+    return true;
+  }
+
   public CompoundTag saveToNbt(CompoundTag compound) {
     return this.saveToNbt(compound, this.registryAccess());
   }
@@ -61,6 +80,10 @@ public class BagOfSpoilsBlockEntity extends RandomizableContainerBlockEntity {
       ContainerHelper.saveAllItems(compound, this.bagContents, false, p);
     }
 
+    // A CompoundTag stored in minecraft:block_entity_data is decoded as a typed block entity, so
+    // it must carry the id field. Without it the stack cannot be serialised at all and saving the
+    // player crashes the server ("Missing id for entity in: {Items:[...]}").
+    ensureBlockEntityId(compound);
     return compound;
   }
 

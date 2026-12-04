@@ -52,6 +52,19 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 - Boss 奖励袋（`LootBagItem`）：先解析战利品表再消耗物品，空表/缺表时不再吞掉袋子。
 - 光影：检测到 Iris / OptiFine 光影包时，自定义天空穹顶与雨雪改用原版/光影自己的实现，避免叠加错乱。
 
+**Alpha 3 修复**
+
+- 地牢结构里刷出彩色凝胶方块（`blue_skies_gel:*_gel`）。结构模板一直用凝胶当"不可见填充"，
+  放置时应当被剔除，但剔除逻辑依赖 `#blue_skies_gel:gel` 方块标签，而仓库里这个标签目录从来没建过，
+  标签为空 → 凝胶原样留在地牢墙里。现已补齐标签，并让剔除处理器同时按 `StructureGelBlock` 类型判定。
+  新生成的地牢不再出现凝胶；**旧存档**里已经刷出来的凝胶用 `/blue_skies cleanup_gel <半径 1~64>`
+  在结构中心清一遍即可（需 OP，只清理执行点周围立方体范围内的凝胶）。
+- 测试途中闪退（`Missing id for entity in: {Items:[...]}`）。偷窃袋把内容写进
+  `minecraft:block_entity_data` 组件时只写了 `Items`，没写 `id`；1.21.1 里这个组件是按带类型的
+  方块实体数据解析的，缺 `id` 的整个物品栈无法序列化，于是保存玩家时服务器直接 FATAL。
+  现在创建与保存都会补上 `id`，登录时也会修复背包里这类旧物品。
+- 服务端实测：新生成地牢区块 0 个凝胶、偷窃村民后 `save-all` 0 次 `Missing id for entity`。
+
 **已知问题（下一版处理）**
 
 - `Starlit Crusher` 在没有地牢墙的环境里会原地不动并处于不可伤害状态——它的墙体阶段设计如此，
@@ -60,7 +73,7 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 
 **安装**
 
-1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha2.jar`；
+1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha3.jar`；
 2. 同一个 `mods/` 里放入未改动的 `blue_skies-1.20.4-1.3.32.jar`——首次启动时 Redux 会自动把它移到
    `mods` 同级的 `blue_skies_original/`，之后每次启动都能识别；
 3. 启动即可；`config/blue_skies-common.toml` 里 `require_original_mod` 在 alpha 阶段默认 `false`。
