@@ -275,8 +275,11 @@ public class SkiesPlayerEvents {
         && player.isShiftKeyDown()
         && heldItem.getItem() == SkiesBlocks.bag_of_spoils.asItem()
         && !player.getCooldowns().isOnCooldown(heldItem.getItem())) {
+      // Cancel on both sides: the steal itself runs on the server, and cancelling stops the villager
+      // from opening its trade screen over the pickpocket attempt.
+      event.setCanceled(true);
+      event.setCancellationResult(InteractionResult.SUCCESS);
       if (player.level().isClientSide()) {
-        event.setCancellationResult(InteractionResult.SUCCESS);
         return;
       }
 

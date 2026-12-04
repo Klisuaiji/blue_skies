@@ -44,38 +44,57 @@ public class LootBagItem extends Item implements IRarityItem, ISpecialTabItem {
 
   public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
     ItemStack stack = player.getItemInHand(hand);
-    CompoundTag stackNbt = LegacyNbt.get(stack);
+    ResourceLocation lootTableLocation = getLootTable(stack);
+
+    // Resolve the table before touching the stack: a bag whose data is missing used to vanish
+    // without giving anything, which reads as "the bag will not open".
+    if (lootTableLocation == null) {
+      BlueSkies.LOGGER.warn(
+          "Loot bag {} has no loot table assigned, ignoring use (data: {})",
+          stack.getItem(),
+          LegacyNbt.get(stack));
+      return InteractionResultHolder.fail(stack);
+    }
+
+    if (level.isClientSide()) {
+      return InteractionResultHolder.success(stack);
+    }
+
+    List<ItemStack> loot;
+    try {
+      loot = getRandomItems(level, player, lootTableLocation);
+    } catch (RuntimeException e) {
+      BlueSkies.LOGGER.error("Could not roll loot table {} for a loot bag", lootTableLocation, e);
+      return InteractionResultHolder.fail(stack);
+    }
+
+    if (loot.isEmpty()) {
+      BlueSkies.LOGGER.warn(
+          "Loot table {} produced no items; check that the table exists and its pools are valid",
+          lootTableLocation);
+    }
+
     if (!player.getAbilities().instabuild) {
       player.setItemInHand(hand, ItemStack.EMPTY);
     }
 
-    ResourceLocation lootTableLocation = getLootTable(stack);
-    if (lootTableLocation != null) {
-      if (!level.isClientSide) {
-        getRandomItems(level, player, lootTableLocation)
-            .forEach(
-                item ->
-                    level.addFreshEntity(
-                        new ItemEntity(level, player.getX(), player.getY(), player.getZ(), item)));
-        level.playSound(
-            (Player) null,
-            player.getX(),
-            player.getY(),
-            player.getZ(),
-            SkiesSounds.ITEM_BAG_OPEN,
-            SoundSource.BLOCKS,
-            1.0F,
-            level.random.nextFloat() * 0.1F + 1.0F);
-        player.playSound(SoundEvents.ARMOR_EQUIP_GENERIC.value(), 1.0F, 1.0F);
-        player.awardStat(Stats.ITEM_USED.get(this));
-      }
+    loot.forEach(
+        item ->
+            level.addFreshEntity(
+                new ItemEntity(level, player.getX(), player.getY(), player.getZ(), item)));
+    level.playSound(
+        (Player) null,
+        player.getX(),
+        player.getY(),
+        player.getZ(),
+        SkiesSounds.ITEM_BAG_OPEN,
+        SoundSource.BLOCKS,
+        1.0F,
+        level.random.nextFloat() * 0.1F + 1.0F);
+    player.playSound(SoundEvents.ARMOR_EQUIP_GENERIC.value(), 1.0F, 1.0F);
+    player.awardStat(Stats.ITEM_USED.get(this));
 
-      return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
-    } else {
-      BlueSkies.LOGGER.warn(
-          "Loot bag has no loot table assigned, ignoring use (data: {})", stackNbt);
-      return InteractionResultHolder.fail(stack);
-    }
+    return InteractionResultHolder.sidedSuccess(stack, false);
   }
 
   public static List<ItemStack> getRandomItems(

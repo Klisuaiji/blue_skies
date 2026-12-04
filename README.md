@@ -30,7 +30,12 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 - 内置 Structure Gel API 子集，**不再需要额外安装 gel 模组**。
 - 中文文本覆盖全部 1273 条 Blue Skies 词条；凝胶方块与建筑工具文案此前挂在 `structure_gel` 前缀上，
   游戏里读不到，现已并入 `blue_skies_gel` 命名空间并补齐中文。
-- 原版依赖门禁：启动时校验 `blue_skies-1.20.4-1.3.32.jar` 的哈希，校验通过但**从不加载**。
+- 原版依赖门禁重写：不再做哈希/体积校验，改为在**启动阶段**（进入世界之前）读 jar 内 `mods.toml`
+  的两条声明（`modId="blue_skies"` 与 `minecraft` 依赖下界 ≥ 1.20.4，做法参照 `RasaNovum/Roxy`）。
+  - 在 `mods/` 里发现原版 jar：自动移到 `mods` 同级的 `blue_skies_original/`，写日志后继续加载本模组；
+  - 在 `blue_skies_original/` 或 `config/blue_skies_original/` 发现：直接认可；
+  - 两处都没有：`require_original_mod=true` 时直接抛错退出（不弹游戏窗口），alpha 阶段默认 `false`，只警告并继续。
+  - 原版 jar **从不被加载**：它与本模组同为 `modId="blue_skies"`，且自身声明只支持 1.20.4。
 
 **本版修复的实机崩溃/渲染问题**
 
@@ -38,16 +43,27 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 - 盔甲穿上后变成紫红"缺失贴图" —— 贴图路径被拼成 `textures/models/armor/armor/...`。
 - 内建 legacy 美术资源包从未被注册，导致其承载的盔甲图层贴图在游戏里不可见。
 
+**Alpha 2 修复**
+
+- 偷窃袋（Loot Bag）Shift + 右键窃取村民：`Item.BY_BLOCK` 未登记导致 `block.asItem()` 返回空气，
+  交互判定永远不成立；现已补全物品/方块映射，并在服务端先取消事件再取物，不再被交易界面顶掉。
+- 卷轴类武器与盾牌：格挡时右键会先落到盾牌上、施法被吞。现在两者同时进行——格挡保持，
+  另一只手的卷轴立即施法，并按卷轴 CD 限流。
+- Boss 奖励袋（`LootBagItem`）：先解析战利品表再消耗物品，空表/缺表时不再吞掉袋子。
+- 光影：检测到 Iris / OptiFine 光影包时，自定义天空穹顶与雨雪改用原版/光影自己的实现，避免叠加错乱。
+
 **已知问题（下一版处理）**
 
-- `Starlit Crusher` 用命令召唤后长时间不行动，疑似还缺少结构内的激活条件。
-- `charoite` 剑的第一人称手持模型显示异常（贴图文件存在，尚未定位到是模型 UV 还是渲染层问题）。
+- `Starlit Crusher` 在没有地牢墙的环境里会原地不动并处于不可伤害状态——它的墙体阶段设计如此，
+  仍需在真实地牢里复核。
+- `charoite` 剑的贴图本身就是棋盘格纹路的紫罗兰色，暂按美术风格保留。
 
 **安装**
 
-1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha1.jar`；
-2. 在 `mods` **同级**建 `blue_skies_original/`，放入未改动的 `blue_skies-1.20.4-1.3.32.jar`；
-3. 启动即可；`config/blue_skies-common.toml` 里 `require_original_mod = true` 是默认值。
+1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha2.jar`；
+2. 同一个 `mods/` 里放入未改动的 `blue_skies-1.20.4-1.3.32.jar`——首次启动时 Redux 会自动把它移到
+   `mods` 同级的 `blue_skies_original/`，之后每次启动都能识别；
+3. 启动即可；`config/blue_skies-common.toml` 里 `require_original_mod` 在 alpha 阶段默认 `false`。
 
 
 ## Before you start: read the licence
@@ -103,38 +119,43 @@ a Structure Gel API subset embedded directly in the jar so no second mod has to 
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.265 or newer |
 | Java | 21 |
-| Original Blue Skies | `blue_skies-1.20.4-1.3.32.jar`, SHA-256 `2b26ab48…4d97dfe412` — **required to start** |
+| Original Blue Skies | `blue_skies-1.20.4-1.3.32.jar` — detected in `mods/`, relocated to `blue_skies_original/` at startup, never loaded |
 | Structure Gel | Not required — the needed API subset ships inside this jar |
 
 ## Remaster rules
 
-Redux is a remaster, not a standalone re-release. It only runs on top of a genuine copy of the
-original 1.20.4 artifact, which it uses as proof of entitlement and never executes:
+Redux is a remaster, not a standalone re-release. It is meant to run on top of a genuine copy of
+the original 1.20.4 artifact, which it never executes:
 
-- The original is **verified, not loaded**. Nothing is taken from it — no classes, mixins, assets,
-  data or registrations — so none of its features are injected into the game.
-- The dependency list the original declares for itself (`structure_gel`, `neoforge 20.4`,
-  `minecraft 1.20.4`) is **ignored on purpose**. Redux neither satisfies nor re-checks it.
-- If the original is missing and `require_original_mod` is true, startup stops with an error that
-  names the required file, its digest and where to put it.
-- The original is reported in the log as `Blue Skies (Original 1.20.4) 1.3.32 [verified, not
-  loaded]`, which is the only way it appears — it cannot be a real mod entry, because it declares
-  the same mod id (`blue_skies`) and rejects Minecraft 1.21.x in its own metadata.
+- The check happens **at startup, before the game window exists**, not while resources load. It
+  reads only two entries inside the jar's `META-INF/mods.toml` (or `neoforge.mods.toml`):
+  `modId="blue_skies"` and the `minecraft` dependency range, whose lower bound must be at least
+  1.20.4. No digest, no file size, no class loading — the same lightweight approach the
+  `RasaNovum/Roxy` gate uses.
+- Found in `mods/`: the jar is moved out of the way to `blue_skies_original/` (next to `mods/`)
+  before FML scans it, the move is logged, and the game keeps loading normally.
+- Already sitting in `blue_skies_original/` or `config/blue_skies_original/`: accepted as is.
+- Missing everywhere: with `require_original_mod = true` the load aborts immediately with an
+  exception that names the file and both locations, so no window ever appears. The alpha default
+  is `false`, which only logs a warning and continues.
+- The original is **never loaded**. Nothing is taken from it — no classes, mixins, assets, data or
+  registrations. It cannot be a real mod entry anyway: it declares the same mod id
+  (`blue_skies`) and rejects Minecraft 1.21.x in its own metadata.
 
-### Why the jar is not placed in `mods/`
+### Why the jar can stay in `mods/`
 
-Both jars declare `modId="blue_skies"`. Dropping the 1.20.4 jar into `mods/` therefore either
-collides with Redux or aborts the launcher on its `minecraft [1.20.4,1.21)` requirement. Redux
-detects that mistake, refuses to start, and tells you to move the file to `blue_skies_original/`.
+Both jars declare `modId="blue_skies"`, so FML would report a duplicate mod id. That is why Redux
+moves the file out of `mods/` on the first start instead of requiring you to do it by hand; from
+then on the `blue_skies_original/` copy is what the guard finds.
 
 ## Installation (players)
 
 1. Install NeoForge 21.1.265+ for Minecraft 1.21.1.
-2. Create a folder named `blue_skies_original` next to your `mods` folder and put
-   `blue_skies-1.20.4-1.3.32.jar` (the untouched official release) in it.
-3. Put `blue_skies_redux-<version>.jar` into `mods`.
-4. Start the game once. `config/blue_skies-common.toml` is generated with the defaults below;
-   the game will not start if the original artifact is missing.
+2. Put both `blue_skies_redux-<version>.jar` and the untouched
+   `blue_skies-1.20.4-1.3.32.jar` into `mods/`.
+3. Start the game once. On that first start the original jar is relocated to
+   `blue_skies_original/`; `config/blue_skies-common.toml` is generated with the defaults below.
+4. If you prefer to place the original by hand, `blue_skies_original/` next to `mods/` works too.
 
 ### Configuration defaults
 

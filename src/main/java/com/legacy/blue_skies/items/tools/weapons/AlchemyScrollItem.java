@@ -47,6 +47,16 @@ public class AlchemyScrollItem extends Item {
 
   public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
     ItemStack useStack = player.getItemInHand(hand);
+    if (blockingWithShieldInOtherHand(player, hand)) {
+      // The shield owns the use slot; casting here would drop the guard, and vanilla would not let
+      // the click through at all. Cast at once instead and leave the block untouched.
+      if (!world.isClientSide) {
+        castInstantly(player, useStack);
+      }
+
+      return InteractionResultHolder.success(useStack);
+    }
+
     player.startUsingItem(hand);
     if (useStack.getItem() == this && player.getUsedItemHand() == hand) {
       player
@@ -62,6 +72,25 @@ public class AlchemyScrollItem extends Item {
     }
 
     return InteractionResultHolder.pass(useStack);
+  }
+
+  /** @return whether a shield in the other hand is currently raised */
+  private static boolean blockingWithShieldInOtherHand(Player player, InteractionHand hand) {
+    return player.isBlocking()
+        && player.getUseItem().getItem() instanceof net.minecraft.world.item.ShieldItem
+        && player.getUsedItemHand() != hand;
+  }
+
+  /** Runs the charged cast immediately, without taking over the use slot from the shield. */
+  private static void castInstantly(Player player, ItemStack stack) {
+    player.getCooldowns().addCooldown(stack.getItem(), 80);
+    stack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+    beginSpikeSpawning(player, true);
+    player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+    player
+        .level()
+        .playSound(
+            null, player, SkiesSounds.ENTITY_PLAYER_CAST_SPELL, SoundSource.PLAYERS, 1.0F, 1.0F);
   }
 
   public void releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityIn, int timeLeft) {

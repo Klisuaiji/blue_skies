@@ -245,9 +245,9 @@ public class BlueSkiesConfig {
               "require_original_mod",
               "Require the original Blue Skies 1.20.4 jar before the game starts. When true the"
                   + " game refuses to load without it and shows an error instead of starting; when"
-                  + " false it only logs a warning. The original is never executed: it is verified,"
-                  + " then ignored.",
-              true);
+                  + " false it only logs a warning. The original is never executed: it is detected,"
+                  + " moved out of mods/ and ignored. Defaults to false while the alpha runs.",
+              false);
       this.allowStructureBreaking =
           ConfigBuilder.makeBoolean(
               builder,

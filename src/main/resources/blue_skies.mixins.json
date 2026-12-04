@@ -45,6 +45,7 @@
     "ClientLevelMixin",
     "ClientPacketListenerMixin",
     "LightTextureMixin",
+    "MinecraftMixin",
     "PackRepositoryMixin",
     "gel.client.ArmorTrimMixins$SpriteSourceListMixin",
     "gel.client.ArmorTrimMixins$EquipmentLayerRendererMixin"

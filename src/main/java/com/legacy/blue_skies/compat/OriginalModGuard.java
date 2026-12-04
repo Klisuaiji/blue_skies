@@ -4,12 +4,11 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.BlueSkiesConfig;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -21,331 +20,279 @@ import java.util.zip.ZipFile;
 import net.neoforged.fml.loading.FMLPaths;
 
 /**
- * Gatekeeper for the original Blue Skies artifact.
+ * Startup gate for the original Blue Skies artifact.
  *
- * <p>Blue Skies: Redux is a remaster, not a replacement: it may only run on top of a genuine copy
- * of the 1.20.4 Blue Skies jar, which this mod uses as proof of entitlement and never executes.
- * The original is therefore not a mod that gets loaded — it is a file that gets checked. That
- * matters because both jars declare the same mod id ({@code blue_skies}) and the original's own
- * metadata rejects Minecraft 1.21.x, so a copy dropped into {@code mods/} would either collide
- * with this mod or abort the launcher before any of our code runs.
+ * <p>Blue Skies: Redux is a remaster, not a replacement: it only runs when a genuine copy of the
+ * original Blue Skies jar (Minecraft 1.20.4 or newer) is installed. That copy is proof of
+ * entitlement and is never executed. Both jars declare the same mod id ({@code blue_skies}) and
+ * the original's metadata rejects 1.21.x, so a copy left in {@code mods/} is skipped by the loader
+ * and would otherwise never be noticed.
  *
- * <p>Rules enforced here:
- *
- * <ol>
- *   <li>The original must be present, byte-identical to the published artifact (SHA-256 plus
- *       size), and must carry the expected mod id and version in its metadata.
- *   <li>The original is never injected: no classes, mixins, assets or data are read from it,
- *       nothing is registered on its behalf, and the dependency list it declares for itself
- *       ({@code structure_gel}, {@code neoforge 20.4}, {@code minecraft 1.20.4}) is explicitly
- *       ignored rather than satisfied.
- *   <li>It is only reported — one line in the log and one entry in the mod list — so players can
- *       see which artifact the remaster is built on.
- *   <li>If it is missing and {@code require_original_mod} is true, startup fails with an
- *       explanation instead of letting the game continue.
- * </ol>
+ * <p>This gate deliberately does no content hashing: it reads the archive's metadata (two small
+ * entries), checks that it declares {@code blue_skies} for Minecraft 1.20.4 or newer, and then
+ * makes sure the file no longer sits in the scanned {@code mods/} folder. A copy found there is
+ * moved to {@code blue_skies_original/} beside {@code mods/}, which disables it for every later
+ * launch. Only when no such file exists anywhere does the gate decide between a hard stop
+ * ({@code require_original_mod = true}) and a single warning.
  */
 public final class OriginalModGuard {
-  /** File name of the published original, as shipped by the Blue Skies team. */
-  public static final String ORIGINAL_FILENAME = "blue_skies-1.20.4-1.3.32.jar";
+  /** Folder that may hold the original artifact, next to {@code mods}. */
+  public static final String ORIGINAL_DIR = "blue_skies_original";
 
-  /** Mod id declared by the original; the same id this remaster uses for its registries. */
+  /** Mod id declared by the original; the same id this remaster registers its content under. */
   public static final String ORIGINAL_MOD_ID = "blue_skies";
 
-  /** Version declared by the original. */
-  public static final String ORIGINAL_VERSION = "1.3.32";
+  /** Lowest Minecraft version the original may target. */
+  public static final String MINECRAFT_VERSION = "1.20.4";
 
-  /** SHA-256 of the published artifact; any other bytes are rejected. */
-  public static final String ORIGINAL_SHA256 =
-      "2b26ab481791e9276322c7e9f3bb401150049840a61cb0ce7f8e84dc97dfe412";
-
-  /** Size of the published artifact, checked together with the digest. */
-  public static final long ORIGINAL_SIZE = 83428216L;
-
-  /** Display name used when reporting the original in logs and the mod list. */
-  public static final String ORIGINAL_DISPLAY_NAME = "Blue Skies (Original 1.20.4)";
-
-  /**
-   * Directories searched for the original artifact, relative to the game directory. {@code mods}
-   * is included last: a copy found there is reported as misplaced rather than accepted, because
-   * loading it is impossible.
-   */
-  private static final List<String> SEARCH_DIRS =
-      List.of("blue_skies_original", "config/blue_skies_original");
+  /** Display name used when reporting the original in logs. */
+  public static final String ORIGINAL_DISPLAY_NAME = "Blue Skies (original)";
 
   private static final Pattern MOD_ID = Pattern.compile("modId\\s*=\\s*\"([^\"]+)\"");
-  private static final Pattern VERSION = Pattern.compile("version\\s*=\\s*\"([^\"]+)\"");
-  private static final Pattern DEPENDENCY_ID =
-      Pattern.compile("modId\\s*=\\s*\"([^\"]+)\"\\s*\\n\\s*type\\s*=\\s*\"([^\"]+)\"");
+  private static final Pattern MOD_VERSION = Pattern.compile("version\\s*=\\s*\"([^\"]+)\"");
+  private static final Pattern MINECRAFT_RANGE =
+      Pattern.compile("modId\\s*=\\s*\"minecraft\"[^\\[]*versionRange\\s*=\\s*\"\\[([0-9.]+)");
 
-  private static Path verifiedPath;
-  private static String verifiedVersion = ORIGINAL_VERSION;
+  private static Path detectedPath;
+  private static String detectedVersion = "";
 
   private OriginalModGuard() {}
 
   /**
-   * Runs the entitlement check once, during common setup.
+   * Runs the check once, during common setup (before any world or resource loading).
    *
-   * @throws IllegalStateException when the original is required but missing or altered; the
-   *     loading error screen then explains what to install
+   * @throws IllegalStateException when {@code require_original_mod} is true and no original exists;
+   *     FML turns this into an error screen and the game does not start
    */
   public static void verifyOrFail() {
-    Optional<Path> misplaced = findInModsFolder();
-    if (misplaced.isPresent()) {
-      String message =
-          "Found "
-              + misplaced.get().getFileName()
-              + " inside the mods folder, but it declares the mod id '"
-              + ORIGINAL_MOD_ID
-              + "' and minecraft [1.20.4,1.21), so it cannot be loaded next to this remaster."
-              + " Move it out of mods/ into blue_skies_original/ beside mods/.";
-      if (BlueSkiesConfig.COMMON.requireOriginalMod()) {
-        throw new IllegalStateException(message);
-      }
-      BlueSkies.LOGGER.warn(message);
+    Path gameDir = FMLPaths.GAMEDIR.get();
+    Path modsDir = gameDir.resolve("mods");
+
+    Optional<Path> inMods = findInMods(modsDir);
+    if (inMods.isPresent()) {
+      Path path = inMods.get();
+      detectedPath = path;
+      detectedVersion = readVersion(path);
+      BlueSkies.LOGGER.info(
+          "Detected the original Blue Skies jar {} in mods/; the loader skips it because it does"
+              + " not target 1.21.1. Disabling it by moving it out of the scanned folder.",
+          path.getFileName());
+      moveOutOfMods(path, gameDir.resolve(ORIGINAL_DIR));
       return;
     }
 
-    Optional<Path> candidate = findValidOriginal();
-    if (candidate.isEmpty()) {
-      String message = missingMessage();
-      if (BlueSkiesConfig.COMMON.requireOriginalMod()) {
-        throw new IllegalStateException(message);
-      }
-      BlueSkies.LOGGER.warn(message);
-      BlueSkies.LOGGER.warn(
-          "require_original_mod is false, so startup continues; the remaster is running without"
-              + " its entitlement artifact.");
+    Optional<Path> stored = findInOriginalDir(gameDir);
+    if (stored.isPresent()) {
+      detectedPath = stored.get();
+      detectedVersion = readVersion(detectedPath);
+      BlueSkies.LOGGER.info(
+          "Original Blue Skies jar detected and disabled: {} ({})",
+          detectedPath.getFileName(),
+          detectedVersion);
       return;
     }
 
-    Path path = candidate.get();
-    verifiedPath = path;
-    reportVerified(path);
+    String message = missingMessage();
+    if (BlueSkiesConfig.COMMON.requireOriginalMod()) {
+      throw new IllegalStateException(message);
+    }
+
+    BlueSkies.LOGGER.warn(message);
+    BlueSkies.LOGGER.warn(
+        "require_original_mod is false (the default during the alpha), so the game continues"
+            + " without the original artifact.");
   }
 
-  /** @return whether a verified original artifact was found during startup */
+  /** @return whether an original jar was detected */
   public static boolean isPresent() {
-    return verifiedPath != null;
+    return detectedPath != null;
   }
 
-  /** @return the verified original artifact, or {@code null} when none was accepted */
-  public static Path getVerifiedPath() {
-    return verifiedPath;
+  /** @return the disabled original artifact, or {@code null} when none was detected */
+  public static Path getPath() {
+    return detectedPath;
   }
 
-  /** @return the version declared by the verified original artifact */
-  public static String getVerifiedVersion() {
-    return verifiedVersion;
+  /** @return the version declared by the detected artifact, or an empty string */
+  public static String getVersion() {
+    return detectedVersion;
   }
 
-  /** @return the one-line description shown for the original, mirroring a mod list entry */
+  /** @return one line describing the detected artifact, for command output */
   public static String getDisplayLine() {
-    if (verifiedPath == null) {
-      return ORIGINAL_DISPLAY_NAME + " " + ORIGINAL_VERSION + " [missing]";
+    if (detectedPath == null) {
+      return ORIGINAL_DISPLAY_NAME + " [" + MINECRAFT_VERSION + "+] [missing]";
     }
+
     return ORIGINAL_DISPLAY_NAME
-        + " "
-        + verifiedVersion
-        + " [verified, not loaded] ("
-        + verifiedPath.getFileName()
+        + " ["
+        + detectedVersion
+        + "] [disabled, not loaded] ("
+        + detectedPath.getFileName()
         + ")";
   }
 
-  private static void reportVerified(Path path) {
-    BlueSkies.LOGGER.info("Entitlement artifact verified: {}", getDisplayLine());
-    BlueSkies.LOGGER.info(
-        "It is not injected: no code, mixins, assets or data are taken from {};"
-            + " its features stay disabled.",
-        path.getFileName());
-    List<String> declared = readDeclaredDependencies(path);
-    if (!declared.isEmpty()) {
-      BlueSkies.LOGGER.info(
-          "Ignoring the original's own dependency declarations ({}); they are not requirements"
-              + " of this remaster and are deliberately not satisfied.",
-          String.join(", ", declared));
+  private static void moveOutOfMods(Path source, Path targetDir) {
+    try {
+      Files.createDirectories(targetDir);
+      Path destination = targetDir.resolve(source.getFileName());
+      if (Files.exists(destination)
+          && Files.size(destination) != Files.size(source)) {
+        String name = source.getFileName().toString().replace(".jar", "-1.jar");
+        destination = targetDir.resolve(name);
+      }
+      Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+      detectedPath = destination;
+      BlueSkies.LOGGER.info("Moved the original jar out of mods/ to {}", destination);
+    } catch (IOException e) {
+      BlueSkies.LOGGER.warn(
+          "Could not move {} out of mods/. The loader skips it anyway, which is harmless; move it"
+              + " into {} beside mods/ manually to silence the skip message.",
+          source,
+          ORIGINAL_DIR,
+          e);
     }
   }
 
-  private static String missingMessage() {
-    return "Blue Skies: Redux requires the original Blue Skies 1.20.4 mod to start. Put "
-        + ORIGINAL_FILENAME
-        + " (SHA-256 "
-        + ORIGINAL_SHA256
-        + ") into a folder named blue_skies_original/ next to the mods folder, then restart."
-        + " The file is verified and never loaded; without it the game will not start."
-        + " Set require_original_mod=false in the blue_skies-common.toml config to bypass this"
-        + " check at your own risk.";
+  /** @return a jar in {@code mods/} that declares the original mod id, excluding this remaster */
+  private static Optional<Path> findInMods(Path modsDir) {
+    if (!Files.isDirectory(modsDir)) {
+      return Optional.empty();
+    }
+
+    try (Stream<Path> files = Files.list(modsDir)) {
+      for (Path candidate : files.filter(Files::isRegularFile).toList()) {
+        String name = candidate.getFileName().toString().toLowerCase(Locale.ROOT);
+        if (!name.endsWith(".jar") || name.contains("redux")) {
+          continue;
+        }
+        if (isOriginal(candidate)) {
+          return Optional.of(candidate);
+        }
+      }
+    } catch (IOException e) {
+      BlueSkies.LOGGER.warn("Could not read the mods folder while looking for the original jar", e);
+    }
+
+    return Optional.empty();
   }
 
-  /**
-   * Looks for a valid original artifact in the folders that are meant to hold it.
-   *
-   * @return the first file whose digest and metadata match the published release
-   */
-  private static Optional<Path> findValidOriginal() {
-    Path gameDir = FMLPaths.GAMEDIR.get();
-    for (String dirName : SEARCH_DIRS) {
-      Path dir = gameDir.resolve(dirName);
+  /** @return a jar in the folder meant to hold the original artifact */
+  private static Optional<Path> findInOriginalDir(Path gameDir) {
+    List<Path> dirs = new ArrayList<>();
+    dirs.add(gameDir.resolve(ORIGINAL_DIR));
+    dirs.add(gameDir.resolve("config").resolve(ORIGINAL_DIR));
+
+    for (Path dir : dirs) {
       if (!Files.isDirectory(dir)) {
         continue;
       }
       try (Stream<Path> files = Files.list(dir)) {
         for (Path candidate : files.filter(Files::isRegularFile).toList()) {
           String name = candidate.getFileName().toString().toLowerCase(Locale.ROOT);
-          if (!name.endsWith(".jar")) {
-            continue;
-          }
-          if (validate(candidate) == null) {
+          if (name.endsWith(".jar") && isOriginal(candidate)) {
             return Optional.of(candidate);
           }
-          BlueSkies.LOGGER.warn(
-              "Ignoring {}: it is not the published Blue Skies 1.20.4 artifact", candidate);
         }
       } catch (IOException e) {
-        BlueSkies.LOGGER.warn("Could not read {} while looking for the original jar", dir, e);
+        BlueSkies.LOGGER.warn("Could not read {}", dir, e);
       }
     }
+
     return Optional.empty();
   }
 
   /**
-   * Detects the common mistake of dropping the original next to this remaster.
+   * Checks a jar's metadata only: the mod id, and the Minecraft version it was built for.
    *
-   * @return a jar in {@code mods} that declares the original mod id, or empty
+   * @return whether the archive is an original Blue Skies jar for 1.20.4 or newer
    */
-  private static Optional<Path> findInModsFolder() {
-    Path mods = FMLPaths.GAMEDIR.get().resolve("mods");
-    if (!Files.isDirectory(mods)) {
-      return Optional.empty();
+  private static boolean isOriginal(Path path) {
+    String metadata = readMetadata(path);
+    if (metadata == null) {
+      return false;
     }
-    try (Stream<Path> files = Files.list(mods)) {
-      for (Path candidate : files.filter(Files::isRegularFile).toList()) {
-        String name = candidate.getFileName().toString().toLowerCase(Locale.ROOT);
-        if (!name.endsWith(".jar") || name.contains("redux")) {
-          continue;
-        }
-        String metadata = readMetadata(candidate);
-        if (metadata != null) {
-          Matcher idMatcher = MOD_ID.matcher(metadata);
-          if (idMatcher.find() && ORIGINAL_MOD_ID.equals(idMatcher.group(1))) {
-            return Optional.of(candidate);
-          }
-        }
+    Matcher idMatcher = MOD_ID.matcher(metadata);
+    if (!idMatcher.find() || !ORIGINAL_MOD_ID.equals(idMatcher.group(1))) {
+      return false;
+    }
+
+    Matcher rangeMatcher = MINECRAFT_RANGE.matcher(metadata);
+    if (rangeMatcher.find()) {
+      String lowerBound = rangeMatcher.group(1);
+      if (compareVersions(lowerBound, MINECRAFT_VERSION) < 0) {
+        BlueSkies.LOGGER.warn(
+            "Ignoring {}: it targets Minecraft {}, older than {}",
+            path.getFileName(),
+            lowerBound,
+            MINECRAFT_VERSION);
+        return false;
       }
-    } catch (IOException e) {
-      BlueSkies.LOGGER.warn("Could not read the mods folder", e);
     }
-    return Optional.empty();
+
+    return true;
   }
 
-  /**
-   * Validates the artifact's identity.
-   *
-   * @return {@code null} when the file is the published artifact, otherwise a short reason
-   */
-  private static String validate(Path path) {
-    try {
-      if (Files.size(path) != ORIGINAL_SIZE) {
-        return "unexpected file size " + Files.size(path);
-      }
-      String digest = sha256(path);
-      if (!digest.equalsIgnoreCase(ORIGINAL_SHA256)) {
-        return "SHA-256 mismatch " + digest;
-      }
-      try (ZipFile zip = new ZipFile(path.toFile())) {
-        ZipEntry entry = zip.getEntry("META-INF/mods.toml");
-        if (entry == null) {
-          entry = zip.getEntry("META-INF/neoforge.mods.toml");
-        }
-        if (entry == null) {
-          return "no mod metadata";
-        }
-        String toml;
-        try (InputStream in = zip.getInputStream(entry)) {
-          toml = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
-        }
-        Matcher idMatcher = MOD_ID.matcher(toml);
-        if (!idMatcher.find() || !ORIGINAL_MOD_ID.equals(idMatcher.group(1))) {
-          return "metadata does not declare mod id " + ORIGINAL_MOD_ID;
-        }
-        Matcher versionMatcher = VERSION.matcher(toml);
-        if (versionMatcher.find()) {
-          verifiedVersion = versionMatcher.group(1);
-        }
-        if (!ORIGINAL_VERSION.equals(verifiedVersion)) {
-          return "unexpected version " + verifiedVersion;
-        }
-      }
-    } catch (IOException e) {
-      return "unreadable (" + e.getMessage() + ")";
+  private static String readVersion(Path path) {
+    String metadata = readMetadata(path);
+    if (metadata == null) {
+      return "unknown";
     }
-    return null;
+    Matcher matcher = MOD_VERSION.matcher(metadata);
+    return matcher.find() ? matcher.group(1) : "unknown";
   }
 
-  /** Reads the dependency list the original declares for itself, purely to report it. */
-  private static List<String> readDeclaredDependencies(Path path) {
-    List<String> dependencies = new ArrayList<>();
-    try (ZipFile zip = new ZipFile(path.toFile())) {
-      ZipEntry entry = zip.getEntry("META-INF/mods.toml");
-      if (entry == null) {
-        entry = zip.getEntry("META-INF/neoforge.mods.toml");
+  /** Compares dotted version numbers; numeric segments only, missing segments count as zero. */
+  private static int compareVersions(String left, String right) {
+    String[] a = left.split("\\.");
+    String[] b = right.split("\\.");
+    for (int i = 0; i < Math.max(a.length, b.length); i++) {
+      int l = i < a.length ? toInt(a[i]) : 0;
+      int r = i < b.length ? toInt(b[i]) : 0;
+      if (l != r) {
+        return Integer.compare(l, r);
       }
-      if (entry == null) {
-        return dependencies;
-      }
-      String toml;
-      try (InputStream in = zip.getInputStream(entry)) {
-        toml = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
-      }
-      Matcher matcher = DEPENDENCY_ID.matcher(toml);
-      while (matcher.find()) {
-        String id = matcher.group(1);
-        if (!ORIGINAL_MOD_ID.equals(id) && !dependencies.contains(id)) {
-          dependencies.add(id.toLowerCase(Locale.ROOT));
-        }
-      }
-    } catch (IOException e) {
-      BlueSkies.LOGGER.warn("Could not read the original's metadata", e);
     }
-    return dependencies;
+    return 0;
   }
 
-  /**
-   * Reads a jar's mod metadata without loading it.
-   *
-   * @return the metadata text, or {@code null} when the file is unreadable or has none
-   */
+  private static int toInt(String value) {
+    StringBuilder digits = new StringBuilder();
+    for (char c : value.toCharArray()) {
+      if (Character.isDigit(c)) {
+        digits.append(c);
+      } else if (digits.length() > 0) {
+        break;
+      }
+    }
+    return digits.length() == 0 ? 0 : Integer.parseInt(digits.toString());
+  }
+
+  private static String missingMessage() {
+    return "Blue Skies: Redux needs an original Blue Skies jar for Minecraft "
+        + MINECRAFT_VERSION
+        + " or newer. Put any build of it in mods/ (it is detected, moved out of the scanned"
+        + " folder and never loaded) or in "
+        + ORIGINAL_DIR
+        + "/ beside mods/. require_original_mod is true in config/blue_skies-common.toml, so the"
+        + " game stops here; set it to false, or install the jar, then start again.";
+  }
+
+  /** Reads a jar's mod metadata without loading it. */
   private static String readMetadata(Path path) {
     try (ZipFile zip = new ZipFile(path.toFile())) {
-      ZipEntry entry = zip.getEntry("META-INF/mods.toml");
+      ZipEntry entry = zip.getEntry("META-INF/neoforge.mods.toml");
       if (entry == null) {
-        entry = zip.getEntry("META-INF/neoforge.mods.toml");
+        entry = zip.getEntry("META-INF/mods.toml");
       }
       if (entry == null) {
         return null;
       }
       try (InputStream in = zip.getInputStream(entry)) {
-        return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        return new String(in.readAllBytes(), StandardCharsets.UTF_8);
       }
     } catch (IOException e) {
       return null;
-    }
-  }
-
-  private static String sha256(Path path) throws IOException {
-    try {
-      MessageDigest digest = MessageDigest.getInstance("SHA-256");
-      try (InputStream in = Files.newInputStream(path)) {
-        byte[] buffer = new byte[1 << 16];
-        int read;
-        while ((read = in.read(buffer)) > 0) {
-          digest.update(buffer, 0, read);
-        }
-      }
-      return HexFormat.of().formatHex(digest.digest());
-    } catch (NoSuchAlgorithmException e) {
-      throw new IllegalStateException("SHA-256 is unavailable in this JVM", e);
     }
   }
 }

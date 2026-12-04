@@ -1307,6 +1307,22 @@ public class SkiesItems {
             "toxic_armor_trim_smithing_template",
             SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Pattterns.TOXIC));
     SkiesMappingChanges.addItemAliases(event.getRegistry(Registries.ITEM));
+    linkBlockItems();
+  }
+
+  /**
+   * 1.21.1 resolves {@code Block#asItem()} through {@code Item.BY_BLOCK}, a map that only vanilla's
+   * {@code Items.registerBlock} writes into. Block items created directly (the way this mod does)
+   * were therefore invisible to it, so {@code block.asItem()} returned air and every comparison
+   * against it failed — the bag of spoils could never be matched to the item in a player's hand.
+   * The map is filled after registration, before anything reads {@code asItem()}.
+   */
+  private static void linkBlockItems() {
+    for (Item item : BuiltInRegistries.ITEM) {
+      if (item instanceof BlockItem blockItem) {
+        Item.BY_BLOCK.put(blockItem.getBlock(), blockItem);
+      }
+    }
   }
 
   private static void registerBlockItems() {

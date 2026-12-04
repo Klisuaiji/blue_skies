@@ -4,6 +4,7 @@ import com.legacy.blue_skies.BlueSkies;
 import com.legacy.blue_skies.BlueSkiesConfig;
 import com.legacy.blue_skies.capability.SkiesPlayer;
 import com.legacy.blue_skies.client.IncompatHandler;
+import com.legacy.blue_skies.client.ShaderCompat;
 import com.legacy.blue_skies.client.SkiesClientUtil;
 import com.legacy.blue_skies.client.audio.ambient.DungeonAmbientSoundHandler;
 import com.legacy.blue_skies.client.gui.screen.ArcsScreen;
@@ -590,6 +591,11 @@ public class SkiesClientEvents {
         Matrix4f projectionMatrix,
         boolean isFoggy,
         Runnable setupFog) {
+      if (ShaderCompat.isShaderPackActive()) {
+        // A shader pack owns the sky; leave it alone instead of drawing a second dome.
+        return false;
+      }
+
       StarrySkyRenderer.BRIGHT_INSTANCE.render(
           ticks, partialTick, poseStack, level, camera, projectionMatrix, setupFog);
       return true;
@@ -603,6 +609,10 @@ public class SkiesClientEvents {
         double camX,
         double camY,
         double camZ) {
+      if (ShaderCompat.isShaderPackActive()) {
+        return false;
+      }
+
       BrightWeatherRenderer.INSTANCE.renderRainSnow(
           ticks, partialTick, level, lightTexture, camX, camY, camZ);
       return true;
@@ -626,6 +636,10 @@ public class SkiesClientEvents {
         Matrix4f projectionMatrix,
         boolean isFoggy,
         Runnable setupFog) {
+      if (ShaderCompat.isShaderPackActive()) {
+        return false;
+      }
+
       StarrySkyRenderer.DAWN_INSTANCE.render(
           ticks, partialTick, poseStack, level, camera, projectionMatrix, setupFog);
       return true;
@@ -639,6 +653,10 @@ public class SkiesClientEvents {
         double camX,
         double camY,
         double camZ) {
+      if (ShaderCompat.isShaderPackActive()) {
+        return false;
+      }
+
       DawnWeatherRenderer.INSTANCE.renderRainSnow(
           ticks, partialTick, level, lightTexture, camX, camY, camZ);
       return true;
