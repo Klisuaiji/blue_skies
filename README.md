@@ -65,6 +65,13 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
   现在创建与保存都会补上 `id`，登录时也会修复背包里这类旧物品。
 - 服务端实测：新生成地牢区块 0 个凝胶、偷窃村民后 `save-all` 0 次 `Missing id for entity`。
 
+**Alpha 4：结构模板不再含凝胶**
+
+Alpha 3 靠"放置时剔除"来清凝胶，依赖数据标签与处理器链，任何一条链路出问题凝胶就会漏进世界。
+这一版直接把 569 个结构模板里的 499 处凝胶调色板条目改写为 `minecraft:air`（425 个模板受影响）：
+结构与凝胶彻底无关，无论服务端、客户端、单人还是多人，放置时都不会再有凝胶方块产生。
+玩家用结构方块或 `/place` 手动放置时也不再出现凝胶。
+
 **已知问题（下一版处理）**
 
 - `Starlit Crusher` 在没有地牢墙的环境里会原地不动并处于不可伤害状态——它的墙体阶段设计如此，
@@ -73,7 +80,7 @@ the exploration mod that adds two alien dimensions — **Everbright** and **Ever
 
 **安装**
 
-1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha3.jar`；
+1. `mods/` 放入 `blue_skies_redux-1.0.0-alpha4.jar`；
 2. 同一个 `mods/` 里放入未改动的 `blue_skies-1.20.4-1.3.32.jar`——首次启动时 Redux 会自动把它移到
    `mods` 同级的 `blue_skies_original/`，之后每次启动都能识别；
 3. 启动即可；`config/blue_skies-common.toml` 里 `require_original_mod` 在 alpha 阶段默认 `false`。
