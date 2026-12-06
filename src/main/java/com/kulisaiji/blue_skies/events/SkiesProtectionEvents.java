@@ -35,12 +35,12 @@ public final class SkiesProtectionEvents {
    */
   @SubscribeEvent
   public static void onBlockBreak(BlockEvent.BreakEvent event) {
-    if (BlueSkiesGameRules.allowStructureBreaking(level.getGameRules())) {
+    Player player = event.getPlayer();
+    if (player == null || player.isCreative() || !(event.getLevel() instanceof ServerLevel level)) {
       return;
     }
 
-    Player player = event.getPlayer();
-    if (player == null || player.isCreative() || !(event.getLevel() instanceof ServerLevel level)) {
+    if (BlueSkiesGameRules.allowStructureBreaking(level.getGameRules())) {
       return;
     }
 
