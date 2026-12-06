@@ -92,7 +92,7 @@
   "gui.blue_skies_gel.display_name_label": "Display Name",
   "gui.blue_skies_gel.dynamic_spawner.exp_range": "Exp Range",
   "gui.blue_skies_gel.dynamic_spawner.exp_range.tooltip": "The amount of EXP dropped when broken",
-  "gui.blue_skies_gel.dynamic_spawner.type.tooltip": "This is an in-code registered spawner. See com.legacy.structure_gel.api.registry.StructureGelRegistries",
+  "gui.blue_skies_gel.dynamic_spawner.type.tooltip": "This is an in-code registered spawner. See com.kulisaiji.blue_skies.lib.gel.api.registry.StructureGelRegistries",
   "gui.blue_skies_gel.export": "Export",
   "gui.blue_skies_gel.forward_label": "Forward",
   "gui.blue_skies_gel.left_label": "Left",

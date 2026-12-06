@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "structure_gel:item/block_palette"
+    "layer0": "blue_skies_gel:item/block_palette"
   }
 }

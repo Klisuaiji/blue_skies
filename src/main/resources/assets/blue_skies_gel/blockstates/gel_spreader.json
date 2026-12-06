@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "structure_gel:block/gel_spreader"
+      "model": "blue_skies_gel:block/gel_spreader"
     }
   }
 }

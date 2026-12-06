@@ -14,7 +14,7 @@
 			"modelPartsFields" : [
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.PolargeistModel;head"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.PolargeistModel;head"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : false,

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "structure_gel:block/cyan_gel"
+      "model": "blue_skies_gel:block/cyan_gel"
     }
   }
 }

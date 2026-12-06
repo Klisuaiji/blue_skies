@@ -12,10 +12,10 @@
 			"offsetX" : 0,
 			"offsetY" : 0,
 			"modelPartsFields" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.boss.ArachnarchModel;bodyMid"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.boss.ArachnarchModel;bodyMid"
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.boss.ArachnarchModel;head"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.boss.ArachnarchModel;head"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : false,

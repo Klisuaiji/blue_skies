@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "blue_skies:everdawn_moonstone_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "blue_skies:moonstone",
+      "count": 2
+    }
+  ]
+}

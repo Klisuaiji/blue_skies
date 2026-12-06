@@ -14,7 +14,7 @@
 			"modelPartsFields" : [
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.CrynocerousModel;neck"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.CrynocerousModel;neck"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : false,

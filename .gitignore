@@ -8,6 +8,8 @@ ci_logs/
 *.zip
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+!libs/
+!libs/*.jar
 
 # Development server / client working directories
 run/

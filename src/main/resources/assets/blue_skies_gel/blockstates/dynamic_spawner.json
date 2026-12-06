@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "structure_gel:block/dynamic_spawner"
+      "model": "blue_skies_gel:block/dynamic_spawner"
     }
   }
 }

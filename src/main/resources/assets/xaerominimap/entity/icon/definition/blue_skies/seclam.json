@@ -12,11 +12,11 @@
 			"offsetX" : 0,
 			"offsetY" : 0,
 			"modelPartsFields" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.SeclamModel;topShell",
-				"com.legacy.blue_skies.client.models.entities.hostile.SeclamModel;hinge"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.SeclamModel;topShell",
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.SeclamModel;hinge"
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.SeclamModel;bottomShell"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.SeclamModel;bottomShell"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : false,

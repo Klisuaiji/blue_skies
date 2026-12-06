@@ -12,11 +12,11 @@
 			"offsetX" : 0,
 			"offsetY" : 0,
 			"modelPartsFields" : [
-				"com.legacy.blue_skies.client.models.entities.passive.JellyDrifterModel;cap_top",
-				"com.legacy.blue_skies.client.models.entities.passive.JellyDrifterModel;tentacle_front"
+				"com.kulisaiji.blue_skies.client.models.entities.passive.JellyDrifterModel;cap_top",
+				"com.kulisaiji.blue_skies.client.models.entities.passive.JellyDrifterModel;tentacle_front"
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.passive.JellyDrifterModel;cap"
+				"com.kulisaiji.blue_skies.client.models.entities.passive.JellyDrifterModel;cap"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : true,

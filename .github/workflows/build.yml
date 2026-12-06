@@ -54,8 +54,8 @@ jobs:
                       assets/blue_skies/models/item \
                       assets/blue_skies_gel/blockstates/blue_gel.json \
                       assets/blue_skies_gel/models/item \
-                      assets/structure_gel/models/block/blue_gel.json \
-                      assets/structure_gel/textures/block \
+                      assets/blue_skies_gel/models/block/blue_gel.json \
+                      assets/blue_skies_gel/textures/block \
                       data/blue_skies/worldgen/configured_feature \
                       data/blue_skies/recipe \
                       blue_skies.mixins.json \

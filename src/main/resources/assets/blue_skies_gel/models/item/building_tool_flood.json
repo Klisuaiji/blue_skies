@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "structure_gel:item/building_tool_flood"
+    "layer0": "blue_skies_gel:item/building_tool_flood"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "blue_skies:everdawn_aquite_ore"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "blue_skies:aquite",
+      "count": 2
+    }
+  ]
+}

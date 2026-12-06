@@ -27,10 +27,15 @@ repositories {
 //  * src/main/templates -> neoforge.mods.toml, expanded by generateModMetadata.
 //
 // The Structure Gel API subset Blue Skies needs is compiled into this project
-// (package com.legacy.blue_skies.lib.gel) instead of depending on the standalone
+// (package com.kulisaiji.blue_skies.lib.gel) instead of depending on the standalone
 // Structure Gel mod, so only one jar has to be installed.
 // ---------------------------------------------------------------------------
 dependencies {
+    // Curios API is compiled from a local copy so Arc items can register as real Curios
+    // accessories. It stays compileOnly: Curios itself is optional at runtime, and loading
+    // the bridge is guarded by ModList.isLoaded("curios").
+    compileOnly files('libs/curios-neoforge-9.6.0+1.21.1.jar')
+
     // MixinExtras supplies ModifyReturnValue / ModifyReceiver / ModifyExpressionValue,
     // which several mixins rely on. It has to be on both the compile classpath and the
     // annotation processor path so the injector declarations are validated.

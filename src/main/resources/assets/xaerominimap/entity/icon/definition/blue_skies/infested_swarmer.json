@@ -14,7 +14,7 @@
 			"modelPartsFields" : [
 			],
 			"modelMainPartFieldAliases" : [
-				"com.legacy.blue_skies.client.models.entities.hostile.InfestedSwarmerModel;head"
+				"com.kulisaiji.blue_skies.client.models.entities.hostile.InfestedSwarmerModel;head"
 			],
 			"renderingFullModel" : false,
 			"modelPartsRotationReset" : false,

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube_directional",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "down": "blue_skies_gel:block/data_handler_side_clear",
+    "east": "blue_skies_gel:block/data_handler_side_clear",
+    "north": "blue_skies_gel:block/data_handler_front_clear",
+    "particle": "blue_skies_gel:block/data_handler_front_clear",
+    "south": "blue_skies_gel:block/data_handler_back_clear",
+    "up": "blue_skies_gel:block/data_handler_side_clear",
+    "west": "blue_skies_gel:block/data_handler_side_clear"
+  }
+}

@@ -56,7 +56,7 @@ specific mirror.
   in the matching `Skies*` registry, an `en_us.json` key, a model/blockstate if it is a
   block or item, and a loot table if it is a block.
 - **Client code**: anything that touches `net.minecraft.client.*` belongs in
-  `com.legacy.blue_skies.client` and must be reached only from the client side
+  `com.kulisaiji.blue_skies.client` and must be reached only from the client side
   (`@OnlyIn(Dist.CLIENT)`, `level.isClientSide()`, or a client event handler).
 - **Mixins**: a mixin is a last resort. If the same result can be reached through a
   NeoForge event, a capability, an access transformer or a data-driven hook, do that
