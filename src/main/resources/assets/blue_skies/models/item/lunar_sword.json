@@ -1,7 +1,7 @@
 {
-	"parent": "item/handheld",
-	"textures": {
-		"layer0": "blue_skies:item/tools/handles/handle_sword",
-		"layer1": "blue_skies:item/tools/heads/sword/lunar"
-	}
+  "parent": "blue_skies:item/handheld_two_layer",
+  "textures": {
+    "layer0": "blue_skies:item/tools/handles/handle_sword",
+    "layer1": "blue_skies:item/tools/heads/sword/lunar"
+  }
 }

@@ -1489,8 +1489,10 @@ public class NatureDungeonPieces {
         }
 
         if (block instanceof LeavesBlock && originalState.hasProperty(LeavesBlock.PERSISTENT)) {
+          // Dungeon leaves are decorative and have no living tree to draw distance from. Keeping
+          // PERSISTENT=false makes them decay and rain leaves inside the finished structure.
           BlockState persistentLeaf =
-              (BlockState) originalState.setValue(LeavesBlock.PERSISTENT, false);
+              (BlockState) originalState.setValue(LeavesBlock.PERSISTENT, true);
           if (persistentLeaf.hasProperty(FruitLeavesBlock.GROWTH) && rand.nextFloat() < 0.3F) {
             persistentLeaf =
                 (BlockState)

@@ -1,6 +1,7 @@
 package com.kulisaiji.blue_skies.events;
 
 import com.kulisaiji.blue_skies.BlueSkies;
+import com.kulisaiji.blue_skies.BlueSkiesConfig;
 import com.kulisaiji.blue_skies.BlueSkiesGameRules;
 import com.kulisaiji.blue_skies.capability.SkiesPlayer;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -40,39 +41,22 @@ public final class SkiesProtectionEvents {
       return;
     }
 
-    if (BlueSkiesGameRules.allowStructureBreaking(level.getGameRules())) {
+    if (BlueSkiesGameRules.allowStructureBreaking(level.getGameRules())
+        || BlueSkiesConfig.COMMON.allowStructureBreaking()) {
       return;
     }
 
-    // Once the player has defeated a dimension's dungeon boss the set pieces are earned: allow the
-    // ruins to be mined instead of permanently locking them behind "you may not break this".
-    if (SkiesPlayer.getIfPresent(
-        player,
-        sky ->
-            sky.getBrightProgression() >= 1 || sky.getDawnProgression() >= 1,
-        () -> false)) {
+    // Delegate to the single source of truth used by SkiesPlayerEvents.destroyBlock. This keeps
+    // one consistent rule for progression, the gamerule/config master switch and boss rewards,
+    // and avoids the old getAllStructuresAt() box check that also protected blocks the player
+    // had placed themselves inside a structure's bounding box.
+    if (SkiesPlayerEvents.DungeonBalancingChecks.playerCanBreakDungeon(
+        player, level, event.getPos())) {
       return;
     }
 
-    BlockPos pos = event.getPos();
-    Map<Structure, LongSet> structures = level.structureManager().getAllStructuresAt(pos);
-    if (structures.isEmpty()) {
-      return;
-    }
-
-    boolean protectedPosition =
-        structures.keySet().stream()
-            .anyMatch(
-                structure -> {
-                  ResourceLocation id =
-                      level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(structure);
-                  return id != null && BlueSkies.MODID.equals(id.getNamespace());
-                });
-
-    if (protectedPosition) {
-      event.setCanceled(true);
-      player.displayClientMessage(
-          Component.translatable("gui.blue_skies.structure_protected"), true);
-    }
+    event.setCanceled(true);
+    player.displayClientMessage(
+        Component.translatable("gui.blue_skies.structure_protected"), true);
   }
 }

@@ -1,0 +1,49 @@
+{
+  "parent": "item/handheld",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer0",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#layer0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0.01
+      ],
+      "to": [
+        16,
+        16,
+        0.01
+      ],
+      "faces": {
+        "north": {
+          "texture": "#layer1",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#layer1",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

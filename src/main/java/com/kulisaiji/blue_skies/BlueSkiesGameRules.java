@@ -19,7 +19,7 @@ public final class BlueSkiesGameRules {
       GameRules.register(
           "blue_skies:allowStructureBreaking",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(false));
+          GameRules.BooleanValue.create(true));
 
   public static final GameRules.Key<GameRules.BooleanValue> RULE_ALLOW_OTHER_TOOLS =
       GameRules.register(

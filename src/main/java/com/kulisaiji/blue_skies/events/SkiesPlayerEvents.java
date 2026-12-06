@@ -5,6 +5,7 @@ import com.google.common.collect.Lists;
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.block_entity.BagOfSpoilsBlockEntity;
 import com.kulisaiji.blue_skies.BlueSkiesConfig;
+import com.kulisaiji.blue_skies.BlueSkiesGameRules;
 import com.kulisaiji.blue_skies.asm_hooks.PlayerHooks;
 import com.kulisaiji.blue_skies.block_entity.KeystoneBlockEntity;
 import com.kulisaiji.blue_skies.blocks.misc.SkyWebbingBlock;
@@ -319,13 +320,15 @@ public class SkiesPlayerEvents {
         && player.isShiftKeyDown()
         && heldItem.getItem() == SkiesBlocks.bag_of_spoils.asItem()
         && !player.getCooldowns().isOnCooldown(heldItem.getItem())) {
-      // Cancel on both sides: the steal itself runs on the server, and cancelling stops the villager
-      // from opening its trade screen over the pickpocket attempt.
-      event.setCanceled(true);
-      event.setCancellationResult(InteractionResult.SUCCESS);
+      // Do NOT cancel on the client. In 1.21.1 cancelling EntityInteractSpecific with a SUCCESS
+      // result on the client makes the game treat the interaction as already handled and skip
+      // sending the packet, so the server-side pickpocket code below never ran. Let the client
+      // send the interaction; cancel only on the server to stop the trade GUI opening.
       if (player.level().isClientSide()) {
         return;
       }
+      event.setCanceled(true);
+      event.setCancellationResult(InteractionResult.SUCCESS);
 
       if (villager.getVillagerData().getProfession() != SkiesVillagers.NIGHTWATCHER.get()
           && !EntityUtil.canEntitySeePos(villager, player.blockPosition())) {
@@ -714,6 +717,11 @@ public class SkiesPlayerEvents {
     public static boolean playerCanPlaceInDungeon(
         Player player, LevelAccessor levelAccessor, BlockPos pos, Block placingBlock) {
       Level level = (Level) (levelAccessor instanceof ServerLevel sl ? sl : player.level());
+      // The gamerule/config is a master switch: when structure breaking is allowed, skip all
+      // progression-based placement restrictions as well.
+      if (allowStructureBreaking(level)) {
+        return true;
+      }
       if (player instanceof FakePlayer) {
         return !EntityUtil.isInDungeon(level, pos);
       } else {
@@ -756,7 +764,21 @@ public class SkiesPlayerEvents {
       return GENERIC_PLACEABLES.contains(block) || block instanceof BedBlock;
     }
 
+    /**
+     * Master switch for structure protection: honours both the per-world gamerule and the static
+     * config. Either one enabling structure breaking disables the progression locks.
+     */
+    private static boolean allowStructureBreaking(Level level) {
+      if (level.getGameRules().getBoolean(BlueSkiesGameRules.RULE_ALLOW_STRUCTURE_BREAKING)) {
+        return true;
+      }
+      return BlueSkiesConfig.COMMON.allowStructureBreaking();
+    }
+
     public static boolean playerCanBreakDungeon(Player player, ServerLevel level, BlockPos pos) {
+      if (allowStructureBreaking(level)) {
+        return true;
+      }
       if (player instanceof FakePlayer) {
         return !EntityUtil.isInDungeon(level, pos);
       } else {

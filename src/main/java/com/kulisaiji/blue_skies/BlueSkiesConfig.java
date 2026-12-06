@@ -55,8 +55,9 @@ public class BlueSkiesConfig {
           ConfigBuilder.makeBoolean(
               builder,
               "custom_panorama",
-              "Should blue skies override the title screen panorama.",
-              true);
+              "Should blue skies override the title screen panorama. Off by default so the vanilla"
+                  + " title and world-generation background are used.",
+              false);
       this.limitBrightness =
           ConfigBuilder.makeBoolean(
               builder,
