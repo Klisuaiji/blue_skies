@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableList;
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.block_entity.KeystoneBlockEntity;
 import com.kulisaiji.blue_skies.blocks.dungeon.PoisonKeystoneBlock;
-import com.kulisaiji.blue_skies.blocks.natural.FruitLeavesBlock;
 import com.kulisaiji.blue_skies.data.providers.SkiesLootProv;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
@@ -1489,21 +1488,11 @@ public class NatureDungeonPieces {
         }
 
         if (block instanceof LeavesBlock && originalState.hasProperty(LeavesBlock.PERSISTENT)) {
-          // Dungeon leaves are decorative and have no living tree to draw distance from. Keeping
-          // PERSISTENT=false makes them decay and rain leaves inside the finished structure.
-          BlockState persistentLeaf =
-              (BlockState) originalState.setValue(LeavesBlock.PERSISTENT, true);
-          if (persistentLeaf.hasProperty(FruitLeavesBlock.GROWTH) && rand.nextFloat() < 0.3F) {
-            persistentLeaf =
-                (BlockState)
-                    persistentLeaf.setValue(
-                        FruitLeavesBlock.GROWTH,
-                        rand.nextBoolean()
-                            ? FruitLeavesBlock.Growth.CAN_GROW
-                            : FruitLeavesBlock.Growth.GROWN);
-          }
-
-          return persistentLeaf;
+          // Dungeon templates use leaves as thin decorative clusters with no living tree behind
+          // them. Forcing PERSISTENT=true leaves huge floating canopies that bury the rooms (see
+          // the grass/leaf-choked halls). Turn them back into ordinary leaves so they decay away
+          // naturally once world gen finishes; the stone/pillar structure remains clean.
+          return (BlockState) originalState.setValue(LeavesBlock.PERSISTENT, false);
         }
       } else if (this.genDepth == 1) {
         if (block == Blocks.SMOOTH_STONE_SLAB) {
@@ -1529,12 +1518,16 @@ public class NatureDungeonPieces {
     protected void handleDataMarker(
         String key, BlockPos pos, ServerLevelAccessor worldIn, RandomSource rand, BoundingBox sbb) {
       if (key.startsWith("spawner")) {
-        if (!this.hasChests && !(rand.nextInt() < 0.7F)) {
+        // nextInt() is an int and was compared to 0.7F, which is always false; that inverted the
+        // intended spawn chance and flooded rooms with stonelet spawners. Use nextFloat().
+        if (!this.hasChests && rand.nextFloat() >= 0.7F && key.contains("-")) {
           String[] split = key.split("-");
           Block block = (Block) BuiltInRegistries.BLOCK.get(ResourceLocation.parse(split[1]));
           if (block != null) {
             worldIn.setBlock(pos, block.defaultBlockState(), 3);
           }
+        } else if (key.endsWith("-air")) {
+          worldIn.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         } else {
           worldIn.setBlock(pos, Blocks.SPAWNER.defaultBlockState(), 3);
           if (worldIn.getBlockEntity(pos) instanceof SpawnerBlockEntity) {
@@ -1545,17 +1538,14 @@ public class NatureDungeonPieces {
       }
 
       if (key.startsWith("chest")) {
-        if (this.hasChests) {
-          ResourceLocation loot =
-              key.endsWith("extra")
-                  ? SkiesLootProv.NATURE_CHEST
-                  : (this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST);
-          // The template only carries the data marker, so the chest block itself has to be placed.
-          StructureChestUtil.attachLootToExistingChest(
-              worldIn, rand, pos.below(), loot, SkiesBlocks.starlit_chest);
-        } else {
-          worldIn.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 3);
-        }
+        // Every room template carries a real starlit chest directly below its data marker.
+        // Never delete it based on a random flag: doing so left most dungeon rooms empty.
+        ResourceLocation loot =
+            key.endsWith("extra")
+                ? SkiesLootProv.NATURE_CHEST
+                : (this.hasKey ? SkiesLootProv.NATURE_CHEST_KEY : SkiesLootProv.NATURE_CHEST);
+        StructureChestUtil.attachLootToExistingChest(
+            worldIn, rand, pos.below(), loot, SkiesBlocks.starlit_chest);
 
         worldIn.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
       }

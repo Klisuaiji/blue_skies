@@ -16,6 +16,7 @@
     "DiggerItemMixin",
     "SecondaryPoiSensorMixin",
     "BlockStateBaseMixin",
+    "LocateCommandMixin",
     "gel.BlockMixin",
     "gel.ChunkAccessMixin$Access",
     "gel.ChunkGeneratorMixin",

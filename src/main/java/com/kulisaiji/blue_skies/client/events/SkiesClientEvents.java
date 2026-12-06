@@ -19,6 +19,7 @@ import com.kulisaiji.blue_skies.client.renders.world.DawnWeatherTick;
 import com.kulisaiji.blue_skies.client.renders.world.StarrySkyRenderer;
 import com.kulisaiji.blue_skies.compat.*;
 import com.kulisaiji.blue_skies.compat.LegacyGuiOverlay;
+import com.kulisaiji.blue_skies.compat.curios.CuriosCompat;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesBiomeTags;
 import com.kulisaiji.blue_skies.entities.util.SkiesDungeonType;
 import com.kulisaiji.blue_skies.entities.util.base.SkiesMountEntity;
@@ -246,17 +247,21 @@ public class SkiesClientEvents {
                   mc.setScreen(new InventoryScreen(player));
                 }
               }));
-      event.addListener(
-          buttonFactory.create(
-              1,
-              screen,
-              screen.getClass() != ArcsScreen.class,
-              inventoryTabCount++,
-              button -> {
-                Player player = mc.player;
-                player.containerMenu.setCarried(ItemStack.EMPTY);
-                PacketHandler.sendToServer(new OpenInventoryPacket.Arcs());
-              }));
+      // With Curios installed the Arcs live in Curios slots and are managed by the Curios
+      // inventory GUI. Keep the built-in Arcs tab only for the no-Curios fallback experience.
+      if (!CuriosCompat.isLoaded()) {
+        event.addListener(
+            buttonFactory.create(
+                1,
+                screen,
+                screen.getClass() != ArcsScreen.class,
+                inventoryTabCount++,
+                button -> {
+                  Player player = mc.player;
+                  player.containerMenu.setCarried(ItemStack.EMPTY);
+                  PacketHandler.sendToServer(new OpenInventoryPacket.Arcs());
+                }));
+      }
       SkiesPlayer.ifPresent(
           mc.player,
           player -> {
