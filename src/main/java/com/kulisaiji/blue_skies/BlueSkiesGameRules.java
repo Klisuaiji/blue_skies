@@ -5,8 +5,11 @@ import net.minecraft.world.level.GameRules;
 /**
  * Game rules mirroring the "Game" half of {@link BlueSkiesConfig}. Mod configuration files are
  * static (edited in the config screen / file), while game rules are per-world and can be changed
- * live with {@code /gamerule blue_skies.<name> true|false}. Where both exist, the game rule wins so
- * that a server admin can override the packaged config without restarting.
+ * live with {@code /gamerule blue_skies.<name> true|false}.
+ *
+ * <p>Defaults are intentionally hard-coded rather than read from {@link BlueSkiesConfig}: config
+ * values are not loaded while the mod class is being constructed, and calling {@code get()} here
+ * throws {@code IllegalStateException}. These defaults match the packaged config defaults.
  */
 public final class BlueSkiesGameRules {
 
@@ -16,31 +19,31 @@ public final class BlueSkiesGameRules {
       GameRules.register(
           "blue_skies:allowStructureBreaking",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(BlueSkiesConfig.COMMON.allowStructureBreaking()));
+          GameRules.BooleanValue.create(false));
 
   public static final GameRules.Key<GameRules.BooleanValue> RULE_ALLOW_OTHER_TOOLS =
       GameRules.register(
           "blue_skies:allowOtherTools",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(BlueSkiesConfig.COMMON.allowOtherTools()));
+          GameRules.BooleanValue.create(false));
 
   public static final GameRules.Key<GameRules.BooleanValue> RULE_ALLOW_OTHER_DIMENSION_PICKAXES =
       GameRules.register(
           "blue_skies:allowOtherDimensionPickaxes",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(BlueSkiesConfig.COMMON.allowOtherDimensionPickaxes()));
+          GameRules.BooleanValue.create(false));
 
   public static final GameRules.Key<GameRules.BooleanValue> RULE_ALLOW_SWORDS =
       GameRules.register(
           "blue_skies:allowSwords",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(BlueSkiesConfig.COMMON.allowSwords()));
+          GameRules.BooleanValue.create(false));
 
   public static final GameRules.Key<GameRules.BooleanValue> RULE_ALLOW_AXES =
       GameRules.register(
           "blue_skies:allowAxes",
           GameRules.Category.MISC,
-          GameRules.BooleanValue.create(BlueSkiesConfig.COMMON.allowAxes()));
+          GameRules.BooleanValue.create(false));
 
   /** Forces class initialization so the rules are registered before a world is created. */
   public static void register() {}
