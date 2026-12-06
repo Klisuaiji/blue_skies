@@ -10,16 +10,17 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * 1.21.1's {@code /locate structure} renders the raw registry id (e.g. {@code
  * blue_skies:nature_dungeon}) instead of consulting the {@code structure.<namespace>.<path>}
  * language key. Translate our own structure ids into the localized display name.
+ *
+ * <p>The private seven-argument {@code showLocateResult} overload is the one that assembles the
+ * success message. Its descriptor is spelled out so the three {@code showLocateResult} overloads
+ * cannot be confused - matching by bare name picked the wrong overload at runtime and produced a
+ * fatal "Scanned 0 targets" injection error.
  */
 @Mixin(value = LocateCommand.class, remap = false)
 public class LocateCommandMixin {
-  /**
-   * The private {@code showLocateResult(...)} overload with the extra String argument builds the
-   * success message. Its second String argument (ordinal 1 among method args) is the structure
-   * display name.
-   */
   @ModifyVariable(
-      method = "showLocateResult",
+      method =
+          "showLocateResult(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/core/BlockPos;Lcom/mojang/datafixers/util/Pair;Ljava/lang/String;ZLjava/lang/String;Ljava/time/Duration;)I",
       at = @At("HEAD"),
       argsOnly = true,
       ordinal = 1)
