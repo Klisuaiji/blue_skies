@@ -45,6 +45,6 @@ public abstract class AbstractCaveFeature<FC extends FeatureConfiguration> exten
 
   @Override
   public TagKey<Structure> disallowedStructures() {
-    return SkiesStructureTags.ON_POISON_MAPS;
+    return SkiesStructureTags.DUNGEONS;
   }
 }

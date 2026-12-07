@@ -1860,13 +1860,6 @@ public class SkiesTagProv {
     }
 
     private void blueSkies() {
-      this.allConfigured(
-          SkiesStructureTags.ON_BLINDING_MAPS,
-          SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON,
-          SkiesStructures.EVERDAWN_BLINDING_DUNGEON);
-      this.allConfigured(SkiesStructureTags.ON_NATURE_MAPS, SkiesStructures.NATURE_DUNGEON);
-      this.allConfigured(SkiesStructureTags.ON_POISON_MAPS, SkiesStructures.POISON_DUNGEON);
-      this.allConfigured(SkiesStructureTags.ON_BUNKER_MAPS, SkiesStructures.FROZEN_BUNKER);
       this.allConfigured(SkiesStructureTags.GATEKEEPER_HOUSES, SkiesStructures.GATEKEEPER_HOUSE);
       this.allConfigured(
           SkiesStructureTags.DUNGEONS,
@@ -1875,7 +1868,10 @@ public class SkiesTagProv {
           SkiesStructures.NATURE_DUNGEON,
           SkiesStructures.POISON_DUNGEON);
       this.tag(SkiesStructureTags.TREE_DISALLOWED)
-          .addTags(new TagKey[] {SkiesStructureTags.ON_NATURE_MAPS})
+          .add(
+              net.minecraft.resources.ResourceKey.create(
+                  net.minecraft.core.registries.Registries.STRUCTURE,
+                  SkiesStructures.NATURE_DUNGEON.getRegistryName()))
           .add(
               SkiesStructures.BLUE_SKIES_VILLAGE.getStructures().entrySet().stream()
                   .filter(e -> e.getKey() != SkiesVillageBiomes.SHADED_WOODLANDS.toString())

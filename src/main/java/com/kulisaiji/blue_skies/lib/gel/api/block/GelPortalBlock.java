@@ -188,6 +188,32 @@ public abstract class GelPortalBlock extends Block implements Portal
 		return net.minecraft.client.resources.sounds.SimpleSoundInstance.forLocalAmbience(SoundEvents.PORTAL_TRAVEL, new Random().nextFloat() * 0.4F + 0.8F, 0.25F);
 	}
 
+	/**
+	 * @return The (server side) sound that plays when the player arrives in the destination
+	 *         dimension. Uses the nether portal sound by default. Vanilla's
+	 *         {@link DimensionTransition#PLAY_PORTAL_SOUND} is deliberately not used, because it
+	 *         hardcodes {@link SoundEvents#PORTAL_TRAVEL} on the client.
+	 */
+	public net.minecraft.sounds.SoundEvent getTravelSoundEvent()
+	{
+		return SoundEvents.PORTAL_TRAVEL;
+	}
+
+	/**
+	 * Builds the post teleport hook that plays {@link #getTravelSoundEvent()} at the arrival
+	 * position, replacing vanilla's hardcoded portal travel sound.
+	 */
+	protected static DimensionTransition.PostDimensionTransition createTravelSoundTransition(net.minecraft.sounds.SoundEvent sound)
+	{
+		return entity ->
+		{
+			if (entity.level() instanceof ServerLevel serverLevel)
+			{
+				serverLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(), sound, net.minecraft.sounds.SoundSource.PLAYERS, 0.65F, 1.0F);
+			}
+		};
+	}
+
 	@Override
 	protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity)
 	{
@@ -235,12 +261,12 @@ public abstract class GelPortalBlock extends Block implements Portal
 			int searchRadius = Math.max((int) (16 * teleportScale), 16);
 			WorldBorder worldborder = destination.getWorldBorder();
 			BlockPos exitPos = worldborder.clampToBounds((entity.getX() + exitOffset.getX()) * teleportScale, entity.getY() + exitOffset.getY(), (entity.getZ() + exitOffset.getZ()) * teleportScale);
-			return getExitPortal(destination, entity, entryPos, exitPos, searchRadius, worldborder, this.getPortalForcer(destination));
+			return getExitPortal(destination, entity, entryPos, exitPos, searchRadius, worldborder, this.getPortalForcer(destination), this.getTravelSoundEvent());
 		}
 	}
 	
 	@Nullable
-	protected static DimensionTransition getExitPortal(ServerLevel level, Entity entity, BlockPos entryPos, BlockPos exitPos, int searchRadius, WorldBorder worldBorder, GelPortalForcer portalForcer)
+	protected static DimensionTransition getExitPortal(ServerLevel level, Entity entity, BlockPos entryPos, BlockPos exitPos, int searchRadius, WorldBorder worldBorder, GelPortalForcer portalForcer, net.minecraft.sounds.SoundEvent travelSound)
 	{
 		Optional<BlockPos> closetPortal = portalForcer.findClosestPortalPosition(exitPos, searchRadius, worldBorder);
 		BlockUtil.FoundRectangle rectangle;
@@ -250,7 +276,7 @@ public abstract class GelPortalBlock extends Block implements Portal
 			BlockPos blockpos = closetPortal.get();
 			BlockState portalState = level.getBlockState(blockpos);
 			rectangle = BlockUtil.getLargestRectangleAround(blockpos, portalState.getValue(AXIS), 21, Direction.Axis.Y, 21, p -> level.getBlockState(p) == portalState);
-			postTeleport = DimensionTransition.PLAY_PORTAL_SOUND.then(e -> e.placePortalTicket(blockpos));
+			postTeleport = createTravelSoundTransition(travelSound).then(e -> e.placePortalTicket(blockpos));
 		}
 		else
 		{
@@ -263,7 +289,7 @@ public abstract class GelPortalBlock extends Block implements Portal
 			}
 
 			rectangle = createdPortal.get();
-			postTeleport = DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET);
+			postTeleport = createTravelSoundTransition(travelSound).then(DimensionTransition.PLACE_PORTAL_TICKET);
 		}
 
 		return getDimensionTransitionFromExit(entity, entryPos, rectangle, level, postTeleport);

@@ -173,6 +173,17 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
             SkiesSounds.BLOCK_EVERDAWN_PORTAL_TRAVEL, new Random().nextFloat() * 0.2F + 0.9F, 1.0F);
   }
 
+  /**
+   * Server side counterpart of {@link #getTravelSound()}: played at the arrival position instead
+   * of the hardcoded vanilla nether portal travel sound.
+   */
+  @Override
+  public net.minecraft.sounds.SoundEvent getTravelSoundEvent() {
+    return this.isEverbright
+        ? SkiesSounds.BLOCK_EVERBRIGHT_PORTAL_TRAVEL
+        : SkiesSounds.BLOCK_EVERDAWN_PORTAL_TRAVEL;
+  }
+
   abstract boolean isEverbright();
 
   /**

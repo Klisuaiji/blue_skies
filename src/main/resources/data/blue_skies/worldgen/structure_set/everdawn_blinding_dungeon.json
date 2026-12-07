@@ -4,7 +4,9 @@
     "allowed_near_spawn": false,
     "exclusion_zone": {
       "radius": 10,
-      "structures": "#blue_skies:on_poison_maps"
+      "structures": [
+        "blue_skies:poison_dungeon"
+      ]
     },
     "frequency": 0.75,
     "offset": 31,

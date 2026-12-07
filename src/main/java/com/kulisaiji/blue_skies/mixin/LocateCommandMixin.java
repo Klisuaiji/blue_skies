@@ -1,5 +1,7 @@
 package com.kulisaiji.blue_skies.mixin;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import net.minecraft.locale.Language;
 import net.minecraft.server.commands.LocateCommand;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  */
 @Mixin(value = LocateCommand.class, remap = false)
 public class LocateCommandMixin {
+  private static final Pattern ID_PATTERN = Pattern.compile("blue_skies:[a-z0-9_/]+");
   @ModifyVariable(
       method =
           "showLocateResult(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/core/BlockPos;Lcom/mojang/datafixers/util/Pair;Ljava/lang/String;ZLjava/lang/String;Ljava/time/Duration;)I",
@@ -25,17 +28,31 @@ public class LocateCommandMixin {
       argsOnly = true,
       ordinal = 1)
   private static String blueSkies$localizeStructureName(String elementName) {
-    if (elementName != null) {
-      int colon = elementName.indexOf(':');
-      if (colon > 0 && elementName.substring(0, colon).equals("blue_skies")) {
-        String path = elementName.substring(colon + 1).replace('/', '.');
-        String key = "structure.blue_skies." + path;
-        String translated = Language.getInstance().getOrDefault(key);
-        if (translated != null && !translated.equals(key)) {
-          return translated;
-        }
-      }
+    if (elementName == null || elementName.isEmpty()) {
+      return elementName;
     }
-    return elementName;
+
+    // A structure tag is rendered as "#namespace:tag (namespace:structure)". Localize the raw
+    // registry ids inside that string too, so tag lookups stay readable.
+    Matcher matcher = ID_PATTERN.matcher(elementName);
+    StringBuilder builder = new StringBuilder();
+    while (matcher.find()) {
+      String id = matcher.group();
+      matcher.appendReplacement(builder, Matcher.quoteReplacement(blueSkies$name(id)));
+    }
+
+    matcher.appendTail(builder);
+    return builder.toString();
+  }
+
+  private static String blueSkies$name(String id) {
+    int colon = id.indexOf(':');
+    if (colon <= 0 || !id.substring(0, colon).equals("blue_skies")) {
+      return id;
+    }
+
+    String key = "structure.blue_skies." + id.substring(colon + 1).replace('/', '.');
+    String translated = Language.getInstance().getOrDefault(key);
+    return translated != null && !translated.equals(key) ? translated : id;
   }
 }

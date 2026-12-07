@@ -3,7 +3,6 @@ package com.kulisaiji.blue_skies.entities.villager;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.data.objects.tags.SkiesStructureTags;
 import com.kulisaiji.blue_skies.items.util.IFalsiteItem;
 import com.kulisaiji.blue_skies.items.util.ToolUtils;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
@@ -16,11 +15,14 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
@@ -98,7 +100,7 @@ public class SkiesVillagerTrades {
                 new SkiesVillagerTrades.EmeraldForMapTrade(
                     "frozen_bunker",
                     7,
-                    SkiesStructureTags.ON_BUNKER_MAPS,
+                    List.of(structKey("frozen_bunker")),
                     MapDecorationTypes.TARGET_POINT,
                     12,
                     20)
@@ -511,7 +513,7 @@ public class SkiesVillagerTrades {
       new SkiesVillagerTrades.EmeraldForMapTrade(
           "blinding_dungeon",
           8,
-          SkiesStructureTags.ON_BLINDING_MAPS,
+          List.of(structKey("everbright_blinding_dungeon"), structKey("everdawn_blinding_dungeon")),
           MapDecorationTypes.RED_MARKER,
           15,
           5);
@@ -520,8 +522,8 @@ public class SkiesVillagerTrades {
           "nature_dungeon",
           "poison_dungeon",
           12,
-          SkiesStructureTags.ON_NATURE_MAPS,
-          SkiesStructureTags.ON_POISON_MAPS,
+          List.of(structKey("nature_dungeon")),
+          List.of(structKey("poison_dungeon")),
           MapDecorationTypes.RED_MARKER,
           15,
           5);
@@ -659,10 +661,40 @@ public class SkiesVillagerTrades {
     }
   }
 
+  /**
+   * Builds a structure key from a Blue Skies structure id. Map trades reference structures
+   * directly instead of going through {@code #blue_skies:on_*_maps} tags, so those internal
+   * aliases no longer show up as duplicate entries in {@code /locate structure} completion.
+   */
+  public static ResourceKey<Structure> structKey(String path) {
+    return ResourceKey.create(Registries.STRUCTURE, BlueSkies.locate(path));
+  }
+
+  @Nullable
+  private static BlockPos findNearest(
+      ServerLevel level, List<ResourceKey<Structure>> keys, BlockPos origin) {
+    Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+    List<Holder<Structure>> holders = Lists.newArrayList();
+    for (ResourceKey<Structure> key : keys) {
+      registry.getHolder(key).ifPresent(holders::add);
+    }
+
+    if (holders.isEmpty() || !level.getServer().getWorldData().worldGenOptions().generateStructures()) {
+      return null;
+    }
+
+    var result =
+        level
+            .getChunkSource()
+            .getGenerator()
+            .findNearestMapStructure(level, HolderSet.direct(holders), origin, 100, true);
+    return result == null ? null : result.getFirst();
+  }
+
   static class EmeraldForMapTrade implements ItemListing {
     private final String displayName;
     private final int count;
-    private final TagKey<Structure> structureTag;
+    private final List<ResourceKey<Structure>> structures;
     private final Holder<MapDecorationType> mapDecorationType;
     private final int maxUses;
     private final int xpValue;
@@ -670,13 +702,13 @@ public class SkiesVillagerTrades {
     public EmeraldForMapTrade(
         String displayName,
         int count,
-        TagKey<Structure> structureTag,
+        List<ResourceKey<Structure>> structures,
         Holder<MapDecorationType> mapDecorationType,
         int maxUses,
         int xpValue) {
       this.displayName = displayName;
       this.count = count;
-      this.structureTag = structureTag;
+      this.structures = structures;
       this.mapDecorationType = mapDecorationType;
       this.maxUses = maxUses;
       this.xpValue = xpValue;
@@ -688,9 +720,7 @@ public class SkiesVillagerTrades {
         return null;
       } else {
         ServerLevel serverlevel = (ServerLevel) trader.level();
-        BlockPos blockpos =
-            serverlevel.findNearestMapStructure(
-                this.structureTag, trader.blockPosition(), 100, true);
+        BlockPos blockpos = findNearest(serverlevel, this.structures, trader.blockPosition());
         if (blockpos != null) {
           ItemStack itemstack =
               MapItem.create(serverlevel, blockpos.getX(), blockpos.getZ(), (byte) 2, true, true);
@@ -717,8 +747,8 @@ public class SkiesVillagerTrades {
     private final String displayName;
     private final String backupName;
     private final int count;
-    private final TagKey<Structure> structureTag;
-    private final TagKey<Structure> backupTag;
+    private final List<ResourceKey<Structure>> structures;
+    private final List<ResourceKey<Structure>> backupStructures;
     private final Holder<MapDecorationType> mapDecorationType;
     private final int maxUses;
     private final int xpValue;
@@ -727,16 +757,16 @@ public class SkiesVillagerTrades {
         String displayName,
         String backupName,
         int count,
-        TagKey<Structure> structureTag,
-        TagKey<Structure> backupTag,
+        List<ResourceKey<Structure>> structures,
+        List<ResourceKey<Structure>> backupStructures,
         Holder<MapDecorationType> mapDecorationType,
         int maxUses,
         int xpValue) {
       this.displayName = displayName;
       this.backupName = backupName;
       this.count = count;
-      this.structureTag = structureTag;
-      this.backupTag = backupTag;
+      this.structures = structures;
+      this.backupStructures = backupStructures;
       this.mapDecorationType = mapDecorationType;
       this.maxUses = maxUses;
       this.xpValue = xpValue;
@@ -750,11 +780,9 @@ public class SkiesVillagerTrades {
 
       boolean isBackup = false;
       ServerLevel serverlevel = (ServerLevel) trader.level();
-      BlockPos blockpos =
-          serverlevel.findNearestMapStructure(this.structureTag, trader.blockPosition(), 100, true);
+      BlockPos blockpos = findNearest(serverlevel, this.structures, trader.blockPosition());
       if (blockpos == null) {
-        blockpos =
-            serverlevel.findNearestMapStructure(this.backupTag, trader.blockPosition(), 100, true);
+        blockpos = findNearest(serverlevel, this.backupStructures, trader.blockPosition());
         isBackup = blockpos != null;
       }
 

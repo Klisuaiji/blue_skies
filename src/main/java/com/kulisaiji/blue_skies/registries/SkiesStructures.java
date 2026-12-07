@@ -31,6 +31,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.core.HolderSet;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.BiomeTags;
@@ -95,8 +97,12 @@ public class SkiesStructures {
                       GridStructurePlacement.builder(45, 31, 0.75F)
                           .exclusionZone(
                               new TaggedExclusionZone(
-                                  c.lookup(Registries.STRUCTURE)
-                                      .getOrThrow(SkiesStructureTags.ON_NATURE_MAPS),
+                                  HolderSet.direct(
+                                      c.lookup(Registries.STRUCTURE)
+                                          .getOrThrow(
+                                              ResourceKey.create(
+                                                  Registries.STRUCTURE,
+                                                  BlueSkies.locate("nature_dungeon")))),
                                   10))
                           .build(BlueSkies.locate("everbright_blinding_dungeon")))
               .build();
@@ -121,8 +127,12 @@ public class SkiesStructures {
                       GridStructurePlacement.builder(45, 31, 0.75F)
                           .exclusionZone(
                               new TaggedExclusionZone(
-                                  c.lookup(Registries.STRUCTURE)
-                                      .getOrThrow(SkiesStructureTags.ON_POISON_MAPS),
+                                  HolderSet.direct(
+                                      c.lookup(Registries.STRUCTURE)
+                                          .getOrThrow(
+                                              ResourceKey.create(
+                                                  Registries.STRUCTURE,
+                                                  BlueSkies.locate("poison_dungeon")))),
                                   10))
                           .build(BlueSkies.locate("everdawn_blinding_dungeon")))
               .build();

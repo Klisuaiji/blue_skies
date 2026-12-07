@@ -1,6 +1,5 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-        "all": "blue_skies:block/wood/lunar_planks"
-	}
+  "textures": {
+    "particle": "blue_skies:block/wood/lunar_planks"
+  }
 }

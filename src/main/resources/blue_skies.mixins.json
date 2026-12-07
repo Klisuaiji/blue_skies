@@ -48,6 +48,7 @@
     "LightTextureMixin",
     "MinecraftMixin",
     "PackRepositoryMixin",
+    "LocalPlayerPortalSoundMixin",
     "gel.client.ArmorTrimMixins$SpriteSourceListMixin",
     "gel.client.ArmorTrimMixins$EquipmentLayerRendererMixin"
   ],
