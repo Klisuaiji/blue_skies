@@ -19,8 +19,10 @@
       "translate": "advancements.blue_skies.thinking_with_portals.desc"
     },
     "icon": {
-      "nbt": "{Damage:0}",
-      "id": "blue_skies:zeal_lighter"
+      "id": "blue_skies:zeal_lighter",
+      "components": {
+        "minecraft:damage": 0
+      }
     },
     "title": {
       "translate": "advancements.blue_skies.thinking_with_portals"
