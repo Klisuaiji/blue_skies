@@ -19,8 +19,8 @@
       "translate": "advancements.blue_skies.thinking_with_portals.desc"
     },
     "icon": {
-      "item": "blue_skies:zeal_lighter",
-      "nbt": "{Damage:0}"
+      "nbt": "{Damage:0}",
+      "id": "blue_skies:zeal_lighter"
     },
     "title": {
       "translate": "advancements.blue_skies.thinking_with_portals"

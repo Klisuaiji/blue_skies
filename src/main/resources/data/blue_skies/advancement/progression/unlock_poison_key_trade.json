@@ -28,7 +28,7 @@
     "description": "",
     "hidden": true,
     "icon": {
-      "item": "blue_skies:poison_key"
+      "id": "blue_skies:poison_key"
     },
     "show_toast": false,
     "title": ""
