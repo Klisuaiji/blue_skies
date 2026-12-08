@@ -24,7 +24,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:poison_keystone"
+      "id": "blue_skies:poison_keystone"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.enter_poison_dungeon"

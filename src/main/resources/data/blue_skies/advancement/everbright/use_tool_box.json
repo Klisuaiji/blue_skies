@@ -10,7 +10,7 @@
       "translate": "advancements.blue_skies.everbright.use_tool_box.desc"
     },
     "icon": {
-      "item": "blue_skies:tool_box"
+      "id": "blue_skies:tool_box"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.use_tool_box"

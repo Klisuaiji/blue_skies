@@ -79,7 +79,7 @@
       "translate": "advancements.blue_skies.everdawn.get_wood.desc"
     },
     "icon": {
-      "item": "blue_skies:lunar_log"
+      "id": "blue_skies:lunar_log"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.get_wood"

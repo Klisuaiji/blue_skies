@@ -19,7 +19,7 @@
       "translate": "advancements.blue_skies.everdawn.craft_horizonite_forge.desc"
     },
     "icon": {
-      "item": "blue_skies:horizonite_forge"
+      "id": "blue_skies:horizonite_forge"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.craft_horizonite_forge"

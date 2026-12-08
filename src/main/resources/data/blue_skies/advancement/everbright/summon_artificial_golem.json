@@ -21,8 +21,8 @@
       "translate": "advancements.blue_skies.everbright.summon_golem.desc"
     },
     "icon": {
-      "item": "blue_skies:summoning_tome",
-      "nbt": "{Damage:0}"
+      "nbt": "{Damage:0}",
+      "id": "blue_skies:summoning_tome"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.summon_golem"

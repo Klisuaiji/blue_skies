@@ -19,7 +19,7 @@
     "frame": "challenge",
     "hidden": true,
     "icon": {
-      "item": "minecraft:gold_ingot"
+      "id": "minecraft:gold_ingot"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.alchemy_gold"

@@ -22,7 +22,7 @@
     },
     "frame": "challenge",
     "icon": {
-      "item": "blue_skies:poison_arc"
+      "id": "blue_skies:poison_arc"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.kill_arachnarch"

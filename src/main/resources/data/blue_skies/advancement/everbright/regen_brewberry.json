@@ -18,7 +18,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:pink_brewberry"
+      "id": "blue_skies:pink_brewberry"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.regen_brewberry"
