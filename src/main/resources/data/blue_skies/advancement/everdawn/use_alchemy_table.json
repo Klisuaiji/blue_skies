@@ -10,7 +10,7 @@
       "translate": "advancements.blue_skies.everdawn.use_alchemy_table.desc"
     },
     "icon": {
-      "item": "blue_skies:alchemy_table"
+      "id": "blue_skies:alchemy_table"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.use_alchemy_table"

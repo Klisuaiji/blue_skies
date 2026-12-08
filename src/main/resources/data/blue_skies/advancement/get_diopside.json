@@ -19,7 +19,7 @@
       "translate": "advancements.blue_skies.get_diopside.desc"
     },
     "icon": {
-      "item": "blue_skies:diopside_gem"
+      "id": "blue_skies:diopside_gem"
     },
     "title": {
       "translate": "advancements.blue_skies.get_diopside"

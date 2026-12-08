@@ -20,8 +20,8 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:different_sword",
-      "nbt": "{Damage:0}"
+      "nbt": "{Damage:0}",
+      "id": "blue_skies:different_sword"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.think_different"

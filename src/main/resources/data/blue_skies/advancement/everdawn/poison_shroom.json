@@ -13,7 +13,7 @@
       "translate": "advancements.blue_skies.everdawn.poison_shroom.desc"
     },
     "icon": {
-      "item": "blue_skies:baneful_mushroom"
+      "id": "blue_skies:baneful_mushroom"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.poison_shroom"

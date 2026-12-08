@@ -92,7 +92,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:bug_guts"
+      "id": "blue_skies:bug_guts"
     },
     "title": {
       "translate": "advancements.blue_skies.everdawn.kill_bug"
