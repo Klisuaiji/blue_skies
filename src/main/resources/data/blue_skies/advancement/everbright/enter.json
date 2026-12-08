@@ -13,7 +13,7 @@
       "translate": "advancements.blue_skies.everbright.enter.desc"
     },
     "icon": {
-      "item": "blue_skies:everbright_portal"
+      "id": "blue_skies:everbright_portal"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.enter"

@@ -19,7 +19,7 @@
       "translate": "advancements.blue_skies.everbright.get_falsite.desc"
     },
     "icon": {
-      "item": "blue_skies:falsite_ingot"
+      "id": "blue_skies:falsite_ingot"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.get_falsite"

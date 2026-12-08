@@ -11,7 +11,7 @@
     },
     "frame": "challenge",
     "icon": {
-      "item": "blue_skies:nature_arc"
+      "id": "blue_skies:nature_arc"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.kill_starlit_crusher_special"

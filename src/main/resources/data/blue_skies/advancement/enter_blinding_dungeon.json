@@ -40,7 +40,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:bright_blinding_keystone"
+      "id": "blue_skies:bright_blinding_keystone"
     },
     "title": {
       "translate": "advancements.blue_skies.enter_blinding_dungeon"

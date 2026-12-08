@@ -22,7 +22,7 @@
     },
     "frame": "challenge",
     "icon": {
-      "item": "blue_skies:ethereal_arc"
+      "id": "blue_skies:ethereal_arc"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.kill_summoner"

@@ -24,7 +24,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:nature_keystone"
+      "id": "blue_skies:nature_keystone"
     },
     "title": {
       "translate": "advancements.blue_skies.everbright.enter_nature_dungeon"

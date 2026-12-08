@@ -20,7 +20,7 @@
     },
     "frame": "goal",
     "icon": {
-      "item": "blue_skies:comet_berry_pie"
+      "id": "blue_skies:comet_berry_pie"
     },
     "title": {
       "translate": "advancements.blue_skies.blue_sky_pie"
