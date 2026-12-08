@@ -240,7 +240,7 @@ public class DecayingSpikeEntity extends FallingBlockEntity {
       }
 
       hitEntity.hurt(
-          SkiesDamageSources.get(hitEntity.level()).fallingSpike(this, caster), 5.0F + amp);
+          SkiesDamageSources.get(hitEntity.level()).fallingSpike(this, caster), 7.0F + amp);
     }
   }
 

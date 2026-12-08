@@ -284,16 +284,16 @@ public class AlchemistEntity extends SkiesIllagerBossEntity {
 
   protected Arrow createArrowEntity(float distanceFactor) {
     Arrow arrow = new Arrow(this.level(), this, Items.ARROW.getDefaultInstance(), null);
-    arrow.setBaseDamage(3.0);
+    arrow.setBaseDamage(5.0);
     if (this.secondPhaseHealth()) {
       if (this.getDifficultyID() >= ISkyBoss.BossLevel.GOLD.getId()
           && this.random.nextInt(5) == 0) {
         arrow.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100));
       }
 
-      arrow.setBaseDamage(5.0);
+      arrow.setBaseDamage(7.0);
     } else {
-      arrow.setBaseDamage(3.0);
+      arrow.setBaseDamage(5.0);
     }
 
     return arrow;

@@ -107,7 +107,7 @@ public class StrangeLightningEntity extends Entity {
       for (int i = 0; i < list.size(); i++) {
         Entity entity = list.get(i);
         if (!(entity instanceof SummonerEntity) && !(entity instanceof ArtificialGolemEntity)) {
-          entity.hurt(SkiesDamageSources.get(entity.level()).strangeLightning(this, null), 2.0F);
+          entity.hurt(SkiesDamageSources.get(entity.level()).strangeLightning(this, null), 4.0F);
         }
       }
     }

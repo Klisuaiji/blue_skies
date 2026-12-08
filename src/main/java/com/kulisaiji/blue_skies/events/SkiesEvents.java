@@ -358,6 +358,29 @@ public class SkiesEvents {
   public static void onServerTick(ServerTickEvent.Post event) {
     if (event.hasTime()) {
       AbstractBiomeProvider.updateCacheSize(event.getServer());
+      for (ServerLevel level : event.getServer().getAllLevels()) {
+        if (level.dimension() == SkiesDimensions.everbrightKey()
+            || level.dimension() == SkiesDimensions.everdawnKey()) {
+          tickSkyWeather(level);
+        }
+      }
+    }
+  }
+
+  /**
+   * The Blue Skies dimensions now run a normal day/night cycle (roughly ten minutes each). Daytime
+   * is always clear so beds refuse to work, while the night picks a random weather locally, which is
+   * what lets the player sleep the night away.
+   */
+  private static void tickSkyWeather(ServerLevel level) {
+    if (level.isDay()) {
+      if (level.isRaining() || level.isThundering()) {
+        level.setWeatherParameters(12000, 0, false, false);
+      }
+    } else if (!level.isRaining()) {
+      boolean thunder = level.getRandom().nextFloat() < 0.25F;
+      int duration = 4000 + level.getRandom().nextInt(4000);
+      level.setWeatherParameters(0, duration, true, thunder);
     }
   }
 

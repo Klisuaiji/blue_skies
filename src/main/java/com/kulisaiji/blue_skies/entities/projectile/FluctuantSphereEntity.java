@@ -171,7 +171,7 @@ public class FluctuantSphereEntity extends AbstractHurtingProjectile {
           && this.getOwner() != null
           && e != this.getOwner()
           && !e.isAlliedTo(this.getOwner())) {
-        this.causeDamage(e, Math.max(1.0F, 3.0F / (list.size() * 0.5F)));
+        this.causeDamage(e, Math.max(1.0F, 5.0F / (list.size() * 0.5F)));
       }
     }
 

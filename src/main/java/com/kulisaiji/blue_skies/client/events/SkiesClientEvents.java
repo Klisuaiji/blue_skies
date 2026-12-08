@@ -262,29 +262,9 @@ public class SkiesClientEvents {
                   PacketHandler.sendToServer(new OpenInventoryPacket.Arcs());
                 }));
       }
-      SkiesPlayer.ifPresent(
-          mc.player,
-          player -> {
-            if (player.hasUsedBlueLore()) {
-              SkiesClientEvents.InventoryButtonFactorySound soundButtonFactory =
-                  simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new;
-              event.addListener(
-                  soundButtonFactory.createWithSound(
-                      3,
-                      screen,
-                      screen.getClass() != BlueJournalScreen.class,
-                      inventoryTabCount++,
-                      button -> {
-                        if (mc.player.containerMenu.getCarried().isEmpty()) {
-                          SkiesPlayer.ifPresent(
-                              mc.player, skyPlayer -> skyPlayer.setOpenedBlueLore(true));
-                          PacketHandler.sendToServer(new OpenedLorePacket());
-                          BlueJournalScreen.open(true);
-                        }
-                      },
-                      SoundEvents.BOOK_PAGE_TURN));
-            }
-          });
+      // The Blue Journal is a plain, droppable item now: it is opened with a right click and is
+      // re-buyable from the Gatekeeper. It is intentionally no longer pinned as a tab on the left
+      // edge of the vanilla survival inventory screen.
       if (BlueSkies.ML_SUPPORTER.getRank(mc.player).hasPerks()) {
         event.addListener(
             buttonFactory.create(

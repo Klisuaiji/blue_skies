@@ -3,7 +3,6 @@
   "bed_works": true,
   "coordinate_scale": 1.0,
   "effects": "blue_skies:everdawn",
-  "fixed_time": 23200,
   "has_ceiling": false,
   "has_raids": true,
   "has_skylight": true,
