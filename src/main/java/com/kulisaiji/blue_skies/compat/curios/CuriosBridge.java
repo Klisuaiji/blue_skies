@@ -22,7 +22,11 @@ import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
 /** The only class that touches Curios types. Loaded solely when Curios is installed. */
 final class CuriosBridge {
+  /** Arcs are worn on the arm, so they belong in the bracelet slot; ring slots also accepted. */
+  private static final String BRACELET_SLOT = SlotTypePreset.BRACELET.getIdentifier();
   private static final String RING_SLOT = SlotTypePreset.RING.getIdentifier();
+  private static final java.util.Set<String> ARC_SLOTS =
+      java.util.Set.of(BRACELET_SLOT, RING_SLOT);
   private static final ArcCurioItem ARC_HANDLER = new ArcCurioItem();
 
   private CuriosBridge() {}
@@ -49,21 +53,28 @@ final class CuriosBridge {
               if (CuriosApi.getCuriosHelper().findFirstCurio(player, stack.getItem()).isPresent()) {
                 return false;
               }
-              return inventory
-                  .getStacksHandler(RING_SLOT)
-                  .map(
-                      handler -> {
-                        IItemHandlerModifiable slots = handler.getStacks();
-                        for (int slot = 0; slot < slots.getSlots(); slot++) {
-                          if (slots.getStackInSlot(slot).isEmpty()) {
-                            ItemStack toEquip = stack.split(1);
-                            inventory.setEquippedCurio(RING_SLOT, slot, toEquip);
-                            return true;
-                          }
-                        }
-                        return false;
-                      })
-                  .orElse(false);
+              for (String slotType : java.util.List.of(BRACELET_SLOT, RING_SLOT)) {
+                boolean equipped =
+                    inventory
+                        .getStacksHandler(slotType)
+                        .map(
+                            handler -> {
+                              IItemHandlerModifiable slots = handler.getStacks();
+                              for (int slot = 0; slot < slots.getSlots(); slot++) {
+                                if (slots.getStackInSlot(slot).isEmpty()) {
+                                  ItemStack toEquip = stack.split(1);
+                                  inventory.setEquippedCurio(slotType, slot, toEquip);
+                                  return true;
+                                }
+                              }
+                              return false;
+                            })
+                        .orElse(false);
+                if (equipped) {
+                  return true;
+                }
+              }
+              return false;
             })
         .orElse(false);
   }
@@ -96,6 +107,7 @@ final class CuriosBridge {
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {
       return stack.getItem() instanceof IArcItem
+          && ARC_SLOTS.contains(slotContext.identifier())
           && CuriosApi.getCuriosHelper()
               .findFirstCurio(slotContext.entity(), stack.getItem())
               .isEmpty();
@@ -159,9 +171,11 @@ final class CuriosBridge {
     }
 
     private List<Component> addSlotTooltip(List<Component> tooltip) {
-      Component slot = Component.translatable("curios.identifier." + RING_SLOT);
-      if (!tooltip.contains(slot)) {
-        tooltip.add(slot);
+      for (String slotType : ARC_SLOTS) {
+        Component slot = Component.translatable("curios.identifier." + slotType);
+        if (!tooltip.contains(slot)) {
+          tooltip.add(slot);
+        }
       }
       return tooltip;
     }

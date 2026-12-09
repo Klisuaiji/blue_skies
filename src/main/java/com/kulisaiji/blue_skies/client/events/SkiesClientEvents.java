@@ -683,11 +683,8 @@ public class SkiesClientEvents {
       Screen.PANORAMA = new PanoramaRenderer(Screen.CUBE_MAP);
       PanoramaRenderer.PANORAMA_OVERLAY = panorama.overlay();
 
-      try {
-        Screen.MENU_BACKGROUND = panorama.menuBackground();
-      } catch (Exception e) {
-        BlueSkies.LOGGER.error("Unhandled exception in SkiesClientEvents", e);
-      }
+      // Only the title screen keeps the Blue Skies backdrop. Screens such as world creation
+      // (which render Screen.MENU_BACKGROUND) keep the vanilla background.
     }
 
     public static void registerPanoramas() {
