@@ -41,7 +41,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -768,7 +767,6 @@ public class PoisonDungeonPieces {
               .setRotation(this.rotation)
               .setRotationPivot(centerPos);
       settings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
-      settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
       settings.addProcessor(new VinesProcessor());
       String key = this.templateName;
       if (key.endsWith("_0")) {

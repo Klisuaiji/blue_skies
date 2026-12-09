@@ -55,7 +55,6 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -1403,7 +1402,6 @@ public class NatureDungeonPieces {
       }
 
       settings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
-      settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
       if (this.genDepth == 0) {
         settings.addProcessor(
             new RandomBlockSwapProcessor(SkiesBlocks.short_comet_grass, 0.5F, Blocks.AIR));

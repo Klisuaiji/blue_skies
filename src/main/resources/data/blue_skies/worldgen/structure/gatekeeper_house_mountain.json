@@ -6,7 +6,8 @@
     "whitelist": {
       "type": "neoforge:or",
       "values": [
-        "#minecraft:is_mountain"
+        "blue_skies:polar_highland",
+        "blue_skies:brumble_forest"
       ]
     }
   },

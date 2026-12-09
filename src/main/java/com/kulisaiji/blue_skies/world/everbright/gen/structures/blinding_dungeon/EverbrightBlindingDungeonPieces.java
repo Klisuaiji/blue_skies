@@ -48,7 +48,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -183,7 +182,6 @@ public class EverbrightBlindingDungeonPieces {
               .setRotation(rotation)
               .setMirror(Mirror.NONE)
               .setRotationPivot(centerPos);
-      placementSettings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
       placementSettings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
       placementSettings.addProcessor(
           new RandomBlockSwapProcessor(
@@ -290,6 +288,7 @@ public class EverbrightBlindingDungeonPieces {
           // The template only carries the data marker, so the chest block itself has to be placed.
           StructureChestUtil.attachLootToExistingChest(
               level, rand, pos.below(), loot, SkiesBlocks.bluebright_chest);
+          level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
         }
       }
     }

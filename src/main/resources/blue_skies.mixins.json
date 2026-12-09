@@ -36,8 +36,7 @@
     "gel.TemplateMixins$StructureBlockEntityMixin",
     "gel.TemplateMixins$StructurePlaceSettingsMixin",
     "gel.TemplateMixins$StructureTemplateMixin",
-    "gel.TemplateStructurePieceMixin",
-    "BedBlockMixin"
+    "gel.TemplateStructurePieceMixin"
   ],
   "client": [
     "LevelRendererMixin",

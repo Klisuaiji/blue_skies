@@ -507,6 +507,28 @@ public class SkiesPlayerEvents {
     }
   }
 
+  /**
+   * Inside Blue Skies a bed only works once the sky is no longer clear (i.e. at night). The vanilla
+   * message is replaced with a mod specific hint, and only in the two mod dimensions.
+   */
+  @SubscribeEvent
+  public static void onTrySleepClearSky(PlayerInteractEvent.RightClickBlock event) {
+    if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+      return;
+    }
+    if (!SkiesDimensions.inSkyDimension(serverLevel.dimension())
+        || !(event.getLevel().getBlockState(event.getPos()).getBlock()
+            instanceof net.minecraft.world.level.block.BedBlock)) {
+      return;
+    }
+    if (serverLevel.isDay() && !serverLevel.isRaining() && !serverLevel.isThundering()) {
+      event.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
+      event.setCanceled(true);
+      event.getEntity().displayClientMessage(
+          Component.translatable("gui.blue_skies.bed.not_clear"), true);
+    }
+  }
+
   @SubscribeEvent
   public static void onSleepTimeCheck(CanContinueSleepingEvent event) {
     if (SkiesDimensions.inSkyDimension(event.getEntity())) {
