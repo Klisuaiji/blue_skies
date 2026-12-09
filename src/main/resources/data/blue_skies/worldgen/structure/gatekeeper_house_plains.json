@@ -6,10 +6,8 @@
     "whitelist": {
       "type": "neoforge:or",
       "values": [
-        "blue_skies:calming_skies",
-        "blue_skies:brisk_meadow",
-        "blue_skies:brightlands",
-        "blue_skies:midday_shore"
+        "#minecraft:has_structure/village_plains",
+        "#minecraft:is_savanna"
       ]
     }
   },
