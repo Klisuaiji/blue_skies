@@ -71,7 +71,18 @@ public class WhistleshellCrabEntity extends SkiesMonsterEntity {
     this.goalSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
     this.goalSelector.addGoal(3, new WhistleshellCrabEntity.CrabMeleeAttackGoal(this, 1.2F, true));
     this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
-    this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+    // Neutral by day, hunts players only once the sky is dark.
+    this.targetSelector.addGoal(
+        2,
+        new NearestAttackableTargetGoal<>(
+            this,
+            Player.class,
+            10,
+            true,
+            false,
+            entity ->
+                com.kulisaiji.blue_skies.util.SkyDayNight.isSkyNight(
+                    WhistleshellCrabEntity.this.level())));
   }
 
   @Override

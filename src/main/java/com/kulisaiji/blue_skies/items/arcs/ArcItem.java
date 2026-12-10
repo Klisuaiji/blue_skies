@@ -56,6 +56,11 @@ public class ArcItem extends ColoredNameItem implements IArcItem, ISpecialTabIte
       return InteractionResultHolder.success(stack);
     }
 
+    if (CuriosCompat.isLoaded()) {
+      // Curios owns the accessory slots; the built-in inventory is deprecated.
+      return InteractionResultHolder.fail(stack);
+    }
+
     return SkiesPlayer.getIfPresent(
         player,
         skiesPlayer -> {

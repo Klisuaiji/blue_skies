@@ -2,9 +2,12 @@ package com.kulisaiji.blue_skies.compat.curios;
 
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.items.arcs.IArcItem;
+import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,6 +19,7 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotTypePreset;
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
@@ -25,21 +29,55 @@ final class CuriosBridge {
   /** Arcs are worn on the arm, so they belong in the bracelet slot; ring slots also accepted. */
   private static final String BRACELET_SLOT = SlotTypePreset.BRACELET.getIdentifier();
   private static final String RING_SLOT = SlotTypePreset.RING.getIdentifier();
-  private static final java.util.Set<String> ARC_SLOTS =
-      java.util.Set.of(BRACELET_SLOT, RING_SLOT);
+  private static final String BELT_SLOT = SlotTypePreset.BELT.getIdentifier();
+  private static final Set<String> ARC_SLOTS = Set.of(BRACELET_SLOT, RING_SLOT);
+  private static final Set<String> BELT_SLOTS = Set.of(BELT_SLOT);
   private static final ArcCurioItem ARC_HANDLER = new ArcCurioItem();
+  private static final BeltCurioItem BELT_HANDLER = new BeltCurioItem();
 
   private CuriosBridge() {}
 
+  /** Every bag-like item that should hang from the player's belt. */
+  static List<Item> beltItems() {
+    Set<Item> items = new LinkedHashSet<>();
+    items.add(SkiesBlocks.bag_of_spoils.asItem());
+    items.add(SkiesItems.loot_bag);
+    items.add(SkiesItems.loot_bag_summoner);
+    items.add(SkiesItems.loot_bag_alchemist);
+    items.add(SkiesItems.loot_bag_starlit_crusher);
+    items.add(SkiesItems.loot_bag_arachnarch);
+    return new ArrayList<>(items);
+  }
+
   static void register() {
-    CuriosApi.registerCurio(SkiesItems.ethereal_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.dusk_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.nature_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.poison_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.aquatic_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.life_arc, ARC_HANDLER);
-    CuriosApi.registerCurio(SkiesItems.runic_arc, ARC_HANDLER);
-    BlueSkies.LOGGER.info("Curios detected: Blue Skies Arcs registered as Curios accessories.");
+    List<Item> arcs =
+        List.of(
+            SkiesItems.ethereal_arc,
+            SkiesItems.dusk_arc,
+            SkiesItems.nature_arc,
+            SkiesItems.poison_arc,
+            SkiesItems.aquatic_arc,
+            SkiesItems.life_arc,
+            SkiesItems.runic_arc);
+    for (Item arc : arcs) {
+      CuriosApi.registerCurio(arc, ARC_HANDLER);
+    }
+
+    for (Item bag : beltItems()) {
+      CuriosApi.registerCurio(bag, BELT_HANDLER);
+    }
+
+    BlueSkies.LOGGER.info(
+        "Curios detected: {} Arcs (bracelet/ring) and {} bags (belt) registered as Curios.",
+        arcs.size(),
+        beltItems().size());
+  }
+
+  /** Client-only: draw the belt bags on the player model. */
+  static void registerClientRenderers() {
+    for (Item bag : beltItems()) {
+      CuriosRendererRegistry.register(bag, BeltBagCurioRenderer::new);
+    }
   }
 
   static boolean equip(ItemStack stack, Player player) {
@@ -53,7 +91,7 @@ final class CuriosBridge {
               if (CuriosApi.getCuriosHelper().findFirstCurio(player, stack.getItem()).isPresent()) {
                 return false;
               }
-              for (String slotType : java.util.List.of(BRACELET_SLOT, RING_SLOT)) {
+              for (String slotType : List.of(BRACELET_SLOT, RING_SLOT)) {
                 boolean equipped =
                     inventory
                         .getStacksHandler(slotType)
@@ -80,20 +118,24 @@ final class CuriosBridge {
   }
 
   static List<ItemStack> getEquippedArcStacks(Player player) {
+    return getEquippedStacks(player, true);
+  }
+
+  static List<ItemStack> getEquippedStacks(Player player, boolean arcsOnly) {
     return CuriosApi.getCuriosInventory(player)
         .map(
             inventory -> {
-              List<ItemStack> arcs = new ArrayList<>();
+              List<ItemStack> stacks = new ArrayList<>();
               for (ICurioStacksHandler handler : inventory.getCurios().values()) {
                 IItemHandlerModifiable slots = handler.getStacks();
                 for (int slot = 0; slot < slots.getSlots(); slot++) {
                   ItemStack stack = slots.getStackInSlot(slot);
-                  if (stack.getItem() instanceof IArcItem) {
-                    arcs.add(stack);
+                  if (!stack.isEmpty() && (!arcsOnly || stack.getItem() instanceof IArcItem)) {
+                    stacks.add(stack);
                   }
                 }
               }
-              return arcs;
+              return stacks;
             })
         .orElseGet(List::of);
   }
@@ -162,22 +204,57 @@ final class CuriosBridge {
     @Override
     public List<Component> getSlotsTooltip(
         List<Component> tooltip, Item.TooltipContext context, ItemStack stack) {
-      return addSlotTooltip(tooltip);
+      return addSlotTooltip(tooltip, ARC_SLOTS);
     }
 
     @Override
     public List<Component> getSlotsTooltip(List<Component> tooltip, ItemStack stack) {
-      return addSlotTooltip(tooltip);
+      return addSlotTooltip(tooltip, ARC_SLOTS);
+    }
+  }
+
+  /** Bags simply hang on the belt: they are cosmetic there and never tick. */
+  private static final class BeltCurioItem implements ICurioItem {
+    @Override
+    public boolean hasCurioCapability(ItemStack stack) {
+      return beltItems().contains(stack.getItem());
     }
 
-    private List<Component> addSlotTooltip(List<Component> tooltip) {
-      for (String slotType : ARC_SLOTS) {
-        Component slot = Component.translatable("curios.identifier." + slotType);
-        if (!tooltip.contains(slot)) {
-          tooltip.add(slot);
-        }
-      }
-      return tooltip;
+    @Override
+    public boolean canEquip(SlotContext slotContext, ItemStack stack) {
+      return BELT_SLOTS.contains(slotContext.identifier());
     }
+
+    @Override
+    public boolean canUnequip(SlotContext slotContext, ItemStack stack) {
+      return true;
+    }
+
+    @Override
+    public ICurio.SoundInfo getEquipSound(SlotContext slotContext, ItemStack stack) {
+      return new ICurio.SoundInfo(
+          net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER.value(), 1.0F, 1.0F);
+    }
+
+    @Override
+    public List<Component> getSlotsTooltip(
+        List<Component> tooltip, Item.TooltipContext context, ItemStack stack) {
+      return addSlotTooltip(tooltip, BELT_SLOTS);
+    }
+
+    @Override
+    public List<Component> getSlotsTooltip(List<Component> tooltip, ItemStack stack) {
+      return addSlotTooltip(tooltip, BELT_SLOTS);
+    }
+  }
+
+  private static List<Component> addSlotTooltip(List<Component> tooltip, Set<String> slots) {
+    for (String slotType : slots) {
+      Component slot = Component.translatable("curios.identifier." + slotType);
+      if (!tooltip.contains(slot)) {
+        tooltip.add(slot);
+      }
+    }
+    return tooltip;
   }
 }

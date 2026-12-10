@@ -38,4 +38,11 @@ public final class CuriosCompat {
   public static List<ItemStack> getEquippedArcStacks(Player player) {
     return LOADED ? CuriosBridge.getEquippedArcStacks(player) : List.of();
   }
+
+  /** Client only: makes the belt bags show up on the player model. */
+  public static void registerClientRenderers() {
+    if (LOADED) {
+      CuriosBridge.registerClientRenderers();
+    }
+  }
 }

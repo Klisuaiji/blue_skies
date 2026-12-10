@@ -109,6 +109,12 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
       SkiesIllagerBossEntity.BossSpellColor.NONE;
   protected int spellTicks;
   public BlockPos homePos;
+
+  /** Which dimension portal this hut was built around; drives the trade level and the maps sold. */
+  private boolean portalEverdawn;
+
+  /** 0 while only the basics are on offer, 1 after the wind-charged flint has been traded. */
+  private int tradeLevel;
   private static final ImmutableList<MemoryModuleType<?>> MEMORY_TYPES =
       ImmutableList.of(
           MemoryModuleType.HOME,
@@ -286,6 +292,8 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
   public void addAdditionalSaveData(CompoundTag compound) {
     super.addAdditionalSaveData(compound);
     compound.putInt("SpellTicks", this.spellTicks);
+    compound.putBoolean("PortalEverdawn", this.portalEverdawn);
+    compound.putInt("TradeLevel", this.tradeLevel);
     if (this.homePos != null) {
       compound.put("GatekeeperHomePos", NbtUtils.writeBlockPos(this.homePos));
     }
@@ -294,6 +302,8 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
   public void load(CompoundTag compound) {
     super.load(compound);
     this.spellTicks = compound.getInt("SpellTicks");
+    this.portalEverdawn = compound.getBoolean("PortalEverdawn");
+    this.tradeLevel = compound.getInt("TradeLevel");
     if (this.level() instanceof ServerLevel) {
       this.resetBrain((ServerLevel) this.level());
     }
@@ -476,6 +486,29 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
     return offers;
   }
 
+  public void setPortalEverdawn(boolean everdawn) {
+    this.portalEverdawn = everdawn;
+  }
+
+  public boolean isPortalEverdawn() {
+    return this.portalEverdawn;
+  }
+
+  public int getTradeLevel() {
+    return this.tradeLevel;
+  }
+
+  /** Called once the player buys the wind-charged flint; opens up the next tier of trades. */
+  @Override
+  public void notifyTrade(MerchantOffer offer) {
+    super.notifyTrade(offer);
+    if (!this.level().isClientSide
+        && this.tradeLevel < 1
+        && offer.getResult().is(SkiesItems.zeal_lighter)) {
+      this.tradeLevel = 1;
+    }
+  }
+
   public List<ItemListing> getTradesForProgression(int everbrightProgress, int everdawnProgress) {
     List<ItemListing> trades = new ArrayList<>();
     trades.add(
@@ -515,6 +548,19 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
                 SkiesBlocks.starlit_sapling.asItem(),
                 16,
                 SkiesItems.nature_key));
+      }
+
+      if (this.tradeLevel >= 1) {
+        // Second tier: a map to a hut of the opposite dimension, so players can hop between skies.
+        trades.add(
+            new SkiesVillagerTrades.EmeraldForMapTrade(
+                this.portalEverdawn ? "gatekeeper_house_everbright" : "gatekeeper_house_everdawn",
+                6,
+                com.kulisaiji.blue_skies.world.general_features.structures.GatekeeperHouses
+                    .oppositeOf(this.portalEverdawn),
+                net.minecraft.world.level.saveddata.maps.MapDecorationTypes.RED_MARKER,
+                1,
+                5));
       }
 
       if (everdawnProgress >= 1

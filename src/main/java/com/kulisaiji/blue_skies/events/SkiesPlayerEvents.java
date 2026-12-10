@@ -166,6 +166,14 @@ public class SkiesPlayerEvents {
                         ((IArcItem) stack.getItem()).onHit(stack, player, event);
                       }
                     });
+
+            com.kulisaiji.blue_skies.compat.curios.CuriosCompat.getEquippedArcStacks(player)
+                .forEach(
+                    stack -> {
+                      if (stack.getItem() instanceof IArcItem) {
+                        ((IArcItem) stack.getItem()).onHit(stack, player, event);
+                      }
+                    });
             float newHealth = skiesPlayer.getNatureHealth() - event.getNewDamage();
             skiesPlayer.setNatureHealth(Math.max(0.0F, newHealth));
             event.setNewDamage(newHealth < 0.0F ? newHealth * -1.0F : 0.0F);
@@ -273,8 +281,28 @@ public class SkiesPlayerEvents {
           (Player) entity,
           skiesPlayer -> {
             skiesPlayer.getArcInventory().refreshArcs((Player) entity);
+            migrateArcsToCurios((Player) entity, skiesPlayer);
             skiesPlayer.syncDataToClient();
           });
+    }
+  }
+
+  /** Moves arcs that older saves kept in the built-in inventory over to Curios. */
+  private static void migrateArcsToCurios(Player player, SkiesPlayer skiesPlayer) {
+    if (player.level().isClientSide
+        || !com.kulisaiji.blue_skies.compat.curios.CuriosCompat.isLoaded()) {
+      return;
+    }
+
+    for (int slot = 0; slot < skiesPlayer.getArcInventory().getContainerSize(); slot++) {
+      ItemStack stack = skiesPlayer.getArcInventory().getItem(slot);
+      if (stack.isEmpty() || !(stack.getItem() instanceof IArcItem)) {
+        continue;
+      }
+      ItemStack copy = stack.copy();
+      if (com.kulisaiji.blue_skies.compat.curios.CuriosCompat.equip(copy, player)) {
+        skiesPlayer.getArcInventory().setItem(slot, ItemStack.EMPTY);
+      }
     }
   }
 

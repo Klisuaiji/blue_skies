@@ -176,6 +176,15 @@ public class SkiesEvents {
       event.setSpawnCancelled(true);
     }
 
+    // Daytime in the Blue Skies dimensions is calm: most natural monster spawns are suppressed.
+    if (entity.getType().getCategory() == MobCategory.MONSTER
+        && event.getSpawnType() == MobSpawnType.NATURAL
+        && com.kulisaiji.blue_skies.util.SkyDayNight.isSkyDay(entity.level())
+        && entity.getRandom().nextFloat() < 0.75F) {
+      event.setSpawnCancelled(true);
+      return;
+    }
+
     if (entity.getType().getCategory() == MobCategory.MONSTER
         && (event.getSpawnType() == MobSpawnType.NATURAL
             || event.getSpawnType() == MobSpawnType.SPAWNER)

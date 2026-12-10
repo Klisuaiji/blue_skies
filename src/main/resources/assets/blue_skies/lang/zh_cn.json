@@ -1290,5 +1290,7 @@
   "trim_pattern.blue_skies.banished": "放逐盔甲纹饰",
   "trim_pattern.blue_skies.regrowth": "再生盔甲纹饰",
   "trim_pattern.blue_skies.thwarted": "挫败盔甲纹饰",
-  "trim_pattern.blue_skies.toxic": "剧毒盔甲纹饰"
+  "trim_pattern.blue_skies.toxic": "剧毒盔甲纹饰",
+  "filled_map.blue_skies:gatekeeper_house_everdawn": "守门人小屋：恒晓之地探险地图",
+  "filled_map.blue_skies:gatekeeper_house_everbright": "守门人小屋：永夜之地探险地图"
 }

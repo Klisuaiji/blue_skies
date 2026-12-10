@@ -173,6 +173,7 @@ public class BlueSkies {
           SkiesBlockLayers.init();
           SkiesItemModelPredicates.init();
         });
+    CuriosCompat.registerClientRenderers();
     SkiesClientEvents.Panoramas.registerPanoramas();
     FoodPrepUtils.FoodColor.setupColors();
     IncompatHandler.initStartup();

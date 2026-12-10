@@ -61,7 +61,18 @@ public class DiophydeProwlerEntity extends SkiesMonsterEntity {
         });
     this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
     this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-    this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true));
+    // Neutral by day, hunts players only once the sky is dark.
+    this.targetSelector.addGoal(
+        2,
+        new NearestAttackableTargetGoal<>(
+            this,
+            Player.class,
+            10,
+            true,
+            false,
+            entity ->
+                com.kulisaiji.blue_skies.util.SkyDayNight.isSkyNight(
+                    DiophydeProwlerEntity.this.level())));
   }
 
   public void tick() {

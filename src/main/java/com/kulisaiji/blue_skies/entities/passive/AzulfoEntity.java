@@ -80,6 +80,18 @@ public class AzulfoEntity extends SkiesAnimalEntity {
                 && super.canUse();
           }
         });
+    this.targetSelector.addGoal(
+        2,
+        new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
+            this,
+            Player.class,
+            10,
+            true,
+            false,
+            entity ->
+                !AzulfoEntity.this.isBaby()
+                    && com.kulisaiji.blue_skies.util.SkyDayNight.isSkyNight(
+                        AzulfoEntity.this.level())));
     this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
     this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
   }

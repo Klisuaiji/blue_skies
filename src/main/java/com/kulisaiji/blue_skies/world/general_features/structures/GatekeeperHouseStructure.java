@@ -62,10 +62,14 @@ public class GatekeeperHouseStructure {
         GatekeeperEntity entity =
             (GatekeeperEntity)
                 this.createEntity(SkiesEntityTypes.GATEKEEPER, level, pos, this.rotation);
+        boolean everdawn = GatekeeperHouses.isEverdawn(this.getLocation());
+        entity.setPortalEverdawn(everdawn);
         entity.finalizeSpawn(
             level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
         entity.homePos = pos;
         level.addFreshEntity(entity);
+        GatekeeperPortalBuilder.build(
+            level, pos, Direction.fromYRot(entity.getYRot()), everdawn, rand);
       } else if (key.equals("shade_monitor")) {
         ShadeMonitorEntity entity =
             (ShadeMonitorEntity)
