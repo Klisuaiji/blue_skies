@@ -480,7 +480,13 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
     MerchantOffers offers = new MerchantOffers();
 
     for (ItemListing trade : trades) {
-      offers.add(trade.getOffer(this.getTradingPlayer(), this.random));
+      // Map trades resolve a structure at build time and hand back null when none is nearby; vanilla
+      // skips those, and so must we, otherwise the offer list serialises a null and the trade screen
+      // blows up with a NullPointerException.
+      MerchantOffer offer = trade.getOffer(this.getTradingPlayer(), this.random);
+      if (offer != null) {
+        offers.add(offer);
+      }
     }
 
     return offers;
@@ -560,7 +566,10 @@ public class GatekeeperEntity extends AbstractVillager implements RangedAttackMo
                     .oppositeOf(this.portalEverdawn),
                 net.minecraft.world.level.saveddata.maps.MapDecorationTypes.RED_MARKER,
                 1,
-                5));
+                5,
+                this.portalEverdawn
+                    ? com.kulisaiji.blue_skies.registries.SkiesDimensions.everbrightKey()
+                    : com.kulisaiji.blue_skies.registries.SkiesDimensions.everdawnKey()));
       }
 
       if (everdawnProgress >= 1

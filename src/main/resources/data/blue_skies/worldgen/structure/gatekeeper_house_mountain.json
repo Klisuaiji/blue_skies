@@ -1,14 +1,12 @@
 {
   "type": "blue_skies_gel:extended_jigsaw",
   "biomes": {
-    "type": "blue_skies_gel:filter",
-    "blacklist": [],
-    "whitelist": {
-      "type": "neoforge:or",
-      "values": [
-        "#minecraft:is_mountain"
-      ]
-    }
+    "type": "neoforge:or",
+    "values": [
+      "blue_skies:crystal_roughs",
+      "blue_skies:crystal_dunes_spikes",
+      "blue_skies:crystal_dunes"
+    ]
   },
   "capability": {
     "type": "blue_skies:gatekeeper_house"

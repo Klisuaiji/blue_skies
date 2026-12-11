@@ -34,6 +34,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
@@ -671,6 +672,9 @@ public class SkiesVillagerTrades {
   }
 
   @Nullable
+  /** How far the map trades look for a structure, in chunks. Huts are spaced far apart. */
+  private static final int RADIUS_CHUNKS = 200;
+
   private static BlockPos findNearest(
       ServerLevel level, List<ResourceKey<Structure>> keys, BlockPos origin) {
     Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -687,7 +691,7 @@ public class SkiesVillagerTrades {
         level
             .getChunkSource()
             .getGenerator()
-            .findNearestMapStructure(level, HolderSet.direct(holders), origin, 100, true);
+            .findNearestMapStructure(level, HolderSet.direct(holders), origin, RADIUS_CHUNKS, true);
     return result == null ? null : result.getFirst();
   }
 
@@ -698,6 +702,8 @@ public class SkiesVillagerTrades {
     private final Holder<MapDecorationType> mapDecorationType;
     private final int maxUses;
     private final int xpValue;
+    /** Dimension the map should describe; null means "wherever the trader stands". */
+    @Nullable private final ResourceKey<Level> dimension;
 
     public EmeraldForMapTrade(
         String displayName,
@@ -706,12 +712,24 @@ public class SkiesVillagerTrades {
         Holder<MapDecorationType> mapDecorationType,
         int maxUses,
         int xpValue) {
+      this(displayName, count, structures, mapDecorationType, maxUses, xpValue, null);
+    }
+
+    public EmeraldForMapTrade(
+        String displayName,
+        int count,
+        List<ResourceKey<Structure>> structures,
+        Holder<MapDecorationType> mapDecorationType,
+        int maxUses,
+        int xpValue,
+        @Nullable ResourceKey<Level> dimension) {
       this.displayName = displayName;
       this.count = count;
       this.structures = structures;
       this.mapDecorationType = mapDecorationType;
       this.maxUses = maxUses;
       this.xpValue = xpValue;
+      this.dimension = dimension;
     }
 
     @Nullable
@@ -720,6 +738,14 @@ public class SkiesVillagerTrades {
         return null;
       } else {
         ServerLevel serverlevel = (ServerLevel) trader.level();
+        if (this.dimension != null) {
+          // A hut in the other sky lives in the other dimension, so both the lookup and the map have
+          // to happen there - otherwise the search finds nothing and the trade silently disappears.
+          ServerLevel other = serverlevel.getServer().getLevel(this.dimension);
+          if (other != null) {
+            serverlevel = other;
+          }
+        }
         BlockPos blockpos = findNearest(serverlevel, this.structures, trader.blockPosition());
         if (blockpos != null) {
           ItemStack itemstack =

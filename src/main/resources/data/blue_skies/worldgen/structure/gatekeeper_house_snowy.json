@@ -1,15 +1,14 @@
 {
   "type": "blue_skies_gel:extended_jigsaw",
   "biomes": {
-    "type": "blue_skies_gel:filter",
-    "blacklist": [],
-    "whitelist": {
-      "type": "neoforge:or",
-      "values": [
-        "#minecraft:has_structure/village_snowy",
-        "#minecraft:has_structure/village_taiga"
-      ]
-    }
+    "type": "neoforge:or",
+    "values": [
+      "blue_skies:snow_covered_pines",
+      "blue_skies:polar_highland",
+      "blue_skies:frostbitten_forest",
+      "blue_skies:frostbitten_forest_clearing",
+      "blue_skies:brumble_forest"
+    ]
   },
   "capability": {
     "type": "blue_skies:gatekeeper_house"

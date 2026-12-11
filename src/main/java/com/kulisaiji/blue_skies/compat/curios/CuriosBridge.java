@@ -249,12 +249,14 @@ final class CuriosBridge {
   }
 
   private static List<Component> addSlotTooltip(List<Component> tooltip, Set<String> slots) {
+    // Curios hands us an immutable list, so a copy has to be built instead of appending in place.
+    List<Component> lines = new ArrayList<>(tooltip);
     for (String slotType : slots) {
       Component slot = Component.translatable("curios.identifier." + slotType);
-      if (!tooltip.contains(slot)) {
-        tooltip.add(slot);
+      if (!lines.contains(slot)) {
+        lines.add(slot);
       }
     }
-    return tooltip;
+    return lines;
   }
 }
