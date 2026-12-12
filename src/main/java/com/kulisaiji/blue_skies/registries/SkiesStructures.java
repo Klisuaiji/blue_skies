@@ -198,11 +198,12 @@ public class SkiesStructures {
                       .build())
           .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
           .biomes(
-              c ->
-                  FilterHolderSet.builder(Registries.BIOME)
-                      .tags(true, BiomeTags.HAS_VILLAGE_PLAINS, BiomeTags.IS_SAVANNA)
-                      .build(c.lookup(Registries.BIOME)))
-          .dimensions(Level.OVERWORLD)
+              SkiesBiomes.SEARING_GRASSLAND.getKey(),
+              SkiesBiomes.UNORTHODOX_VALLEY.getKey(),
+              SkiesBiomes.RISING_CREEK.getKey(),
+              SkiesBiomes.CRESCENT_ORCHARD.getKey(),
+              SkiesBiomes.SUNSET_MAPLE_FOREST.getKey())
+          .dimensions(SkiesDimensions.everdawnKey())
           .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
           .popStructure()
           .pushStructure(
@@ -216,11 +217,11 @@ public class SkiesStructures {
                       .build())
           .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
           .biomes(
-              c ->
-                  FilterHolderSet.builder(Registries.BIOME)
-                      .tags(true, BiomeTags.HAS_VILLAGE_SNOWY, BiomeTags.HAS_VILLAGE_TAIGA)
-                      .build(c.lookup(Registries.BIOME)))
-          .dimensions(Level.OVERWORLD)
+              SkiesBiomes.SNOW_COVERED_PINES.getKey(),
+              SkiesBiomes.POLAR_HIGHLAND.getKey(),
+              SkiesBiomes.FROSTBITTEN_FOREST.getKey(),
+              SkiesBiomes.BRUMBLE_FOREST.getKey())
+          .dimensions(SkiesDimensions.everbrightKey())
           .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
           .popStructure()
           .pushStructure(
@@ -235,11 +236,9 @@ public class SkiesStructures {
                       .build())
           .terrainAdjustment(TerrainAdjustment.BEARD_THIN)
           .biomes(
-              c ->
-                  FilterHolderSet.builder(Registries.BIOME)
-                      .tags(true, BiomeTags.IS_MOUNTAIN)
-                      .build(c.lookup(Registries.BIOME)))
-          .dimensions(Level.OVERWORLD)
+              SkiesBiomes.CRYSTAL_ROUGHS.getKey(),
+              SkiesBiomes.CRYSTAL_DUNES.getKey())
+          .dimensions(SkiesDimensions.everdawnKey())
           .spawns(MobCategory.MONSTER, BoundingBoxType.PIECE, List::of)
           .popStructure()
           .placement(
