@@ -125,6 +125,7 @@ public class AzulfoEntity extends SkiesAnimalEntity {
 
   public void aiStep() {
     super.aiStep();
+    com.kulisaiji.blue_skies.util.SkyDayNight.clearTargetInDaylight(this);
     if (this.attackTimer < 11) {
       this.attackTimer++;
     }

@@ -77,6 +77,7 @@ public class DiophydeProwlerEntity extends SkiesMonsterEntity {
 
   public void tick() {
     super.tick();
+    com.kulisaiji.blue_skies.util.SkyDayNight.clearTargetInDaylight(this);
     if (this.level().isClientSide) {
       this.prevChargeAnim = this.chargeAnim;
       if (this.playChargeAnim) {

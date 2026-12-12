@@ -109,6 +109,7 @@ public class WhistleshellCrabEntity extends SkiesMonsterEntity {
 
   public void tick() {
     super.tick();
+    com.kulisaiji.blue_skies.util.SkyDayNight.clearTargetInDaylight(this);
     if (this.level().isClientSide()) {
       this.prevSidwaysAnim = this.sidewaysAnim;
       this.prevSwingAnim = this.swingAnim;
