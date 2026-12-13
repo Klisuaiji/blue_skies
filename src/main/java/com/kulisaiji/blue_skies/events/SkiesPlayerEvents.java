@@ -470,19 +470,33 @@ public class SkiesPlayerEvents {
       return ImmutableList.of(new ItemStack(Items.POPPY));
     } else {
       VillagerProfession villagerprofession = villager.getVillagerData().getProfession();
-      net.minecraft.resources.ResourceKey<LootTable> tableKey =
-          getGiftTableKeys().get(villagerprofession);
-      if (tableKey != null && villager.level().getServer() != null) {
-        LootTable loottable =
-            villager.level().getServer().reloadableRegistries().getLootTable(tableKey);
-        Builder lootcontext$builder =
-            new Builder((ServerLevel) villager.level())
-                .withParameter(LootContextParams.ORIGIN, villager.position())
-                .withParameter(LootContextParams.THIS_ENTITY, villager);
-        List<ItemStack> gifts =
-            loottable.getRandomItems(lootcontext$builder.create(LootContextParamSets.GIFT));
-        if (!gifts.isEmpty()) {
-          return gifts;
+      if (villager.level().getServer() != null) {
+        // Mod professions: use the gift table registered by SkiesVillagers. Vanilla professions:
+        // fall back to the vanilla GiveGiftToHero gift map. The original mod registered its gift
+        // tables into that map, but 1.21.1 changed the value type to ResourceKey<LootTable>, so a
+        // dedicated type-safe lookup is used instead.
+        net.minecraft.resources.ResourceKey<LootTable> tableKey = null;
+        net.minecraft.resources.ResourceLocation modGift =
+            SkiesVillagers.getGiftTable(villagerprofession);
+        if (modGift != null) {
+          tableKey =
+              net.minecraft.resources.ResourceKey.create(
+                  net.minecraft.core.registries.Registries.LOOT_TABLE, modGift);
+        } else {
+          tableKey = getGiftTableKeys().get(villagerprofession);
+        }
+        if (tableKey != null) {
+          LootTable loottable =
+              villager.level().getServer().reloadableRegistries().getLootTable(tableKey);
+          Builder lootcontext$builder =
+              new Builder((ServerLevel) villager.level())
+                  .withParameter(LootContextParams.ORIGIN, villager.position())
+                  .withParameter(LootContextParams.THIS_ENTITY, villager);
+          List<ItemStack> gifts =
+              loottable.getRandomItems(lootcontext$builder.create(LootContextParamSets.GIFT));
+          if (!gifts.isEmpty()) {
+            return gifts;
+          }
         }
       }
       return Lists.newArrayList(
@@ -536,8 +550,10 @@ public class SkiesPlayerEvents {
   }
 
   /**
-   * Inside Blue Skies a bed only works once the sky is no longer clear (i.e. at night). The vanilla
-   * message is replaced with a mod specific hint, and only in the two mod dimensions.
+   * Blue Skies dimensions keep a fixed sky, so vanilla's day/night sleep rules do not apply here.
+   * Weather is the only dynamic condition: a storm stands in for night and clear skies stand in for
+   * day. A bed only works while it is storming, so the player can sleep a storm away but never
+   * sleeps through a clear "day".
    */
   @SubscribeEvent
   public static void onTrySleepClearSky(PlayerInteractEvent.RightClickBlock event) {
@@ -549,7 +565,8 @@ public class SkiesPlayerEvents {
             instanceof net.minecraft.world.level.block.BedBlock)) {
       return;
     }
-    if (serverLevel.isDay() && !serverLevel.isRaining() && !serverLevel.isThundering()) {
+    // Clear sky is the "day" in these fixed-time dimensions: beds refuse to work until a storm.
+    if (!serverLevel.isRaining() && !serverLevel.isThundering()) {
       event.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
       event.setCanceled(true);
       event.getEntity().displayClientMessage(
@@ -559,8 +576,10 @@ public class SkiesPlayerEvents {
 
   @SubscribeEvent
   public static void onSleepTimeCheck(CanContinueSleepingEvent event) {
-    if (SkiesDimensions.inSkyDimension(event.getEntity())) {
-      event.setContinueSleeping(true);
+    if (event.getEntity().level() instanceof net.minecraft.server.level.ServerLevel serverLevel
+        && SkiesDimensions.inSkyDimension(serverLevel.dimension())) {
+      // Wake when the storm clears - the equivalent of dawn under a fixed sky.
+      event.setContinueSleeping(serverLevel.isRaining() || serverLevel.isThundering());
     }
   }
 

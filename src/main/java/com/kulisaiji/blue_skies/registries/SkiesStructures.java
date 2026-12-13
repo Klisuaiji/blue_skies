@@ -70,6 +70,10 @@ public class SkiesStructures {
                   ExtendedJigsawStructure.builder(
                           s, c.lookup(Registries.TEMPLATE_POOL).getOrThrow(FrozenBunkerPools.ROOT))
                       .heightmap(Types.WORLD_SURFACE_WG)
+                      // SLUSHLANDS is a flooded swamp: WORLD_SURFACE_WG is the water surface, so
+                      // a zero offset buried the bunker under water. Lift the entrance clear of
+                      // the waterline so the structure is actually visible and reachable.
+                      .startHeight(6)
                       .capability(FrozenBunkerStructure.Capability.INSTANCE)
                       .build())
           .biomes(SkiesBiomes.SLUSHLANDS.getKey())

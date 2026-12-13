@@ -1,7 +1,6 @@
 {
-  "parent": "blue_skies:item/handheld_two_layer",
+  "parent": "item/handheld",
   "textures": {
-    "layer0": "blue_skies:item/tools/handles/handle",
-    "layer1": "blue_skies:item/tools/heads/pickaxe/pyrope"
+    "layer0": "blue_skies:item/tools/combined/pyrope_pickaxe"
   }
 }

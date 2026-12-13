@@ -9,7 +9,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "blue_skies:everbright_blinding_dungeon"
+                "structures": "blue_skies:everbright_blinding_dungeon"
               }
             }
           }
@@ -25,7 +25,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "blue_skies:everdawn_blinding_dungeon"
+                "structures": "blue_skies:everdawn_blinding_dungeon"
               }
             }
           }

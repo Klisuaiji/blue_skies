@@ -4,10 +4,14 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.kulisaiji.blue_skies.BlueSkies;
+import com.kulisaiji.blue_skies.data.providers.SkiesLootProv;
 import com.kulisaiji.blue_skies.entities.villager.SkiesVillagerTrades;
 import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
 import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -94,6 +98,14 @@ public class SkiesVillagers {
     registerTrades(NIGHTWATCHER, SkiesVillagerTrades.NIGHTWATCHER_OFFERS);
     registerTrades(SUMMONER, SkiesVillagerTrades.SUMMONER_OFFERS);
     registerTrades(ALCHEMIST, SkiesVillagerTrades.ALCHEMIST_OFFERS);
+    // Restore the gift tables the original mod registers for its professions. Pickpocketing a
+    // Bag of Spoils looks these up; without them mod villagers only yielded generic fallback
+    // items, which reads as "the bag steals nothing".
+    registerGifts(STARGAZER, SkiesLootProv.STARGAZER_GIFTS);
+    registerGifts(WRANGLER, SkiesLootProv.WRANGLER_GIFTS);
+    registerGifts(SHOVELER, SkiesLootProv.SHOVELER_GIFTS);
+    registerGifts(SUMMONER, SkiesLootProv.SUMMONER_GIFTS);
+    registerGifts(ALCHEMIST, SkiesLootProv.ALCHEMIST_GIFTS);
     initFoodItem(SkiesItems.solnut, 1);
     initFoodItem(SkiesItems.cryo_root, 1);
     initItemPickup(SkiesItems.winter_leaf_seeds);
@@ -122,9 +134,21 @@ public class SkiesVillagers {
     SUNSET_MAPLE_FOREST = registerType("sunset_maple_forest");
   }
 
+  /** Profession -> loot table used when pickpocketing a mod villager with a Bag of Spoils. */
+  private static final Map<VillagerProfession, ResourceLocation> GIFT_TABLES = new HashMap<>();
+
   public static void registerTrades(
       Lazy<VillagerProfession> prof, Int2ObjectMap<ItemListing[]> tradeMap) {
     VillagerTrades.TRADES.put((VillagerProfession) prof.get(), tradeMap);
+  }
+
+  public static void registerGifts(Lazy<VillagerProfession> prof, ResourceLocation giftTable) {
+    GIFT_TABLES.put(prof.get(), giftTable);
+  }
+
+  /** @return the gift loot table for a mod profession, or {@code null} for vanilla professions */
+  public static ResourceLocation getGiftTable(VillagerProfession profession) {
+    return GIFT_TABLES.get(profession);
   }
 
   public static VillagerType registerType(String key) {
