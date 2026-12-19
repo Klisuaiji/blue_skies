@@ -135,7 +135,7 @@ public class AstrolabeItem extends Item {
               && world instanceof ServerLevel serverLevel
               && !serverLevel
                   .getPoiManager()
-                  .existsAtPosition(SkiesPoiTypes.STAR_EMITTER.getKey(), teleportPos)) {
+                  .existsAtPosition(SkiesPoiTypes.STAR_EMITTER, teleportPos)) {
             player.displayClientMessage(
                 Component.translatable("gui.blue_skies.tooltip.astrolabe_no_emitter"), true);
             player.stopUsingItem();

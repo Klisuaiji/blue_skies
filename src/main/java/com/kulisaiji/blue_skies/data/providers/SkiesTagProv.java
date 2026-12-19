@@ -15,8 +15,6 @@ import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.registries.SkiesPoiTypes;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import com.kulisaiji.blue_skies.world.general_features.structures.villages.SkiesVillageBiomes;
-import com.kulisaiji.blue_skies.registries.core.Registrar.Pointer;
-import com.kulisaiji.blue_skies.registries.core.Registrar.Static;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -115,7 +113,7 @@ public class SkiesTagProv {
       this.tag(SkiesBiomeTags.DRIPSTONES_DRIP_LAVA)
           .add(
               new ResourceKey[] {
-                SkiesBiomes.SEARING_GRASSLAND.getKey(), SkiesBiomes.SUNSET_MAPLE_FOREST.getKey()
+                SkiesBiomes.SEARING_GRASSLAND, SkiesBiomes.SUNSET_MAPLE_FOREST
               })
           .addTag(BiomeTags.IS_NETHER);
       this.add(SkiesBiomeTags.SHADE_MONITOR_PURPLE, SkiesBiomes.UNORTHODOX_VALLEY);
@@ -155,12 +153,12 @@ public class SkiesTagProv {
 
     private void forge() {}
 
-    private void add(TagKey<Biome> tag, Collection<Pointer<Biome>> list) {
-      this.tag(tag).add(list.stream().map(r -> r.getKey()).toArray(ResourceKey[]::new));
+    private void add(TagKey<Biome> tag, Collection<ResourceKey<Biome>> list) {
+      this.tag(tag).add(list.toArray(ResourceKey[]::new));
     }
 
-    private void add(TagKey<Biome> tag, Pointer<Biome>... registrars) {
-      this.tag(tag).add(Arrays.stream(registrars).map(r -> r.getKey()).toArray(ResourceKey[]::new));
+    private void add(TagKey<Biome> tag, ResourceKey<Biome>... biomes) {
+      this.tag(tag).add(biomes);
     }
 
     public String getName() {
@@ -1139,36 +1137,36 @@ public class SkiesTagProv {
       this.tag(DamageTypeTags.IS_PROJECTILE)
           .add(
               new ResourceKey[] {
-                SkiesDamageTypes.FALLING_SPIKE.getKey(),
-                SkiesDamageTypes.FALLING_SPIKE_INDIRECT.getKey(),
-                SkiesDamageTypes.VENOM_SPIT_INDIRECT.getKey()
+                SkiesDamageTypes.FALLING_SPIKE,
+                SkiesDamageTypes.FALLING_SPIKE_INDIRECT,
+                SkiesDamageTypes.VENOM_SPIT_INDIRECT
               });
       this.tag(DamageTypeTags.BYPASSES_ARMOR)
           .add(
               new ResourceKey[] {
-                SkiesDamageTypes.STRANGE_LIGHTNING.getKey(),
-                SkiesDamageTypes.VENOM_SPIT.getKey(),
-                SkiesDamageTypes.FALLING_SPIKE.getKey(),
-                SkiesDamageTypes.SLAM.getKey()
+                SkiesDamageTypes.STRANGE_LIGHTNING,
+                SkiesDamageTypes.VENOM_SPIT,
+                SkiesDamageTypes.FALLING_SPIKE,
+                SkiesDamageTypes.SLAM
               });
-      this.tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(SkiesDamageTypes.VENOM_SPIT.getKey());
+      this.tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(SkiesDamageTypes.VENOM_SPIT);
       this.tag(DamageTypeTags.DAMAGES_HELMET)
           .add(
               new ResourceKey[] {
-                SkiesDamageTypes.FALLING_SPIKE.getKey(),
-                SkiesDamageTypes.FALLING_SPIKE_INDIRECT.getKey()
+                SkiesDamageTypes.FALLING_SPIKE,
+                SkiesDamageTypes.FALLING_SPIKE_INDIRECT
               });
-      this.tag(DamageTypeTags.IS_LIGHTNING).add(SkiesDamageTypes.STRANGE_LIGHTNING.getKey());
-      this.tag(DamageTypeTags.IS_FIRE).add(SkiesDamageTypes.EMBER.getKey());
+      this.tag(DamageTypeTags.IS_LIGHTNING).add(SkiesDamageTypes.STRANGE_LIGHTNING);
+      this.tag(DamageTypeTags.IS_FIRE).add(SkiesDamageTypes.EMBER);
       this.tag(DamageTypeTags.BYPASSES_SHIELD)
           .add(
               new ResourceKey[] {
-                SkiesDamageTypes.FLUCTUANT_SPHERE.getKey(),
-                SkiesDamageTypes.SLAM.getKey(),
-                SkiesDamageTypes.CRUSHER_ROOT.getKey(),
-                SkiesDamageTypes.FALLING_SPIKE.getKey(),
-                SkiesDamageTypes.FALLING_SPIKE_INDIRECT.getKey(),
-                SkiesDamageTypes.STRANGE_LIGHTNING.getKey()
+                SkiesDamageTypes.FLUCTUANT_SPHERE,
+                SkiesDamageTypes.SLAM,
+                SkiesDamageTypes.CRUSHER_ROOT,
+                SkiesDamageTypes.FALLING_SPIKE,
+                SkiesDamageTypes.FALLING_SPIKE_INDIRECT,
+                SkiesDamageTypes.STRANGE_LIGHTNING
               });
     }
   }
@@ -1828,8 +1826,8 @@ public class SkiesTagProv {
           SkiesPoiTypes.ALCHEMY_TABLE);
     }
 
-    private void add(TagKey<PoiType> tag, Static<PoiType>... pois) {
-      this.tag(tag).add(List.of(pois).stream().map(r -> r.getKey()).toArray(ResourceKey[]::new));
+    private void add(TagKey<PoiType> tag, ResourceKey<PoiType>... pois) {
+      this.tag(tag).add(pois);
     }
 
     private void forge() {}

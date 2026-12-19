@@ -36,7 +36,7 @@ public class CapabilityMigrateMixin {
                   Map<ResourceLocation, ResourceLocation> map = new HashMap<>();
                   map.put(
                       BlueSkies.locate("player_capability"),
-                      SkiesAttachmentTypes.PLAYER_ATTACHMENT.getName());
+                      SkiesAttachmentTypes.PLAYER_ATTACHMENT.getId());
                   return map.entrySet().stream()
                       .collect(
                           Collectors.toMap(

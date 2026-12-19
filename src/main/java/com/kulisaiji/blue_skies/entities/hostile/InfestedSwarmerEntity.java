@@ -77,7 +77,7 @@ public class InfestedSwarmerEntity extends SkiesMonsterEntity {
     return SkiesEntityTypes.SpawnConditions.undergroundDawnMonsterSpawnConditions(
             type, world, reason, pos, rand)
         || BiomeUtil.getKeyFromBiome(world, (Biome) world.getBiome(pos).value())
-                == SkiesBiomes.CRYSTAL_ROUGHS.getKey()
+                == SkiesBiomes.CRYSTAL_ROUGHS
             && SkiesEntityTypes.SpawnConditions.dawnMonsterSpawnConditions(
                 type, world, reason, pos, rand);
   }

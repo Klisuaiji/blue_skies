@@ -1121,7 +1121,7 @@ public class ArachnarchEntity extends SkiesBossEntity implements RangedAttackMob
                 world
                     .getPoiManager()
                     .getInSquare(
-                        poiType -> poiType.is(SkiesPoiTypes.SPIDER_NEST.getKey()),
+                        poiType -> poiType.is(SkiesPoiTypes.SPIDER_NEST),
                         homePos,
                         radius,
                         Occupancy.ANY);

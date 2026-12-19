@@ -95,7 +95,7 @@ public class SkiesPlayer {
   @Nullable
   public static SkiesPlayer get(Player player) {
     return player != null && !(player instanceof FakePlayer)
-        ? (SkiesPlayer) player.getData(SkiesAttachmentTypes.PLAYER_ATTACHMENT)
+        ? (SkiesPlayer) player.getData(SkiesAttachmentTypes.PLAYER_ATTACHMENT.get())
         : null;
   }
 
@@ -340,7 +340,7 @@ public class SkiesPlayer {
           world
               .getPoiManager()
               .getInSquare(
-                  poiType -> poiType.is(SkiesPoiTypes.KEYSTONE.getKey()),
+                  poiType -> poiType.is(SkiesPoiTypes.KEYSTONE),
                   playerPos,
                   distance,
                   Occupancy.ANY)

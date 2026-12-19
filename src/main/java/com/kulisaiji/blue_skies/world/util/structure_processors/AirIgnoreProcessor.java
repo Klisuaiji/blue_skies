@@ -13,9 +13,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /**
  * Makes air in a structure template transparent: template air never overwrites whatever block is
- * already in the world at that position. The old gel pool element did the same through
- * {@code RemoveGelStructureProcessor}; this vanilla-style processor keeps that behaviour for the
- * pools that use {@code blue_skies:data_pool_element}.
+ * already in the world at that position. Used by pools that place {@code blue_skies:data_pool_element}.
  */
 public class AirIgnoreProcessor extends StructureProcessor {
   public static final AirIgnoreProcessor INSTANCE = new AirIgnoreProcessor();

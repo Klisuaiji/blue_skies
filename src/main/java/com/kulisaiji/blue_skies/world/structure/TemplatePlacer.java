@@ -17,9 +17,7 @@ public final class TemplatePlacer
 
 	public static boolean placeInWorld(StructureTemplate template, ServerLevelAccessor levelIn, BlockPos pos1, BlockPos pos2, StructurePlaceSettings placeSettings, RandomSource rand, int placeFlags, ModifyState stateModifier)
 	{
-		StructureSettingsData placeData = (StructureSettingsData) placeSettings;
-		if (placeData.skies$isNatural())
-			placeData.skies$setStateModifier(stateModifier);
+		((StructureSettingsData) placeSettings).skies$setStateModifier(stateModifier);
 		return template.placeInWorld(levelIn, pos1, pos2, placeSettings, rand, placeFlags);
 	}
 }

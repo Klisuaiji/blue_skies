@@ -5,7 +5,6 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.entities.villager.SkiesVillagerTrades;
-import com.kulisaiji.blue_skies.registries.core.Registrar.Static;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -13,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -138,7 +138,7 @@ public class SkiesVillagers {
 
   public static Lazy<VillagerProfession> createProfession(
       String name,
-      Static<PoiType> pointOfInterest,
+      ResourceKey<PoiType> pointOfInterest,
       ImmutableSet<Item> specificItems,
       ImmutableSet<Block> relatedWorldBlocks,
       Supplier<SoundEvent> sound) {
@@ -146,8 +146,8 @@ public class SkiesVillagers {
         () ->
             new VillagerProfession(
                 name,
-                p -> p.is(pointOfInterest.getKey()),
-                p -> p.is(pointOfInterest.getKey()),
+                p -> p.is(pointOfInterest),
+                p -> p.is(pointOfInterest),
                 specificItems,
                 relatedWorldBlocks,
                 sound.get()));

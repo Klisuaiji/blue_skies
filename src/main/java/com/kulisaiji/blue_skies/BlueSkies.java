@@ -34,7 +34,8 @@ import com.kulisaiji.blue_skies.data.objects.tags.SkiesItemTags;
 import com.kulisaiji.blue_skies.events.SkiesEvents;
 import com.kulisaiji.blue_skies.events.SkiesPlayerEvents;
 import com.kulisaiji.blue_skies.items.util.FoodPrepUtils;
-import com.kulisaiji.blue_skies.registries.core.SkiesRegistrarEvents;
+import com.kulisaiji.blue_skies.registries.SkiesAttachmentTypes;
+import com.kulisaiji.blue_skies.registries.SkiesIngredientTypes;
 import com.kulisaiji.blue_skies.registries.SkiesArmorTrims;
 import com.kulisaiji.blue_skies.registries.SkiesContainers;
 import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
@@ -71,8 +72,8 @@ public class BlueSkies {
 
   public BlueSkies(IEventBus modBus, ModContainer modContainer) {
     MOD_BUS = modBus;
-    // Registrar discovery listens on the mod bus; see SkiesRegistrarEvents#register.
-    SkiesRegistrarEvents.register(modBus);
+    SkiesAttachmentTypes.REGISTRY.register(modBus);
+    SkiesIngredientTypes.REGISTRY.register(modBus);
     // 1.21.1 registers configs on the mod container injected into the constructor;
     // ModLoadingContext no longer exposes registerConfig.
     modContainer.registerConfig(Type.COMMON, BlueSkiesConfig.COMMON_SPEC);

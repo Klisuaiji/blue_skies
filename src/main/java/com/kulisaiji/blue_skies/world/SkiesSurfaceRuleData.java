@@ -40,10 +40,10 @@ public class SkiesSurfaceRuleData {
     ConditionSource isOcean =
         SurfaceRules.isBiome(
             new ResourceKey[] {
-              SkiesBiomes.MIDDAY_SHORE.getKey(),
-              SkiesBiomes.PEEKING_OCEAN.getKey(),
-              SkiesBiomes.DEEP_PEEKING_OCEAN.getKey(),
-              SkiesBiomes.BRUMBLE_FOREST.getKey()
+              SkiesBiomes.MIDDAY_SHORE,
+              SkiesBiomes.PEEKING_OCEAN,
+              SkiesBiomes.DEEP_PEEKING_OCEAN,
+              SkiesBiomes.BRUMBLE_FOREST
             });
     RuleSource coarseMixSource =
         SurfaceRules.sequence(
@@ -53,7 +53,7 @@ public class SkiesSurfaceRuleData {
                   SurfaceRules.ifTrue(
                       SurfaceRules.isBiome(
                           new ResourceKey[] {
-                            SkiesBiomes.SLUSHLANDS.getKey(), SkiesBiomes.POLAR_HIGHLAND.getKey()
+                            SkiesBiomes.SLUSHLANDS, SkiesBiomes.POLAR_HIGHLAND
                           }),
                       SurfaceRules.ifTrue(
                           SurfaceRules.noiseCondition(
@@ -65,7 +65,7 @@ public class SkiesSurfaceRuleData {
             new RuleSource[] {
               isLowForMidnightSand(MIDNIGHT_SANDSTONE),
               SurfaceRules.ifTrue(
-                  SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE.getKey()}),
+                  SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE}),
                   upwardGradient("midnight_sandstone_gradient", MIDNIGHT_SANDSTONE, 70)),
               SurfaceRules.ifTrue(
                   isOcean, SurfaceRules.ifTrue(SurfaceRules.not(aboveWater), MIDNIGHT_SANDSTONE)),
@@ -76,7 +76,7 @@ public class SkiesSurfaceRuleData {
             new RuleSource[] {
               isLowForMidnightSand(MIDNIGHT_SAND),
               SurfaceRules.ifTrue(
-                  SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE.getKey()}),
+                  SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE}),
                   upwardGradient("midnight_sand_gradient", MIDNIGHT_SAND, 70)),
               coarseMixSource,
               SurfaceRules.ifTrue(aboveWater, TURQUOISE_GRASS),
@@ -120,7 +120,7 @@ public class SkiesSurfaceRuleData {
     ConditionSource fullySandy =
         SurfaceRules.isBiome(
             new ResourceKey[] {
-              SkiesBiomes.CRYSTAL_DUNES.getKey(), SkiesBiomes.CRYSTAL_DUNES_SPIKES.getKey()
+              SkiesBiomes.CRYSTAL_DUNES, SkiesBiomes.CRYSTAL_DUNES_SPIKES
             });
     RuleSource sandSource =
         SurfaceRules.ifTrue(
@@ -135,7 +135,7 @@ public class SkiesSurfaceRuleData {
               SurfaceRules.ifTrue(
                   aboveWater,
                   SurfaceRules.ifTrue(
-                      SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.CRYSTAL_ROUGHS.getKey()}),
+                      SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.CRYSTAL_ROUGHS}),
                       SkiesSurfaceRules.CrystalRoughness.INSTANCE))
             });
     RuleSource moonlitReservoirMix =
@@ -145,7 +145,7 @@ public class SkiesSurfaceRuleData {
                   aboveWater,
                   SurfaceRules.ifTrue(
                       SurfaceRules.isBiome(
-                          new ResourceKey[] {SkiesBiomes.MOONLIT_RESERVOIR.getKey()}),
+                          new ResourceKey[] {SkiesBiomes.MOONLIT_RESERVOIR}),
                       SkiesSurfaceRules.ReservoirMuddiness.INSTANCE))
             });
     RuleSource belowSurfaceSource =
@@ -204,7 +204,7 @@ public class SkiesSurfaceRuleData {
 
   private static RuleSource isLowForMidnightSand(RuleSource rule) {
     return SurfaceRules.ifTrue(
-        SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE.getKey()}),
+        SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.MIDDAY_SHORE}),
         SurfaceRules.ifTrue(
             SurfaceRules.not(SurfaceRules.yStartCheck(VerticalAnchor.absolute(69), 0)), rule));
   }
@@ -226,7 +226,7 @@ public class SkiesSurfaceRuleData {
 
   private static RuleSource isLowForCreekDirt(RuleSource rule) {
     return SurfaceRules.ifTrue(
-        SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.RISING_CREEK.getKey()}),
+        SurfaceRules.isBiome(new ResourceKey[] {SkiesBiomes.RISING_CREEK}),
         SurfaceRules.ifTrue(
             SurfaceRules.not(SurfaceRules.yStartCheck(VerticalAnchor.absolute(67), 0)), rule));
   }

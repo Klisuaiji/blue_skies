@@ -941,7 +941,7 @@ public class SkiesPlayerEvents {
             serverLevel
                 .getPoiManager()
                 .getInSquare(
-                    poiType -> poiType.is(SkiesPoiTypes.KEYSTONE.getKey()),
+                    poiType -> poiType.is(SkiesPoiTypes.KEYSTONE),
                     pos,
                     distance,
                     Occupancy.ANY)

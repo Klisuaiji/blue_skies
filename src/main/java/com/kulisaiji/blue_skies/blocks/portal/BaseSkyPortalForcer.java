@@ -104,7 +104,7 @@ public class BaseSkyPortalForcer
 				int portalWidth = 1;
 				// This only gets used to store values instead of making a new BlockPos
 				BlockPos.MutableBlockPos mutablePos = pos.mutable();
-				PortalSize size = portalForcer.portalBlock.getSizeRules();
+				PortalSize size = PortalSize.DEFAULT;
 				int minWidth = size.minWidth(), minHeight = size.minHeight();
 				
 				search: for (BlockPos.MutableBlockPos searchPos : BlockPos.spiralAround(pos, 16, Direction.EAST, Direction.SOUTH))
@@ -174,7 +174,7 @@ public class BaseSkyPortalForcer
 				WorldBorder worldBorder = level.getWorldBorder();
 				int maxHeight = Math.min(level.getMaxBuildHeight(), level.getMinBuildHeight() + level.getLogicalHeight() - 1);
 				BlockPos.MutableBlockPos mutablePos = pos.mutable();
-				PortalSize size = portalForcer.portalBlock.getSizeRules();
+				PortalSize size = PortalSize.DEFAULT;
 				int minWidth = size.minWidth(), minHeight = size.minHeight();
 				
 				// No valid location was found. Attempt to use the default height and flag to make a platform

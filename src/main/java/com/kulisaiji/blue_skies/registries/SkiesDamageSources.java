@@ -18,7 +18,7 @@ public class SkiesDamageSources {
 
   public SkiesDamageSources(RegistryAccess registryAccess) {
     this.damageTypes = registryAccess.registryOrThrow(Registries.DAMAGE_TYPE);
-    this.summon = this.source(SkiesDamageTypes.SUMMON.getKey());
+    this.summon = this.source(SkiesDamageTypes.SUMMON);
   }
 
   /**
@@ -49,14 +49,14 @@ public class SkiesDamageSources {
   }
 
   public DamageSource crusherRoot(Entity root, Entity caster) {
-    return this.source(SkiesDamageTypes.CRUSHER_ROOT.getKey(), root, caster);
+    return this.source(SkiesDamageTypes.CRUSHER_ROOT, root, caster);
   }
 
   public DamageSource fallingSpike(Entity spike, Entity dropper) {
     return this.source(
         dropper != null
-            ? SkiesDamageTypes.FALLING_SPIKE_INDIRECT.getKey()
-            : SkiesDamageTypes.FALLING_SPIKE.getKey(),
+            ? SkiesDamageTypes.FALLING_SPIKE_INDIRECT
+            : SkiesDamageTypes.FALLING_SPIKE,
         spike,
         dropper);
   }
@@ -66,19 +66,19 @@ public class SkiesDamageSources {
   }
 
   public DamageSource ember(Entity directEntity) {
-    return this.source(SkiesDamageTypes.EMBER.getKey(), directEntity);
+    return this.source(SkiesDamageTypes.EMBER, directEntity);
   }
 
   public DamageSource bite(Entity directEntity) {
-    return this.source(SkiesDamageTypes.BITE.getKey(), directEntity);
+    return this.source(SkiesDamageTypes.BITE, directEntity);
   }
 
   public DamageSource strangeLightning(Entity bolt, Entity caster) {
-    return this.source(SkiesDamageTypes.STRANGE_LIGHTNING.getKey(), bolt, caster);
+    return this.source(SkiesDamageTypes.STRANGE_LIGHTNING, bolt, caster);
   }
 
   public DamageSource fluctuantSphere(Entity sphere, Entity caster) {
-    return this.source(SkiesDamageTypes.FLUCTUANT_SPHERE.getKey(), sphere, caster);
+    return this.source(SkiesDamageTypes.FLUCTUANT_SPHERE, sphere, caster);
   }
 
   public DamageSource venomSpit() {
@@ -88,13 +88,13 @@ public class SkiesDamageSources {
   public DamageSource venomSpit(Entity spit, Entity shooter) {
     return this.source(
         shooter != null
-            ? SkiesDamageTypes.VENOM_SPIT_INDIRECT.getKey()
-            : SkiesDamageTypes.VENOM_SPIT.getKey(),
+            ? SkiesDamageTypes.VENOM_SPIT_INDIRECT
+            : SkiesDamageTypes.VENOM_SPIT,
         spit,
         shooter);
   }
 
   public DamageSource slam(Entity directEntity) {
-    return this.source(SkiesDamageTypes.SLAM.getKey(), null, directEntity);
+    return this.source(SkiesDamageTypes.SLAM, null, directEntity);
   }
 }

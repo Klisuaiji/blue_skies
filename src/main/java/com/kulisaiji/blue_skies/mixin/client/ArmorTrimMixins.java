@@ -101,7 +101,7 @@ public class ArmorTrimMixins
 			}
 			catch (IllegalAccessError e)
 			{
-				// Usually due to a mod missing a dependency and Structure Gel not loading access transformers completely
+				// Usually due to a mod missing a dependency or incompatible access transformer
 				BlueSkies.LOGGER.error("Could not register armour trim textures: a mod dependency is probably missing", e);
 			}
 			catch (Exception e)

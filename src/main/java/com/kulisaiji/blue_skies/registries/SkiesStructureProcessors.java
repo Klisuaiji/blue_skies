@@ -19,7 +19,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
  * data pack contract and must not change without a migration.
  */
 public class SkiesStructureProcessors {
-  @Deprecated
   public static final StructureProcessorType<RemoveFillerProcessor> REMOVE_FILLER =
       register("remove_filler", RemoveFillerProcessor.CODEC);
 

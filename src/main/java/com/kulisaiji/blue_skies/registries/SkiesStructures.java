@@ -146,8 +146,7 @@ public class SkiesStructures {
 
   /**
    * Holds the resource key(s) of a structure (a structure set entry may list several variants) and
-   * resolves the structure from the registry on demand. Replaces the old gel registrar pointer for
-   * runtime lookups.
+   * resolves the structure from the registry on demand.
    */
   public static final class StructureRef<S extends Structure> {
     private final ResourceKey<Structure> key;

@@ -20,8 +20,6 @@
     "ChunkAccessMixin$Access",
     "SkyChunkGeneratorMixin",
     "SkyLakeFeatureMixin",
-    "TemplateMixins$PlaceCommandMixin",
-    "TemplateMixins$StructureBlockEntityMixin",
     "TemplateMixins$StructurePlaceSettingsMixin",
     "TemplateMixins$StructureTemplateMixin",
     "TemplateStructurePieceMixin",

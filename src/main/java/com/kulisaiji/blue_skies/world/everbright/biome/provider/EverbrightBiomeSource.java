@@ -40,7 +40,7 @@ public class EverbrightBiomeSource extends SkiesBiomeSource {
         biomeRegistry,
         minY,
         height,
-        HolderSet.direct(r -> biomeRegistry.getOrThrow(r.getKey()), SkiesBiomes.EVERBRIGHT_BIOMES));
+        HolderSet.direct(r -> biomeRegistry.getOrThrow(r), SkiesBiomes.EVERBRIGHT_BIOMES));
   }
 
   private EverbrightBiomeSource(

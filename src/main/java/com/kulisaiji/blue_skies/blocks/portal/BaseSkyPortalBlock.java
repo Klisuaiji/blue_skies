@@ -9,11 +9,8 @@ import com.kulisaiji.blue_skies.BlueSkies;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.BlockUtil;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -64,18 +61,6 @@ public abstract class BaseSkyPortalBlock extends Block implements Portal
 		this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.X));
 	}
 
-	public void tryIgnite(Level level, BlockPos pos)
-	{
-		if (this.inPortalDimension(level.dimension()))
-		{
-			Optional<SkyPortalShape> optional = this.getPortalFinder().findEmptyPortalShape(level, pos, Direction.Axis.X);
-			if (optional.isPresent())
-			{
-				optional.get().createPortalBlocks(level);
-			}
-		}
-	}
-
 	public abstract MapCodec<? extends BaseSkyPortalBlock> codec();
 
 	/**
@@ -112,11 +97,6 @@ public abstract class BaseSkyPortalBlock extends Block implements Portal
 		return new SkyPortalFinder(this);
 	}
 
-	public PortalSize getSizeRules()
-	{
-		return PortalSize.DEFAULT;
-	}
-
 	public static record PortalSize(int minWidth, int maxWidth, int minHeight, int maxHeight)
 	{
 		public static final PortalSize DEFAULT = new PortalSize(2, 21, 3, 21);
@@ -129,40 +109,7 @@ public abstract class BaseSkyPortalBlock extends Block implements Portal
 
 	public boolean inPortalDimension(ResourceKey<Level> levelKey)
 	{
-		return levelKey == this.getSource() || levelKey == this.getDestination();
-	}
-
-	/**
-	 * Code to execute when rendering portal texture on the player's screen. Mimics
-	 * vanilla rendering by default
-	 */
-	@OnlyIn(Dist.CLIENT)
-	public void renderPortal(GuiGraphics graphics, float alpha)
-	{
-		if (alpha < 1.0F)
-		{
-			alpha *= alpha;
-			alpha *= alpha;
-			alpha = alpha * 0.8F + 0.2F;
-		}
-		TextureAtlasSprite textureatlassprite = this.getPortalTexture();
-		graphics.setColor(1.0F, 1.0F, 1.0F, alpha);
-		graphics.blit(0, 0, 0, graphics.guiWidth(), graphics.guiHeight(), textureatlassprite,
-				textureatlassprite.getU0(), textureatlassprite.getV0(),
-				textureatlassprite.getU1(), textureatlassprite.getV1());
-		graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-	}
-
-	/**
-	 * @return The texture to overlay on the screen. Uses this block's particle
-	 *         texture by default
-	 */
-	@SuppressWarnings("deprecation")
-	@OnlyIn(Dist.CLIENT)
-	public net.minecraft.client.renderer.texture.TextureAtlasSprite getPortalTexture()
-	{
-		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-		return mc.getBlockRenderer().getBlockModelShaper().getParticleIcon(this.defaultBlockState());
+		return levelKey.equals(this.getSource()) || levelKey.equals(this.getDestination());
 	}
 
 	/**
@@ -230,21 +177,10 @@ public abstract class BaseSkyPortalBlock extends Block implements Portal
 		return entity instanceof Player player ? Math.max(0, level.getGameRules().getInt(player.getAbilities().invulnerable ? GameRules.RULE_PLAYERS_NETHER_PORTAL_CREATIVE_DELAY : GameRules.RULE_PLAYERS_NETHER_PORTAL_DEFAULT_DELAY)) : 0;
 	}
 
-	/**
-	 * @return An offset to apply when searching for an exit portal, before teleportation scaling is accounted for
-	 */
-	public Vec3i getExitOffset(BlockState entryPortal, BlockPos entryPortalPos, ServerLevel level, Entity entity)
-	{
-		return Vec3i.ZERO;
-	}
-	
 	@Nullable
 	@Override
 	public DimensionTransition getPortalDestination(ServerLevel level, Entity entity, BlockPos entryPos)
 	{
-		BlockState portal = level.getBlockState(entryPos);
-		Vec3i exitOffset = portal.is(this) ? this.getExitOffset(portal, entryPos, level, entity) : Vec3i.ZERO;
-		
 		ResourceKey<Level> destKey = level.dimension() == this.getDestination() ? this.getSource() : this.getDestination();
 		ServerLevel destination = level.getServer().getLevel(destKey);
 		if (destination == null)
@@ -257,7 +193,7 @@ public abstract class BaseSkyPortalBlock extends Block implements Portal
 			// nether 16, overworld 128
 			int searchRadius = Math.max((int) (16 * teleportScale), 16);
 			WorldBorder worldborder = destination.getWorldBorder();
-			BlockPos exitPos = worldborder.clampToBounds((entity.getX() + exitOffset.getX()) * teleportScale, entity.getY() + exitOffset.getY(), (entity.getZ() + exitOffset.getZ()) * teleportScale);
+			BlockPos exitPos = worldborder.clampToBounds(entity.getX() * teleportScale, entity.getY(), entity.getZ() * teleportScale);
 			return getExitPortal(destination, entity, entryPos, exitPos, searchRadius, worldborder, this.getPortalForcer(destination), this.getTravelSoundEvent());
 		}
 	}

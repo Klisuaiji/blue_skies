@@ -587,6 +587,14 @@ public class SkiesAdvancementProv extends AdvancementProvider {
       return builder;
     }
 
+    private static final net.minecraft.core.HolderOwner<Structure> SERIALIZABLE_STRUCTURE_OWNER =
+        new net.minecraft.core.HolderOwner<>() {
+          @Override
+          public boolean canSerializeIn(net.minecraft.core.HolderOwner<Structure> owner) {
+            return true;
+          }
+        };
+
     private Criterion<net.minecraft.advancements.critereon.ChangeDimensionTrigger.TriggerInstance>
         changeDim(ResourceKey<Level> type) {
       return net.minecraft.advancements.critereon.ChangeDimensionTrigger.TriggerInstance
@@ -595,7 +603,10 @@ public class SkiesAdvancementProv extends AdvancementProvider {
 
     private Criterion<net.minecraft.advancements.critereon.PlayerTrigger.TriggerInstance>
         enterStructure(Provider lookup, ResourceKey<Structure> type) {
-      Holder<Structure> structure = lookup.lookupOrThrow(Registries.STRUCTURE).getOrThrow(type);
+      // Structures are data-driven JSON and are not part of the datagen registry patch; a
+      // stand-alone reference still serialises as the structure's resource key.
+      Holder<Structure> structure =
+          Holder.Reference.createStandAlone(SERIALIZABLE_STRUCTURE_OWNER, type);
       return net.minecraft.advancements.critereon.PlayerTrigger.TriggerInstance.located(
           net.minecraft.advancements.critereon.LocationPredicate.Builder.inStructure(structure));
     }

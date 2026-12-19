@@ -3,7 +3,7 @@ package com.kulisaiji.blue_skies.world.biome_provider.biomes;
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.registries.SkiesBiomes;
 import com.kulisaiji.blue_skies.world.biome_provider.pixel_functions.HeightFuncs;
-import com.kulisaiji.blue_skies.registries.core.Registrar.Pointer;
+import net.minecraft.resources.ResourceKey;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -167,8 +167,8 @@ public class BiomeIds {
       register(
           "blue_skies_debug:hot", BiomeData.builder(1, 1).temperatures(BiomeIds.Temperature.HOT));
 
-  public static int register(Pointer<Biome> shadedWoodlands, BiomeData.Builder data) {
-    return register(shadedWoodlands.getName(), data);
+  public static int register(ResourceKey<Biome> biome, BiomeData.Builder data) {
+    return register(biome.location(), data);
   }
 
   public static int register(String name, BiomeData.Builder data) {

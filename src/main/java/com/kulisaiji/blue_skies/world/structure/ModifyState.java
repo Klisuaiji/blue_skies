@@ -1,7 +1,5 @@
 package com.kulisaiji.blue_skies.world.structure;
 
-import java.util.Map;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -25,18 +23,4 @@ public interface ModifyState
 	 */
 	@Nullable
 	BlockState modifyState(ServerLevelAccessor level, RandomSource rand, BlockPos pos, BlockState originalState);
-
-	/** Attempts to merge the blockstate properties in "from" into "to". */
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	static BlockState mergeStates(BlockState to, BlockState from)
-	{
-		BlockState state = to;
-		for (Map.Entry<Property<?>, Comparable<?>> entry : from.getValues().entrySet())
-		{
-			Property property = entry.getKey();
-			if (state.hasProperty(property))
-				state = state.setValue(property, (Comparable) entry.getValue());
-		}
-		return state;
-	}
 }

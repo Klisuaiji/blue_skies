@@ -27,7 +27,7 @@ public class EverbrightChunkGenerator extends SkiesChunkGenerator {
       HolderGetter<NoiseGeneratorSettings> noiseSettingsRegistry) {
     super(
         new EverbrightBiomeSource(biomeRegistry, 0, 320),
-        noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERBRIGHT.getNoiseSettings().getKey()));
+        noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERBRIGHT_NOISE_SETTINGS));
   }
 
   @Override

@@ -41,7 +41,7 @@ public class EverbrightPortalBlock extends SkyPortalBlock {
 
   @Override
   public ResourceKey<PoiType> getPortalPoi() {
-    return SkiesPoiTypes.EVERBRIGHT_PORTAL.getKey();
+    return SkiesPoiTypes.EVERBRIGHT_PORTAL;
   }
 
   @Override

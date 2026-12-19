@@ -701,11 +701,8 @@ public class SkiesLootProv extends LootTableProvider {
 
   private static class SkyBlockLoot extends VanillaBlockLoot
       implements SkiesLootProv.LootPoolUtil, LootTableSubProvider {
-    private final net.minecraft.core.HolderLookup.Provider registries;
-
     public SkyBlockLoot(net.minecraft.core.HolderLookup.Provider registries) {
       super(registries);
-      this.registries = registries;
     }
 
     @Override
@@ -2319,11 +2316,8 @@ public class SkiesLootProv extends LootTableProvider {
 
   private static class SkyEntityLoot extends VanillaEntityLoot
       implements SkiesLootProv.LootPoolUtil {
-    private final net.minecraft.core.HolderLookup.Provider registries;
-
     public SkyEntityLoot(net.minecraft.core.HolderLookup.Provider registries) {
       super(registries);
-      this.registries = registries;
     }
 
     @Override

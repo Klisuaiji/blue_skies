@@ -121,7 +121,7 @@ public class SkiesEvents {
         && animal.tickCount % (200 + animal.getRandom().nextInt(50)) == 0) {
       int radius = 7;
       Stream<PoiRecord> poi =
-          EntityUtil.getPoisInCircle(animal, SkiesPoiTypes.TROUGH.getKey(), radius);
+          EntityUtil.getPoisInCircle(animal, SkiesPoiTypes.TROUGH, radius);
       Optional<PoiRecord> optional = poi.findAny();
       if (optional.isPresent()) {
         BlockState trough = entity.level().getBlockState(optional.get().getPos());
@@ -189,7 +189,7 @@ public class SkiesEvents {
         && (event.getSpawnType() == MobSpawnType.NATURAL
             || event.getSpawnType() == MobSpawnType.SPAWNER)
         && entity.level() instanceof ServerLevel
-        && EntityUtil.getPoisInCircle(entity, SkiesPoiTypes.WARDING_PEARL.getKey(), 25)
+        && EntityUtil.getPoisInCircle(entity, SkiesPoiTypes.WARDING_PEARL, 25)
             .findAny()
             .isPresent()) {
       event.setSpawnCancelled(true);

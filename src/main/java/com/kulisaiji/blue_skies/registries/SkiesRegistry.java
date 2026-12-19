@@ -60,8 +60,6 @@ public class SkiesRegistry {
       SkiesSchedules.init(event);
     } else if (event.getRegistryKey().equals(Registries.VILLAGER_PROFESSION)) {
       SkiesVillagers.init(event);
-    } else if (event.getRegistryKey().equals(Registries.POINT_OF_INTEREST_TYPE)) {
-      SkiesPoiTypes.init(event);
     } else if (event.getRegistryKey().equals(Registries.FEATURE)) {
       SkiesFeatures.init(event);
     } else if (event.getRegistryKey().equals(Registries.CARVER)) {
@@ -101,7 +99,6 @@ public class SkiesRegistry {
           BlueSkies.locate("reservoir_muddiness"),
           () -> SkiesSurfaceRules.ReservoirMuddiness.CODEC.codec());
     } else if (event.getRegistryKey().equals(Registries.BIOME_SOURCE)) {
-      SkiesBiomes.init();
       event.register(
           Registries.BIOME_SOURCE,
           BlueSkies.locate("everbright"),
@@ -114,6 +111,12 @@ public class SkiesRegistry {
       SkiesTriggers.init();
     } else if (event.getRegistryKey().equals(Registries.CUSTOM_STAT)) {
       SkiesStats.init();
+    } else if (event.getRegistryKey().equals(Registries.POINT_OF_INTEREST_TYPE)) {
+      SkiesPoiTypes.register(event);
+    } else if (event.getRegistryKey().equals(Registries.BLOCK_TYPE)) {
+      SkiesBlockTypes.register(event);
+    } else if (event.getRegistryKey().equals(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS)) {
+      SkiesBiomeModifiers.register(event);
     }
   }
 

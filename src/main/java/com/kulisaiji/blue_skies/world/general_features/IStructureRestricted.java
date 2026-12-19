@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.world.general_features;
 
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesStructureTags;
-import com.kulisaiji.blue_skies.registries.core.RegistryHelper;
+import com.kulisaiji.blue_skies.util.RegistryHelper;
 import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

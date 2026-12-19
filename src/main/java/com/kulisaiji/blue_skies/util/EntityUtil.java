@@ -8,7 +8,6 @@ import com.kulisaiji.blue_skies.network.PacketHandler;
 import com.kulisaiji.blue_skies.network.s_to_c.DisplayToastPacket;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import com.kulisaiji.blue_skies.registries.SkiesDimensions;
-import com.kulisaiji.blue_skies.registries.core.Registrar.Pointer;
 import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import com.kulisaiji.blue_skies.util.Positions;
 import it.unimi.dsi.fastutil.ints.IntArrayList;

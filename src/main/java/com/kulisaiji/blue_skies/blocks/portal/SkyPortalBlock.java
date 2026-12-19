@@ -39,7 +39,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Portal block that links the two Blue Skies dimensions; the actual teleport logic lives in the
- * Structure Gel portal framework.
+ * Sky portal framework.
  */
 public abstract class SkyPortalBlock extends BaseSkyPortalBlock {
   public static final List<Block> ALLOWED_INSIDE_BLOCKS =
@@ -211,7 +211,7 @@ public abstract class SkyPortalBlock extends BaseSkyPortalBlock {
 
   /**
    * Blue Skies portals are built on the surface of the destination dimension, matching the
-   * behaviour the mod had with the old structure_gel teleporter.
+   * behaviour the mod historically had for sky portals.
    */
   @Override
   public BaseSkyPortalForcer.PortalCreator getPortalCreator() {

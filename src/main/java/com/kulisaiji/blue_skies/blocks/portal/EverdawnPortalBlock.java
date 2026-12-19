@@ -40,7 +40,7 @@ public class EverdawnPortalBlock extends SkyPortalBlock {
 
   @Override
   public ResourceKey<PoiType> getPortalPoi() {
-    return SkiesPoiTypes.EVERDAWN_PORTAL.getKey();
+    return SkiesPoiTypes.EVERDAWN_PORTAL;
   }
 
   @Override

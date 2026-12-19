@@ -1,14 +1,11 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.registries.core.DimensionRegistrar;
-import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
 import com.kulisaiji.blue_skies.world.DimensionAccessHelper;
 import com.kulisaiji.blue_skies.world.SkiesSurfaceRuleData;
 import com.kulisaiji.blue_skies.world.everbright.EverbrightChunkGenerator;
 import com.kulisaiji.blue_skies.world.everdawn.EverdawnChunkGenerator;
 import java.util.OptionalLong;
-import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -18,57 +15,78 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 
-@RegistrarHolder
-/** Registers the two Blue Skies dimension types together with their chunk generator settings. */
-public class SkiesDimensions {
+/** Registry keys and datagen bootstraps for the two Blue Skies dimensions. */
+public final class SkiesDimensions {
   public static final ResourceLocation EVERBRIGHT_ID = BlueSkies.locate("everbright");
   public static final ResourceLocation EVERDAWN_ID = BlueSkies.locate("everdawn");
-  public static final DimensionRegistrar EVERBRIGHT = createEverbright();
-  public static final DimensionRegistrar EVERDAWN = createEverdawn();
+  public static final ResourceKey<DimensionType> EVERBRIGHT_TYPE =
+      ResourceKey.create(Registries.DIMENSION_TYPE, EVERBRIGHT_ID);
+  public static final ResourceKey<DimensionType> EVERDAWN_TYPE =
+      ResourceKey.create(Registries.DIMENSION_TYPE, EVERDAWN_ID);
+  public static final ResourceKey<NoiseGeneratorSettings> EVERBRIGHT_NOISE_SETTINGS =
+      ResourceKey.create(Registries.NOISE_SETTINGS, EVERBRIGHT_ID);
+  public static final ResourceKey<NoiseGeneratorSettings> EVERDAWN_NOISE_SETTINGS =
+      ResourceKey.create(Registries.NOISE_SETTINGS, EVERDAWN_ID);
+  public static final ResourceKey<LevelStem> EVERBRIGHT_STEM =
+      ResourceKey.create(Registries.LEVEL_STEM, EVERBRIGHT_ID);
+  public static final ResourceKey<LevelStem> EVERDAWN_STEM =
+      ResourceKey.create(Registries.LEVEL_STEM, EVERDAWN_ID);
+  public static final ResourceKey<Level> EVERBRIGHT_LEVEL =
+      ResourceKey.create(Registries.DIMENSION, EVERBRIGHT_ID);
+  public static final ResourceKey<Level> EVERDAWN_LEVEL =
+      ResourceKey.create(Registries.DIMENSION, EVERDAWN_ID);
 
-  private static DimensionRegistrar createEverbright() {
-    Function<BootstrapContext<?>, DimensionType> dimType =
-        c -> createDimensionType(OptionalLong.of(6000L), EVERBRIGHT_ID);
-    Function<BootstrapContext<?>, NoiseGeneratorSettings> noiseSettings =
-        c ->
-            DimensionAccessHelper.newDimensionSettings(
-                dummyNoise(),
-                SkiesBlocks.turquoise_stone.defaultBlockState(),
-                Blocks.WATER.defaultBlockState(),
-                DimensionAccessHelper.noneNoiseRouter(),
-                SkiesSurfaceRuleData.everbright(false, false, true),
-                63,
-                false);
-    Function<BootstrapContext<?>, ChunkGenerator> chunkGen =
-        c ->
-            new EverbrightChunkGenerator(
-                c.lookup(Registries.BIOME), c.lookup(Registries.NOISE_SETTINGS));
-    return new DimensionRegistrar(EVERBRIGHT_ID, dimType, noiseSettings, chunkGen);
+  private static final NoiseSettings SKY_NOISE = NoiseSettings.create(0, 384, 1, 2);
+
+  private SkiesDimensions() {}
+
+  public static void bootstrapDimensionTypes(BootstrapContext<DimensionType> context) {
+    context.register(EVERBRIGHT_TYPE, createDimensionType(OptionalLong.of(6000L), EVERBRIGHT_ID));
+    context.register(EVERDAWN_TYPE, createDimensionType(OptionalLong.of(23200L), EVERDAWN_ID));
   }
 
-  private static DimensionRegistrar createEverdawn() {
-    Function<BootstrapContext<?>, DimensionType> dimType =
-        c -> createDimensionType(OptionalLong.of(23200L), EVERDAWN_ID);
-    Function<BootstrapContext<?>, NoiseGeneratorSettings> noiseSettings =
-        c ->
-            DimensionAccessHelper.newDimensionSettings(
-                dummyNoise(),
-                SkiesBlocks.lunar_stone.defaultBlockState(),
-                Blocks.WATER.defaultBlockState(),
-                DimensionAccessHelper.noneNoiseRouter(),
-                SkiesSurfaceRuleData.everdawn(false, false, true),
-                63,
-                false);
-    Function<BootstrapContext<?>, ChunkGenerator> chunkGen =
-        c ->
+  public static void bootstrapNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {
+    context.register(
+        EVERBRIGHT_NOISE_SETTINGS,
+        DimensionAccessHelper.newDimensionSettings(
+            SKY_NOISE,
+            SkiesBlocks.turquoise_stone.defaultBlockState(),
+            Blocks.WATER.defaultBlockState(),
+            DimensionAccessHelper.noneNoiseRouter(),
+            SkiesSurfaceRuleData.everbright(false, false, true),
+            63,
+            false));
+    context.register(
+        EVERDAWN_NOISE_SETTINGS,
+        DimensionAccessHelper.newDimensionSettings(
+            SKY_NOISE,
+            SkiesBlocks.lunar_stone.defaultBlockState(),
+            Blocks.WATER.defaultBlockState(),
+            DimensionAccessHelper.noneNoiseRouter(),
+            SkiesSurfaceRuleData.everdawn(false, false, true),
+            63,
+            false));
+  }
+
+  public static void bootstrapLevelStems(BootstrapContext<LevelStem> context) {
+    var dimTypes = context.lookup(Registries.DIMENSION_TYPE);
+    context.register(
+        EVERBRIGHT_STEM,
+        new LevelStem(
+            dimTypes.getOrThrow(EVERBRIGHT_TYPE),
+            new EverbrightChunkGenerator(
+                context.lookup(Registries.BIOME), context.lookup(Registries.NOISE_SETTINGS))));
+    context.register(
+        EVERDAWN_STEM,
+        new LevelStem(
+            dimTypes.getOrThrow(EVERDAWN_TYPE),
             new EverdawnChunkGenerator(
-                c.lookup(Registries.BIOME), c.lookup(Registries.NOISE_SETTINGS));
-    return new DimensionRegistrar(EVERDAWN_ID, dimType, noiseSettings, chunkGen);
+                context.lookup(Registries.BIOME), context.lookup(Registries.NOISE_SETTINGS))));
   }
 
   /** Builds a sky dimension type with the mod's historical defaults. */
@@ -91,16 +109,12 @@ public class SkiesDimensions {
         new DimensionType.MonsterSettings(false, true, UniformInt.of(0, 7), 0));
   }
 
-  private static NoiseSettings dummyNoise() {
-    return NoiseSettings.create(0, 384, 1, 2);
-  }
-
   public static ResourceKey<Level> everbrightKey() {
-    return EVERBRIGHT.getLevelKey();
+    return EVERBRIGHT_LEVEL;
   }
 
   public static ResourceKey<Level> everdawnKey() {
-    return EVERDAWN.getLevelKey();
+    return EVERDAWN_LEVEL;
   }
 
   public static boolean inSkyDimension(Entity entity) {

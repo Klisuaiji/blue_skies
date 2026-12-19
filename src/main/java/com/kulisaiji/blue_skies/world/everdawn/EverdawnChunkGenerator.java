@@ -27,7 +27,7 @@ public class EverdawnChunkGenerator extends SkiesChunkGenerator {
       HolderGetter<NoiseGeneratorSettings> noiseSettingsRegistry) {
     super(
         new EverdawnBiomeSource(biomeRegistry, 0, 320),
-        noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERDAWN.getNoiseSettings().getKey()));
+        noiseSettingsRegistry.getOrThrow(SkiesDimensions.EVERDAWN_NOISE_SETTINGS));
   }
 
   @Override

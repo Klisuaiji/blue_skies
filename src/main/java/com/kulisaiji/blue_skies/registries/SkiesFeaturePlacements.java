@@ -1,7 +1,6 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,15 +28,11 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
-import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 /**
  * Placed features: the configured features plus their placement modifiers.
  */
 public class SkiesFeaturePlacements {
-  public static final RegistrarHandler<PlacedFeature> HANDLER =
-      RegistrarHandler.getOrCreate(Registries.PLACED_FEATURE, "blue_skies")
-          .bootstrap(SkiesFeaturePlacements::bootstrap);
   private static final Map<ResourceLocation, SkiesFeaturePlacements.PlacedValues> PLACED_VALUES =
       new HashMap<>();
   public static final ResourceKey<PlacedFeature> NATURE_DUNGEON_COMET_TREE =
@@ -759,12 +754,10 @@ public class SkiesFeaturePlacements {
       String name,
       ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureKey,
       List<PlacementModifier> modifiers) {
-    ResourceKey<PlacedFeature> key = PlacementUtils.createKey(BlueSkies.find(name));
-    if (DatagenModLoader.isRunningDataGen()) {
-      PLACED_VALUES.put(
-          BlueSkies.locate(name),
-          new SkiesFeaturePlacements.PlacedValues(key, configuredFeatureKey, modifiers));
-    }
+    ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, BlueSkies.locate(name));
+    PLACED_VALUES.put(
+        BlueSkies.locate(name),
+        new SkiesFeaturePlacements.PlacedValues(key, configuredFeatureKey, modifiers));
 
     return key;
   }
@@ -929,8 +922,6 @@ public class SkiesFeaturePlacements {
         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
         BiomeFilter.biome());
   }
-
-  public static void init() {}
 
   private record PlacedValues(
       ResourceKey<PlacedFeature> key,

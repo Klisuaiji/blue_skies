@@ -40,7 +40,7 @@ public class EverdawnBiomeSource extends SkiesBiomeSource {
         biomeRegistry,
         minY,
         height,
-        HolderSet.direct(r -> biomeRegistry.getOrThrow(r.getKey()), SkiesBiomes.EVERDAWN_BIOMES));
+        HolderSet.direct(r -> biomeRegistry.getOrThrow(r), SkiesBiomes.EVERDAWN_BIOMES));
   }
 
   private EverdawnBiomeSource(

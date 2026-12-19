@@ -2,8 +2,6 @@ package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesBlockTags;
-import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
-import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -29,11 +27,7 @@ import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 /**
  * Carvers used by the sky dimensions for cave generation.
  */
-@RegistrarHolder
 public class SkiesConfiguredCarvers {
-  public static final RegistrarHandler<ConfiguredWorldCarver<?>> HANDLER =
-      RegistrarHandler.getOrCreate(Registries.CONFIGURED_CARVER, "blue_skies")
-          .bootstrap(c -> bootstrap(c));
   public static final ResourceKey<ConfiguredWorldCarver<?>> SKY_NOISE_CARVER =
       createKey("sky_noise_carver");
   public static final ResourceKey<ConfiguredWorldCarver<?>> SKY_CAVE_CARVER =

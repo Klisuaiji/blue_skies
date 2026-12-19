@@ -32,7 +32,7 @@ public class SkyPortalFinder
 		this.portal = portal;
 		this.isFrame = isFrame;
 		this.canReplace = canReplace;
-		this.size = portal.getSizeRules();
+		this.size = PortalSize.DEFAULT;
 	}
 
 	public PortalSize sizeRules()

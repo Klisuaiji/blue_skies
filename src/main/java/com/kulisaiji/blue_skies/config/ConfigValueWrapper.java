@@ -48,9 +48,9 @@ public class ConfigValueWrapper<O, P> implements Supplier<P>
 	{
 		this.configValue = configValue;
 		this.parseFunction = parseFunction;
-		LISTENERS.put(modID, this);
 		if (!LISTENERS.containsKey(modID))
 			modEventBus.register(ConfigValueWrapper.class);
+		LISTENERS.put(modID, this);
 	}
 
 	@Override

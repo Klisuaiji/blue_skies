@@ -61,21 +61,10 @@ public abstract class SkiesTemplateStructurePiece extends TemplateStructurePiece
 		StructurePlaceSettings placeSettings = this.getPlaceSettings(structureManager).setRotation(this.rotation).setMirror(this.mirror);
 		placeSettings.setRotation(this.rotation);
 		placeSettings.setMirror(this.mirror);
-		if (this.useFillerProcessor() && !placeSettings.getProcessors().contains(RemoveFillerProcessor.INSTANCE))
+		if (!placeSettings.getProcessors().contains(RemoveFillerProcessor.INSTANCE))
 			placeSettings.addProcessor(RemoveFillerProcessor.INSTANCE);
 		this.placeSettings = placeSettings;
 		this.boundingBox = this.template.getBoundingBox(this.placeSettings, this.templatePosition);
-	}
-
-	/** @return If this piece should strip filler/air blocks while placing. */
-	protected boolean useFillerProcessor()
-	{
-		return true;
-	}
-
-	public static BlockPos getPos(CompoundTag nbt)
-	{
-		return new BlockPos(nbt.getInt("TPX"), nbt.getInt("TPY"), nbt.getInt("TPZ"));
 	}
 
 	public static Rotation getRotation(CompoundTag nbt)

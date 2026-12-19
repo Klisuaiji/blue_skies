@@ -285,7 +285,7 @@ public class ArtificialGolemEntity extends SkiesMonsterEntity
   public boolean hurt(DamageSource source, float amount) {
     return !source.isDirect() && source.getEntity() instanceof ArtificialGolemEntity
         ? false
-        : !source.is(SkiesDamageTypes.STRANGE_LIGHTNING.getKey()) && super.hurt(source, amount);
+        : !source.is(SkiesDamageTypes.STRANGE_LIGHTNING) && super.hurt(source, amount);
   }
 
   public void setTarget(LivingEntity entitylivingbaseIn) {

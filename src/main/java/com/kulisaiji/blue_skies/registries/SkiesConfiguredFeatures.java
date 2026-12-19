@@ -11,7 +11,6 @@ import com.kulisaiji.blue_skies.world.general_features.cave.CavePlantFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.CaveVineFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.CaveWallFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.SkyDripstoneFeature;
-import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,15 +36,11 @@ import net.minecraft.world.level.levelgen.feature.configurations.ReplaceBlockCon
 import net.minecraft.world.level.levelgen.feature.configurations.SpringConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 /**
  * Configured features used by the two sky dimensions.
  */
 public class SkiesConfiguredFeatures {
-  public static final RegistrarHandler<ConfiguredFeature<?, ?>> HANDLER =
-      RegistrarHandler.getOrCreate(Registries.CONFIGURED_FEATURE, "blue_skies")
-          .bootstrap(c -> bootstrap(c));
   private static final Map<
           ResourceLocation,
           SkiesConfiguredFeatures.ConfiguredValues<? extends FeatureConfiguration>>
@@ -751,21 +746,19 @@ public class SkiesConfiguredFeatures {
           new CavePlantFeature.Config(SkiesBlocks.lucentroot.defaultBlockState(), 25, 10));
 
   private static ResourceKey<ConfiguredFeature<?, ?>> register(String name) {
-    return FeatureUtils.createKey(BlueSkies.find(name));
+    return ResourceKey.create(Registries.CONFIGURED_FEATURE, BlueSkies.locate(name));
   }
 
   private static <FC extends FeatureConfiguration, F extends Feature<FC>>
       ResourceKey<ConfiguredFeature<?, ?>> register(String name, F feature, FC config) {
-    return register(FeatureUtils.createKey(BlueSkies.find(name)), feature, config);
+    return register(register(name), feature, config);
   }
 
   private static <FC extends FeatureConfiguration, F extends Feature<FC>>
       ResourceKey<ConfiguredFeature<?, ?>> register(
           ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC config) {
-    if (DatagenModLoader.isRunningDataGen()) {
-      CONFIGURED_VALUES.put(
-          key.location(), new SkiesConfiguredFeatures.ConfiguredValues<>(key, feature, config));
-    }
+    CONFIGURED_VALUES.put(
+        key.location(), new SkiesConfiguredFeatures.ConfiguredValues<>(key, feature, config));
 
     return key;
   }
@@ -813,8 +806,6 @@ public class SkiesConfiguredFeatures {
             PlacementUtils.inlinePlaced(
                 featureGetter.getOrThrow(LUNAR_TREE), new PlacementModifier[0])));
   }
-
-  public static void init() {}
 
   private record ConfiguredValues<FC extends FeatureConfiguration>(
       ResourceKey<ConfiguredFeature<?, ?>> key, Feature feature, FC config) {}
