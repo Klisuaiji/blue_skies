@@ -50,7 +50,7 @@ public class SyncDataRegistryPacket
             if (FMLEnvironment.dist == Dist.CLIENT) {
               BlueJournalScreen.savedScreen = null;
               BlueSkiesData.getSyncedManager(packet.id).setData(packet.manager);
-              BlueSkies.LOGGER.debug("Recieved {} from the server", packet.manager.getName());
+              BlueSkies.LOGGER.debug("Received {} from the server", packet.manager.getName());
             }
           });
     }

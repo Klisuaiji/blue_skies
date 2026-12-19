@@ -1,11 +1,8 @@
 package com.kulisaiji.blue_skies.world.structure;
 
-import java.util.function.Function;
-
-import javax.annotation.Nullable;
-
 import com.kulisaiji.blue_skies.world.structure.processor.RemoveFillerProcessor;
-
+import java.util.function.Function;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -21,74 +18,101 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
- * Extension of {@link TemplateStructurePiece} that keeps rotation and mirror in
- * NBT and supports {@link ModifyState} block placement overrides.
+ * Base class for template structure pieces that persist rotation/mirror in NBT and apply a
+ * {@link ModifyState} override while the template is placed.
  */
-public abstract class SkiesTemplateStructurePiece extends TemplateStructurePiece implements ModifyState
-{
-	public Rotation rotation = Rotation.NONE;
-	public Mirror mirror = Mirror.NONE;
+public abstract class SkiesTemplateStructurePiece extends TemplateStructurePiece
+    implements ModifyState {
+  public Rotation rotation = Rotation.NONE;
+  public Mirror mirror = Mirror.NONE;
 
-	public SkiesTemplateStructurePiece(StructurePieceType structurePieceType, int componentType, StructureTemplateManager structureManager, ResourceLocation templateName, StructurePlaceSettings placeSettings, BlockPos pos)
-	{
-		super(structurePieceType, componentType, structureManager, templateName, templateName.toString(), placeSettings, pos);
-	}
+  public SkiesTemplateStructurePiece(
+      StructurePieceType structurePieceType,
+      int componentType,
+      StructureTemplateManager structureManager,
+      ResourceLocation templateName,
+      StructurePlaceSettings placeSettings,
+      BlockPos pos) {
+    super(
+        structurePieceType,
+        componentType,
+        structureManager,
+        templateName,
+        templateName.toString(),
+        placeSettings,
+        pos);
+  }
 
-	public SkiesTemplateStructurePiece(StructurePieceType structurePieceType, int componentType, StructureTemplateManager structureManager, ResourceLocation templateName, BlockPos pos)
-	{
-		this(structurePieceType, componentType, structureManager, templateName, new StructurePlaceSettings(), pos);
-	}
+  public SkiesTemplateStructurePiece(
+      StructurePieceType structurePieceType,
+      int componentType,
+      StructureTemplateManager structureManager,
+      ResourceLocation templateName,
+      BlockPos pos) {
+    this(
+        structurePieceType,
+        componentType,
+        structureManager,
+        templateName,
+        new StructurePlaceSettings(),
+        pos);
+  }
 
-	public SkiesTemplateStructurePiece(StructurePieceType structurePieceType, CompoundTag nbt, StructureTemplateManager structureManager, Function<ResourceLocation, StructurePlaceSettings> placeSettingsGetter)
-	{
-		super(structurePieceType, nbt, structureManager, placeSettingsGetter);
-		this.rotation = getRotation(nbt);
-		this.mirror = getMirror(nbt);
-	}
+  /** Restores a placed piece from saved NBT. */
+  public SkiesTemplateStructurePiece(
+      StructurePieceType structurePieceType,
+      CompoundTag nbt,
+      StructureTemplateManager structureManager,
+      Function<ResourceLocation, StructurePlaceSettings> placeSettingsGetter) {
+    super(structurePieceType, nbt, structureManager, placeSettingsGetter);
+    this.rotation = getRotation(nbt);
+    this.mirror = getMirror(nbt);
+  }
 
-	public SkiesTemplateStructurePiece(StructurePieceType structurePieceType, CompoundTag nbt, StructureTemplateManager structureManager)
-	{
-		this(structurePieceType, nbt, structureManager, name -> new StructurePlaceSettings());
-	}
+  public SkiesTemplateStructurePiece(
+      StructurePieceType structurePieceType,
+      CompoundTag nbt,
+      StructureTemplateManager structureManager) {
+    this(structurePieceType, nbt, structureManager, name -> new StructurePlaceSettings());
+  }
 
-	protected StructurePlaceSettings getPlaceSettings(StructureTemplateManager structureManager)
-	{
-		return new StructurePlaceSettings();
-	}
+  /** Builds the placement settings for this piece; subclasses may add processors. */
+  protected StructurePlaceSettings getPlaceSettings(StructureTemplateManager structureManager) {
+    return new StructurePlaceSettings();
+  }
 
-	protected void setupPlaceSettings(StructureTemplateManager structureManager)
-	{
-		StructurePlaceSettings placeSettings = this.getPlaceSettings(structureManager).setRotation(this.rotation).setMirror(this.mirror);
-		placeSettings.setRotation(this.rotation);
-		placeSettings.setMirror(this.mirror);
-		if (!placeSettings.getProcessors().contains(RemoveFillerProcessor.INSTANCE))
-			placeSettings.addProcessor(RemoveFillerProcessor.INSTANCE);
-		this.placeSettings = placeSettings;
-		this.boundingBox = this.template.getBoundingBox(this.placeSettings, this.templatePosition);
-	}
+  /** Applies rotation, mirror and the filler remover, then refreshes the bounding box. */
+  protected void setupPlaceSettings(StructureTemplateManager structureManager) {
+    StructurePlaceSettings placeSettings =
+        this.getPlaceSettings(structureManager)
+            .setRotation(this.rotation)
+            .setMirror(this.mirror);
+    if (!placeSettings.getProcessors().contains(RemoveFillerProcessor.INSTANCE)) {
+      placeSettings.addProcessor(RemoveFillerProcessor.INSTANCE);
+    }
+    this.placeSettings = placeSettings;
+    this.boundingBox = this.template.getBoundingBox(this.placeSettings, this.templatePosition);
+  }
 
-	public static Rotation getRotation(CompoundTag nbt)
-	{
-		return Rotation.valueOf(nbt.getString("Rot"));
-	}
+  public static Rotation getRotation(CompoundTag nbt) {
+    return nbt.contains("Rot") ? Rotation.valueOf(nbt.getString("Rot")) : Rotation.NONE;
+  }
 
-	public static Mirror getMirror(CompoundTag nbt)
-	{
-		return Mirror.valueOf(nbt.getString("Mirror"));
-	}
+  public static Mirror getMirror(CompoundTag nbt) {
+    return nbt.contains("Mirror") ? Mirror.valueOf(nbt.getString("Mirror")) : Mirror.NONE;
+  }
 
-	@Override
-	protected void addAdditionalSaveData(StructurePieceSerializationContext level, CompoundTag nbt)
-	{
-		super.addAdditionalSaveData(level, nbt);
-		nbt.putString("Rot", this.rotation.name());
-		nbt.putString("Mirror", this.mirror.name());
-	}
+  @Override
+  protected void addAdditionalSaveData(StructurePieceSerializationContext level, CompoundTag nbt) {
+    super.addAdditionalSaveData(level, nbt);
+    nbt.putString("Rot", this.rotation.name());
+    nbt.putString("Mirror", this.mirror.name());
+  }
 
-	@Override
-	@Nullable
-	public BlockState modifyState(ServerLevelAccessor level, RandomSource rand, BlockPos pos, BlockState originalState)
-	{
-		return originalState;
-	}
+  @Override
+  @Nullable
+  public BlockState modifyState(
+      ServerLevelAccessor level, RandomSource rand, BlockPos pos, BlockState originalState) {
+    return originalState;
+  }
 }

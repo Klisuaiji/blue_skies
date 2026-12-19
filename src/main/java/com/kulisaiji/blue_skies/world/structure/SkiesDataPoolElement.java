@@ -36,7 +36,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * dispatches the markers to {@link SkiesDataMarkerHandlers}. Air blocks in the template are kept
  * transparent like before (see {@link AirIgnoreProcessor}).
  */
-public class SkiesDataPoolElement extends SinglePoolElement {
+public final class SkiesDataPoolElement extends SinglePoolElement {
   public static final MapCodec<SkiesDataPoolElement> CODEC =
       RecordCodecBuilder.mapCodec(
           instance ->
@@ -61,7 +61,7 @@ public class SkiesDataPoolElement extends SinglePoolElement {
       Rotation rotation, BoundingBox boundingBox, LiquidSettings liquidSettings, boolean offset) {
     StructurePlaceSettings settings =
         super.getSettings(rotation, boundingBox, liquidSettings, offset);
-    // Matches the old gel element: template air never overwrites existing terrain.
+    // Template air is removed before placement so it never overwrites existing terrain.
     settings.getProcessors().add(0, AirIgnoreProcessor.INSTANCE);
     return settings;
   }

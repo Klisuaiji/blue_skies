@@ -12,7 +12,6 @@ import com.kulisaiji.blue_skies.world.general_features.structures.GatekeeperHous
 import com.kulisaiji.blue_skies.world.general_features.structures.GatekeeperPortalBuilder;
 import com.kulisaiji.blue_skies.world.general_features.structures.villages.SkiesVillageBiomes;
 import com.kulisaiji.blue_skies.world.general_features.structures.villages.SkiesVillageProfessions;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
@@ -41,22 +40,18 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * Data marker handlers for the vanilla jigsaw structures (gatekeeper houses, frozen bunker and
  * villages).
  *
- * <p>While the structures were built with the gel {@code extended_jigsaw} type these handlers lived
- * on custom {@code ExtendedJigsawStructurePiece} subclasses. Vanilla {@code minecraft:jigsaw}
- * creates plain {@code PoolElementStructurePiece}s, so the handlers now run from
- * {@link SkiesDataPoolElement} directly after the template has been placed. The handler is picked
- * from the template path ({@code gatekeeper/…}, {@code bunker/…}, {@code village/…}).
+ * <p>Vanilla {@code minecraft:jigsaw} creates plain {@code PoolElementStructurePiece}s, so these
+ * handlers run from {@link SkiesDataPoolElement} after the template has been placed. The handler is
+ * chosen from the template path ({@code gatekeeper/…}, {@code bunker/…}, {@code village/…}).
  */
 public final class SkiesDataMarkerHandlers {
-  private static final Map<String, EntityType<?>> VILLAGE_SPAWNS = new HashMap<>();
-
-  static {
-    VILLAGE_SPAWNS.put("golem", EntityType.IRON_GOLEM);
-    VILLAGE_SPAWNS.put("azulfo", SkiesEntityTypes.AZULFO);
-    VILLAGE_SPAWNS.put("ram", SkiesEntityTypes.STARDUST_RAM);
-    VILLAGE_SPAWNS.put("monitor", SkiesEntityTypes.SHADE_MONITOR);
-    VILLAGE_SPAWNS.put("camel", SkiesEntityTypes.CRYSTAL_CAMEL);
-  }
+  private static final Map<String, EntityType<?>> VILLAGE_SPAWNS =
+      Map.of(
+          "golem", EntityType.IRON_GOLEM,
+          "azulfo", SkiesEntityTypes.AZULFO,
+          "ram", SkiesEntityTypes.STARDUST_RAM,
+          "monitor", SkiesEntityTypes.SHADE_MONITOR,
+          "camel", SkiesEntityTypes.CRYSTAL_CAMEL);
 
   private SkiesDataMarkerHandlers() {}
 
@@ -93,35 +88,40 @@ public final class SkiesDataMarkerHandlers {
     level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
     if (key.equals("gatekeeper")) {
       GatekeeperEntity entity = createEntity(SkiesEntityTypes.GATEKEEPER, level, pos, rotation);
-      boolean everdawn = GatekeeperHouses.isEverdawn(templateId);
-      entity.setPortalEverdawn(everdawn);
-      entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
-      entity.homePos = pos;
-      level.addFreshEntity(entity);
-      GatekeeperPortalBuilder.build(
-          level, pos, Direction.fromYRot(entity.getYRot()), everdawn, rand);
+      if (entity != null) {
+        boolean everdawn = GatekeeperHouses.isEverdawn(templateId);
+        entity.setPortalEverdawn(everdawn);
+        entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+        entity.homePos = pos;
+        level.addFreshEntity(entity);
+        GatekeeperPortalBuilder.build(
+            level, pos, Direction.fromYRot(entity.getYRot()), everdawn, rand);
+      }
     } else if (key.equals("shade_monitor")) {
       ShadeMonitorEntity entity =
           createEntity(SkiesEntityTypes.SHADE_MONITOR, level, pos, rotation);
-      entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
-      level.addFreshEntity(entity);
+      if (entity != null) {
+        entity.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+        level.addFreshEntity(entity);
+      }
     }
 
     if (key.startsWith("barrel")) {
       String[] data = key.split("-");
       if (data.length > 2) {
+        Direction facing = directionOrNorth(data[1]);
         level.setBlock(
             pos,
             Blocks.BARREL
                 .defaultBlockState()
-                .setValue(BarrelBlock.FACING, Direction.byName(data[1]))
+                .setValue(BarrelBlock.FACING, facing)
                 .rotate(level, pos, rotation),
             2);
         StructureChestUtil.setLootTable(
             level,
             rand,
             pos,
-            StructureChestUtil.lootKey(SkiesLootProv.GATEKEEPER_LOOT[Integer.valueOf(data[2])]));
+            StructureChestUtil.lootKey(SkiesLootProv.GATEKEEPER_LOOT[Integer.parseInt(data[2])]));
       }
     } else if (key.startsWith("chest")) {
       String[] data = key.split("-");
@@ -134,7 +134,7 @@ public final class SkiesDataMarkerHandlers {
             data[1],
             data[2],
             data[3],
-            SkiesLootProv.GATEKEEPER_LOOT[Integer.valueOf(data[4])]);
+            SkiesLootProv.GATEKEEPER_LOOT[Integer.parseInt(data[4])]);
       }
     }
   }
@@ -158,9 +158,8 @@ public final class SkiesDataMarkerHandlers {
       BlockState state =
           (isRare ? SkiesBlocks.starlit_chest : SkiesBlocks.bluebright_chest)
               .defaultBlockState()
-              .setValue(ChestBlock.FACING, Direction.byName(facing));
-      StructureChestUtil.createChest(
-          pos, level, rand, rotation, state, loot);
+              .setValue(ChestBlock.FACING, directionOrNorth(facing));
+      StructureChestUtil.createChest(pos, level, rand, rotation, state, loot);
     }
   }
 
@@ -169,8 +168,9 @@ public final class SkiesDataMarkerHandlers {
   // -------------------------------------------------------------------------------------------
   private static void handleVillage(
       String key, BlockPos pos, ServerLevelAccessor level, RandomSource rand, Rotation rotation) {
-    if (VILLAGE_SPAWNS.containsKey(key)) {
-      spawnEntity(VILLAGE_SPAWNS.get(key), pos, level, rand, rotation, null);
+    EntityType<?> spawnType = VILLAGE_SPAWNS.get(key);
+    if (spawnType != null) {
+      spawnEntity(spawnType, pos, level, rand, rotation, null);
     } else if (key.equals("cod")) {
       spawnEntity(
           EntityType.COD,
@@ -190,13 +190,14 @@ public final class SkiesDataMarkerHandlers {
           rand,
           rotation,
           villager -> {
-            if (key.contains("-")) {
+            String[] data = key.split("-");
+            if (data.length > 1) {
               villager.setVillagerData(
                   villager
                       .getVillagerData()
                       .setType(
                           BuiltInRegistries.VILLAGER_TYPE
-                              .getOptional(BlueSkies.locate(key.split("-")[1]))
+                              .getOptional(BlueSkies.locate(data[1]))
                               .orElseGet(() -> SkiesVillagers.CALMING_SKIES)));
             }
 
@@ -229,13 +230,28 @@ public final class SkiesDataMarkerHandlers {
         }
       }
 
-      StructureChestUtil.setLootTable(level, rand, pos.below(), StructureChestUtil.lootKey(lootTable));
+      StructureChestUtil.setLootTable(
+          level, rand, pos.below(), StructureChestUtil.lootKey(lootTable));
     }
   }
 
+  private static Direction directionOrNorth(String name) {
+    Direction direction = Direction.byName(name);
+    if (direction == null) {
+      BlueSkies.LOGGER.warn("Unknown marker facing '{}'; falling back to north", name);
+      return Direction.NORTH;
+    }
+    return direction;
+  }
+
+  @Nullable
   private static <T extends Entity> T createEntity(
       EntityType<T> entityType, ServerLevelAccessor level, BlockPos pos, Rotation rotation) {
     T entity = entityType.create(level.getLevel());
+    if (entity == null) {
+      BlueSkies.LOGGER.warn("Could not create marker entity {}", entityType);
+      return null;
+    }
     entity.moveTo(
         pos.getX() + 0.5,
         pos.getY() + 0.5,
@@ -254,6 +270,9 @@ public final class SkiesDataMarkerHandlers {
       @Nullable Consumer<T> modifyEntity) {
     level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
     T entity = createEntity(entityType, level, pos, rotation);
+    if (entity == null) {
+      return;
+    }
     if (modifyEntity != null) {
       modifyEntity.accept(entity);
     }

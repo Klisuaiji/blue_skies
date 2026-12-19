@@ -52,7 +52,7 @@ public class BlueSkiesDataGen {
                 .add(Registries.CONFIGURED_CARVER, SkiesConfiguredCarvers::bootstrap)
                 .add(Registries.CONFIGURED_FEATURE, SkiesConfiguredFeatures::bootstrap)
                 .add(Registries.PLACED_FEATURE, SkiesFeaturePlacements::bootstrap)
-                .add(Registries.TRIM_PATTERN, SkiesArmorTrims.Pattterns::trimBootstrap)
+                .add(Registries.TRIM_PATTERN, SkiesArmorTrims.Patterns::trimBootstrap)
                 .add(Registries.TRIM_MATERIAL, SkiesArmorTrims.Materials::materialBootstrap)
                 .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SkiesBiomeModifiers::bootstrap),
             Set.of("blue_skies"));

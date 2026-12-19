@@ -61,7 +61,7 @@ public class CometTreeFeature extends AbstractSkyTreeFeature {
       BiConsumer<BlockPos, BlockState> changedLeaves) {
     if (!this.fromDungeon
         || StructureAccessHelper.isInStructurePiece(
-                world, (Structure) SkiesStructures.NATURE_DUNGEON.getStructure().get(world), pos)
+                world, SkiesStructures.NATURE_DUNGEON.get(world), pos)
             && world.getBlockState(pos.below()).getBlock()
                 == SkiesBlocks.turquoise_comet_grass_block) {
       int height = rand.nextInt(3) + 10;

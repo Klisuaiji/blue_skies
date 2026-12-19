@@ -1293,19 +1293,19 @@ public class SkiesItems {
     banished_trim =
         register(
             "banished_armor_trim_smithing_template",
-            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Pattterns.BANISHED));
+            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Patterns.BANISHED));
     thwarted_trim =
         register(
             "thwarted_armor_trim_smithing_template",
-            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Pattterns.THWARTED));
+            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Patterns.THWARTED));
     regrowth_trim =
         register(
             "regrowth_armor_trim_smithing_template",
-            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Pattterns.REGROWTH));
+            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Patterns.REGROWTH));
     toxic_trim =
         register(
             "toxic_armor_trim_smithing_template",
-            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Pattterns.TOXIC));
+            SmithingTemplateItem.createArmorTrimTemplate(SkiesArmorTrims.Patterns.TOXIC));
     SkiesMappingChanges.addItemAliases(event.getRegistry(Registries.ITEM));
     linkBlockItems();
   }

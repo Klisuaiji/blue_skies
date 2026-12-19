@@ -23,7 +23,7 @@ import net.minecraft.world.level.ItemLike;
 public class SkiesArmorTrims {
 
   public static void registerSpriteData(RegisterArmorTrimTexturesEvent event) {
-    SkiesArmorTrims.Pattterns.patterns().forEach(pattern -> event.registerPatternSprite(pattern));
+    SkiesArmorTrims.Patterns.patterns().forEach(pattern -> event.registerPatternSprite(pattern));
     SkiesArmorTrims.Materials.materials()
         .forEach(
             material ->
@@ -94,7 +94,7 @@ public class SkiesArmorTrims {
 
   }
 
-  public interface Pattterns {
+  public interface Patterns {
     ResourceKey<TrimPattern> BANISHED = patternKey("banished");
     ResourceKey<TrimPattern> THWARTED = patternKey("thwarted");
     ResourceKey<TrimPattern> REGROWTH = patternKey("regrowth");

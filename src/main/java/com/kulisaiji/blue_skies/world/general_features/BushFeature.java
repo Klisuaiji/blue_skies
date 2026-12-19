@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-import net.minecraft.world.level.levelgen.structure.Structure;
 
 /** Feature that grows a small two-block bush from a log and leaf pair. */
 public class BushFeature extends Feature<BushFeature.Config> {
@@ -30,7 +29,7 @@ public class BushFeature extends Feature<BushFeature.Config> {
     BushFeature.Config config = (BushFeature.Config) context.config();
     boolean insideDungeon =
         StructureAccessHelper.isInStructurePiece(
-            worldIn, (Structure) SkiesStructures.NATURE_DUNGEON.getStructure().get(worldIn), pos);
+            worldIn, SkiesStructures.NATURE_DUNGEON.get(worldIn), pos);
     if ((!config.fromDungeon || insideDungeon) && (config.fromDungeon || !insideDungeon)) {
       if (config.fromDungeon
           && worldIn.isStateAtPosition(

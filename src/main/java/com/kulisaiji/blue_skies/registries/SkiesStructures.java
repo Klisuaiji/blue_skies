@@ -1,8 +1,6 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
-import com.kulisaiji.blue_skies.data.objects.tags.SkiesStructureTags;
 import com.kulisaiji.blue_skies.world.everbright.gen.structures.blinding_dungeon.EverbrightBlindingDungeonPieces;
 import com.kulisaiji.blue_skies.world.everbright.gen.structures.blinding_dungeon.EverbrightBlindingDungeonStructure;
 import com.kulisaiji.blue_skies.world.everbright.gen.structures.nature_dungeon.NatureDungeonPieces;
@@ -11,23 +9,23 @@ import com.kulisaiji.blue_skies.world.everdawn.gen.structures.blinding_dungeon.E
 import com.kulisaiji.blue_skies.world.everdawn.gen.structures.blinding_dungeon.EverdawnBlindingDungeonStructure;
 import com.kulisaiji.blue_skies.world.everdawn.gen.structures.poison_dungeon.PoisonDungeonPieces;
 import com.kulisaiji.blue_skies.world.everdawn.gen.structures.poison_dungeon.PoisonDungeonStructure;
-import javax.annotation.Nullable;
+import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.CommonLevelAccessor;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.Level;
-
 /** Registers the procedural dungeon structures, their piece types and structure keys. */
-public class SkiesStructures {
+public final class SkiesStructures {
+  private SkiesStructures() {}
+
   // ---------------------------------------------------------------------------------------------
   // Structure types. Only the procedural dungeons still need a custom StructureType; gatekeeper
   // houses, the frozen bunker and the villages are plain vanilla minecraft:jigsaw structures
@@ -63,26 +61,24 @@ public class SkiesStructures {
   // ---------------------------------------------------------------------------------------------
   // Structure keys of the data-driven structures, used by code that has to look them up.
   // ---------------------------------------------------------------------------------------------
-  public static final StructureRef<NatureDungeonStructure> NATURE_DUNGEON =
-      new StructureRef<>("nature_dungeon");
-  public static final StructureRef<PoisonDungeonStructure> POISON_DUNGEON =
-      new StructureRef<>("poison_dungeon");
-  public static final StructureRef<EverbrightBlindingDungeonStructure>
-      EVERBRIGHT_BLINDING_DUNGEON = new StructureRef<>("everbright_blinding_dungeon");
-  public static final StructureRef<EverdawnBlindingDungeonStructure>
-      EVERDAWN_BLINDING_DUNGEON = new StructureRef<>("everdawn_blinding_dungeon");
-  public static final StructureRef<Structure> GATEKEEPER_HOUSE =
-      new StructureRef<>(
+  public static final StructureRef NATURE_DUNGEON = new StructureRef("nature_dungeon");
+  public static final StructureRef POISON_DUNGEON = new StructureRef("poison_dungeon");
+  public static final StructureRef EVERBRIGHT_BLINDING_DUNGEON =
+      new StructureRef("everbright_blinding_dungeon");
+  public static final StructureRef EVERDAWN_BLINDING_DUNGEON =
+      new StructureRef("everdawn_blinding_dungeon");
+  public static final StructureRef GATEKEEPER_HOUSE =
+      new StructureRef(
           "gatekeeper_house_plains", "gatekeeper_house_mountain", "gatekeeper_house_snowy");
-  public static final StructureRef<Structure> BLUE_SKIES_VILLAGE =
-      new StructureRef<>(
+  public static final StructureRef BLUE_SKIES_VILLAGE =
+      new StructureRef(
           "village_calming_skies",
           "village_brightlands",
           "village_slushlands",
           "village_shaded_woodlands",
           "village_sunset_maple_forest",
           "village_crystal_dunes");
-  public static final StructureRef<Structure> FROZEN_BUNKER = new StructureRef<>("frozen_bunker");
+  public static final StructureRef FROZEN_BUNKER = new StructureRef("frozen_bunker");
 
   static {
     // The gatekeeper hut variants only generate in the dimension that matches their portal
@@ -148,7 +144,7 @@ public class SkiesStructures {
    * Holds the resource key(s) of a structure (a structure set entry may list several variants) and
    * resolves the structure from the registry on demand.
    */
-  public static final class StructureRef<S extends Structure> {
+  public static final class StructureRef {
     private final ResourceKey<Structure> key;
     private final List<ResourceKey<Structure>> allKeys;
 
@@ -167,28 +163,18 @@ public class SkiesStructures {
       return this.key;
     }
 
-    public ResourceLocation getRegistryName() {
-      return this.key.location();
-    }
-
     public List<ResourceKey<Structure>> getAllKeys() {
       return this.allKeys;
     }
 
     @Nullable
-    @SuppressWarnings("unchecked")
-    public S get(RegistryAccess registryAccess) {
-      return (S) registryAccess.registryOrThrow(Registries.STRUCTURE).get(this.key);
+    public Structure get(RegistryAccess registryAccess) {
+      return registryAccess.registryOrThrow(Registries.STRUCTURE).get(this.key);
     }
 
     @Nullable
-    public S get(CommonLevelAccessor level) {
+    public Structure get(CommonLevelAccessor level) {
       return this.get(level.registryAccess());
-    }
-
-    /** Returns this ref so legacy {@code getStructure()} call sites keep working. */
-    public StructureRef<S> getStructure() {
-      return this;
     }
   }
 }

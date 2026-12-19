@@ -38,7 +38,7 @@ public final class BiomeHooks {
       return false;
     }
 
-    Structure structure = SkiesStructures.NATURE_DUNGEON.getStructure().get(levelGen);
+    Structure structure = SkiesStructures.NATURE_DUNGEON.get(levelGen);
     return structure != null && StructureAccessHelper.isInStructure(levelGen, structure, pos);
   }
 }

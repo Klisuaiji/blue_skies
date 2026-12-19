@@ -162,8 +162,8 @@ public class SkiesAdvancementProv extends AdvancementProvider {
                       .parent(thinkingPortals)
                       .requirements(Strategy.OR),
                   List.of(
-                      SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure().getKey(),
-                      SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure().getKey()))
+                      SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getKey(),
+                      SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getKey()))
               .save(saver, BlueSkies.find("enter_blinding_dungeon"));
       AdvancementHolder keys =
           this.builder(SkiesItems.blinding_key, "keys", AdvancementType.TASK, true, true, false)
@@ -326,7 +326,7 @@ public class SkiesAdvancementProv extends AdvancementProvider {
               .addCriterion(
                   "entered_dungeon",
                   this.enterStructure(
-                      lookup, SkiesStructures.NATURE_DUNGEON.getStructure().getKey()))
+                      lookup, SkiesStructures.NATURE_DUNGEON.getKey()))
               .save(saver, BlueSkies.find("everbright/enter_nature_dungeon"));
       AdvancementHolder killCrusher =
           this.builder(
@@ -458,7 +458,7 @@ public class SkiesAdvancementProv extends AdvancementProvider {
               .addCriterion(
                   "entered_dungeon",
                   this.enterStructure(
-                      lookup, SkiesStructures.POISON_DUNGEON.getStructure().getKey()))
+                      lookup, SkiesStructures.POISON_DUNGEON.getKey()))
               .save(saver, BlueSkies.find("everdawn/enter_poison_dungeon"));
       AdvancementHolder killArachnarch =
           this.builder(

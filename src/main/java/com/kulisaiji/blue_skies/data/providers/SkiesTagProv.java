@@ -1868,7 +1868,7 @@ public class SkiesTagProv {
           .add(
               net.minecraft.resources.ResourceKey.create(
                   net.minecraft.core.registries.Registries.STRUCTURE,
-                  SkiesStructures.NATURE_DUNGEON.getRegistryName()))
+                  SkiesStructures.NATURE_DUNGEON.getKey().location()))
           .add(
               SkiesStructures.BLUE_SKIES_VILLAGE.getAllKeys().stream()
                   .filter(key -> !key.location().getPath().equals("village_shaded_woodlands"))
@@ -1881,10 +1881,10 @@ public class SkiesTagProv {
 
     private void forge() {}
 
-    private void allConfigured(TagKey<Structure> tagKey, SkiesStructures.StructureRef<?>... refs) {
+    private void allConfigured(TagKey<Structure> tagKey, SkiesStructures.StructureRef... refs) {
       TagAppender<Structure> appender = this.tag(tagKey);
 
-      for (SkiesStructures.StructureRef<?> entry : refs) {
+      for (SkiesStructures.StructureRef entry : refs) {
         for (ResourceKey<Structure> key : entry.getAllKeys()) {
           appender.add(key);
         }

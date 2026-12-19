@@ -48,7 +48,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -73,9 +72,9 @@ public class EntityUtil {
   }
 
   public static boolean isPosInStructure(
-      Level world, BlockPos pos, SkiesStructures.StructureRef<?> structure) {
-    return world instanceof ServerLevel sl
-        && StructureAccessHelper.isInStructurePiece(sl, (Structure) structure.get(sl), pos);
+      Level world, BlockPos pos, SkiesStructures.StructureRef structure) {
+    return world instanceof ServerLevel serverLevel
+        && StructureAccessHelper.isInStructurePiece(serverLevel, structure.get(serverLevel), pos);
   }
 
   public static boolean canSpawnWithoutFlooding(LivingEntity entityIn) {

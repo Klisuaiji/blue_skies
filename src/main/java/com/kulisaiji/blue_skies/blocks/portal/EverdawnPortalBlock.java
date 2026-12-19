@@ -12,19 +12,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Everdawn Portal block. */
-public class EverdawnPortalBlock extends SkyPortalBlock {
+public final class EverdawnPortalBlock extends SkyPortalBlock {
   public static final MapCodec<EverdawnPortalBlock> CODEC = simpleCodec(EverdawnPortalBlock::new);
 
   public EverdawnPortalBlock(Properties props) {
-    super(props);
+    super(props, false);
   }
 
-  @Override
-  boolean isEverbright() {
-    return false;
-  }
-
-  public MapCodec<? extends BaseSkyPortalBlock> codec() {
+  public MapCodec<? extends SkyPortalBlock> codec() {
     return CODEC;
   }
 

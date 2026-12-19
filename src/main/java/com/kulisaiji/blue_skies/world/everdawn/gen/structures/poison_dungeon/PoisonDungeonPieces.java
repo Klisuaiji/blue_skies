@@ -909,7 +909,7 @@ public class PoisonDungeonPieces {
         BlueSkies.LOGGER.warn(
             String.format(
                 "Missing structure pieces for %s on floor %d",
-                SkiesStructures.POISON_DUNGEON.getRegistryName(), level));
+                SkiesStructures.POISON_DUNGEON.getKey().location(), level));
         return ResourceLocation.parse("empty");
       }
     }

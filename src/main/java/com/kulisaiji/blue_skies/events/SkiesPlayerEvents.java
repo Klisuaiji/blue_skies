@@ -784,19 +784,19 @@ public class SkiesPlayerEvents {
                           || !EntityUtil.isPosInStructure(
                               level,
                               pos,
-                              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure()))
+                              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON))
                       && (skyPlayer.getDawnProgression() >= 1
                           || !EntityUtil.isPosInStructure(
                               level,
                               pos,
-                              SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure()))) {
+                              SkiesStructures.EVERDAWN_BLINDING_DUNGEON))) {
                     return (skyPlayer.getBrightProgression() >= 2
                                 || !EntityUtil.isPosInStructure(
-                                    level, pos, SkiesStructures.NATURE_DUNGEON.getStructure()))
+                                    level, pos, SkiesStructures.NATURE_DUNGEON))
                             && (pos.getY() >= 64
                                 || skyPlayer.getDawnProgression() >= 2
                                 || !EntityUtil.isPosInStructure(
-                                    level, pos, SkiesStructures.POISON_DUNGEON.getStructure()))
+                                    level, pos, SkiesStructures.POISON_DUNGEON))
                         ? true
                         : genericBlockPlaceCheck(placingBlock);
                   } else {
@@ -847,22 +847,22 @@ public class SkiesPlayerEvents {
                             || !EntityUtil.isPosInStructure(
                                 level,
                                 pos,
-                                SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure()))
+                                SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON))
                         && (skyPlayer.getDawnProgression() >= 1
                             || !EntityUtil.isPosInStructure(
                                 level,
                                 pos,
-                                SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure()))) {
+                                SkiesStructures.EVERDAWN_BLINDING_DUNGEON))) {
                       if (skyPlayer.getBrightProgression() < 2
                           && EntityUtil.isPosInStructure(
-                              level, pos, SkiesStructures.NATURE_DUNGEON.getStructure())) {
+                              level, pos, SkiesStructures.NATURE_DUNGEON)) {
                         return NATURE_BREAKABLES.contains(block)
                             || genericBlockBreakCheck(block, registryName);
                       } else {
                         return pos.getY() < 64
                                 && skyPlayer.getDawnProgression() < 2
                                 && EntityUtil.isPosInStructure(
-                                    level, pos, SkiesStructures.POISON_DUNGEON.getStructure())
+                                    level, pos, SkiesStructures.POISON_DUNGEON)
                             ? POISON_BREAKABLES.contains(block)
                                 || block instanceof SkyWebbingBlock
                                     && !(Boolean) state.getValue(SkyWebbingBlock.HAS_COLLISION)
@@ -901,15 +901,15 @@ public class SkiesPlayerEvents {
                           || !EntityUtil.isPosInStructure(
                               player.level(),
                               pos,
-                              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure()))
+                              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON))
                       && (skyPlayer.getDawnProgression() >= 1
                           || !EntityUtil.isPosInStructure(
                               player.level(),
                               pos,
-                              SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure()))) {
+                              SkiesStructures.EVERDAWN_BLINDING_DUNGEON))) {
                     if (skyPlayer.getBrightProgression() < 2
                         && EntityUtil.isPosInStructure(
-                            player.level(), pos, SkiesStructures.NATURE_DUNGEON.getStructure())) {
+                            player.level(), pos, SkiesStructures.NATURE_DUNGEON)) {
                       return false;
                     } else {
                       return pos.getY() < 64
@@ -917,7 +917,7 @@ public class SkiesPlayerEvents {
                               && EntityUtil.isPosInStructure(
                                   player.level(),
                                   pos,
-                                  SkiesStructures.POISON_DUNGEON.getStructure())
+                                  SkiesStructures.POISON_DUNGEON)
                           ? false
                           : true;
                     }

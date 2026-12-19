@@ -78,7 +78,7 @@ public class StoneletEntity extends SkiesMonsterEntity {
     BlockPos pos = this.blockPosition();
     if ((reason == MobSpawnType.NATURAL || reason == MobSpawnType.SPAWNER)
         && EntityUtil.isPosInStructure(
-            this.level(), pos, SkiesStructures.NATURE_DUNGEON.getStructure())) {
+            this.level(), pos, SkiesStructures.NATURE_DUNGEON)) {
       if (!EntityUtil.canSpawnWithoutFlooding(this)) {
         return false;
       }

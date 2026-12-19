@@ -2,13 +2,8 @@ package com.kulisaiji.blue_skies.blocks.portal;
 
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import javax.annotation.Nullable;
-
 import org.apache.commons.lang3.mutable.MutableInt;
-
-import com.kulisaiji.blue_skies.blocks.portal.BaseSkyPortalBlock.PortalSize;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -16,184 +11,182 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SkyPortalFinder
-{
-	private PortalSize size = PortalSize.DEFAULT;
-	final BaseSkyPortalBlock portal;
-	final BlockBehaviour.StatePredicate isFrame, canReplace;
+/**
+ * Scans the block grid around a candidate position to find a rectangular portal frame.
+ *
+ * <p>The frame and interior predicates come from {@link SkyPortalBlock}, so the same scanner works
+ * for both dimensions while keeping the block interactions polymorphic.
+ */
+public final class SkyPortalFinder {
+  public static final int MIN_WIDTH = 2;
+  public static final int MAX_WIDTH = 21;
+  public static final int MIN_HEIGHT = 3;
+  public static final int MAX_HEIGHT = 21;
 
-	public SkyPortalFinder(BaseSkyPortalBlock portal)
-	{
-		this(portal, portal::isFrame, portal::canReplace);
-	}
+  private final SkyPortalBlock portal;
+  private final BlockBehaviour.StatePredicate isFrame;
+  private final BlockBehaviour.StatePredicate canReplace;
 
-	public SkyPortalFinder(BaseSkyPortalBlock portal, BlockBehaviour.StatePredicate isFrame, BlockBehaviour.StatePredicate canReplace)
-	{
-		this.portal = portal;
-		this.isFrame = isFrame;
-		this.canReplace = canReplace;
-		this.size = PortalSize.DEFAULT;
-	}
+  public SkyPortalFinder(SkyPortalBlock portal) {
+    this(portal, portal::isFrame, portal::canReplace);
+  }
 
-	public PortalSize sizeRules()
-	{
-		return this.size;
-	}
-	
-	public BaseSkyPortalBlock portal()
-	{
-		return this.portal;
-	}
-	
-	public Optional<SkyPortalShape> findEmptyPortalShape(LevelAccessor level, BlockPos bottomLeft, Direction.Axis axis)
-	{
-		return findPortalShape(level, bottomLeft, shape -> shape.isValid() && shape.numberOfPortalBlocks() == 0, axis);
-	}
+  public SkyPortalFinder(
+      SkyPortalBlock portal,
+      BlockBehaviour.StatePredicate isFrame,
+      BlockBehaviour.StatePredicate canReplace) {
+    this.portal = portal;
+    this.isFrame = isFrame;
+    this.canReplace = canReplace;
+  }
 
-	public Optional<SkyPortalShape> findPortalShape(LevelAccessor level, BlockPos bottomLeft, Predicate<SkyPortalShape> predicate, Direction.Axis axis)
-	{
-		Optional<SkyPortalShape> optional = Optional.of(findAnyShape(level, bottomLeft, axis)).filter(predicate);
-		if (optional.isPresent())
-		{
-			return optional;
-		}
-		else
-		{
-			Direction.Axis direction$axis = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-			return Optional.of(findAnyShape(level, bottomLeft, direction$axis)).filter(predicate);
-		}
-	}
+  public SkyPortalBlock portal() {
+    return this.portal;
+  }
 
-	public SkyPortalShape findAnyShape(BlockGetter level, BlockPos pos, Direction.Axis axis)
-	{
-		Direction direction = axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;
-		BlockPos blockpos = calculateBottomLeft(level, direction, pos);
-		if (blockpos == null)
-		{
-			return new SkyPortalShape(axis, 0, direction, pos, 0, 0, this);
-		}
-		else
-		{
-			int width = calculateWidth(level, blockpos, direction);
-			if (width == 0)
-			{
-				return new SkyPortalShape(axis, 0, direction, blockpos, 0, 0, this);
-			}
-			else
-			{
-				MutableInt mutableint = new MutableInt();
-				int height = calculateHeight(level, blockpos, direction, width, mutableint);
-				return new SkyPortalShape(axis, mutableint.getValue(), direction, blockpos, width, height, this);
-			}
-		}
-	}
+  public Optional<SkyPortalShape> findEmptyPortalShape(
+      LevelAccessor level, BlockPos bottomLeft, Direction.Axis axis) {
+    return this.findPortalShape(
+        level, bottomLeft, shape -> shape.isValid() && shape.numberOfPortalBlocks() == 0, axis);
+  }
 
-	@Nullable
-	private BlockPos calculateBottomLeft(BlockGetter level, Direction dir, BlockPos pos)
-	{
-		int i = Math.max(level.getMinBuildHeight(), pos.getY() - size.maxHeight());
+  public Optional<SkyPortalShape> findPortalShape(
+      LevelAccessor level,
+      BlockPos bottomLeft,
+      Predicate<SkyPortalShape> predicate,
+      Direction.Axis axis) {
+    Optional<SkyPortalShape> shape =
+        Optional.of(this.findAnyShape(level, bottomLeft, axis)).filter(predicate);
+    if (shape.isPresent()) {
+      return shape;
+    }
 
-		while (pos.getY() > i && isEmpty(level.getBlockState(pos.below()), level, pos.below()))
-		{
-			pos = pos.below();
-		}
+    Direction.Axis otherAxis = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+    return Optional.of(this.findAnyShape(level, bottomLeft, otherAxis)).filter(predicate);
+  }
 
-		Direction direction = dir.getOpposite();
-		int j = getDistanceUntilEdgeAboveFrame(level, pos, direction) - 1;
-		return j < 0 ? null : pos.relative(direction, j);
-	}
+  public SkyPortalShape findAnyShape(BlockGetter level, BlockPos pos, Direction.Axis axis) {
+    Direction direction = axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;
+    BlockPos bottomLeft = this.calculateBottomLeft(level, direction, pos);
+    if (bottomLeft == null) {
+      return new SkyPortalShape(axis, 0, direction, pos, 0, 0, this.portal);
+    }
 
-	private int calculateWidth(BlockGetter level, BlockPos pos, Direction dir)
-	{
-		int width = getDistanceUntilEdgeAboveFrame(level, pos, dir);
-		return width >= size.minWidth() && width <= size.maxWidth() ? width : 0;
-	}
+    int width = this.calculateWidth(level, bottomLeft, direction);
+    if (width == 0) {
+      return new SkyPortalShape(axis, 0, direction, bottomLeft, 0, 0, this.portal);
+    }
 
-	private int getDistanceUntilEdgeAboveFrame(BlockGetter level, BlockPos pos, Direction dir)
-	{
-		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+    MutableInt portalCount = new MutableInt();
+    int height = this.calculateHeight(level, bottomLeft, direction, width, portalCount);
+    return new SkyPortalShape(
+        axis, portalCount.getValue(), direction, bottomLeft, width, height, this.portal);
+  }
 
-		for (int i = 0; i <= size.maxWidth(); i++)
-		{
-			blockpos$mutableblockpos.set(pos).move(dir, i);
-			BlockState blockstate = level.getBlockState(blockpos$mutableblockpos);
-			if (!isEmpty(blockstate, level, blockpos$mutableblockpos))
-			{
-				if (this.isFrame.test(blockstate, level, blockpos$mutableblockpos))
-				{
-					return i;
-				}
-				break;
-			}
+  @Nullable
+  private BlockPos calculateBottomLeft(BlockGetter level, Direction dir, BlockPos pos) {
+    int minY = Math.max(level.getMinBuildHeight(), pos.getY() - MAX_HEIGHT);
 
-			BlockState blockstate1 = level.getBlockState(blockpos$mutableblockpos.move(Direction.DOWN));
-			if (!this.isFrame.test(blockstate1, level, blockpos$mutableblockpos))
-			{
-				break;
-			}
-		}
+    while (pos.getY() > minY && this.canReplace(level, pos.below())) {
+      pos = pos.below();
+    }
 
-		return 0;
-	}
+    Direction direction = dir.getOpposite();
+    int distance = this.getDistanceUntilEdgeAboveFrame(level, pos, direction) - 1;
+    return distance < 0 ? null : pos.relative(direction, distance);
+  }
 
-	private int calculateHeight(BlockGetter level, BlockPos pos, Direction dir, int width, MutableInt portalCount)
-	{
-		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
-		int height = getDistanceUntilTop(level, pos, dir, blockpos$mutableblockpos, width, portalCount);
-		return height >= size.minHeight() && height <= size.maxHeight() && hasTopFrame(level, pos, dir, blockpos$mutableblockpos, width, height) ? height : 0;
-	}
+  private int calculateWidth(BlockGetter level, BlockPos pos, Direction dir) {
+    int width = this.getDistanceUntilEdgeAboveFrame(level, pos, dir);
+    return width >= MIN_WIDTH && width <= MAX_WIDTH ? width : 0;
+  }
 
-	private boolean hasTopFrame(BlockGetter level, BlockPos pos, Direction dir, BlockPos.MutableBlockPos mutPos, int width, int height)
-	{
-		for (int i = 0; i < width; i++)
-		{
-			BlockPos.MutableBlockPos blockpos$mutableblockpos = mutPos.set(pos).move(Direction.UP, height).move(dir, i);
-			if (!this.isFrame.test(level.getBlockState(blockpos$mutableblockpos), level, blockpos$mutableblockpos))
-			{
-				return false;
-			}
-		}
+  private int getDistanceUntilEdgeAboveFrame(BlockGetter level, BlockPos pos, Direction dir) {
+    BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
 
-		return true;
-	}
+    for (int i = 0; i <= MAX_WIDTH; i++) {
+      mutablePos.set(pos).move(dir, i);
+      BlockState state = level.getBlockState(mutablePos);
+      if (!this.canReplace(level, mutablePos)) {
+        if (this.isFrame.test(state, level, mutablePos)) {
+          return i;
+        }
+        break;
+      }
 
-	private int getDistanceUntilTop(BlockGetter level, BlockPos pos, Direction dir, BlockPos.MutableBlockPos mutPos, int width, MutableInt portalCount)
-	{
-		for (int i = 0; i < size.maxHeight(); i++)
-		{
-			mutPos.set(pos).move(Direction.UP, i).move(dir, -1);
-			if (!this.isFrame.test(level.getBlockState(mutPos), level, mutPos))
-			{
-				return i;
-			}
+      BlockState belowState = level.getBlockState(mutablePos.move(Direction.DOWN));
+      if (!this.isFrame.test(belowState, level, mutablePos)) {
+        break;
+      }
+    }
 
-			mutPos.set(pos).move(Direction.UP, i).move(dir, width);
-			if (!this.isFrame.test(level.getBlockState(mutPos), level, mutPos))
-			{
-				return i;
-			}
+    return 0;
+  }
 
-			for (int j = 0; j < width; j++)
-			{
-				mutPos.set(pos).move(Direction.UP, i).move(dir, j);
-				BlockState blockstate = level.getBlockState(mutPos);
-				if (!isEmpty(blockstate, level, mutPos))
-				{
-					return i;
-				}
+  private int calculateHeight(
+      BlockGetter level, BlockPos pos, Direction dir, int width, MutableInt portalCount) {
+    BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
+    int height = this.getDistanceUntilTop(level, pos, dir, mutablePos, width, portalCount);
+    return height >= MIN_HEIGHT
+            && height <= MAX_HEIGHT
+            && this.hasTopFrame(level, pos, dir, mutablePos, width, height)
+        ? height
+        : 0;
+  }
 
-				if (blockstate.is(this.portal))
-				{
-					portalCount.increment();
-				}
-			}
-		}
+  private boolean hasTopFrame(
+      BlockGetter level,
+      BlockPos pos,
+      Direction dir,
+      BlockPos.MutableBlockPos mutPos,
+      int width,
+      int height) {
+    for (int i = 0; i < width; i++) {
+      BlockPos.MutableBlockPos mutablePos =
+          mutPos.set(pos).move(Direction.UP, height).move(dir, i);
+      if (!this.isFrame.test(level.getBlockState(mutablePos), level, mutablePos)) {
+        return false;
+      }
+    }
 
-		return size.maxHeight();
-	}
+    return true;
+  }
 
-	private boolean isEmpty(BlockState state, BlockGetter level, BlockPos pos)
-	{
-		return this.canReplace.test(state, level, pos);
-	}
+  private int getDistanceUntilTop(
+      BlockGetter level,
+      BlockPos pos,
+      Direction dir,
+      BlockPos.MutableBlockPos mutPos,
+      int width,
+      MutableInt portalCount) {
+    for (int i = 0; i < MAX_HEIGHT; i++) {
+      mutPos.set(pos).move(Direction.UP, i).move(dir, -1);
+      if (!this.isFrame.test(level.getBlockState(mutPos), level, mutPos)) {
+        return i;
+      }
+
+      mutPos.set(pos).move(Direction.UP, i).move(dir, width);
+      if (!this.isFrame.test(level.getBlockState(mutPos), level, mutPos)) {
+        return i;
+      }
+
+      for (int j = 0; j < width; j++) {
+        mutPos.set(pos).move(Direction.UP, i).move(dir, j);
+        BlockState state = level.getBlockState(mutPos);
+        if (!this.canReplace(level, mutPos)) {
+          return i;
+        }
+
+        if (state.is(this.portal)) {
+          portalCount.increment();
+        }
+      }
+    }
+
+    return MAX_HEIGHT;
+  }
+
+  private boolean canReplace(BlockGetter level, BlockPos pos) {
+    return this.canReplace.test(level.getBlockState(pos), level, pos);
+  }
 }

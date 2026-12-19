@@ -143,13 +143,13 @@ public class SkiesPlayer {
                   && EntityUtil.isPosInStructure(
                       this.player.level(),
                       this.player.blockPosition(),
-                      SkiesStructures.NATURE_DUNGEON.getStructure())
+                      SkiesStructures.NATURE_DUNGEON)
               || this.getDawnProgression() < 1
                   && this.player.blockPosition().getY() < 63
                   && EntityUtil.isPosInStructure(
                       this.player.level(),
                       this.player.blockPosition(),
-                      SkiesStructures.POISON_DUNGEON.getStructure()))) {
+                      SkiesStructures.POISON_DUNGEON))) {
         this.player.displayClientMessage(
             Component.translatable("gui.blue_skies.tooltip.not_progressed"), true);
         this.player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80));
@@ -285,39 +285,39 @@ public class SkiesPlayer {
         EntityUtil.isPosInStructure(
                 this.player.level(),
                 this.player.blockPosition(),
-                SkiesStructures.NATURE_DUNGEON.getStructure())
+                SkiesStructures.NATURE_DUNGEON)
             || EntityUtil.isPosInStructure(
                 this.player.level(),
                 this.player.blockPosition(),
-                SkiesStructures.POISON_DUNGEON.getStructure())
+                SkiesStructures.POISON_DUNGEON)
             || EntityUtil.isPosInStructure(
                 this.player.level(),
                 this.player.blockPosition(),
-                SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure())
+                SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON)
             || EntityUtil.isPosInStructure(
                 this.player.level(),
                 this.player.blockPosition(),
-                SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure());
+                SkiesStructures.EVERDAWN_BLINDING_DUNGEON);
     if (this.wasInStructure != inDungeon) {
       SkiesDungeonType dungeonType;
       if (EntityUtil.isPosInStructure(
               this.player.level(),
               this.player.blockPosition(),
-              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getStructure())
+              SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON)
           || EntityUtil.isPosInStructure(
               this.player.level(),
               this.player.blockPosition(),
-              SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getStructure())) {
+              SkiesStructures.EVERDAWN_BLINDING_DUNGEON)) {
         dungeonType = SkiesDungeonType.BLINDING;
       } else if (EntityUtil.isPosInStructure(
           this.player.level(),
           this.player.blockPosition(),
-          SkiesStructures.NATURE_DUNGEON.getStructure())) {
+          SkiesStructures.NATURE_DUNGEON)) {
         dungeonType = SkiesDungeonType.NATURE;
       } else if (EntityUtil.isPosInStructure(
           this.player.level(),
           this.player.blockPosition(),
-          SkiesStructures.POISON_DUNGEON.getStructure())) {
+          SkiesStructures.POISON_DUNGEON)) {
         dungeonType = SkiesDungeonType.POISON;
       } else {
         dungeonType = SkiesDungeonType.NONE;
