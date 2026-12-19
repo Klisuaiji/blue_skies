@@ -79,6 +79,6 @@ public class NatureDungeonStructure extends Structure {
   }
 
   public StructureType<?> type() {
-    return SkiesStructures.NATURE_DUNGEON.getType();
+    return SkiesStructures.NATURE_DUNGEON_TYPE;
   }
 }

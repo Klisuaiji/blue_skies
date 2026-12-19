@@ -271,14 +271,14 @@ public class NatureDungeonPieces {
 
     protected AirBubblePiece(BlockPos pos) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("air_bubble").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_AIR_BUBBLE_PIECE,
           0,
           BoundingBox.fromCorners(pos.offset(-15, -25, -15), pos.offset(15, 25, 15)));
     }
 
     public AirBubblePiece(StructurePieceSerializationContext context, CompoundTag nbt) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("air_bubble").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_AIR_BUBBLE_PIECE,
           nbt);
     }
 
@@ -1207,13 +1207,13 @@ public class NatureDungeonPieces {
 
     protected GardenPiece(BlockPos pos) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("garden").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_GARDEN_PIECE,
           0,
           BoundingBox.fromCorners(pos, pos.offset(size - 1, 21, size - 1)));
     }
 
     public GardenPiece(StructurePieceSerializationContext context, CompoundTag nbt) {
-      super((StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("garden").get(), nbt);
+      super((StructurePieceType) SkiesStructures.NATURE_DUNGEON_GARDEN_PIECE, nbt);
     }
 
     protected void addAdditionalSaveData(
@@ -1303,7 +1303,7 @@ public class NatureDungeonPieces {
         int floor,
         RandomSource rand) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("main").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_MAIN_PIECE,
           0,
           templateManager,
           room.getRandom(rand),
@@ -1324,7 +1324,7 @@ public class NatureDungeonPieces {
         RandomSource rand,
         ResourceLocation layer) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("main").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_MAIN_PIECE,
           0,
           templateManager,
           layer,
@@ -1356,7 +1356,7 @@ public class NatureDungeonPieces {
         Rotation rotation,
         int componentType) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("main").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_MAIN_PIECE,
           componentType,
           templateManager,
           name,
@@ -1371,7 +1371,7 @@ public class NatureDungeonPieces {
 
     public Piece(StructurePieceSerializationContext context, CompoundTag nbt) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("main").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_MAIN_PIECE,
           nbt,
           context.structureTemplateManager());
       this.floor = nbt.getByte("Floor");
@@ -1630,14 +1630,14 @@ public class NatureDungeonPieces {
   public static class StoneFillPiece extends StructurePiece {
     protected StoneFillPiece(BlockPos pos, BlockPos size, int componentType) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("stone_fill").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_STONE_FILL_PIECE,
           componentType,
           BoundingBox.fromCorners(pos, pos.offset(size)));
     }
 
     public StoneFillPiece(StructurePieceSerializationContext context, CompoundTag nbt) {
       super(
-          (StructurePieceType) SkiesStructures.NATURE_DUNGEON.getPieceType("stone_fill").get(),
+          (StructurePieceType) SkiesStructures.NATURE_DUNGEON_STONE_FILL_PIECE,
           nbt);
     }
 

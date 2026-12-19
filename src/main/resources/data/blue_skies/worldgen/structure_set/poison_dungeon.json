@@ -1,12 +1,11 @@
 {
   "placement": {
-    "type": "blue_skies_gel:grid_placement",
-    "allowed_near_spawn": false,
+    "type": "minecraft:random_spread",
     "frequency": 0.8,
-    "offset": 33,
     "salt": 1502811485,
     "spacing": 63,
-    "structure": "blue_skies:poison_dungeon"
+    "separation": 29,
+    "spread_type": "linear"
   },
   "structures": [
     {

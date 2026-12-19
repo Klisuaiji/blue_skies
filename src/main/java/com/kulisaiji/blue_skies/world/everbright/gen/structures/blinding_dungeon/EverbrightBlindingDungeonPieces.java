@@ -148,7 +148,7 @@ public class EverbrightBlindingDungeonPieces {
         BlockPos pos,
         Rotation rotation) {
       super(
-          (StructurePieceType) SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getPieceType().get(),
+          (StructurePieceType) SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON_PIECE,
           0,
           structureManager,
           name,
@@ -159,7 +159,7 @@ public class EverbrightBlindingDungeonPieces {
 
     public Piece(StructurePieceSerializationContext context, CompoundTag nbt) {
       super(
-          (StructurePieceType) SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getPieceType().get(),
+          (StructurePieceType) SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON_PIECE,
           nbt,
           context.structureTemplateManager(),
           name ->

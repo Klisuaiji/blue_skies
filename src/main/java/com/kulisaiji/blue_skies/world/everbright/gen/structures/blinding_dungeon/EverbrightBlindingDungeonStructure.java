@@ -52,6 +52,6 @@ public class EverbrightBlindingDungeonStructure extends BlindingDungeonStructure
   }
 
   public StructureType<?> type() {
-    return SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON.getType();
+    return SkiesStructures.EVERBRIGHT_BLINDING_DUNGEON_TYPE;
   }
 }

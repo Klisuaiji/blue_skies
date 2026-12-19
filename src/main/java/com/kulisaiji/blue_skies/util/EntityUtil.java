@@ -6,6 +6,7 @@ import com.kulisaiji.blue_skies.data.objects.tags.SkiesStructureTags;
 import com.kulisaiji.blue_skies.entities.util.MovingEntitySound;
 import com.kulisaiji.blue_skies.network.PacketHandler;
 import com.kulisaiji.blue_skies.network.s_to_c.DisplayToastPacket;
+import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import com.kulisaiji.blue_skies.registries.SkiesDimensions;
 import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.Registrar.Pointer;
 import com.kulisaiji.blue_skies.lib.gel.api.structure.StructureAccessHelper;
@@ -72,7 +73,8 @@ public class EntityUtil {
         pos.getX(), world.getHeight(heightType, pos.getX(), pos.getZ()), pos.getZ());
   }
 
-  public static boolean isPosInStructure(Level world, BlockPos pos, Pointer<Structure> structure) {
+  public static boolean isPosInStructure(
+      Level world, BlockPos pos, SkiesStructures.StructureRef<?> structure) {
     return world instanceof ServerLevel sl
         && StructureAccessHelper.isInStructurePiece(sl, (Structure) structure.get(sl), pos);
   }

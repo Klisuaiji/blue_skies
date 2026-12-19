@@ -78,6 +78,6 @@ public class PoisonDungeonStructure extends Structure {
   }
 
   public StructureType<?> type() {
-    return SkiesStructures.POISON_DUNGEON.getType();
+    return SkiesStructures.POISON_DUNGEON_TYPE;
   }
 }

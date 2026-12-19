@@ -2,9 +2,8 @@
   "elements": [
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:bunker/rooms/room_4",
-        "maintainWater": false,
         "processors": "blue_skies:decay_turquoise_stonebrick",
         "projection": "rigid"
       },
@@ -12,9 +11,8 @@
     },
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:bunker/rooms/room_3",
-        "maintainWater": false,
         "processors": "blue_skies:decay_turquoise_stonebrick",
         "projection": "rigid"
       },
@@ -22,9 +20,8 @@
     },
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:bunker/rooms/room_2",
-        "maintainWater": false,
         "processors": "blue_skies:decay_turquoise_stonebrick",
         "projection": "rigid"
       },
@@ -32,9 +29,8 @@
     },
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:bunker/rooms/room_1",
-        "maintainWater": false,
         "processors": "blue_skies:decay_turquoise_stonebrick",
         "projection": "rigid"
       },

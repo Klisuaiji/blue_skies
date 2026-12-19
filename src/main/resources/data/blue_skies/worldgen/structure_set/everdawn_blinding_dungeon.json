@@ -1,18 +1,15 @@
 {
   "placement": {
-    "type": "blue_skies_gel:grid_placement",
-    "allowed_near_spawn": false,
-    "exclusion_zone": {
-      "radius": 10,
-      "structures": [
-        "blue_skies:poison_dungeon"
-      ]
-    },
+    "type": "minecraft:random_spread",
     "frequency": 0.75,
-    "offset": 31,
     "salt": 353125685,
     "spacing": 45,
-    "structure": "blue_skies:everdawn_blinding_dungeon"
+    "separation": 13,
+    "spread_type": "linear",
+    "exclusion_zone": {
+      "other_set": "blue_skies:poison_dungeon",
+      "chunk_count": 10
+    }
   },
   "structures": [
     {

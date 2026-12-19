@@ -52,6 +52,6 @@ public class EverdawnBlindingDungeonStructure extends BlindingDungeonStructure {
   }
 
   public StructureType<?> type() {
-    return SkiesStructures.EVERDAWN_BLINDING_DUNGEON.getType();
+    return SkiesStructures.EVERDAWN_BLINDING_DUNGEON_TYPE;
   }
 }

@@ -712,7 +712,7 @@ public class PoisonDungeonPieces {
         int level,
         RandomSource rand) {
       super(
-          (StructurePieceType) SkiesStructures.POISON_DUNGEON.getPieceType().get(),
+          (StructurePieceType) SkiesStructures.POISON_DUNGEON_PIECE,
           0,
           templateManager,
           segment.getRandom(level, rand),
@@ -732,7 +732,7 @@ public class PoisonDungeonPieces {
         ResourceLocation name,
         RandomSource rand) {
       super(
-          (StructurePieceType) SkiesStructures.POISON_DUNGEON.getPieceType().get(),
+          (StructurePieceType) SkiesStructures.POISON_DUNGEON_PIECE,
           0,
           templateManager,
           name,
@@ -745,7 +745,7 @@ public class PoisonDungeonPieces {
 
     public Piece(StructurePieceSerializationContext context, CompoundTag nbt) {
       super(
-          (StructurePieceType) SkiesStructures.POISON_DUNGEON.getPieceType().get(),
+          (StructurePieceType) SkiesStructures.POISON_DUNGEON_PIECE,
           nbt,
           context.structureTemplateManager());
       this.hasKey = nbt.getBoolean("HasKey");

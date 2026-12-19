@@ -6,7 +6,6 @@ import com.kulisaiji.blue_skies.world.everbright.EverbrightChunkGenerator;
 import com.kulisaiji.blue_skies.world.everbright.biome.provider.EverbrightBiomeSource;
 import com.kulisaiji.blue_skies.world.everdawn.EverdawnChunkGenerator;
 import com.kulisaiji.blue_skies.world.everdawn.biome.provider.EverdawnBiomeSource;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.StructureGelRegistries.Keys;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -73,6 +72,12 @@ public class SkiesRegistry {
       SkiesStructures.ProcessorLists.init();
     } else if (event.getRegistryKey().equals(Registries.STRUCTURE_PROCESSOR)) {
       SkiesStructureProcessors.init();
+    } else if (event.getRegistryKey().equals(Registries.STRUCTURE_TYPE)) {
+      SkiesStructures.initTypes(event);
+    } else if (event.getRegistryKey().equals(Registries.STRUCTURE_PIECE)) {
+      SkiesStructures.initPieces(event);
+    } else if (event.getRegistryKey().equals(Registries.STRUCTURE_POOL_ELEMENT)) {
+      SkiesStructurePoolElements.init();
     } else if (event.getRegistryKey().equals(Registries.CHUNK_GENERATOR)) {
       event.register(
           Registries.CHUNK_GENERATOR,
@@ -107,8 +112,6 @@ public class SkiesRegistry {
           Registries.BIOME_SOURCE, BlueSkies.locate("everdawn"), () -> EverdawnBiomeSource.CODEC);
     } else if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
       SkiesCreativeTabs.init(event);
-    } else if (event.getRegistryKey().equals(Keys.JIGSAW_TYPE)) {
-      SkiesJigsawTypes.init(event);
     } else if (event.getRegistryKey().equals(Registries.TRIGGER_TYPE)) {
       SkiesTriggers.init();
     } else if (event.getRegistryKey().equals(Registries.CUSTOM_STAT)) {

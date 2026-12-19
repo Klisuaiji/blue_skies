@@ -1,15 +1,25 @@
 {
   "processors": [
     {
-      "chance": 0.2,
-      "change_to": {
-        "Name": "blue_skies:stripped_frostbright_wood",
-        "Properties": {
-          "axis": "y"
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "blue_skies:frostbright_planks",
+            "probability": 0.2,
+            "predicate_type": "minecraft:random_block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "blue_skies:stripped_frostbright_wood",
+            "Properties": {
+              "axis": "y"
+            }
+          }
         }
-      },
-      "condition": "blue_skies:frostbright_planks",
-      "processor_type": "blue_skies_gel:replace_block"
+      ]
     }
   ]
 }

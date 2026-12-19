@@ -2,9 +2,8 @@
   "elements": [
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:village/slushlands/town_centers/2",
-        "maintainWater": false,
         "processors": "minecraft:empty",
         "projection": "rigid"
       },
@@ -12,9 +11,8 @@
     },
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:village/slushlands/town_centers/1",
-        "maintainWater": false,
         "processors": "minecraft:empty",
         "projection": "rigid"
       },
@@ -22,9 +20,8 @@
     },
     {
       "element": {
-        "element_type": "blue_skies_gel:gel_single_pool_element",
+        "element_type": "blue_skies:data_pool_element",
         "location": "blue_skies:village/slushlands/town_centers/0",
-        "maintainWater": false,
         "processors": "minecraft:empty",
         "projection": "rigid"
       },

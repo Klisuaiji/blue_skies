@@ -1873,9 +1873,8 @@ public class SkiesTagProv {
                   net.minecraft.core.registries.Registries.STRUCTURE,
                   SkiesStructures.NATURE_DUNGEON.getRegistryName()))
           .add(
-              SkiesStructures.BLUE_SKIES_VILLAGE.getStructures().entrySet().stream()
-                  .filter(e -> e.getKey() != SkiesVillageBiomes.SHADED_WOODLANDS.toString())
-                  .map(e -> ((Pointer) e.getValue()).getKey())
+              SkiesStructures.BLUE_SKIES_VILLAGE.getAllKeys().stream()
+                  .filter(key -> !key.location().getPath().equals("village_shaded_woodlands"))
                   .toArray(ResourceKey[]::new));
     }
 
@@ -1885,18 +1884,13 @@ public class SkiesTagProv {
 
     private void forge() {}
 
-    private void allConfigured(TagKey<Structure> tagKey, StructureRegistrar<?>... registrars) {
+    private void allConfigured(TagKey<Structure> tagKey, SkiesStructures.StructureRef<?>... refs) {
       TagAppender<Structure> appender = this.tag(tagKey);
 
-      for (StructureRegistrar<?> entry : registrars) {
-        entry
-            .getStructures()
-            .values()
-            .forEach(
-                r ->
-                    appender.add(
-                        (net.minecraft.resources.ResourceKey<Structure>)
-                            (net.minecraft.resources.ResourceKey<?>) r.getKey()));
+      for (SkiesStructures.StructureRef<?> entry : refs) {
+        for (ResourceKey<Structure> key : entry.getAllKeys()) {
+          appender.add(key);
+        }
       }
     }
 

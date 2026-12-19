@@ -1,12 +1,11 @@
 {
   "placement": {
-    "type": "blue_skies_gel:grid_placement",
-    "allowed_near_spawn": false,
+    "type": "minecraft:random_spread",
     "frequency": 0.75,
-    "offset": 17,
     "salt": 708855294,
     "spacing": 33,
-    "structure": "blue_skies:gatekeeper_house"
+    "separation": 15,
+    "spread_type": "linear"
   },
   "structures": [
     {

@@ -188,6 +188,21 @@ public class StructureChestUtil {
         loot);
   }
 
+  /**
+   * Places a chest whose block state is already built (facing/type set) and attaches its loot table.
+   * The state is rotated with the structure piece before placement.
+   */
+  public static void createChest(
+      BlockPos pos,
+      ServerLevelAccessor level,
+      RandomSource rand,
+      Rotation rotation,
+      BlockState state,
+      ResourceLocation loot) {
+    placeBlockWithFreshBlockEntity(level, pos, state.rotate(level, pos, rotation));
+    setLootTable(level, rand, pos, lootKey(loot));
+  }
+
   /** Old templates sometimes mark a plain vanilla chest; use a Blue Skies wood chest instead. */
   private static Block dimensionChest(ResourceLocation id) {
     Block block = BuiltInRegistries.BLOCK.get(id);

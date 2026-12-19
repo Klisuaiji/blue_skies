@@ -1,6 +1,7 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
+import com.kulisaiji.blue_skies.world.util.structure_processors.AirIgnoreProcessor;
 import com.kulisaiji.blue_skies.world.util.structure_processors.RemoveSnowStructureProcessor;
 import com.kulisaiji.blue_skies.world.util.structure_processors.VinesProcessor;
 import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
@@ -25,6 +26,8 @@ public class SkiesStructureProcessors {
       register("remove_snow", RemoveSnowStructureProcessor.CODEC);
   public static final StructureProcessorType<VinesProcessor> VINES =
       register("vines", VinesProcessor.CODEC);
+  public static final StructureProcessorType<AirIgnoreProcessor> AIR_IGNORE =
+      register("air_ignore", AirIgnoreProcessor.CODEC);
 
   public static void init() {}
 
