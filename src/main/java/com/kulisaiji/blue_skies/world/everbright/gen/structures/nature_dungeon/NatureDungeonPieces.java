@@ -13,10 +13,9 @@ import com.kulisaiji.blue_skies.util.MLSimplexNoise;
 import com.kulisaiji.blue_skies.util.StringUtil;
 import com.kulisaiji.blue_skies.util.StructureChestUtil;
 import com.kulisaiji.blue_skies.world.util.structure_processors.VinesProcessor;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.GelTemplateStructurePiece;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.IColoredBoundingBox;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RandomBlockSwapProcessor;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
+import com.kulisaiji.blue_skies.world.structure.SkiesTemplateStructurePiece;
+import com.kulisaiji.blue_skies.world.structure.processor.RandomBlockSwapProcessor;
+import com.kulisaiji.blue_skies.world.structure.processor.RemoveFillerProcessor;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1290,7 +1289,7 @@ public class NatureDungeonPieces {
     }
   }
 
-  public static class Piece extends GelTemplateStructurePiece implements IColoredBoundingBox {
+  public static class Piece extends SkiesTemplateStructurePiece {
     private final int floor;
     private final boolean hasKey;
     private final boolean hasChests;
@@ -1402,7 +1401,7 @@ public class NatureDungeonPieces {
         settings.setRotationPivot(centerPos);
       }
 
-      settings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
+      settings.addProcessor(RemoveFillerProcessor.INSTANCE);
       settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
       if (this.genDepth == 0) {
         settings.addProcessor(
@@ -1570,9 +1569,6 @@ public class NatureDungeonPieces {
       }
     }
 
-    public int getBoundingBoxColor() {
-      return this.hasKey ? IColoredBoundingBox.RED : IColoredBoundingBox.GREEN;
-    }
   }
 
   protected static class Room {

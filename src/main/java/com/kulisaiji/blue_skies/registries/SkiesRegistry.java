@@ -68,8 +68,6 @@ public class SkiesRegistry {
       SkiesFeatures.Carvers.init(event);
     } else if (event.getRegistryKey().equals(Registries.PARTICLE_TYPE)) {
       SkiesParticles.init(event);
-    } else if (event.getRegistryKey().equals(Registries.PROCESSOR_LIST)) {
-      SkiesStructures.ProcessorLists.init();
     } else if (event.getRegistryKey().equals(Registries.STRUCTURE_PROCESSOR)) {
       SkiesStructureProcessors.init();
     } else if (event.getRegistryKey().equals(Registries.STRUCTURE_TYPE)) {

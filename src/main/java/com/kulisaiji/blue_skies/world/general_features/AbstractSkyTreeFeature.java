@@ -2,7 +2,6 @@ package com.kulisaiji.blue_skies.world.general_features;
 
 import com.kulisaiji.blue_skies.blocks.misc.SkyWebbingBlock;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesStructureTags;
-import com.kulisaiji.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -64,8 +63,7 @@ public abstract class AbstractSkyTreeFeature extends TreeFeature implements IStr
     this.natural = natural;
   }
 
-  @Internal
-  public final boolean doPlace(
+    public final boolean doPlace(
       WorldGenLevel level,
       RandomSource rand,
       BlockPos pos,

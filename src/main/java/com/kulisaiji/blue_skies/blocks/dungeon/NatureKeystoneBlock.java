@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.blocks.dungeon;
 
 import com.kulisaiji.blue_skies.block_entity.KeystoneBlockEntity;
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

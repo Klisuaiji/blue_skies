@@ -1,8 +1,8 @@
 package com.kulisaiji.blue_skies;
 
 import com.google.common.collect.ImmutableSet;
-import com.kulisaiji.blue_skies.lib.gel.api.config.ConfigBuilder;
-import com.kulisaiji.blue_skies.lib.gel.api.config.ConfigValueWrapper;
+import com.kulisaiji.blue_skies.config.ConfigBuilder;
+import com.kulisaiji.blue_skies.config.ConfigValueWrapper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

@@ -1,19 +1,20 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
+import com.kulisaiji.blue_skies.registries.core.DimensionRegistrar;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.world.DimensionAccessHelper;
 import com.kulisaiji.blue_skies.world.SkiesSurfaceRuleData;
 import com.kulisaiji.blue_skies.world.everbright.EverbrightChunkGenerator;
 import com.kulisaiji.blue_skies.world.everdawn.EverdawnChunkGenerator;
-import com.kulisaiji.blue_skies.lib.gel.api.dimension.DimensionAccessHelper;
-import com.kulisaiji.blue_skies.lib.gel.api.dimension.DimensionTypeBuilder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.DimensionRegistrar;
 import java.util.OptionalLong;
 import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -32,12 +33,7 @@ public class SkiesDimensions {
 
   private static DimensionRegistrar createEverbright() {
     Function<BootstrapContext<?>, DimensionType> dimType =
-        c ->
-            DimensionTypeBuilder.of()
-                .fixedTime(OptionalLong.of(6000L))
-                .minY(0)
-                .effects(EVERBRIGHT_ID)
-                .build();
+        c -> createDimensionType(OptionalLong.of(6000L), EVERBRIGHT_ID);
     Function<BootstrapContext<?>, NoiseGeneratorSettings> noiseSettings =
         c ->
             DimensionAccessHelper.newDimensionSettings(
@@ -57,12 +53,7 @@ public class SkiesDimensions {
 
   private static DimensionRegistrar createEverdawn() {
     Function<BootstrapContext<?>, DimensionType> dimType =
-        c ->
-            DimensionTypeBuilder.of()
-                .fixedTime(OptionalLong.of(23200L))
-                .minY(0)
-                .effects(EVERDAWN_ID)
-                .build();
+        c -> createDimensionType(OptionalLong.of(23200L), EVERDAWN_ID);
     Function<BootstrapContext<?>, NoiseGeneratorSettings> noiseSettings =
         c ->
             DimensionAccessHelper.newDimensionSettings(
@@ -78,6 +69,26 @@ public class SkiesDimensions {
             new EverdawnChunkGenerator(
                 c.lookup(Registries.BIOME), c.lookup(Registries.NOISE_SETTINGS));
     return new DimensionRegistrar(EVERDAWN_ID, dimType, noiseSettings, chunkGen);
+  }
+
+  /** Builds a sky dimension type with the mod's historical defaults. */
+  private static DimensionType createDimensionType(OptionalLong fixedTime, ResourceLocation effects) {
+    return new DimensionType(
+        fixedTime,
+        true,
+        false,
+        false,
+        true,
+        1.0,
+        true,
+        false,
+        0,
+        384,
+        384,
+        BlockTags.INFINIBURN_OVERWORLD,
+        effects,
+        0.0F,
+        new DimensionType.MonsterSettings(false, true, UniformInt.of(0, 7), 0));
   }
 
   private static NoiseSettings dummyNoise() {

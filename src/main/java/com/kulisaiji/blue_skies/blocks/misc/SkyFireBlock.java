@@ -1,9 +1,9 @@
 package com.kulisaiji.blue_skies.blocks.misc;
 
+import com.kulisaiji.blue_skies.blocks.portal.BaseSkyPortalBlock;
 import com.kulisaiji.blue_skies.blocks.portal.SkyPortalBlock;
 import com.kulisaiji.blue_skies.entities.util.interfaces.ISkyBossMob;
 import com.kulisaiji.blue_skies.events.SkiesPlayerEvents;
-import com.kulisaiji.blue_skies.lib.gel.api.block.GelPortalBlock;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -29,13 +29,13 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Blue Skies Fire block. */
 public class SkyFireBlock extends FireBlock {
   private final Supplier<MobEffectInstance> effect;
-  public final Supplier<GelPortalBlock> portalBlock;
+  public final Supplier<BaseSkyPortalBlock> portalBlock;
   public final TagKey<Block> baseBlocks;
 
   public SkyFireBlock(
       Properties prop,
       Supplier<MobEffectInstance> effect,
-      Supplier<GelPortalBlock> portalBlock,
+      Supplier<BaseSkyPortalBlock> portalBlock,
       TagKey<Block> baseBlocks) {
     super(prop);
     this.effect = effect;

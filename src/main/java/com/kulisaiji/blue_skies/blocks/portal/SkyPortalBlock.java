@@ -8,10 +8,7 @@ import com.kulisaiji.blue_skies.registries.SkiesDimensions;
 import com.kulisaiji.blue_skies.registries.SkiesParticles;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.util.LogicUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.block.GelPortalBlock;
-import com.kulisaiji.blue_skies.lib.gel.api.dimension.portal.GelPortalForcer;
-import com.kulisaiji.blue_skies.lib.gel.api.dimension.portal.GelPortalShape;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.StructureAccessHelper;
+import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -44,7 +41,7 @@ import net.neoforged.api.distmarker.OnlyIn;
  * Portal block that links the two Blue Skies dimensions; the actual teleport logic lives in the
  * Structure Gel portal framework.
  */
-public abstract class SkyPortalBlock extends GelPortalBlock {
+public abstract class SkyPortalBlock extends BaseSkyPortalBlock {
   public static final List<Block> ALLOWED_INSIDE_BLOCKS =
       ImmutableList.of(
           Blocks.FIRE,
@@ -217,8 +214,8 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
    * behaviour the mod had with the old structure_gel teleporter.
    */
   @Override
-  public GelPortalForcer.PortalCreator getPortalCreator() {
-    return GelPortalForcer.PortalCreator.SURFACE_BIASED;
+  public BaseSkyPortalForcer.PortalCreator getPortalCreator() {
+    return BaseSkyPortalForcer.PortalCreator.SURFACE_BIASED;
   }
 
   /**
@@ -233,21 +230,21 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
   /**
    * @return True if there is a valid portal frame (of any axis) at the given position.
    */
-  public static boolean hasPortalFrame(Level level, BlockPos pos, GelPortalBlock portal) {
-    Optional<GelPortalShape> shape =
-        portal.getPortalFinder().findPortalShape(level, pos, GelPortalShape::isValid, Axis.X);
+  public static boolean hasPortalFrame(Level level, BlockPos pos, BaseSkyPortalBlock portal) {
+    Optional<SkyPortalShape> shape =
+        portal.getPortalFinder().findPortalShape(level, pos, SkyPortalShape::isValid, Axis.X);
     return shape.isPresent();
   }
 
   /**
    * @return True if a portal was successfully lit at the given position.
    */
-  public static boolean lightPortal(Level level, BlockPos pos, GelPortalBlock portal) {
+  public static boolean lightPortal(Level level, BlockPos pos, BaseSkyPortalBlock portal) {
     if (!portal.inPortalDimension(level.dimension())) {
       return false;
     }
 
-    Optional<GelPortalShape> shape =
+    Optional<SkyPortalShape> shape =
         portal.getPortalFinder().findEmptyPortalShape(level, pos, Axis.X);
     if (shape.isEmpty()) {
       return false;
@@ -262,8 +259,8 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
    * search/create position is shifted away from dungeon structures so that portals never end up
    * inside a dungeon.
    */
-  public static class SkyPortalForcer extends GelPortalForcer {
-    public SkyPortalForcer(ServerLevel level, GelPortalBlock portal) {
+  public static class SkyPortalForcer extends BaseSkyPortalForcer {
+    public SkyPortalForcer(ServerLevel level, BaseSkyPortalBlock portal) {
       super(level, portal);
     }
 
@@ -282,13 +279,13 @@ public abstract class SkyPortalBlock extends GelPortalBlock {
 
     @Override
     public Optional<FoundRectangle> createPortal(
-        GelPortalForcer portalForcer, BlockPos pos, Axis axis) {
+        BaseSkyPortalForcer portalForcer, BlockPos pos, Axis axis) {
       return super.createPortal(portalForcer, shiftPosition(this.level, pos), axis);
     }
   }
 
   @Override
-  public GelPortalForcer getPortalForcer(ServerLevel from) {
+  public BaseSkyPortalForcer getPortalForcer(ServerLevel from) {
     return new SkyPortalForcer(from, this);
   }
 

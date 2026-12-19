@@ -8,7 +8,7 @@ import com.kulisaiji.blue_skies.items.util.ToolUtils;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesDimensions;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistryHelper;
+import com.kulisaiji.blue_skies.registries.core.RegistryHelper;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BiomeColors;

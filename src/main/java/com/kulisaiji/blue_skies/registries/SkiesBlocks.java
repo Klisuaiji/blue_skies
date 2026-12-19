@@ -90,7 +90,7 @@ import com.kulisaiji.blue_skies.blocks.util.SkiesTreeGrowers;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesBlockTags;
 import com.kulisaiji.blue_skies.entities.util.SkiesDungeonType;
 import com.kulisaiji.blue_skies.events.SkiesMappingChanges;
-import com.kulisaiji.blue_skies.lib.gel.api.util.GelCollectors;
+import com.kulisaiji.blue_skies.util.CollectionUtil;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -697,7 +697,7 @@ public class SkiesBlocks {
                 new SkyGrassBlock.GrassProperties(
                     () -> short_turquoise_grass,
                     () -> turquoise_dirt,
-                    GelCollectors.mapOf(
+                    CollectionUtil.mapOf(
                         (Supplier<Block>) () -> turquoise_dirt,
                         (Supplier<Block>) () -> turquoise_grass_block,
                         new Object[0]))));
@@ -930,7 +930,7 @@ public class SkiesBlocks {
                 new SkyGrassBlock.GrassProperties(
                     () -> short_lunar_grass,
                     () -> lunar_dirt,
-                    GelCollectors.mapOf(
+                    CollectionUtil.mapOf(
                         (Supplier<Block>) () -> lunar_dirt,
                         (Supplier<Block>) () -> lunar_grass_block,
                         new Object[0]))));

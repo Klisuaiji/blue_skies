@@ -8,7 +8,7 @@ import com.kulisaiji.blue_skies.crafting.ToolRecipeBuilder;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesItemTags;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
-import com.kulisaiji.blue_skies.lib.gel.api.util.GelCollectors;
+import com.kulisaiji.blue_skies.util.CollectionUtil;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1165,7 +1165,7 @@ public class SkiesRecipeProv extends RecipeProvider {
         .unlockedBy(this.hasItem, has(SkiesItems.azulfo_horn))
         .save(this.con, BlueSkies.find("bone_meal_from_azulfo"));
     Map<ItemLike, ItemLike> flowerDyeMap =
-        GelCollectors.mapOf(
+        CollectionUtil.mapOf(
             SkiesBlocks.snowbloom,
             Items.WHITE_DYE,
             new Object[] {

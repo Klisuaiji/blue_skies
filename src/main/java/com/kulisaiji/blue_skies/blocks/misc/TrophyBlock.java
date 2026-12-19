@@ -4,7 +4,7 @@ import com.kulisaiji.blue_skies.block_entity.TrophyBlockEntity;
 import com.kulisaiji.blue_skies.compat.*;
 import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
 import com.kulisaiji.blue_skies.util.DirectionUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

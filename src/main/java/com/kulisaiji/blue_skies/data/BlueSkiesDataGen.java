@@ -14,7 +14,7 @@ import com.kulisaiji.blue_skies.data.providers.journal.JournalRequirementProv;
 import com.kulisaiji.blue_skies.data.providers.journal.JournalSectionProv;
 import com.kulisaiji.blue_skies.registries.SkiesConfiguredFeatures;
 import com.kulisaiji.blue_skies.registries.SkiesFeaturePlacements;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup.Provider;

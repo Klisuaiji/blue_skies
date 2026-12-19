@@ -3,7 +3,7 @@ package com.kulisaiji.blue_skies.client.renders.entities.misc;
 import com.kulisaiji.blue_skies.blocks.dungeon.SkyDecayingSpikeBlock;
 import com.kulisaiji.blue_skies.entities.hostile.boss.summons.DecayingSpikeEntity;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

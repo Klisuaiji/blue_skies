@@ -9,6 +9,7 @@ public class SkiesStructureTags {
   public static final TagKey<Structure> DUNGEONS = tag("dungeons");
   public static final TagKey<Structure> GATEKEEPER_HOUSES = tag("gatekeeper_houses");
   public static final TagKey<Structure> TREE_DISALLOWED = tag("tree_disallowed");
+  public static final TagKey<Structure> LAKE_PROOF = tag("lake_proof");
 
   public static void init() {}
 

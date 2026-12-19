@@ -3,7 +3,7 @@ package com.kulisaiji.blue_skies.entities.hostile;
 import com.kulisaiji.blue_skies.compat.*;
 import com.kulisaiji.blue_skies.entities.util.base.SkiesMonsterEntity;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;

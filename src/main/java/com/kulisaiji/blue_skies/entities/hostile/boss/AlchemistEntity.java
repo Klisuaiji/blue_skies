@@ -14,7 +14,7 @@ import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.registries.SkiesParticles;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

@@ -10,9 +10,9 @@ import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import com.kulisaiji.blue_skies.util.StructureChestUtil;
 import com.kulisaiji.blue_skies.world.util.GenerationBiomes;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.GelTemplateStructurePiece;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RandomBlockSwapProcessor;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
+import com.kulisaiji.blue_skies.world.structure.SkiesTemplateStructurePiece;
+import com.kulisaiji.blue_skies.world.structure.processor.RandomBlockSwapProcessor;
+import com.kulisaiji.blue_skies.world.structure.processor.RemoveFillerProcessor;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
@@ -140,7 +140,7 @@ public class EverdawnBlindingDungeonPieces {
     return BlueSkies.locate("dungeons/everdawn/blinding/" + location);
   }
 
-  public static class Piece extends GelTemplateStructurePiece {
+  public static class Piece extends SkiesTemplateStructurePiece {
     public Piece(
         StructureTemplateManager structureManager,
         ResourceLocation name,
@@ -183,7 +183,7 @@ public class EverdawnBlindingDungeonPieces {
               .setMirror(Mirror.NONE)
               .setRotationPivot(centerPos);
       placementSettings.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
-      placementSettings.addProcessor(RemoveGelStructureProcessor.INSTANCE);
+      placementSettings.addProcessor(RemoveFillerProcessor.INSTANCE);
       placementSettings.addProcessor(
           new RandomBlockSwapProcessor(
               SkiesBlocks.blinding_stone, 0.1F, SkiesBlocks.glowing_blinding_stone));

@@ -17,20 +17,16 @@
     "SecondaryPoiSensorMixin",
     "BlockStateBaseMixin",
     "LocateCommandMixin",
-    "gel.BlockMixin",
-    "gel.ChunkAccessMixin$Access",
-    "gel.ChunkGeneratorMixin",
-                    "gel.LakeFeatureMixin",
-    "gel.LevelTicksMixin",
-            "gel.StructureBlockEntityMixin",
-    "gel.StructureMixin",
-    "gel.StructureTemplateAccessor",
-    "gel.StructureTemplateManagerMixin",
-    "gel.TemplateMixins$PlaceCommandMixin",
-    "gel.TemplateMixins$StructureBlockEntityMixin",
-    "gel.TemplateMixins$StructurePlaceSettingsMixin",
-    "gel.TemplateMixins$StructureTemplateMixin",
-    "gel.TemplateStructurePieceMixin"
+    "ChunkAccessMixin$Access",
+    "SkyChunkGeneratorMixin",
+    "SkyLakeFeatureMixin",
+    "TemplateMixins$PlaceCommandMixin",
+    "TemplateMixins$StructureBlockEntityMixin",
+    "TemplateMixins$StructurePlaceSettingsMixin",
+    "TemplateMixins$StructureTemplateMixin",
+    "TemplateStructurePieceMixin",
+    "SkyStructureMixin",
+    "StructureBlockDetectSizeMixin"
   ],
   "client": [
     "LevelRendererMixin",
@@ -43,8 +39,8 @@
     "MinecraftMixin",
     "PackRepositoryMixin",
     "LocalPlayerPortalSoundMixin",
-    "gel.client.ArmorTrimMixins$SpriteSourceListMixin",
-    "gel.client.ArmorTrimMixins$EquipmentLayerRendererMixin"
+    "client.ArmorTrimMixins$SpriteSourceListMixin",
+    "client.ArmorTrimMixins$EquipmentLayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

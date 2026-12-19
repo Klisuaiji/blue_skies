@@ -2,9 +2,9 @@ package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.items.util.SkiesArmorMaterial;
 import com.kulisaiji.blue_skies.util.StringUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.events.RegisterArmorTrimTexturesEvent;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.events.RegisterArmorTrimTexturesEvent;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.Util;

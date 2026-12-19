@@ -2,7 +2,6 @@ package com.kulisaiji.blue_skies.world.general_features.carver;
 
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesBlockTags;
 import com.kulisaiji.blue_skies.util.MLSimplexNoise;
-import com.kulisaiji.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
@@ -32,8 +31,7 @@ public class SkyNoiseCarver extends WorldCarver<CarverConfiguration> {
   }
 
   @Deprecated
-  @Internal
-  public boolean carve(
+    public boolean carve(
       CarvingContext context,
       CarverConfiguration config,
       ChunkAccess chunk,

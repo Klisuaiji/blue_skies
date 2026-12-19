@@ -3,7 +3,6 @@ package com.kulisaiji.blue_skies.data.managers;
 import com.kulisaiji.blue_skies.data.BlueSkiesData;
 import com.kulisaiji.blue_skies.network.PacketHandler;
 import com.kulisaiji.blue_skies.network.s_to_c.SyncDataRegistryPacket;
-import com.kulisaiji.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.datafixers.util.Pair;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -26,8 +25,7 @@ public abstract class SkiesSyncedDataManager<K, V, T extends SkiesSyncedDataMana
     PacketHandler.sendToClient(this.getPacket(), serverPlayer);
   }
 
-  @Internal
-  public void setData(SkiesSyncedDataManager<?, ?, ?> newInstance) {
+    public void setData(SkiesSyncedDataManager<?, ?, ?> newInstance) {
     this.data = (Map<K, V>) newInstance.getData();
   }
 

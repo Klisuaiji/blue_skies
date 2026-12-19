@@ -2,7 +2,7 @@ package com.kulisaiji.blue_skies.entities.villager.tasks;
 
 import com.google.common.collect.ImmutableMap;
 import com.kulisaiji.blue_skies.entities.villager.GatekeeperEntity;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.Optional;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;

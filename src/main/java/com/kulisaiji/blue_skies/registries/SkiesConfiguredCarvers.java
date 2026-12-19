@@ -2,8 +2,8 @@ package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesBlockTags;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;

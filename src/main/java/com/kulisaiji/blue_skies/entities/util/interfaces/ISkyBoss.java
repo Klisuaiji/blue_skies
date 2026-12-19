@@ -11,7 +11,7 @@ import com.kulisaiji.blue_skies.items.LootBagItem;
 import com.kulisaiji.blue_skies.items.util.IRarityItem;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.registries.SkiesStats;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;

@@ -1,9 +1,9 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.Registrar.Pointer;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.registries.core.Registrar.Pointer;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageType;
 

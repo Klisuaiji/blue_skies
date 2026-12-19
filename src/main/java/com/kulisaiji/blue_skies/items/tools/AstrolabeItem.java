@@ -9,7 +9,7 @@ import com.kulisaiji.blue_skies.registries.SkiesPoiTypes;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.util.EntityUtil;
 import com.kulisaiji.blue_skies.util.StringUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;

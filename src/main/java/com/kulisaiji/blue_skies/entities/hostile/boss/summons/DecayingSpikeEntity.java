@@ -6,7 +6,7 @@ import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesDamageSources;
 import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
 import com.kulisaiji.blue_skies.util.EntityUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;

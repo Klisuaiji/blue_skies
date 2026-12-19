@@ -6,7 +6,7 @@ import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.util.EntityUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;

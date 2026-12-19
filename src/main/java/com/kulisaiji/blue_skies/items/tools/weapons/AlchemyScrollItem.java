@@ -5,7 +5,7 @@ import com.kulisaiji.blue_skies.entities.hostile.boss.summons.DecayingSpikeEntit
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.util.StringUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;

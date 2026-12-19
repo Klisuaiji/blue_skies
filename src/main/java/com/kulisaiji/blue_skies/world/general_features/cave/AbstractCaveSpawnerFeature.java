@@ -3,9 +3,9 @@ package com.kulisaiji.blue_skies.world.general_features.cave;
 import com.google.common.collect.Lists;
 import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.util.StructureChestUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.GelTemplate;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.base.IModifyState;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.processor.RemoveGelStructureProcessor;
+import com.kulisaiji.blue_skies.world.structure.TemplatePlacer;
+import com.kulisaiji.blue_skies.world.structure.ModifyState;
+import com.kulisaiji.blue_skies.world.structure.processor.RemoveFillerProcessor;
 import com.mojang.serialization.Codec;
 import java.util.List;
 import java.util.function.Supplier;
@@ -79,8 +79,8 @@ public abstract class AbstractCaveSpawnerFeature
               .setBoundingBox(bounds)
               .setRotationPivot(new BlockPos(size.getX() / 2, 0, size.getZ() / 2))
               .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR)
-              .addProcessor(RemoveGelStructureProcessor.INSTANCE);
-      GelTemplate.placeInWorld(
+              .addProcessor(RemoveFillerProcessor.INSTANCE);
+      TemplatePlacer.placeInWorld(
           template, world, placePos, placePos, placementSettings, rand, 4, templateData);
       StructurePlaceSettings tempSettings =
           new StructurePlaceSettings()
@@ -126,7 +126,7 @@ public abstract class AbstractCaveSpawnerFeature
     return this.templates.get(rand.nextInt(this.templates.size()));
   }
 
-  public abstract static class SpawnerTemplateData implements IModifyState {
+  public abstract static class SpawnerTemplateData implements ModifyState {
     public final ResourceLocation templateName;
     public final Supplier<EntityType<?>> spawnerMob;
 

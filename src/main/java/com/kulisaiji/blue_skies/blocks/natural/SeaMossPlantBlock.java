@@ -1,8 +1,8 @@
 package com.kulisaiji.blue_skies.blocks.natural;
 
 import com.kulisaiji.blue_skies.util.DirectionUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.GelCollectors;
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.CollectionUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -50,12 +50,12 @@ public class SeaMossPlantBlock extends BushBlock
   public static final BooleanProperty EAST = BlockStateProperties.EAST;
   public static final BooleanProperty WEST = BlockStateProperties.WEST;
   private static final Map<Direction, BooleanProperty> DIRECTION_TO_PROP =
-      GelCollectors.mapOf(
+      CollectionUtil.mapOf(
           Direction.NORTH,
           NORTH,
           new Object[] {Direction.SOUTH, SOUTH, Direction.EAST, EAST, Direction.WEST, WEST});
   private static final Map<Direction, VoxelShape> DIRECTION_TO_SHAPE =
-      GelCollectors.mapOf(
+      CollectionUtil.mapOf(
           Direction.NORTH,
           NORTH_SHAPE,
           new Object[] {

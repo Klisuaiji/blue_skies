@@ -1,9 +1,9 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.biome_modifiers.PurifyBiome;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.registries.core.Registrar.Static;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import com.mojang.serialization.MapCodec;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;

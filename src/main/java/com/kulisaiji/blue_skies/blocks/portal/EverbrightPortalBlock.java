@@ -3,7 +3,6 @@ package com.kulisaiji.blue_skies.blocks.portal;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesDimensions;
 import com.kulisaiji.blue_skies.registries.SkiesPoiTypes;
-import com.kulisaiji.blue_skies.lib.gel.api.block.GelPortalBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -26,7 +25,7 @@ public class EverbrightPortalBlock extends SkyPortalBlock {
     return true;
   }
 
-  public MapCodec<? extends GelPortalBlock> codec() {
+  public MapCodec<? extends BaseSkyPortalBlock> codec() {
     return CODEC;
   }
 

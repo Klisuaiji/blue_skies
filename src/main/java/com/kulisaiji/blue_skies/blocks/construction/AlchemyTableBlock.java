@@ -3,7 +3,7 @@ package com.kulisaiji.blue_skies.blocks.construction;
 import com.kulisaiji.blue_skies.client.gui.menu.AlchemyTableMenu;
 import com.kulisaiji.blue_skies.registries.SkiesStats;
 import com.kulisaiji.blue_skies.util.DirectionUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.HashMap;
 import java.util.Map;

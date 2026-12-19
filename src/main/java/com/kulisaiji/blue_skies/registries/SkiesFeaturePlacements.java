@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.BlueSkies;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.asm_hooks;
 
 import com.kulisaiji.blue_skies.registries.SkiesParticles;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleOptions;
 

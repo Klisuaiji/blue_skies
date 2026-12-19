@@ -18,7 +18,6 @@
  *   <li>{@code data} - codec-backed data files and their managers</li>
  *   <li>{@code asm_hooks} - plain static helpers that mixins call into</li>
  *   <li>{@code mixin} - the mixins themselves, which should stay as thin as possible</li>
- *   <li>{@code lib.gel} - the embedded Structure Gel API</li>
  * </ul>
  */
 package com.kulisaiji.blue_skies;

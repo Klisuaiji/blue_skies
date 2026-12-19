@@ -6,7 +6,7 @@ import com.kulisaiji.blue_skies.entities.util.MovingEntitySound;
 import com.kulisaiji.blue_skies.registries.SkiesDamageSources;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
 import com.kulisaiji.blue_skies.util.EntityUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.EnumSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;

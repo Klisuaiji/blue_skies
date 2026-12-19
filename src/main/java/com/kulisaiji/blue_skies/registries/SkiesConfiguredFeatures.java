@@ -11,7 +11,7 @@ import com.kulisaiji.blue_skies.world.general_features.cave.CavePlantFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.CaveVineFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.CaveWallFeature;
 import com.kulisaiji.blue_skies.world.general_features.cave.SkyDripstoneFeature;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

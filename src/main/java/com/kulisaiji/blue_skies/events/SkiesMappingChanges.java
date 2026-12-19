@@ -4,7 +4,6 @@ import com.kulisaiji.blue_skies.BlueSkies;
 import com.kulisaiji.blue_skies.registries.SkiesBlockEntityTypes;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
-import com.kulisaiji.blue_skies.lib.gel.core.registry.SGRegistry.Blocks;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -26,7 +25,6 @@ public class SkiesMappingChanges {
     add(registry, "glowing_nature_slab", SkiesBlocks.glowing_nature_stone_slab);
     add(registry, "glowing_nature_stairs", SkiesBlocks.glowing_nature_stone_stairs);
     add(registry, "glowing_nature_wall", SkiesBlocks.glowing_nature_stonebrick_wall);
-    add(registry, "structure_filler", Blocks.RED_GEL.getName());
     add(registry, "corn", SkiesBlocks.pine_fruits);
     add(registry, "cabbage", SkiesBlocks.winter_leaves);
     add(registry, "raspberry_bush", SkiesBlocks.brewberry_bush);
@@ -86,7 +84,6 @@ public class SkiesMappingChanges {
     add(registry, "glowing_nature_slab", (ItemLike) SkiesBlocks.glowing_nature_stone_slab);
     add(registry, "glowing_nature_stairs", (ItemLike) SkiesBlocks.glowing_nature_stone_stairs);
     add(registry, "glowing_nature_wall", (ItemLike) SkiesBlocks.glowing_nature_stonebrick_wall);
-    add(registry, "structure_filler", Blocks.RED_GEL.getName());
     add(registry, "corn", SkiesItems.pine_fruit);
     add(registry, "cabbage", SkiesItems.winter_leaves);
     add(registry, "raspberry_bush", (ItemLike) SkiesBlocks.brewberry_bush);

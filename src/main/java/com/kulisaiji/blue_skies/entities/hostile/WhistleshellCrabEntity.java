@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.entities.hostile;
 
 import com.kulisaiji.blue_skies.entities.util.base.SkiesMonsterEntity;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;

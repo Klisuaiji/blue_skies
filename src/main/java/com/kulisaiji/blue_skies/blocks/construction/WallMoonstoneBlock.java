@@ -1,6 +1,6 @@
 package com.kulisaiji.blue_skies.blocks.construction;
 
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;

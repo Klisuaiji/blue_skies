@@ -2,7 +2,7 @@ package com.kulisaiji.blue_skies.world.general_features;
 
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.StructureAccessHelper;
+import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Supplier;

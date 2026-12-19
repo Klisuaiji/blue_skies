@@ -4,7 +4,7 @@ import com.kulisaiji.blue_skies.blocks.natural.FruitLeavesBlock;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import com.kulisaiji.blue_skies.util.DirectionUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.structure.StructureAccessHelper;
+import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import com.mojang.serialization.Codec;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;

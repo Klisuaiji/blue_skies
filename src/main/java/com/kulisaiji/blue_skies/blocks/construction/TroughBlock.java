@@ -2,7 +2,7 @@ package com.kulisaiji.blue_skies.blocks.construction;
 
 import com.kulisaiji.blue_skies.data.objects.tags.SkiesItemTags;
 import com.kulisaiji.blue_skies.util.DirectionUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.VoxelShapeUtil;
+import com.kulisaiji.blue_skies.util.VoxelShapeUtil;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -1,6 +1,6 @@
 package com.kulisaiji.blue_skies.asm_hooks;
 
-import com.kulisaiji.blue_skies.lib.gel.api.structure.StructureAccessHelper;
+import com.kulisaiji.blue_skies.world.structure.StructureAccessHelper;
 import com.kulisaiji.blue_skies.registries.SkiesStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;

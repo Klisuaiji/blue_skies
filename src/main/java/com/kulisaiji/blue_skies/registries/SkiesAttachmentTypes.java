@@ -1,9 +1,9 @@
 package com.kulisaiji.blue_skies.registries;
 
 import com.kulisaiji.blue_skies.capability.SkiesPlayer;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.RegistrarHolder;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.Registrar.Static;
-import com.kulisaiji.blue_skies.lib.gel.api.registry.registrar.RegistrarHandler;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHolder;
+import com.kulisaiji.blue_skies.registries.core.Registrar.Static;
+import com.kulisaiji.blue_skies.registries.core.RegistrarHandler;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;

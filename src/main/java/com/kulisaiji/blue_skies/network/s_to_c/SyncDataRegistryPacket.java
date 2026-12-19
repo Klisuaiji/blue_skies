@@ -5,7 +5,7 @@ import com.kulisaiji.blue_skies.client.gui.screen.journal.BlueJournalScreen;
 import com.kulisaiji.blue_skies.data.BlueSkiesData;
 import com.kulisaiji.blue_skies.data.managers.SkiesSyncedDataManager;
 import com.kulisaiji.blue_skies.network.PacketHandler;
-import com.kulisaiji.blue_skies.lib.gel.api.util.NetworkUtil;
+import com.kulisaiji.blue_skies.util.NetworkUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

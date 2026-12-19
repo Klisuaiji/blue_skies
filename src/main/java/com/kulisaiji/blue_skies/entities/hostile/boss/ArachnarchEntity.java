@@ -22,7 +22,7 @@ import com.kulisaiji.blue_skies.registries.SkiesEntityTypes;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.registries.SkiesPoiTypes;
 import com.kulisaiji.blue_skies.registries.SkiesSounds;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

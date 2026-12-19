@@ -12,7 +12,7 @@ import com.kulisaiji.blue_skies.network.s_to_c.IllagerTeleportPacket;
 import com.kulisaiji.blue_skies.registries.SkiesBlocks;
 import com.kulisaiji.blue_skies.registries.SkiesItems;
 import com.kulisaiji.blue_skies.util.EntityUtil;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import java.util.EnumSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;

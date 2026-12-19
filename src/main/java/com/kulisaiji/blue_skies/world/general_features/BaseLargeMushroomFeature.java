@@ -1,7 +1,6 @@
 package com.kulisaiji.blue_skies.world.general_features;
 
 import com.google.common.collect.Sets;
-import com.kulisaiji.blue_skies.lib.gel.core.util.Internal;
 import com.mojang.serialization.Codec;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -25,8 +24,7 @@ public abstract class BaseLargeMushroomFeature extends AbstractSkyTreeFeature {
   public abstract boolean place(
       WorldGenLevel var1, RandomSource var2, BlockPos var3, BiConsumer<BlockPos, BlockState> var4);
 
-  @Internal
-  @Override
+    @Override
   public final boolean place(
       WorldGenLevel world,
       RandomSource rand,

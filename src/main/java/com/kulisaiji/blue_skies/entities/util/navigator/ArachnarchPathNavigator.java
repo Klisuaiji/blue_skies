@@ -1,7 +1,7 @@
 package com.kulisaiji.blue_skies.entities.util.navigator;
 
 import com.kulisaiji.blue_skies.entities.hostile.boss.ArachnarchEntity;
-import com.kulisaiji.blue_skies.lib.gel.api.util.Positions;
+import com.kulisaiji.blue_skies.util.Positions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
