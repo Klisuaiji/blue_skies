@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
@@ -34,39 +35,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Client mixins that add modded trim sprites and emissive trim materials. */
-public final class ArmorTrimMixins {
-  private static final ResourceLocation ARMOR_TRIMS_ATLAS =
-      ResourceLocation.withDefaultNamespace("armor_trims");
-  private static final ResourceLocation BLOCKS_ATLAS =
-      ResourceLocation.withDefaultNamespace("blocks");
-  private static final ResourceLocation VANILLA_TRIM_PALETTE =
-      ResourceLocation.withDefaultNamespace("trims/color_palettes/trim_palette");
-
-  private ArmorTrimMixins() {}
-
-  /** Result of firing {@link RegisterArmorTrimTexturesEvent} for one atlas load. */
-  private record TrimRegistrations(
-      Set<ResourceLocation> armorPatterns,
-      Set<ResourceLocation> patterns,
-      Map<String, ResourceLocation> trimMaterials,
-      Map<ResourceKey<TrimMaterial>, Integer> materialLight) {
-    static TrimRegistrations collect() {
-      TrimRegistrations registrations =
-          new TrimRegistrations(
-              new HashSet<>(), new HashSet<>(), new HashMap<>(), new HashMap<>());
-      ModLoader.postEvent(new RegisterArmorTrimTexturesEvent(
-          registrations.armorPatterns,
-          registrations.patterns,
-          registrations.trimMaterials,
-          registrations.materialLight));
-      TrimLightData.setMaterialLight(registrations.materialLight);
-      return registrations;
-    }
-  }
-
+/**
+ * Client mixins that add modded trim sprites and emissive trim materials.
+ *
+ * <p>Keep all helper code inside the nested mixin classes: Mixin rejects loading the outer class
+ * in a mixin package when a nested mixin references it.
+ */
+public class ArmorTrimMixins {
   @Mixin(value = SpriteSourceList.class, remap = false)
   private abstract static class SpriteSourceListMixin {
+    private static final ResourceLocation ARMOR_TRIMS_ATLAS =
+        ResourceLocation.withDefaultNamespace("armor_trims");
+    private static final ResourceLocation BLOCKS_ATLAS =
+        ResourceLocation.withDefaultNamespace("blocks");
+    private static final ResourceLocation VANILLA_TRIM_PALETTE =
+        ResourceLocation.withDefaultNamespace("trims/color_palettes/trim_palette");
+
     /** Appends modded pattern and palette sprites to a vanilla trim atlas source. */
     @Inject(at = @At("RETURN"), method = "load")
     private static void onLoadReturn(
@@ -80,7 +64,16 @@ public final class ArmorTrimMixins {
           return;
         }
 
-        TrimRegistrations registrations = TrimRegistrations.collect();
+        // Data filled into these collections by firing the register event.
+        Set<ResourceLocation> armorPatterns = new HashSet<>();
+        Set<ResourceLocation> patterns = new HashSet<>();
+        Map<String, ResourceLocation> trimMaterials = new HashMap<>();
+        Map<ResourceKey<TrimMaterial>, Integer> materialLight = new HashMap<>();
+        ModLoader.postEvent(
+            new RegisterArmorTrimTexturesEvent(
+                armorPatterns, patterns, trimMaterials, materialLight));
+        TrimLightData.setMaterialLight(materialLight);
+
         SpriteSourceList spriteSources = callback.getReturnValue();
         for (SpriteSource source : ((SpriteSourceListMixin) (Object) spriteSources).getSources()) {
           if (!(source instanceof PalettedPermutations permutations)
@@ -91,22 +84,22 @@ public final class ArmorTrimMixins {
           if (armorAtlas) {
             List<ResourceLocation> patternLocations =
                 Stream.concat(
-                        registrations.armorPatterns.stream(),
-                        registrations.armorPatterns.stream().map(rl -> rl.withSuffix("_leggings")))
+                        armorPatterns.stream(),
+                        armorPatterns.stream().map(rl -> rl.withSuffix("_leggings")))
                     .map(rl -> rl.withPrefix("trims/models/armor/"))
                     .toList();
             permutations.textures =
                 ImmutableList.<ResourceLocation>builder()
                     .addAll(permutations.textures)
                     .addAll(patternLocations)
-                    .addAll(registrations.patterns)
+                    .addAll(patterns)
                     .build();
           }
 
           Map<String, ResourceLocation> paletteLocations =
-              registrations.trimMaterials.entrySet().stream()
+              trimMaterials.entrySet().stream()
                   .collect(
-                      java.util.stream.Collectors.toMap(
+                      Collectors.toMap(
                           Map.Entry::getKey,
                           entry -> entry.getValue().withPrefix("trims/color_palettes/")));
           permutations.permutations =
