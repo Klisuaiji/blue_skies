@@ -51,6 +51,15 @@ public class ArcItem extends ColoredNameItem implements IArcItem, ISpecialTabIte
 
   public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
     ItemStack stack = player.getItemInHand(hand);
+
+    // Item#use runs on both sides. Equipping consumes the stack (split(1)) and writes the Curios
+    // slot capability, so doing it on the client as well double-consumes the item and corrupts the
+    // slot state. Let the client only acknowledge the interaction; the server performs the real
+    // equip after the use-item packet arrives.
+    if (world.isClientSide()) {
+      return InteractionResultHolder.success(stack);
+    }
+
     if (CuriosCompat.equip(stack, player)) {
       player.playSound(this.getEquipSound(this.arcId), 1.0F, 1.0F);
       return InteractionResultHolder.success(stack);

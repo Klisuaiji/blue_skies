@@ -13,6 +13,55 @@ base { archivesName = 'blue_skies_redux' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    // Local mirror for artifacts that some CN networks cannot resolve reliably.
+    // These groups are mirrored from the existing Gradle cache plus the four jars
+    // NeoForm 1.21.1 needs, so no network request is made for them.
+    exclusiveContent {
+        forRepository {
+            maven { url = file('local-maven').toURI() }
+        }
+        filter {
+            includeGroup("com.google.guava")
+            includeGroup("com.google.code.gson")
+            includeGroup("org.apache.logging.log4j")
+            includeGroup("org.apache.logging")
+            includeGroup("org.apache")
+            includeGroup("org.junit")
+            includeGroup("commons-io")
+            includeGroup("com.mojang")
+            includeGroup("org.checkerframework")
+            includeGroup("com.google.errorprone")
+            includeGroup("com.google.j2objc")
+            includeGroup("com.google.code.findbugs")
+            includeGroup("org.jetbrains")
+            includeGroup("org.jspecify")
+            includeGroup("io.github.llamalad7")
+            includeGroup("org.spongepowered")
+            includeGroup("com.github.oshi")
+            includeGroup("com.google.code.gson")
+            includeGroup("com.google.guava")
+            includeGroup("com.ibm.icu")
+            includeGroup("com.mojang")
+            includeGroup("commons-codec")
+            includeGroup("commons-io")
+            includeGroup("commons-logging")
+            includeGroup("io.netty")
+            includeGroup("it.unimi.dsi")
+            includeGroup("net.java.dev.jna")
+            includeGroup("net.sf.jopt-simple")
+            includeGroup("org.apache.commons")
+            includeGroup("org.apache.httpcomponents")
+            includeGroup("org.apache.logging.log4j")
+            includeGroup("org.jcraft")
+            includeGroup("org.joml")
+            includeGroup("org.lwjgl")
+            includeGroup("org.lz4")
+            includeGroup("org.slf4j")
+            includeGroup("ca.weblite")
+            includeGroup("net.neoforged")
+        }
+    }
+
     // Official NeoForge CDN mirror first: serves net.neoforged* artifacts
     // (neoforge/neoform/parchment/moddev) quickly from CN networks.
     maven { url 'https://neoforged.forgecdn.net/releases' }
@@ -36,6 +85,56 @@ dependencies {
     // the bridge is guarded by ModList.isLoaded("curios").
     compileOnly files('libs/curios-neoforge-9.6.0+1.21.1.jar')
 
+    // Local verification only: make the Minecraft library classpath explicit because the
+    // mirrored metadata-only module does not contribute these variants in offline mode.
+    compileOnly 'com.github.oshi:oshi-core:6.4.10'
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+    compileOnly 'com.google.guava:failureaccess:1.0.1'
+    compileOnly 'com.google.guava:guava:32.1.2-jre'
+    compileOnly 'com.ibm.icu:icu4j:73.2'
+    compileOnly 'com.mojang:authlib:6.0.54'
+    compileOnly 'com.mojang:blocklist:1.0.10'
+    compileOnly 'com.mojang:brigadier:1.3.10'
+    compileOnly 'com.mojang:datafixerupper:8.0.16'
+    compileOnly 'com.mojang:logging:1.2.7'
+    compileOnly 'com.mojang:patchy:2.2.10'
+    compileOnly 'com.mojang:text2speech:1.17.9'
+    compileOnly 'commons-codec:commons-codec:1.16.0'
+    compileOnly 'commons-io:commons-io:2.15.1'
+    compileOnly 'commons-logging:commons-logging:1.2'
+    compileOnly 'io.netty:netty-buffer:4.1.97.Final'
+    compileOnly 'io.netty:netty-codec:4.1.97.Final'
+    compileOnly 'io.netty:netty-common:4.1.97.Final'
+    compileOnly 'io.netty:netty-handler:4.1.97.Final'
+    compileOnly 'io.netty:netty-resolver:4.1.97.Final'
+    compileOnly 'io.netty:netty-transport-classes-epoll:4.1.97.Final'
+    compileOnly 'io.netty:netty-transport-native-unix-common:4.1.97.Final'
+    compileOnly 'io.netty:netty-transport:4.1.97.Final'
+    compileOnly 'it.unimi.dsi:fastutil:8.5.12'
+    compileOnly 'net.java.dev.jna:jna-platform:5.14.0'
+    compileOnly 'net.java.dev.jna:jna:5.14.0'
+    compileOnly 'net.sf.jopt-simple:jopt-simple:5.0.4'
+    compileOnly 'org.apache.commons:commons-compress:1.26.0'
+    compileOnly 'org.apache.commons:commons-lang3:3.14.0'
+    compileOnly 'org.apache.httpcomponents:httpclient:4.5.13'
+    compileOnly 'org.apache.httpcomponents:httpcore:4.4.16'
+    compileOnly 'org.apache.logging.log4j:log4j-api:2.22.1'
+    compileOnly 'org.apache.logging.log4j:log4j-core:2.22.1'
+    compileOnly 'org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1'
+    compileOnly 'org.jcraft:jorbis:0.0.17'
+    compileOnly 'org.joml:joml:1.10.5'
+    compileOnly 'org.lwjgl:lwjgl-freetype:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-glfw:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-jemalloc:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-openal:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-opengl:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-stb:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl-tinyfd:3.3.3'
+    compileOnly 'org.lwjgl:lwjgl:3.3.3'
+    compileOnly 'org.lz4:lz4-java:1.8.0'
+    compileOnly 'org.slf4j:slf4j-api:2.0.9'
+    compileOnly 'ca.weblite:java-objc-bridge:1.1'
+
     // MixinExtras supplies ModifyReturnValue / ModifyReceiver / ModifyExpressionValue,
     // which several mixins rely on. It has to be on both the compile classpath and the
     // annotation processor path so the injector declarations are validated.
@@ -44,6 +143,20 @@ dependencies {
 
     // Mixin AP validates injector declarations; Mojmap is also the NeoForge 1.21.1 runtime namespace.
     annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+// NeoForm's recompile step needs this annotation jar on its own classpath. Adding it when the
+// plugin creates the configurations avoids a direct download from maven.neoforged.net.
+configurations.matching {
+    it.name == 'neoFormRuntimeDependenciesCompileClasspath'
+            || it.name == 'neoFormRuntimeDependenciesRuntimeClasspath'
+}.configureEach {
+    project.dependencies.add(name, 'org.checkerframework:checker-qual:3.33.0')
+    project.dependencies.add(name, 'com.google.errorprone:error_prone_annotations:2.18.0')
+    project.dependencies.add(name, 'com.google.j2objc:j2objc-annotations:2.8')
+    project.dependencies.add(name, 'com.google.code.findbugs:jsr305:3.0.2')
+    project.dependencies.add(name, 'org.jetbrains:annotations:24.1.0')
+    project.dependencies.add(name, 'org.jspecify:jspecify:1.0.0')
 }
 
 neoForge {

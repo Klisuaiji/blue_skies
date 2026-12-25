@@ -377,19 +377,28 @@ public class SkiesEvents {
   }
 
   /**
-   * The Blue Skies dimensions now run a normal day/night cycle (roughly ten minutes each). Daytime
-   * is always clear so beds refuse to work, while the night picks a random weather locally, which is
-   * what lets the player sleep the night away.
+   * The Blue Skies dimensions keep a fixed sky (no day/night cycle), so weather is the only source
+   * of changing conditions. A small per-dimension timer flips between clear and stormy weather every
+   * couple of minutes; we drive it from game time instead of vanilla's internal weather counters so
+   * the cycle behaves the same on a fresh save and after a /weather command.
    */
+  private static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, Long>
+      SKY_WEATHER_NEXT_SWITCH = new java.util.HashMap<>();
+
   private static void tickSkyWeather(ServerLevel level) {
-    if (level.isDay()) {
-      if (level.isRaining() || level.isThundering()) {
-        level.setWeatherParameters(12000, 0, false, false);
+    long now = level.getGameTime();
+    Long next = SKY_WEATHER_NEXT_SWITCH.get(level.dimension());
+    if (next == null || now >= next) {
+      boolean stormy = level.getRandom().nextFloat() < 0.4F;
+      if (stormy) {
+        boolean thunder = level.getRandom().nextFloat() < 0.35F;
+        int duration = 1800 + level.getRandom().nextInt(1800); // 1.5-3 min of weather
+        level.setWeatherParameters(0, duration, true, thunder);
+      } else {
+        int duration = 2400 + level.getRandom().nextInt(3600); // 2-5 min of clear sky
+        level.setWeatherParameters(duration, 0, false, false);
       }
-    } else if (!level.isRaining()) {
-      boolean thunder = level.getRandom().nextFloat() < 0.25F;
-      int duration = 4000 + level.getRandom().nextInt(4000);
-      level.setWeatherParameters(0, duration, true, thunder);
+      SKY_WEATHER_NEXT_SWITCH.put(level.dimension(), now + 2400 + level.getRandom().nextInt(2400));
     }
   }
 

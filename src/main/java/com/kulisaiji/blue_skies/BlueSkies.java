@@ -21,6 +21,7 @@ import com.kulisaiji.blue_skies.client.gui.screen.ToolboxScreen;
 import com.kulisaiji.blue_skies.client.init.SkiesAtlases;
 import com.kulisaiji.blue_skies.client.init.SkiesBlockLayers;
 import com.kulisaiji.blue_skies.client.init.SkiesBlockModels;
+import com.kulisaiji.blue_skies.client.init.SkiesColoring;
 import com.kulisaiji.blue_skies.client.init.SkiesItemModelPredicates;
 import com.kulisaiji.blue_skies.client.init.SkiesResourcePackHandler;
 import com.kulisaiji.blue_skies.commands.BlueSkiesCommand;
@@ -92,6 +93,9 @@ public class BlueSkies {
       modBus.addListener(BlueSkies::registerMenus);
       modBus.addListener(SkiesBlockModels::modelRegistry);
       modBus.addListener(SkiesBlockModels::onModelBake);
+      // Item/block tint handlers — tool handles rely on tintindex 0 for their dynamic colour.
+      modBus.addListener(SkiesColoring::registerBlockColors);
+      modBus.addListener(SkiesColoring::registerItemColors);
       modBus.addListener(SkiesResourcePackHandler::packRegistry);
       modBus.addListener(SkiesClientEvents::registerOverlays);
       modBus.addListener(SkiesClientEvents::initDimensionRenderInfo);

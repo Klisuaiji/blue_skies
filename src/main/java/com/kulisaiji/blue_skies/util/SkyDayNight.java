@@ -5,28 +5,36 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 
 /**
- * Day/night helpers for the Blue Skies dimensions.
+ * Weather helpers for the Blue Skies dimensions.
  *
- * <p>Both dimensions run a real day/night cycle now, and a few creatures only become aggressive
- * once the sky is dark.
+ * <p>The Blue Skies dimensions keep a fixed sky (eternal daylight in Everbright, eternal dusk in
+ * Everdawn) - there is no day/night cycle. Dynamic conditions come from weather instead: storms
+ * make hostile creatures aggressive and clear skies keep them calm. The method names keep the
+ * historic {@code Day}/{@code Night} wording so existing call sites do not need to change, but the
+ * implementation is now driven by {@link Level#isRaining()}.
  */
 public final class SkyDayNight {
   private SkyDayNight() {}
 
-  /** @return whether the level is a Blue Skies dimension and its sky is currently dark */
+  /** @return whether the level is a Blue Skies dimension and a storm is currently raging */
   public static boolean isSkyNight(Level level) {
-    return level != null && SkiesDimensions.inSkyDimension(level.dimension()) && !level.isDay();
+    return level != null
+        && SkiesDimensions.inSkyDimension(level.dimension())
+        && (level.isRaining() || level.isThundering());
   }
 
-  /** @return whether the level is a Blue Skies dimension and the sun is up */
+  /** @return whether the level is a Blue Skies dimension and the weather is clear */
   public static boolean isSkyDay(Level level) {
-    return level != null && SkiesDimensions.inSkyDimension(level.dimension()) && level.isDay();
+    return level != null
+        && SkiesDimensions.inSkyDimension(level.dimension())
+        && !level.isRaining()
+        && !level.isThundering();
   }
 
   /**
-   * Drops a target that was picked up while the sky was dark. The targeting goal's predicate is only
-   * consulted when a target is acquired, so without this a creature that started hunting at dusk
-   * would keep chasing the player long after sunrise.
+   * Drops a target that was picked up while a storm was raging. The targeting goal's predicate is
+   * only consulted when a target is acquired, so without this a creature that started hunting in a
+   * storm would keep chasing the player long after the sky cleared.
    */
   public static void clearTargetInDaylight(Mob mob) {
     if (mob.level().isClientSide) {
