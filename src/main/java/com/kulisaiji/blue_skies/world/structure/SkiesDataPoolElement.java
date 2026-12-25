@@ -5,6 +5,7 @@ import com.kulisaiji.blue_skies.world.util.structure_processors.AirIgnoreProcess
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
@@ -33,8 +34,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * {@code DATA} mode (the {@code BlockIgnoreProcessor.STRUCTURE_BLOCK} runs before any custom
  * processor), so a jigsaw piece built from one of our templates would lose its gatekeeper, chests,
  * spawners and villagers. This element keeps vanilla placement and data marker extraction, and
- * dispatches the markers to {@link SkiesDataMarkerHandlers}. Air blocks in the template are kept
- * transparent like before (see {@link AirIgnoreProcessor}).
+ * dispatches the markers to {@link SkiesDataMarkerHandlers}. Template air carves out room interiors
+ * while {@code minecraft:structure_void} stays transparent to existing terrain (see {@link
+ * AirIgnoreProcessor}).
  */
 public final class SkiesDataPoolElement extends SinglePoolElement {
   public static final MapCodec<SkiesDataPoolElement> CODEC =
@@ -61,7 +63,7 @@ public final class SkiesDataPoolElement extends SinglePoolElement {
       Rotation rotation, BoundingBox boundingBox, LiquidSettings liquidSettings, boolean offset) {
     StructurePlaceSettings settings =
         super.getSettings(rotation, boundingBox, liquidSettings, offset);
-    // Template air is removed before placement so it never overwrites existing terrain.
+    // Structure void markers are skipped; template air still carves out room interiors.
     settings.getProcessors().add(0, AirIgnoreProcessor.INSTANCE);
     return settings;
   }
@@ -87,13 +89,19 @@ public final class SkiesDataPoolElement extends SinglePoolElement {
     }
 
     ResourceLocation templateId = this.template.left().orElse(null);
-    for (StructureTemplate.StructureBlockInfo marker :
-        this.getDataMarkers(templateManager, offset, rotation, false)) {
-      // getDataMarkers returns template-local positions; translate them to world coordinates and
-      // only handle the markers that fall inside the chunk currently being decorated (same bounds
-      // that placeInWorld used for the blocks), so a multi-chunk piece runs each marker once.
-      BlockPos markerPos =
-          StructureTemplate.calculateRelativePosition(settings, marker.pos()).offset(offset);
+    // getDataMarkers already applies the rotation around `offset`; processBlockInfos then applies
+    // the same placement transform that placeInWorld used so marker positions match the blocks.
+    List<StructureTemplate.StructureBlockInfo> markers =
+        StructureTemplate.processBlockInfos(
+            level,
+            offset,
+            pos,
+            settings,
+            this.getDataMarkers(templateManager, offset, rotation, false));
+    for (StructureTemplate.StructureBlockInfo marker : markers) {
+      BlockPos markerPos = marker.pos();
+      // Only handle the markers that fall inside the chunk currently being decorated, so a
+      // multi-chunk piece runs each marker exactly once.
       if (!boundingBox.isInside(markerPos)) {
         continue;
       }

@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -46,9 +47,9 @@ public class SkyStructureMixin {
             .getResourceKey((Structure) (Object) this);
 
     ResourceKey<Level> dimension = resolveDimension(levelHeight);
-    boolean validDimension =
-        dimension != null && StructureAccessHelper.isValidDimension(structureKey, dimension);
-    if (!validDimension) {
+    // Only reject when the dimension is actually known: a null dimension used to cancel every
+    // structure in the world, including vanilla ones, whenever the height accessor was not a Level.
+    if (dimension != null && !StructureAccessHelper.isValidDimension(structureKey, dimension)) {
       callback.setReturnValue(StructureStart.INVALID_START);
     }
   }
@@ -57,9 +58,14 @@ public class SkyStructureMixin {
     if (levelHeight instanceof Level level) {
       return level.dimension();
     }
-    if (levelHeight instanceof ChunkAccessMixin.Access access
-        && access.getHeightAccessor() instanceof Level level) {
-      return level.dimension();
+    if (levelHeight instanceof ServerLevelAccessor accessor) {
+      return accessor.getLevel().dimension();
+    }
+    if (levelHeight instanceof ChunkAccessMixin.Access access) {
+      LevelHeightAccessor parent = access.getHeightAccessor();
+      if (parent != null && parent != levelHeight) {
+        return resolveDimension(parent);
+      }
     }
     return null;
   }

@@ -12,8 +12,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /**
- * Makes air in a structure template transparent: template air never overwrites whatever block is
- * already in the world at that position. Used by pools that place {@code blue_skies:data_pool_element}.
+ * Makes {@code minecraft:structure_void} in a structure template transparent so that existing
+ * terrain is preserved, while template air still carves out room interiors (replicating the
+ * original gel removal processor's behaviour without requiring the gel block). Used by pools that
+ * place {@code blue_skies:data_pool_element}.
  */
 public class AirIgnoreProcessor extends StructureProcessor {
   public static final AirIgnoreProcessor INSTANCE = new AirIgnoreProcessor();
@@ -28,7 +30,7 @@ public class AirIgnoreProcessor extends StructureProcessor {
       StructureBlockInfo raw,
       StructureBlockInfo placed,
       StructurePlaceSettings settings) {
-    return placed.state().is(Blocks.AIR) ? null : placed;
+    return placed.state().is(Blocks.STRUCTURE_VOID) ? null : placed;
   }
 
   @Override

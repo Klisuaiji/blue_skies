@@ -1,5 +1,5 @@
 {
-    "parent": "blue_skies:block/util/block",
+    "parent": "blue_skies:block/util/ambient_block",
     "elements": [
         {   "from": [ 0, 0, 0 ],
             "to": [ 16, 16, 16 ],

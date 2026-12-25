@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "Blue Skies + embedded Structure Gel API (1.21.1 port)",
+    "description": "Blue Skies: Redux (1.21.1 port)",
     "pack_format": 34,
     "supported_formats": [0, 2147483647]
   }
