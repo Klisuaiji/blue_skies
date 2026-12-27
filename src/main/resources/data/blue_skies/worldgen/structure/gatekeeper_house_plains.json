@@ -3,11 +3,8 @@
   "biomes": {
     "type": "neoforge:or",
     "values": [
-      "blue_skies:searing_grassland",
-      "blue_skies:unorthodox_valley",
-      "blue_skies:rising_creek",
-      "blue_skies:crescent_orchard",
-      "blue_skies:sunset_maple_forest"
+      "#minecraft:has_structure/village_plains",
+      "#minecraft:is_savanna"
     ]
   },
   "max_distance_from_center": 80,

@@ -89,6 +89,17 @@ public final class SkiesDataPoolElement extends SinglePoolElement {
     }
 
     ResourceLocation templateId = this.template.left().orElse(null);
+    // The placement settings intentionally contain BlockIgnoreProcessor.STRUCTURE_BLOCK (added by
+    // SinglePoolElement#getSettings) so structure blocks are not written into the world. Passing
+    // those settings to processBlockInfos would also delete every DATA marker before our handlers
+    // ever see it, leaving bunkers, gatekeeper houses and villages without chests, spawners or
+    // villagers. Use a transform-only settings copy for the markers so they keep their coordinates
+    // and NBT while still surviving the processor pass.
+    StructurePlaceSettings markerSettings =
+        new StructurePlaceSettings()
+            .setRotation(settings.getRotation())
+            .setMirror(settings.getMirror())
+            .setBoundingBox(settings.getBoundingBox());
     // getDataMarkers already applies the rotation around `offset`; processBlockInfos then applies
     // the same placement transform that placeInWorld used so marker positions match the blocks.
     List<StructureTemplate.StructureBlockInfo> markers =
@@ -96,7 +107,7 @@ public final class SkiesDataPoolElement extends SinglePoolElement {
             level,
             offset,
             pos,
-            settings,
+            markerSettings,
             this.getDataMarkers(templateManager, offset, rotation, false));
     for (StructureTemplate.StructureBlockInfo marker : markers) {
       BlockPos markerPos = marker.pos();

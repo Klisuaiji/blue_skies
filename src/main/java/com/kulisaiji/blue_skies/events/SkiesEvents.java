@@ -377,28 +377,32 @@ public class SkiesEvents {
   }
 
   /**
-   * The Blue Skies dimensions keep a fixed sky (no day/night cycle), so weather is the only source
-   * of changing conditions. A small per-dimension timer flips between clear and stormy weather every
-   * couple of minutes; we drive it from game time instead of vanilla's internal weather counters so
-   * the cycle behaves the same on a fresh save and after a /weather command.
+   * The Blue Skies dimensions keep a fixed sky, so weather stands in for the day/night cycle.
+   * Clear sky is "day" and stormy weather is "night", each lasting exactly ten minutes (12000
+   * ticks). At the start of each night phase a random weather (rain or thunderstorm) is rolled
+   * independently for that dimension. Beds are refused during the clear "day" and wake the player
+   * when the storm passes, matching the original dimension rules.
    */
+  private static final int SKY_PHASE_TICKS = 12000;
   private static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, Long>
-      SKY_WEATHER_NEXT_SWITCH = new java.util.HashMap<>();
+      SKY_PHASE_NEXT_SWITCH = new java.util.HashMap<>();
+  private static final java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, Boolean>
+      SKY_PHASE_NIGHT = new java.util.HashMap<>();
 
   private static void tickSkyWeather(ServerLevel level) {
     long now = level.getGameTime();
-    Long next = SKY_WEATHER_NEXT_SWITCH.get(level.dimension());
+    Long next = SKY_PHASE_NEXT_SWITCH.get(level.dimension());
     if (next == null || now >= next) {
-      boolean stormy = level.getRandom().nextFloat() < 0.4F;
-      if (stormy) {
+      boolean wasNight = Boolean.TRUE.equals(SKY_PHASE_NIGHT.get(level.dimension()));
+      boolean night = !wasNight;
+      if (night) {
         boolean thunder = level.getRandom().nextFloat() < 0.35F;
-        int duration = 1800 + level.getRandom().nextInt(1800); // 1.5-3 min of weather
-        level.setWeatherParameters(0, duration, true, thunder);
+        level.setWeatherParameters(0, SKY_PHASE_TICKS, true, thunder);
       } else {
-        int duration = 2400 + level.getRandom().nextInt(3600); // 2-5 min of clear sky
-        level.setWeatherParameters(duration, 0, false, false);
+        level.setWeatherParameters(SKY_PHASE_TICKS, 0, false, false);
       }
-      SKY_WEATHER_NEXT_SWITCH.put(level.dimension(), now + 2400 + level.getRandom().nextInt(2400));
+      SKY_PHASE_NIGHT.put(level.dimension(), night);
+      SKY_PHASE_NEXT_SWITCH.put(level.dimension(), now + SKY_PHASE_TICKS);
     }
   }
 

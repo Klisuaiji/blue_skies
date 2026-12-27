@@ -163,13 +163,13 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
     super.defineSynchedData(builder);
     builder.define(ROOTED, false);
     builder.define(TIME_STUNNED, 0);
-    builder.define(SPIN_COOLDOWN, 520);
+    builder.define(SPIN_COOLDOWN, 260);
     builder.define(SPINNING, false);
   }
 
   public static Builder registerAttributes() {
     return Monster.createMonsterAttributes()
-        .add(Attributes.MAX_HEALTH, 240.0)
+        .add(Attributes.MAX_HEALTH, 180.0)
         .add(Attributes.FOLLOW_RANGE, 30.0)
         .add(Attributes.MOVEMENT_SPEED, 0.2F)
         .add(Attributes.ATTACK_DAMAGE, 8.0)
@@ -179,7 +179,7 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
   @Override
   public double getBossHealth() {
     // Reduced to 240 (and 80 per extra player) as part of the boss nerf.
-    return 240.0 + this.getExtraPlayers() * 80.0;
+    return 180.0 + this.getExtraPlayers() * 50.0;
   }
 
   @Override
@@ -390,7 +390,7 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
       }
 
       if (!this.level().isClientSide && this.getTarget() == null) {
-        this.setSpinCooldown(520);
+        this.setSpinCooldown(260);
         this.setSpinning(false);
       }
 
@@ -692,7 +692,7 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
                 stack.getDestroySpeed(net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState());
             float multiplier =
                 0.5F
-                    + 0.12F * Math.max(0.0F, chopSpeed - 2.0F)
+                    + 0.25F * Math.max(0.0F, chopSpeed - 2.0F)
                     + 0.15F * Math.max(0, sharpness);
             if (this.isStunned()) {
               multiplier += 0.25F;
@@ -1590,7 +1590,7 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
         walls.discard();
       }
 
-      this.chargeTime = 180;
+      this.chargeTime = 120;
       this.boss.playSound(
           SkiesSounds.ENTITY_STARLIT_CRUSHER_PREPARE_SPIN,
           this.boss.getSoundVolume(),
@@ -1618,8 +1618,8 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
         }
 
         if (this.chargeTime == 1) {
-          this.boss.setSpinCooldown(520);
-          this.boss.setStunned(true, 80);
+          this.boss.setSpinCooldown(260);
+          this.boss.setStunned(true, 140);
         }
       }
     }
@@ -1796,8 +1796,8 @@ public class StarlitCrusherEntity extends SkiesBossEntity implements IStunnableM
           }
 
           if (this.chargeTime == 1) {
-            this.boss.setSpinCooldown(800);
-            this.boss.setStunned(true, 80);
+            this.boss.setSpinCooldown(400);
+            this.boss.setStunned(true, 140);
             this.posToExitAt = null;
           }
         }

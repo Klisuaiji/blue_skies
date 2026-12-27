@@ -156,6 +156,11 @@ final class CuriosBridge {
     }
 
     @Override
+    public boolean canEquipFromUse(SlotContext slotContext, ItemStack stack) {
+      return ARC_SLOTS.contains(slotContext.identifier());
+    }
+
+    @Override
     public boolean canUnequip(SlotContext slotContext, ItemStack stack) {
       return true;
     }
@@ -222,6 +227,11 @@ final class CuriosBridge {
 
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {
+      return BELT_SLOTS.contains(slotContext.identifier());
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext slotContext, ItemStack stack) {
       return BELT_SLOTS.contains(slotContext.identifier());
     }
 

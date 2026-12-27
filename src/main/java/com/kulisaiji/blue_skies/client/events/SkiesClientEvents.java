@@ -230,23 +230,9 @@ public class SkiesClientEvents {
       SkiesClientEvents.InventoryButtonFactory buttonFactory =
           simpleFlag ? SimpleInventoryTabButton::new : InventoryTabButton::new;
       inventoryTabCount = 0;
-      event.addListener(
-          buttonFactory.create(
-              0,
-              screen,
-              !(screen.getClass() == InventoryScreen.class
-                  ^ screen.getClass() == CreativeModeInventoryScreen.class),
-              inventoryTabCount++,
-              button -> {
-                Player player = mc.player;
-                player.containerMenu.setCarried(ItemStack.EMPTY);
-                PacketHandler.sendToServer(new OpenInventoryPacket.Vanilla());
-                if (mc.gameMode.isServerControlledInventory()) {
-                  mc.player.sendOpenInventory();
-                } else {
-                  mc.setScreen(new InventoryScreen(player));
-                }
-              }));
+      // The original mod's left-edge "vanilla inventory" pickaxe-shaped button was a leftover
+      // from its pre-1.20 tabs UI. On 1.21.1 the vanilla inventory is already available with E,
+      // so no extra button is registered on the survival inventory screen.
       // With Curios installed the Arcs live in Curios slots and are managed by the Curios
       // inventory GUI. Keep the built-in Arcs tab only for the no-Curios fallback experience.
       if (!CuriosCompat.isLoaded()) {
@@ -398,7 +384,10 @@ public class SkiesClientEvents {
         event.setCanceled(true);
       }
 
-      if (sandstormStrength > -8.0F && mc.level.dimension() == SkiesDimensions.everdawnKey()) {
+      // Only override the fog during an actual sandstorm. The original > -8.0F check was true
+      // even with no storm active (the strength starts at 0), which clipped Everdawn's clouds
+      // into the ambient fog at the 220-block far plane.
+      if (sandstormStrength > 0.0F && mc.level.dimension() == SkiesDimensions.everdawnKey()) {
         event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), -8.0F));
         event.setFarPlaneDistance(
             Math.min(event.getFarPlaneDistance(), 220.0F + -sandstormStrength));

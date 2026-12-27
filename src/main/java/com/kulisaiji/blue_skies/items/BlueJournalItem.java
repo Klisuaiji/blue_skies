@@ -2,8 +2,6 @@ package com.kulisaiji.blue_skies.items;
 
 import com.kulisaiji.blue_skies.capability.SkiesPlayer;
 import com.kulisaiji.blue_skies.client.gui.screen.journal.BlueJournalScreen;
-import com.kulisaiji.blue_skies.client.gui.toast.SkiesToast;
-import com.kulisaiji.blue_skies.util.StringUtil;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -32,18 +30,11 @@ public class BlueJournalItem extends Item {
         skyPlayer -> {
           if (!skyPlayer.hasUsedBlueLore()) {
             skyPlayer.setUsedBlueLore(true);
-            player.displayClientMessage(
-                Component.translatable("gui.blue_skies.blue_journal.unlock_status")
-                    .withStyle(ChatFormatting.GOLD),
-                true);
+            // The original mod's "new inventory tab unlocked" chat message and toast were removed
+            // with the journal tab; opening the book for the first time just consumes it quietly.
             player.playSound(SoundEvents.BOOK_PAGE_TURN, 1.0F, 1.0F);
-            player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0F, 1.0F);
             if (!player.isCreative()) {
               player.getItemInHand(handIn).shrink(1);
-            }
-
-            if (worldIn.isClientSide) {
-              this.showToast();
             }
 
             return InteractionResultHolder.success(stack);
@@ -68,16 +59,6 @@ public class BlueJournalItem extends Item {
     tooltip.add(
         Component.translatable("item.blue_skies.blue_journal.notice")
             .withStyle(ChatFormatting.GRAY));
-  }
-
-  @OnlyIn(Dist.CLIENT)
-  public void showToast() {
-    SkiesToast.Builder.get()
-        .withTitle(StringUtil.getBasicKey("toasts", "unlock_journal_entry"))
-        .withDesc(StringUtil.getBasicKey("toasts", "unlock_journal_entry.desc"))
-        .withSound(SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT)
-        .build()
-        .beginDisplaying();
   }
 
   @OnlyIn(Dist.CLIENT)

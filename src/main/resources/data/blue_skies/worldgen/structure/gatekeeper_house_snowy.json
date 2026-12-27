@@ -3,11 +3,8 @@
   "biomes": {
     "type": "neoforge:or",
     "values": [
-      "blue_skies:snow_covered_pines",
-      "blue_skies:polar_highland",
-      "blue_skies:frostbitten_forest",
-      "blue_skies:frostbitten_forest_clearing",
-      "blue_skies:brumble_forest"
+      "#minecraft:has_structure/village_snowy",
+      "#minecraft:has_structure/village_taiga"
     ]
   },
   "max_distance_from_center": 80,

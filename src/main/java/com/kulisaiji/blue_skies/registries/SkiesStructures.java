@@ -17,6 +17,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.CommonLevelAccessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -81,17 +82,17 @@ public final class SkiesStructures {
   public static final StructureRef FROZEN_BUNKER = new StructureRef("frozen_bunker");
 
   static {
-    // The gatekeeper hut variants only generate in the dimension that matches their portal
-    // flavour (the other structures are biome-bound already).
+    // Original 1.20.4 behaviour: all three gatekeeper house variants are Overworld-only.
+    // They never generate inside the Blue Skies dimensions.
     StructureAccessHelper.addValidDimensions(
         ResourceKey.create(Registries.STRUCTURE, BlueSkies.locate("gatekeeper_house_plains")),
-        List.of(SkiesDimensions.everdawnKey()));
+        List.of(Level.OVERWORLD));
     StructureAccessHelper.addValidDimensions(
         ResourceKey.create(Registries.STRUCTURE, BlueSkies.locate("gatekeeper_house_mountain")),
-        List.of(SkiesDimensions.everdawnKey()));
+        List.of(Level.OVERWORLD));
     StructureAccessHelper.addValidDimensions(
         ResourceKey.create(Registries.STRUCTURE, BlueSkies.locate("gatekeeper_house_snowy")),
-        List.of(SkiesDimensions.everbrightKey()));
+        List.of(Level.OVERWORLD));
   }
 
   /** Registers the custom dungeon {@link StructureType}s (called from {@code SkiesRegistry}). */
