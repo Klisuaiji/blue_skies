@@ -58,7 +58,9 @@ repositories {
             includeGroup("org.lz4")
             includeGroup("org.slf4j")
             includeGroup("ca.weblite")
-            includeGroup("net.neoforged")
+            // Do NOT pin net.neoforged exclusively to local-maven: that directory is
+            // gitignored, so CI cannot resolve neoform-runtime there. Let CI use the
+            // official remote repositories below and keep local-maven as an offline fallback.
         }
     }
 
@@ -68,6 +70,9 @@ repositories {
     mavenCentral()
     maven { url 'https://maven.creeperhost.net/' }
     maven { url 'https://api.modrinth.com/maven' }
+
+    // Offline fallback for local builds (local-maven/ is gitignored and absent on CI).
+    maven { url = file('local-maven').toURI() }
 }
 
 // ---------------------------------------------------------------------------
