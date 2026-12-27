@@ -32,8 +32,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # A single Gradle build produces the only artifact this project ships: the
-      # Structure Gel API subset lives inside this source tree.
+      # A single Gradle build produces the only artifact this project ships:
+      # structures use vanilla jigsaw / worldgen JSON, with no Structure Gel dependency.
       - name: Build
         run: ./gradlew build --no-daemon --console=plain
 
@@ -52,11 +52,9 @@ jobs:
 
           for path in assets/blue_skies/lang/en_us.json \
                       assets/blue_skies/models/item \
-                      assets/blue_skies_gel/blockstates/blue_gel.json \
-                      assets/blue_skies_gel/models/item \
-                      assets/blue_skies_gel/models/block/blue_gel.json \
-                      assets/blue_skies_gel/textures/block \
                       data/blue_skies/worldgen/configured_feature \
+                      data/blue_skies/worldgen/structure \
+                      data/blue_skies/curios/entities/player.json \
                       data/blue_skies/recipe \
                       blue_skies.mixins.json \
                       META-INF/neoforge.mods.toml; do

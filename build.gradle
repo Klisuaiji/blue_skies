@@ -13,54 +13,49 @@ base { archivesName = 'blue_skies_redux' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
-    // Local mirror for artifacts that some CN networks cannot resolve reliably.
-    // These groups are mirrored from the existing Gradle cache plus the four jars
-    // NeoForm 1.21.1 needs, so no network request is made for them.
-    exclusiveContent {
-        forRepository {
-            maven { url = file('local-maven').toURI() }
-        }
-        filter {
-            includeGroup("com.google.guava")
-            includeGroup("com.google.code.gson")
-            includeGroup("org.apache.logging.log4j")
-            includeGroup("org.apache.logging")
-            includeGroup("org.apache")
-            includeGroup("org.junit")
-            includeGroup("commons-io")
-            includeGroup("com.mojang")
-            includeGroup("org.checkerframework")
-            includeGroup("com.google.errorprone")
-            includeGroup("com.google.j2objc")
-            includeGroup("com.google.code.findbugs")
-            includeGroup("org.jetbrains")
-            includeGroup("org.jspecify")
-            includeGroup("io.github.llamalad7")
-            includeGroup("org.spongepowered")
-            includeGroup("com.github.oshi")
-            includeGroup("com.google.code.gson")
-            includeGroup("com.google.guava")
-            includeGroup("com.ibm.icu")
-            includeGroup("com.mojang")
-            includeGroup("commons-codec")
-            includeGroup("commons-io")
-            includeGroup("commons-logging")
-            includeGroup("io.netty")
-            includeGroup("it.unimi.dsi")
-            includeGroup("net.java.dev.jna")
-            includeGroup("net.sf.jopt-simple")
-            includeGroup("org.apache.commons")
-            includeGroup("org.apache.httpcomponents")
-            includeGroup("org.apache.logging.log4j")
-            includeGroup("org.jcraft")
-            includeGroup("org.joml")
-            includeGroup("org.lwjgl")
-            includeGroup("org.lz4")
-            includeGroup("org.slf4j")
-            includeGroup("ca.weblite")
-            // Do NOT pin net.neoforged exclusively to local-maven: that directory is
-            // gitignored, so CI cannot resolve neoform-runtime there. Let CI use the
-            // official remote repositories below and keep local-maven as an offline fallback.
+    // Only in --offline local builds: pin CN-unreachable groups to the local mirror.
+    // CI runs online and has no local-maven/ (it is gitignored), so an unconditional
+    // exclusiveContent block would make :createMinecraftArtifacts fail there.
+    if (gradle.startParameter.offline) {
+        exclusiveContent {
+            forRepository {
+                maven { url = file('local-maven').toURI() }
+            }
+            filter {
+                includeGroup("com.google.guava")
+                includeGroup("com.google.code.gson")
+                includeGroup("org.apache.logging.log4j")
+                includeGroup("org.apache.logging")
+                includeGroup("org.apache")
+                includeGroup("org.junit")
+                includeGroup("commons-io")
+                includeGroup("com.mojang")
+                includeGroup("org.checkerframework")
+                includeGroup("com.google.errorprone")
+                includeGroup("com.google.j2objc")
+                includeGroup("com.google.code.findbugs")
+                includeGroup("org.jetbrains")
+                includeGroup("org.jspecify")
+                includeGroup("io.github.llamalad7")
+                includeGroup("org.spongepowered")
+                includeGroup("com.github.oshi")
+                includeGroup("com.ibm.icu")
+                includeGroup("commons-codec")
+                includeGroup("commons-logging")
+                includeGroup("io.netty")
+                includeGroup("it.unimi.dsi")
+                includeGroup("net.java.dev.jna")
+                includeGroup("net.sf.jopt-simple")
+                includeGroup("org.apache.commons")
+                includeGroup("org.apache.httpcomponents")
+                includeGroup("org.jcraft")
+                includeGroup("org.joml")
+                includeGroup("org.lwjgl")
+                includeGroup("org.lz4")
+                includeGroup("org.slf4j")
+                includeGroup("ca.weblite")
+                includeGroup("net.neoforged")
+            }
         }
     }
 
@@ -71,7 +66,8 @@ repositories {
     maven { url 'https://maven.creeperhost.net/' }
     maven { url 'https://api.modrinth.com/maven' }
 
-    // Offline fallback for local builds (local-maven/ is gitignored and absent on CI).
+    // Offline fallback for local development only. local-maven/ is gitignored and
+    // absent on CI, so it must come last and must never be an exclusiveContent repo online.
     maven { url = file('local-maven').toURI() }
 }
 
